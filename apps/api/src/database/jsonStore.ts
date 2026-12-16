@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { validate, type Db } from "./schema";
 import { seed } from "./seed";
-async function persist(dir: string, db: Db) {
+export async function persist(dir: string, db: Db) {
   const tmp = join(dir, "db." + randomUUID() + ".tmp");
   const file = await open(tmp, "wx", 0o600);
   try {

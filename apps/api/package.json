@@ -6,7 +6,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "dev": "tsx watch src/server.ts",
-    "build": "esbuild src/server.ts --platform=node --bundle --packages=external --alias:@colen/shared=../../packages/shared/src/index.ts --format=esm --outfile=dist/server.js",
+    "db": "tsx src/database/cli.ts",
+    "build": "esbuild src/server.ts src/database/cli.ts --platform=node --bundle --packages=external --alias:@colen/shared=../../packages/shared/src/index.ts --format=esm --outdir=dist --outbase=src",
     "start": "node dist/server.js"
   },
   "dependencies": {

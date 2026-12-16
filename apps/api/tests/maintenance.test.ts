@@ -1,0 +1,66 @@
+import { expect, it } from "vitest";
+import { readFile, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fixture } from "./fixture";
+import { persist, JsonStore } from "../src/database/jsonStore";
+import { maintain } from "../src/database/maintenance";
+it("T04 validates backups before restore, preserves damaged data and confirms resets", async () => {
+  const { dir } = await (await fixture())("admin");
+  const file = join(dir, "db.json");
+  const saved = await maintain(dir, ["backup"]);
+  const original = await readFile(file, "utf8");
+  await expect(maintain(dir, ["reset"])).rejects.toThrow("confirm");
+  await expect(maintain(dir, ["restore", saved.backup!])).rejects.toThrow(
+    "confirm",
+  );
+  expect(await readFile(file, "utf8")).toBe(original);
+  await writeFile(file, "broken");
+  await expect(maintain(dir, ["migrate"])).rejects.toThrow();
+  await expect(maintain(dir, ["restore", file, "--confirm"])).rejects.toThrow();
+  const restored = await maintain(dir, ["restore", saved.backup!, "--confirm"]);
+  expect(await readFile(restored.backup!, "utf8")).toBe("broken");
+  expect((await JsonStore.load(dir)).read((db) => db.sessions)).toEqual([]);
+  expect(await maintain(dir, ["migrate"])).toMatchObject({
+    schemaVersion: 1,
+    revision: restored.revision,
+  });
+  expect(await maintain(dir, ["reset", "--confirm"])).toMatchObject({
+    revision: 0,
+  });
+}, 30000);
+it("T17 failed completion never publishes a snapshot, audit or reassignment", async () => {
+  let fail = false;
+  const { dir, pair, call } = await (
+    await fixture(async (path, db) => {
+      if (fail) throw Error("Simulated persistence failure");
+      await persist(path, db);
+    })
+  )("admin");
+  const file = join(dir, "db.json");
+  const [active] = (await call("GET", pair + "/sprints")).json();
+  const original = await readFile(file, "utf8");
+  const backlog = async () => (await call("GET", pair + "/backlog")).json();
+  const before = await backlog();
+  const close = () =>
+    call(
+      "POST",
+      pair + "/sprints/" + active.id + "/complete",
+      undefined,
+      active.version,
+    );
+  fail = true;
+  expect((await close()).statusCode).toBe(500);
+  expect(await readFile(file, "utf8")).toBe(original);
+  expect(await backlog()).toEqual(before);
+  expect((await call("GET", pair + "/sprints")).json()[0].state).toBe("ACTIVE");
+  fail = false;
+  expect((await close()).statusCode).toBe(200);
+  expect((await close()).statusCode).toBe(412);
+  const db = await JsonStore.load(dir);
+  expect(db.read((d) => d.sprintSnapshots)).toHaveLength(1);
+  expect(
+    db.read((d) =>
+      d.auditLogs.filter((log) => log.action === "sprint.completed"),
+    ),
+  ).toHaveLength(1);
+}, 30000);

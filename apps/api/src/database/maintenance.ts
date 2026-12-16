@@ -1,0 +1,56 @@
+import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
+import { join } from "node:path";
+import { randomUUID } from "node:crypto";
+import { persist } from "./jsonStore";
+import { validate } from "./schema";
+import { seed } from "./seed";
+const read = async (path: string) =>
+  validate(JSON.parse(await readFile(path, "utf8")));
+export async function maintain(dir: string, args: string[]) {
+  const [command, ...flags] = args;
+  const file = join(dir, "db.json"),
+    folder = join(dir, "backups");
+  if (!["check", "backup", "restore", "reset", "migrate"].includes(command))
+    throw Error("Expected check, backup, restore, reset or migrate");
+  const restoring = command === "restore";
+  if ((restoring || command === "reset") && !flags.includes("--confirm"))
+    throw Error("Stop the API first and pass --confirm");
+  const current = restoring ? undefined : await read(file);
+  if (current && (command === "check" || command === "migrate")) {
+    // Schema v1 is the initial release. Reject unknown versions before writing.
+    return {
+      schemaVersion: current.schemaVersion,
+      revision: current.revision,
+      tasks: current.tasks.length,
+      projects: current.projects.length,
+    };
+  }
+  const next = restoring
+    ? await read(flags[0])
+    : command === "reset"
+      ? validate(await seed())
+      : undefined;
+  await mkdir(folder, { recursive: true });
+  let backup: string | undefined;
+  try {
+    await stat(file);
+    backup = join(
+      folder,
+      (current?.revision ?? "pre-restore") + "-" + randomUUID() + ".json",
+    );
+    await copyFile(file, backup);
+  } catch (error) {
+    if (
+      !restoring ||
+      backup ||
+      (error as NodeJS.ErrnoException).code !== "ENOENT"
+    )
+      throw error;
+  }
+  if (next) {
+    next.sessions = [];
+    await persist(dir, next);
+    return { backup, revision: next.revision, tasks: next.tasks.length };
+  }
+  return { backup };
+}

@@ -14,8 +14,11 @@ import { JsonStore } from "./database/jsonStore";
 import { authRoutes } from "./modules/auth/auth.routes";
 import { requireUser, sessionHash } from "./hooks/authenticate";
 
-export async function buildApp(dir = env.DATA_DIR) {
-  const store = await JsonStore.load(dir);
+export async function buildApp(
+  dir = env.DATA_DIR,
+  save?: Parameters<typeof JsonStore.load>[1],
+) {
+  const store = await JsonStore.load(dir, save);
   const app = Fastify({
     logger: { level: env.LOG_LEVEL },
     logController: new Fastify.LogController({ disableRequestLogging: true }),

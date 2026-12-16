@@ -5,9 +5,9 @@ import { buildApp } from "../src/app";
 import { env } from "../src/config/env";
 import type { SessionProfile } from "@colen/shared";
 import { onTestFinished } from "vitest";
-export async function fixture() {
+export async function fixture(save?: Parameters<typeof buildApp>[1]) {
   const dir = await mkdtemp(join(tmpdir(), "colen-test-"));
-  const app = await buildApp(dir);
+  const app = await buildApp(dir, save);
   onTestFinished(async () => {
     await app.close();
     await rm(dir, { recursive: true, force: true });
@@ -40,6 +40,6 @@ export async function fixture() {
     const profile = (await call("GET", "/auth/me")).json<SessionProfile>();
     const project = "/projects/" + profile.projects[0].id;
     const pair = project + "/teams/" + profile.projects[0].teams[0].teamId;
-    return { call, profile, project, pair };
+    return { call, profile, project, pair, dir };
   };
 }
