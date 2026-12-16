@@ -15,6 +15,13 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
     .tap({ timeout: 30000 });
   const ticket = page.locator('[data-lane="TODO"] .ticket').first();
   await expect(ticket).toBeVisible({ timeout: 30000 });
+  for (const target of [
+    ticket.locator(".handle"),
+    ticket.locator(".task-link"),
+    ticket.getByRole("combobox"),
+  ]) {
+    expect((await target.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  }
   const code = await ticket.getAttribute("data-code");
   await ticket.getByRole("combobox").tap();
   await page.getByRole("option", { name: "Đang làm" }).tap();

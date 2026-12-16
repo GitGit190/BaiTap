@@ -20,6 +20,7 @@ import { tasksApi } from "@/services/tasksApi";
 import { projectsApi } from "@/services/projectsApi";
 import { useAppSelector } from "@/store/hooks";
 import { distance, visibleStatus } from "./changes";
+import { Priority } from "./Priority";
 import { Status, useStatusChange } from "./Status";
 import { useDrawer } from "./TaskDrawer";
 import { Progress } from "../sprints/Reports";
@@ -112,7 +113,10 @@ export function Board(scope: ProjectScope) {
             );
           })}
         </div>
-        <DragOverlay dropAnimation={null}>
+        <DragOverlay
+          dropAnimation={null}
+          style={{ zIndex: "var(--layer-drag)" }}
+        >
           {drag && (
             <div className="panel ticket floating">
               <code>{drag.code}</code>
@@ -186,7 +190,7 @@ function Ticket({
     >
       <div className="ticket-head">
         <code>{task.code}</code>
-        <span className={task.priority}>{t(task.priority)}</span>
+        <Priority value={task.priority} />
         {movable && (
           <button
             {...listeners}
@@ -203,7 +207,7 @@ function Ticket({
         {task.title}
       </button>
       {sprints && (
-        <div className="subtle">
+        <div className="subtle" aria-live="polite">
           {saving
             ? t("saving")
             : ahead

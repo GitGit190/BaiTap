@@ -10,12 +10,12 @@
   display: inline-flex;
   white-space: nowrap;
   align-items: center;
-  border-radius: 4px;
+  border-radius: var(--radius-tag);
   background: var(--badge);
   color: var(--ink);
   padding: 2px 8px;
-  font-size: 0.75rem;
-  font-weight: 600;
+  font: var(--type-badge-weight)
+    var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
 }
 .status .choice {
   border: 0;
@@ -39,6 +39,18 @@
   --badge: var(--status-done-surface);
   --ink: var(--status-done-text);
 }
+.priority {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-inline);
+}
+.destructive {
+  color: var(--danger);
+}
+.destructive:hover {
+  background: var(--danger);
+  color: var(--on-danger);
+}
 .HIGHEST {
   color: var(--priority-highest);
 }
@@ -59,12 +71,13 @@
   padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 .detail h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
+  font: var(--type-section-weight)
+    var(--type-section-size)/var(--type-section-leading) var(--font-interface);
 }
-.detail h3 {
-  font-size: 1rem;
-  font-weight: 600;
+.detail > h3 {
+  font: var(--type-subsection-weight)
+    var(--type-subsection-size)/var(--type-subsection-leading)
+    var(--font-interface);
   padding-top: 16px;
   border-top: 1px solid var(--border-subtle);
 }
@@ -95,11 +108,16 @@
   background: var(--surface-page);
   padding: 12px;
 }
+.markdown {
+  max-width: var(--width-reading);
+  font: var(--type-reading-weight)
+    var(--type-reading-size)/var(--type-reading-leading) var(--font-interface);
+}
 .markdown h1,
-.markdown h2,
-.markdown h3 {
-  font-size: 1rem;
-  font-weight: 600;
+.markdown h2 {
+  font: var(--type-subsection-weight)
+    var(--type-subsection-size)/var(--type-subsection-leading)
+    var(--font-interface);
 }
 .filters {
   display: flex;
@@ -133,7 +151,8 @@
 .task-table {
   width: 100%;
   text-align: left;
-  font-size: 0.8125rem;
+  font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading)
+    var(--font-interface);
 }
 .task-table th,
 .task-table td {
@@ -142,7 +161,8 @@
   white-space: nowrap;
 }
 .task-table th {
-  font-weight: 500;
+  font: var(--type-label-weight)
+    var(--type-label-size)/var(--type-label-leading) var(--font-interface);
   color: var(--text-muted);
   background: var(--surface-hover);
 }
@@ -161,15 +181,23 @@
 }
 .task-link {
   text-align: left;
-  font-weight: 500;
+  font: var(--type-body-medium-weight)
+    var(--type-body-medium-size)/var(--type-body-medium-leading)
+    var(--font-interface);
   overflow-wrap: anywhere;
 }
 .task-link code,
 .ticket code {
-  font: 500 0.8125rem var(--font-code);
+  font: var(--type-identifier-weight)
+    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
   color: var(--accent-strong);
   margin-right: 12px;
   white-space: nowrap;
+}
+.pagination,
+.progress,
+.task-table {
+  font-variant-numeric: tabular-nums;
 }
 .pagination {
   margin-top: 16px;

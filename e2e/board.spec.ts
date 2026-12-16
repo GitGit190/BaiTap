@@ -64,6 +64,37 @@ test("T24 keeps local scrolling and working task drawers at responsive widths", 
   page,
 }, info) => {
   await board(page);
+  const heading = page.locator("h1");
+  await expect(page.locator(".ticket .priority svg")).toHaveCount(25);
+  await expect(page.locator(".lane h2").first()).toHaveCSS("font-size", "14px");
+  await expect(page.locator(".ticket code").first()).toHaveCSS(
+    "font-family",
+    /Geist Mono/,
+  );
+  const loaded = await page.evaluate(async () =>
+    Promise.all(
+      [400, 500, 600].map(async (weight) => {
+        const fonts = await document.fonts.load(
+          weight + " 14px Inter",
+          "Đã hoàn thành · Nguyễn Thị Ánh",
+        );
+        return (
+          fonts.length > 0 &&
+          fonts.every(
+            (f) => f.status === "loaded" && f.weight === String(weight),
+          )
+        );
+      }),
+    ),
+  );
+  expect(loaded).toEqual([true, true, true]);
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const future = page.locator(".ticket.dim").first();
+  await page.mouse.move(0, 0);
+  await expect(future).toHaveCSS("filter", "brightness(0.9)");
+  await future.locator(".task-link").focus();
+  await expect(future).toHaveCSS("filter", "none");
+  await expect(future).toHaveCSS("transition-duration", "0s");
   for (const width of [
     2560, 1920, 1536, 1535, 1440, 1366, 1280, 1279, 1024, 1023, 820, 768, 767,
     430, 390, 375,
@@ -73,6 +104,26 @@ test("T24 keeps local scrolling and working task drawers at responsive widths", 
       await page.evaluate(() => document.documentElement.scrollWidth),
       String(width),
     ).toBeLessThanOrEqual(width);
+    await expect(heading).toHaveCSS("font-size", width < 768 ? "20px" : "24px");
+    await expect(page.locator(".workspace-main")).toHaveCSS(
+      "padding-left",
+      width < 768
+        ? "16px"
+        : width < 1024
+          ? "20px"
+          : width < 1536
+            ? "24px"
+            : "32px",
+    );
+    if (width === 1920) {
+      await expect(page.locator(".lane")).toHaveCount(4);
+      await page.locator(".ticket .task-link").first().click();
+      await expect(page.getByRole("dialog")).toBeVisible();
+      const left = await page.getByRole("dialog").boundingBox();
+      const board = await page.locator(".board").boundingBox();
+      expect(board!.x + board!.width).toBeLessThanOrEqual(left!.x);
+      await page.keyboard.press("Escape");
+    }
     if ([1440, 375].includes(width))
       await page.screenshot({
         path: info.outputPath("board" + width + ".png"),
@@ -145,4 +196,33 @@ test("T16 T23 Admin closes a sprint and reads a frozen chart", async ({
   await expect(page.getByRole("progressbar")).toBeVisible();
   await page.getByText("Xem số liệu").click();
   await expect(page.locator("tbody tr")).toHaveCount(6);
+  const original = await page.locator("tbody").innerText();
+  const progress = await page.getByRole("progressbar").getAttribute("value");
+  await page.getByRole("combobox", { name: "Ngôn ngữ" }).click();
+  await page.getByRole("option", { name: "EN" }).click();
+  await page.getByRole("combobox", { name: "Appearance" }).click();
+  await page.getByRole("option", { name: "Dark" }).click();
+  const chart = page.getByRole("img", { name: "Done at end of day" });
+  await expect(chart.locator("svg")).toBeVisible();
+  await expect(page.getByRole("progressbar")).toHaveAttribute(
+    "value",
+    progress!,
+  );
+  expect(await page.locator("tbody").innerText()).toBe(original);
+  for (const width of [1920, 1366, 820, 390, 375]) {
+    await page.setViewportSize({ width, height: 812 });
+    await expect
+      .poll(() =>
+        chart.evaluate((el) =>
+          Math.abs(
+            el.clientWidth -
+              el.querySelector("svg")!.getBoundingClientRect().width,
+          ),
+        ),
+      )
+      .toBeLessThan(2);
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth),
+    ).toBeLessThanOrEqual(width);
+  }
 });

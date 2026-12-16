@@ -119,8 +119,14 @@ function Daily({ report }: { report: Report }) {
               name: done,
               type: "line",
               symbolSize: 8,
-              itemStyle: { color: color("success") },
-              areaStyle: { opacity: 0.09 },
+              symbol: "circle",
+              lineStyle: { color: color("accent-strong") },
+              itemStyle: {
+                color: color("action-primary"),
+                borderColor: color("accent-strong"),
+                borderWidth: 2,
+              },
+              areaStyle: { color: color("action-primary"), opacity: 0.12 },
               data: report.daily.map((p) => p.done),
             },
           ],
@@ -165,7 +171,7 @@ function Daily({ report }: { report: Report }) {
       )}
       <details>
         <summary>{t("table")}</summary>
-        <table className="task-table">
+        <table className="daily-table">
           <thead>
             <tr>
               <th>{t("date")}</th>

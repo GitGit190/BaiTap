@@ -1,6 +1,6 @@
 .workspace {
-  --nav: 240px;
-  --bar: 56px;
+  --nav: var(--size-navigation);
+  --bar: var(--size-topbar);
   min-height: 100dvh;
   display: grid;
   grid-template-columns: var(--nav) minmax(0, 1fr);
@@ -13,7 +13,7 @@
   grid-column: 1/-1;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: var(--layer-sticky);
   padding: 0 20px;
   background: var(--surface-raised);
   border-bottom: 1px solid var(--border-subtle);
@@ -48,7 +48,7 @@
 .rail nav {
   padding: 16px 12px;
   display: grid;
-  gap: 4px;
+  gap: var(--gap-inline);
 }
 .rail nav a,
 .icon-button {
@@ -75,12 +75,12 @@
 }
 .rail nav a[aria-current] {
   background: var(--surface-selected);
-  color: var(--accent-strong);
+  color: var(--text-primary);
   box-shadow: inset 3px 0 var(--accent-strong);
 }
 .account {
   display: grid;
-  gap: 4px;
+  gap: var(--gap-inline);
   padding: 16px;
   border-top: 1px solid var(--border-subtle);
   overflow-wrap: anywhere;
@@ -88,7 +88,8 @@
 .account span,
 .subtle {
   color: var(--text-muted);
-  font-size: 0.8125rem;
+  font: var(--type-caption-weight)
+    var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
 }
 .account button {
   margin-top: 8px;
@@ -102,7 +103,7 @@
   padding: var(--inset-page);
 }
 .canvas {
-  max-width: 1600px;
+  max-width: var(--width-workspace);
   margin: auto;
   min-width: 0;
 }
@@ -123,19 +124,18 @@
 }
 .section-heading h2,
 .canvas h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font: var(--type-section-weight)
+    var(--type-section-size)/var(--type-section-leading) var(--font-interface);
 }
 .toolbar {
-  gap: 8px;
+  gap: var(--gap-related);
 }
 .toolbar > .subtle {
   margin-right: auto;
 }
 .panel {
   background: var(--surface-raised);
-  border-radius: 8px;
+  border-radius: var(--radius-floating);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-raised);
   min-width: 0;
@@ -146,7 +146,7 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
 .project-card {
-  padding: 20px;
+  padding: var(--inset-panel);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -155,14 +155,15 @@
 .project-code {
   background: var(--surface-selected);
   color: var(--accent-strong);
-  font: 500 0.8125rem var(--font-code);
+  font: var(--type-identifier-weight)
+    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
   padding: 6px 10px;
-  border-radius: 6px;
+  border-radius: var(--radius-surface);
 }
 .project-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: var(--gap-related);
   margin-top: auto;
   border-top: 1px solid var(--border-subtle);
   padding-top: 16px;
@@ -174,14 +175,14 @@
   color: var(--accent-strong);
   font-weight: 500;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 .project-links a:hover {
   background: var(--surface-selected);
 }
 .rows > * {
   padding: 12px 16px;
-  min-height: 44px;
+  min-height: var(--size-touch);
   overflow-wrap: anywhere;
 }
 .rows > * + * {
@@ -192,8 +193,8 @@ summary {
 }
 pre {
   white-space: pre-wrap;
-  font-family: var(--font-code);
-  font-size: 0.8125rem;
+  font: var(--type-code-weight) var(--type-code-size)/var(--type-code-leading)
+    var(--font-code);
 }
 .empty {
   padding: 40px;
@@ -203,14 +204,14 @@ pre {
 .stack {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: var(--gap-content);
   min-width: 0;
 }
 .stack label:not(.check) {
   display: grid;
   gap: 6px;
-  font-size: 0.8125rem;
-  font-weight: 500;
+  font: var(--type-label-weight)
+    var(--type-label-size)/var(--type-label-leading) var(--font-interface);
 }
 .stack input,
 .stack textarea {
@@ -224,7 +225,7 @@ pre {
 .nav-shade {
   position: fixed;
   inset: 0;
-  z-index: 30;
+  z-index: var(--layer-scrim);
   background: var(--surface-scrim);
 }
 .modal {
@@ -235,10 +236,10 @@ pre {
   width: min(480px, 100vw - 32px);
   max-height: 90dvh;
   overflow: auto;
-  z-index: 40;
-  border-radius: 12px;
+  z-index: var(--layer-overlay);
+  border-radius: var(--radius-overlay);
   background: var(--surface-raised);
-  box-shadow: 0 12px 32px #0003;
+  box-shadow: var(--shadow-overlay);
   padding: 24px;
 }
 .modal.drawer {
@@ -246,7 +247,7 @@ pre {
   right: 0;
   top: 0;
   transform: none;
-  width: min(640px, 100vw);
+  width: min(var(--width-detail), 100vw);
   height: 100dvh;
   max-height: none;
   border-radius: 0;
@@ -265,9 +266,14 @@ pre {
   opacity: 0.6;
   cursor: not-allowed;
 }
+@media (min-width: 1536px) {
+  body:has(.modal.drawer) .workspace-main {
+    margin-inline-end: var(--width-detail);
+  }
+}
 @media (min-width: 1280px) {
   .workspace.toggled {
-    --nav: 64px;
+    --nav: var(--size-navigation-collapsed);
   }
   .toggled .rail nav span,
   .toggled .account > *:not(button) {
@@ -283,7 +289,7 @@ pre {
 }
 @media (min-width: 768px) and (max-width: 1279px) {
   .workspace:not(.toggled) {
-    --nav: 64px;
+    --nav: var(--size-navigation-collapsed);
   }
   .workspace:not(.toggled) .rail nav span,
   .workspace:not(.toggled) .account > *:not(button) {
@@ -302,12 +308,12 @@ pre {
     width: min(560px, 100vw);
   }
   .workspace.toggled {
-    --nav: 64px;
+    --nav: var(--size-navigation-collapsed);
   }
   .toggled .rail {
     position: fixed;
     z-index: 31;
-    width: 240px;
+    width: var(--size-navigation);
   }
   .toggled .nav-shade {
     display: block;
@@ -334,7 +340,7 @@ pre {
   }
   .topbar {
     padding: 0 8px;
-    gap: 4px;
+    gap: var(--gap-inline);
   }
   .topbar .choice {
     padding: 6px 4px;
@@ -356,15 +362,18 @@ pre {
     grid-template-columns: 1fr;
   }
   .toolbar {
-    row-gap: 8px;
+    row-gap: var(--gap-related);
   }
 }
 @media (pointer: coarse) {
+  .project-links a,
+  .task-link,
+  .sign .password button,
   .rail nav a,
   .icon-button {
-    min-height: 44px;
+    min-height: var(--size-touch);
   }
   .icon-button {
-    min-width: 44px;
+    min-width: var(--size-touch);
   }
 }

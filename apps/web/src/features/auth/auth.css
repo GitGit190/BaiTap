@@ -6,8 +6,6 @@
 }
 h1 {
   font-weight: 600;
-  font-size: 1.5rem;
-  line-height: 2rem;
   letter-spacing: -0.025em;
 }
 .primary,
@@ -16,7 +14,7 @@ h1 {
   align-items: center;
   justify-content: center;
   gap: 8px;
-  min-height: 32px;
+  min-height: var(--size-action);
   padding: 6px 12px;
   font-weight: 500;
   border-radius: var(--radius-control);
@@ -24,6 +22,10 @@ h1 {
 .primary {
   background: var(--action-primary);
   color: var(--on-primary);
+}
+.primary:active {
+  background: var(--action-primary-hover);
+  box-shadow: inset 0 0 0 2px var(--on-primary);
 }
 .primary:hover {
   background: var(--action-primary-hover);
@@ -39,7 +41,7 @@ input:not([type="checkbox"]),
 textarea {
   background: var(--surface-raised);
   border: 1px solid var(--border-control);
-  min-height: 36px;
+  min-height: var(--size-field);
   border-radius: var(--radius-control);
   padding: 8px 12px;
   color: var(--text-primary);
@@ -130,8 +132,8 @@ textarea {
 }
 .poster {
   grid-area: 1/2/3/3;
-  background: #391305;
-  color: #fff6eb;
+  background: var(--surface-brand);
+  color: var(--text-on-brand);
   border-radius: 24px;
   display: flex;
   flex-direction: column;
@@ -154,7 +156,7 @@ textarea {
   bottom: -46%;
   background: repeating-radial-gradient(
     circle,
-    #ff875c 0 2px,
+    var(--action-primary) 0 2px,
     transparent 3px 24px
   );
   opacity: 0.28;
@@ -176,7 +178,7 @@ textarea {
 }
 .poster-copy p {
   margin-top: 12px;
-  color: #ffd6c6;
+  color: var(--text-on-brand-muted);
   font-size: 1.125rem;
 }
 .preview {
@@ -187,12 +189,12 @@ textarea {
   display: flex;
   align-items: center;
   gap: 16px;
-  background: #fff6eb;
-  color: #3d1000;
+  background: var(--text-on-brand);
+  color: var(--on-primary);
   padding: 16px 20px;
   border-radius: 12px;
   width: 88%;
-  box-shadow: 0 10px 28px #1e090333;
+  box-shadow: var(--shadow-overlay);
   font-weight: 600;
 }
 .preview-card span,
@@ -202,7 +204,7 @@ textarea {
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: #ffcdaf;
+  background: var(--surface-illustration);
 }
 .preview-card b {
   margin-left: auto;
@@ -210,24 +212,25 @@ textarea {
   border-radius: 50%;
   width: 32px;
   height: 32px;
-  background: #dfd8fd;
+  background: var(--surface-illustration-review);
 }
 .preview-card small {
-  font: 500 0.75rem var(--font-code);
+  font: var(--type-identifier-weight)
+    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
 }
 .preview-card:nth-child(2) {
   margin-left: 6%;
-  background: #ff875c;
+  background: var(--action-primary);
 }
 .preview-card:nth-child(2) b {
-  background: #fff6eb;
+  background: var(--text-on-brand);
 }
 .preview-card:last-child {
   margin-left: 12%;
 }
 .preview-card:last-child span,
 .preview-card:last-child b {
-  background: #baf3db;
+  background: var(--surface-illustration-done);
 }
 @media (max-width: 900px) {
   .entry {
@@ -241,10 +244,6 @@ textarea {
   }
 }
 @media (max-width: 767px) {
-  h1 {
-    font-size: 1.25rem;
-    line-height: 1.75rem;
-  }
   .entry {
     padding: 8px;
   }
@@ -259,6 +258,6 @@ textarea {
   .primary,
   .secondary,
   .demo button {
-    min-height: 44px;
+    min-height: var(--size-touch);
   }
 }

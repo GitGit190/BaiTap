@@ -6,7 +6,12 @@ import { tasksApi } from "@/services/tasksApi";
 import { Editor } from "@/features/projects/Editor";
 import { useWrite } from "@/hooks/useWrite";
 import { QueryState } from "@/components/ui/QueryState";
-import { ArrowUpIcon, ArrowDownIcon, PlusIcon } from "@radix-ui/react-icons";
+import {
+  ExclamationTriangleIcon,
+  ArrowUpIcon,
+  ArrowDownIcon,
+  PlusIcon,
+} from "@radix-ui/react-icons";
 import { Progress, Reports } from "./Reports";
 export function Planning(scope: ProjectScope) {
   const query = tasksApi.useSprintsQuery(scope.teamBase, {
@@ -107,7 +112,10 @@ function Sprints({
                 {a(s.state)}
               </span>
               {s.state === "ACTIVE" && s.plannedEnd < today && (
-                <span className="late">{a("overdue")}</span>
+                <span className="late">
+                  <ExclamationTriangleIcon aria-hidden width={16} height={16} />
+                  {a("overdue")}
+                </span>
               )}
               <span className="subtle">
                 {s.plannedStart} → {s.plannedEnd}

@@ -20,6 +20,7 @@ import { Modal } from "@/components/ui/Modal";
 import { QueryState } from "@/components/ui/QueryState";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { useWrite } from "@/hooks/useWrite";
+import { Priority } from "./Priority";
 import { Status } from "./Status";
 import { useDrawer } from "./TaskDrawer";
 const keys = [
@@ -125,11 +126,7 @@ export function TaskList(scope: ProjectScope) {
     {
       id: "priority",
       header: t("priority"),
-      cell: ({ row }) => (
-        <span className={row.original.priority}>
-          {t(row.original.priority)}
-        </span>
-      ),
+      cell: ({ row }) => <Priority value={row.original.priority} />,
     },
     {
       id: "dueDate",

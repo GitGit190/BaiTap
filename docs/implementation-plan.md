@@ -70,7 +70,8 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 
 ## P7 · Bàn giao
 
-- [ ] Kiểm thử ma trận quyền và T24 trên màn hình lớn, laptop, tablet và iPhone. Kiểm tra xoay màn hình, bàn phím, cảm ứng, trạng thái loading/rỗng/lỗi, vi/en và chuyển tài khoản. Chạy test tích hợp với DB tạm.
+- [x] Kiểm thử quyền với DB tạm và T24 trên Chromium cùng WebKit mô phỏng iPhone. Đã kiểm tra kích thước màn hình lớn, laptop, tablet và điện thoại, thao tác cảm ứng, xoay ngang, bàn phím, lỗi mạng, VI/EN và đổi tài khoản.
+- [ ] Khi có iPhone thật, đối chiếu bàn phím ảo và vùng an toàn của Safari.
 - [x] Build từ bản sao sạch, chạy web và API bằng Node.js, kiểm tra health và xác nhận dữ liệu JSON sau khi khởi động lại.
 - [x] Hoàn thiện README với biến môi trường, lệnh chạy npm, tài khoản demo local, seed/reset có xác nhận, khôi phục backup, giới hạn và kịch bản trình diễn.
 - [x] Ghi kết quả lint, typecheck, test, E2E và production build. So sánh hành vi với R01–R11. Ghi rõ những bước chưa chạy.

@@ -12,6 +12,7 @@ import { useAppSelector } from "@/store/hooks";
 import { tasksApi } from "@/services/tasksApi";
 import { projectsApi } from "@/services/projectsApi";
 import { TaskForm } from "./TaskForm";
+import { Priority } from "./Priority";
 import { Status } from "./Status";
 
 export function useDrawer(scope: ProjectScope) {
@@ -131,7 +132,7 @@ function Content({
         {can("DELETE_TASK") && (
           <button
             aria-label={t("removeTask")}
-            className="icon-button"
+            className="icon-button destructive"
             disabled={!!pending || isLoading}
             onClick={() => {
               if (confirm(t("confirmDelete")))
@@ -179,7 +180,9 @@ function Content({
           )}
         </dd>
         <dt>{t("priority")}</dt>
-        <dd className={task.priority}>{t(task.priority)}</dd>
+        <dd>
+          <Priority value={task.priority} />
+        </dd>
         <dt>{t("dueDate")}</dt>
         <dd>{task.dueDate ?? "—"}</dd>
         {sprintId !== undefined && (
@@ -253,7 +256,7 @@ function Content({
               <span className="subtle">{date(m.createdAt)}</span>
               {can("DELETE_OTHER_COMMENT") && (
                 <button
-                  className="icon-button"
+                  className="icon-button destructive"
                   aria-label={t("removeComment")}
                   onClick={() => {
                     if (confirm(c("confirm")))

@@ -1,6 +1,6 @@
 .board {
   display: grid;
-  grid-template-columns: repeat(4, minmax(268px, 1fr));
+  grid-template-columns: repeat(4, minmax(var(--width-lane), 1fr));
   align-items: stretch;
   gap: 12px;
   overflow: auto;
@@ -9,13 +9,15 @@
   padding-bottom: 8px;
 }
 .lane {
-  background: var(--surface-hover);
+  background: var(--surface-page);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-flat);
   border-radius: 8px;
   padding: 0 8px 12px;
   min-height: 320px;
   scroll-snap-align: start;
   display: grid;
-  gap: 8px;
+  gap: var(--gap-related);
   align-content: start;
   min-width: 0;
 }
@@ -24,11 +26,11 @@
   background: var(--surface-selected);
 }
 .canvas .lane h2 {
-  font-weight: 600;
-  font-size: 0.8125rem;
+  font: var(--type-group-weight)
+    var(--type-group-size)/var(--type-group-leading) var(--font-interface);
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-related);
   position: sticky;
   top: 0;
   z-index: 1;
@@ -37,24 +39,26 @@
   letter-spacing: 0.02em;
 }
 .ticket {
-  padding: 12px;
+  padding: var(--inset-compact);
+  border-radius: var(--radius-surface);
   display: grid;
-  gap: 8px;
+  gap: var(--gap-related);
   overflow-wrap: anywhere;
   transition: filter var(--duration-feedback);
 }
 .ticket.dim:not(:hover):not(:focus-within) {
-  filter: brightness(0.9);
+  filter: brightness(var(--brightness-deferred));
 }
 .ticket:hover,
 .ticket:focus-within {
+  transition-duration: var(--duration-instant);
   box-shadow: var(--shadow-floating);
 }
 .ticket-head,
 .progress {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-related);
   flex-wrap: wrap;
   font-size: 0.8125rem;
 }
@@ -72,10 +76,10 @@
 }
 .floating {
   transform: rotate(-2deg);
-  box-shadow: var(--shadow-floating);
+  box-shadow: var(--shadow-dragging);
 }
 .avatar {
-  border-radius: 50%;
+  border-radius: var(--radius-round);
   height: 28px;
   width: 28px;
   display: grid;
@@ -98,15 +102,34 @@
   border-radius: 8px;
   overflow: hidden;
   background: var(--surface-hover);
-  accent-color: var(--success);
+  border: 1px solid var(--accent-strong);
+  accent-color: var(--action-primary);
 }
 .progress progress::-webkit-progress-bar {
   background: var(--surface-hover);
 }
 .progress progress::-webkit-progress-value {
-  background: var(--success);
+  background: var(--action-primary);
+}
+.progress progress::-moz-progress-bar {
+  background: var(--action-primary);
+}
+.daily-table {
+  font-variant-numeric: tabular-nums;
+  width: 100%;
+  text-align: left;
+}
+.daily-table :is(th, td) {
+  padding: var(--gap-related);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.daily-table :is(th, td):last-child {
+  text-align: right;
 }
 .late {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-inline);
   padding: 2px 8px;
   background: var(--warning);
   color: var(--on-primary);
