@@ -1,3 +1,4 @@
+import { sprintRoutes } from "./modules/sprints/sprints.routes";
 import { taskRoutes } from "./modules/tasks/tasks.routes";
 import { endpoints } from "./hooks/authorize";
 import { projectRoutes } from "./modules/projects/projects.routes";
@@ -40,5 +41,6 @@ export async function buildApp(dir = env.DATA_DIR) {
   authRoutes(app, store);
   projectRoutes(endpoints(app, store));
   taskRoutes(endpoints(app, store));
+  sprintRoutes(endpoints(app, store));
   return app;
 }
