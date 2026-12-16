@@ -15,7 +15,8 @@ export default defineConfig({
     },
   },
   webServer: {
-    command: "npm run dev",
+    command:
+      'npx --no-install concurrently -k "npm run dev:api" "npm run dev:web"',
     url: baseURL + "/api/v1/health",
     timeout: 150000,
     env: {

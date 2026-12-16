@@ -1,38 +1,10 @@
 .workspace {
   --nav: var(--size-navigation);
-  --bar: var(--size-topbar);
+  --bar: 0px;
   min-height: 100dvh;
   display: grid;
   grid-template-columns: var(--nav) minmax(0, 1fr);
-  grid-template-rows: var(--bar) 1fr;
-}
-.topbar {
-  display: flex;
-  gap: 12px;
-  align-items: center;
-  grid-column: 1/-1;
-  position: sticky;
-  top: 0;
-  z-index: var(--layer-sticky);
-  padding: 0 20px;
-  background: var(--surface-raised);
-  border-bottom: 1px solid var(--border-subtle);
-}
-.topbar .choice {
-  border: none;
-}
-.crumb {
-  flex: 1;
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 12px;
-  color: var(--text-muted);
-}
-.crumb a {
-  white-space: nowrap;
-  text-overflow: ellipsis;
-  overflow: hidden;
+  grid-template-rows: 1fr;
 }
 .rail {
   position: sticky;
@@ -42,8 +14,22 @@
   border-right: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
   overflow: auto;
+}
+.rail-brand,
+.rail-preferences {
+  padding: 12px;
+  overflow: hidden;
+}
+.rail-preferences {
+  margin-top: auto;
+}
+.rail-preferences > div {
+  flex-wrap: wrap;
+}
+.rail-preferences .choice {
+  padding-inline: 4px;
+  max-width: 100%;
 }
 .rail nav {
   padding: 16px 12px;
@@ -338,22 +324,6 @@ pre {
     padding: calc(16px + env(safe-area-inset-top)) 16px
       calc(16px + env(safe-area-inset-bottom));
   }
-  .topbar {
-    padding: 0 8px;
-    gap: var(--gap-inline);
-  }
-  .topbar .choice {
-    padding: 6px 4px;
-  }
-  .topbar .brand {
-    font-size: 1rem;
-  }
-  .topbar .brand svg {
-    width: 24px;
-  }
-  .crumb > * {
-    display: none;
-  }
   .stack input,
   .stack textarea {
     font-size: 1rem;
@@ -376,4 +346,11 @@ pre {
   .icon-button {
     min-width: var(--size-touch);
   }
+}
+
+.rail-project {
+  padding-inline: 12px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }

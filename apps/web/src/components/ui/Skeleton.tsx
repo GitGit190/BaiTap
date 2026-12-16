@@ -117,10 +117,6 @@ export function RouteSkeleton() {
         : "rows";
   return (
     <LoadingStatus>
-      <div className="flex h-(--size-topbar) items-center justify-between bg-(--surface-raised) px-5">
-        <Block className="h-6 w-28" />
-        <Block className="size-8 rounded-full" />
-      </div>
       <div className="flex">
         <div className="hidden w-(--size-navigation) shrink-0 space-y-5 p-5 lg:block">
           <Block className="h-5 w-full" />

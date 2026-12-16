@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useEffect, useState } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
@@ -8,8 +9,6 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table";
 import {
-  ChevronLeftIcon,
-  ChevronRightIcon,
   MagnifyingGlassIcon,
   MixerHorizontalIcon,
 } from "@radix-ui/react-icons";
@@ -23,16 +22,7 @@ import { useWrite } from "@/hooks/useWrite";
 import { Priority } from "./Priority";
 import { Status } from "./Status";
 import { useDrawer } from "./TaskDrawer";
-const keys = [
-  "teamId",
-  "assigneeId",
-  "status",
-  "sprintId",
-  "q",
-  "deleted",
-  "page",
-  "pageSize",
-];
+const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted"];
 function TaskTitle({
   task: r,
   open,
@@ -81,7 +71,6 @@ export function TaskList(scope: ProjectScope) {
     const next = new URLSearchParams(query);
     if (value && value !== "all") next.set(key, value);
     else next.delete(key);
-    if (key !== "page") next.delete("page");
     if (key === "teamId") {
       next.delete("assigneeId");
       next.delete("sprintId");
@@ -96,11 +85,36 @@ export function TaskList(scope: ProjectScope) {
     showSprints,
   });
   const { people = [], sprints = [] } = directory.currentData ?? {};
-  const result = tasksApi.useListQuery(
+  const result = tasksApi.useListInfiniteQuery(
     { url: base + "/tasks", params: query },
     { refetchOnMountOrArgChange: true },
   );
-  const { items = [], meta } = result.currentData ?? {};
+  const pages = result.currentData?.pages;
+  const meta = pages?.[0]?.meta;
+  const items = pages?.flatMap((page) => page.items) ?? [];
+  const viewport = useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const virtual = useVirtualizer({
+    count: items.length,
+    getScrollElement: () => viewport.current,
+    estimateSize: () => 64,
+    overscan: 4,
+    getItemKey: (index) => items[index].id,
+  });
+  const visible = virtual.getVirtualItems();
+  const lastIndex = visible.at(-1)?.index ?? -1;
+  const { hasNextPage, isFetching, isError, fetchNextPage } = result;
+  useEffect(() => {
+    if (lastIndex >= items.length - 3 && hasNextPage && !isFetching && !isError)
+      void fetchNextPage();
+  }, [
+    lastIndex,
+    items.length,
+    hasNextPage,
+    isFetching,
+    isError,
+    fetchNextPage,
+  ]);
   const columns: ColumnDef<TaskCard>[] = [
     {
       id: "title",
@@ -143,25 +157,11 @@ export function TaskList(scope: ProjectScope) {
           ? sprints.find((s) => s.id === r.sprintId)?.name
           : t("backlog"),
     });
-  // TanStack Table returns a mutable instance. Re-render this component on every query change.
-  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: items,
     columns,
     getRowId: (task) => task.id,
-    manualPagination: true,
-    rowCount: meta?.total ?? 0,
     getCoreRowModel: getCoreRowModel(),
-    state: {
-      pagination: {
-        pageIndex: (meta?.page ?? 1) - 1,
-        pageSize: meta?.pageSize ?? 20,
-      },
-    },
-    onPaginationChange: (f) => {
-      const next = typeof f === "function" ? f(table.getState().pagination) : f;
-      update("page", String(next.pageIndex + 1));
-    },
   });
   function pick(
     key: string,
@@ -261,14 +261,18 @@ export function TaskList(scope: ProjectScope) {
           </div>
         </Modal>
       )}
-      {result.error || !meta ? (
+      {(result.error && !result.isFetchNextPageError) || !meta ? (
         <QueryState query={result} />
       ) : directory.error ? (
         <QueryState query={directory} />
       ) : (
         <>
           {items.length ? (
-            <div className="panel table-wrap">
+            <div
+              className="panel table-wrap"
+              ref={viewport}
+              style={{ maxHeight: "68dvh" }}
+            >
               <table className="task-table">
                 <thead>
                   {table.getHeaderGroups().map((group) => (
@@ -285,56 +289,59 @@ export function TaskList(scope: ProjectScope) {
                   ))}
                 </thead>
                 <tbody>
-                  {table.getRowModel().rows.map((row) => (
-                    <tr key={row.id}>
-                      {row.getVisibleCells().map((cell) => (
-                        <td key={cell.id} data-label={t(cell.column.id)}>
-                          {cell.column.id === "title" ? (
-                            <TaskTitle task={row.original} open={open} />
-                          ) : (
-                            flexRender(
-                              cell.column.columnDef.cell,
-                              cell.getContext(),
-                            )
-                          )}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
+                  {visible[0]?.start > 0 && (
+                    <tr
+                      aria-hidden="true"
+                      style={{ height: visible[0].start, padding: 0 }}
+                    />
+                  )}
+                  {visible.map((item) => {
+                    const row = table.getRowModel().rows[item.index];
+                    return (
+                      <tr
+                        key={row.id}
+                        ref={virtual.measureElement}
+                        data-index={item.index}
+                      >
+                        {row.getVisibleCells().map((cell) => (
+                          <td key={cell.id} data-label={t(cell.column.id)}>
+                            {cell.column.id === "title" ? (
+                              <TaskTitle task={row.original} open={open} />
+                            ) : (
+                              flexRender(
+                                cell.column.columnDef.cell,
+                                cell.getContext(),
+                              )
+                            )}
+                          </td>
+                        ))}
+                      </tr>
+                    );
+                  })}
+                  <tr
+                    aria-hidden="true"
+                    style={{
+                      height:
+                        virtual.getTotalSize() - (visible.at(-1)?.end ?? 0),
+                      padding: 0,
+                    }}
+                  />
                 </tbody>
               </table>
             </div>
           ) : (
             <p className="empty">{count ? t("noMatch") : c("empty")}</p>
           )}
+          {result.isFetchNextPageError && (
+            <QueryState
+              query={{ error: result.error, refetch: result.fetchNextPage }}
+            />
+          )}
+          {result.isFetchingNextPage && (
+            <span role="status">{c("loading")}</span>
+          )}
           <div className="toolbar pagination">
             <span className="subtle">{t("count", { n: meta.total })}</span>
-            <Choice
-              label={t("size")}
-              value={String(meta.pageSize)}
-              options={[10, 20, 50, 100].map((n) => ({
-                value: String(n),
-                label: String(n),
-              }))}
-              onChange={(v) => update("pageSize", v)}
-            />
-            <button
-              className="icon-button"
-              disabled={!table.getCanPreviousPage()}
-              aria-label={t("previous")}
-              onClick={() => table.previousPage()}
-            >
-              <ChevronLeftIcon />
-            </button>
-            {meta.page} / {Math.max(1, meta.totalPages)}
-            <button
-              className="icon-button"
-              disabled={!table.getCanNextPage()}
-              aria-label={t("next")}
-              onClick={() => table.nextPage()}
-            >
-              <ChevronRightIcon />
-            </button>
           </div>
         </>
       )}

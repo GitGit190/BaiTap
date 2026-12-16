@@ -14,8 +14,16 @@ type Comment = { id: string; author: Person; createdAt: string; body: string };
 type Event = { actor: Person; at: string; from: string | null; to: string };
 export const tasksApi = baseApi.injectEndpoints({
   endpoints: (b) => ({
-    list: b.query<Page<TaskCard>, RequestOptions>({
-      query: (q) => q,
+    list: b.infiniteQuery<Page<TaskCard>, RequestOptions, number>({
+      infiniteQueryOptions: {
+        initialPageParam: 1,
+        getNextPageParam: ({ meta }) =>
+          meta.page < meta.totalPages ? meta.page + 1 : undefined,
+      },
+      query: ({ queryArg, pageParam }) => ({
+        ...queryArg,
+        params: { ...queryArg.params, page: pageParam, pageSize: 20 },
+      }),
       providesTags: ["Task"],
     }),
     board: b.query<{ tasks: TaskCard[]; sprints?: Sprint[] }, string>({
@@ -110,7 +118,7 @@ export const tasksApi = baseApi.injectEndpoints({
             ))
               dispatch(
                 tasksApi.util.updateQueryData("list", arg, (d) =>
-                  sync(d.items),
+                  d.pages.forEach((page) => sync(page.items)),
                 ),
               );
             for (const arg of tasksApi.util.selectCachedArgsForQuery(

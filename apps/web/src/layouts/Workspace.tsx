@@ -14,7 +14,6 @@ import {
   GearIcon,
   ActivityLogIcon,
   HamburgerMenuIcon,
-  ChevronRightIcon,
   MixerHorizontalIcon,
 } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
@@ -125,30 +124,6 @@ function Frame({
   );
   return (
     <div className={"workspace " + (toggled ? "toggled" : "")}>
-      <header className="topbar">
-        <button
-          className="icon-button"
-          aria-label={t("collapse")}
-          onClick={() => toggle(!toggled)}
-        >
-          <HamburgerMenuIcon width={19} height={19} />
-        </button>
-        <Link href="/projects">
-          <Brand />
-        </Link>
-        <div className="crumb">
-          {project && (
-            <>
-              <ChevronRightIcon />
-              <Link href={page + "/list"}>
-                {project.name}
-                {project.archivedAt ? " · " + t("archived") : ""}
-              </Link>
-            </>
-          )}
-        </div>
-        <Preferences />
-      </header>
       {toggled && (
         <button
           aria-label={t("collapse")}
@@ -162,7 +137,23 @@ function Frame({
           if (e.key === "Escape") toggle(false);
         }}
       >
+        <Link className="rail-brand" href="/projects">
+          <Brand />
+        </Link>
+        {project && (
+          <Link
+            className="rail-project"
+            title={project.name}
+            href={page + "/list"}
+          >
+            {project.name}
+            {project.archivedAt ? " · " + t("archived") : ""}
+          </Link>
+        )}
         {nav}
+        <div className="rail-preferences">
+          <Preferences />
+        </div>
         <div className="account">
           <strong>{profile.user.displayName}</strong>
           <span>{profile.user.email}</span>
@@ -172,6 +163,13 @@ function Frame({
       <main className="workspace-main">
         <div className="canvas">
           <div className="section-heading">
+            <button
+              className="icon-button"
+              aria-label={t("collapse")}
+              onClick={() => toggle(!toggled)}
+            >
+              <HamburgerMenuIcon width={19} height={19} />
+            </button>
             <h1>{t(title)}</h1>
             {chooseTeam && project.teams.length > 0 && (
               <Choice

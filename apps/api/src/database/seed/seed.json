@@ -1,11 +1,26 @@
 {
   "version": 1,
   "users": [
-    ["admin", "Alex Morgan"],
-    ["minh", "Minh Nguyen"],
-    ["an", "An Tran"],
-    ["linh", "Linh Le"],
-    ["viewer", "Sam Lee"]
+    [
+      "admin",
+      "Alex Morgan"
+    ],
+    [
+      "minh",
+      "Minh Nguyen"
+    ],
+    [
+      "an",
+      "An Tran"
+    ],
+    [
+      "linh",
+      "Linh Le"
+    ],
+    [
+      "viewer",
+      "Sam Lee"
+    ]
   ],
   "titles": [
     "Design the project overview",
@@ -39,5 +54,175 @@
     "Support additional currencies",
     "Improve receipt formatting",
     "Show payment history"
+  ],
+  "groups": [
+    {
+      "name": "Mobile",
+      "type": "FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Mai Pham",
+          "email": "mai.pham@colen.test",
+          "jobTitle": "iOS Engineer"
+        },
+        {
+          "displayName": "Nina Lam",
+          "email": "nina.lam@colen.test",
+          "jobTitle": "iOS Engineer"
+        },
+        {
+          "displayName": "Bao Ngo",
+          "email": "bao.ngo@colen.test",
+          "jobTitle": "iOS Engineer"
+        }
+      ]
+    },
+    {
+      "name": "Platform",
+      "type": "FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Khoa Tran",
+          "email": "khoa.tran@colen.test",
+          "jobTitle": "Platform Engineer"
+        },
+        {
+          "displayName": "Noah Park",
+          "email": "noah.park@colen.test",
+          "jobTitle": "Platform Engineer"
+        },
+        {
+          "displayName": "Hana Vu",
+          "email": "hana.vu@colen.test",
+          "jobTitle": "Platform Engineer"
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "type": "FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Vy Dang",
+          "email": "vy.dang@colen.test",
+          "jobTitle": "Data Analyst"
+        },
+        {
+          "displayName": "Theo Kim",
+          "email": "theo.kim@colen.test",
+          "jobTitle": "Data Analyst"
+        },
+        {
+          "displayName": "Anh Ho",
+          "email": "anh.ho@colen.test",
+          "jobTitle": "Data Analyst"
+        }
+      ]
+    },
+    {
+      "name": "Design Systems",
+      "type": "FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Eva Vo",
+          "email": "eva.vo@colen.test",
+          "jobTitle": "Designer"
+        },
+        {
+          "displayName": "Nam Ly",
+          "email": "nam.ly@colen.test",
+          "jobTitle": "Designer"
+        },
+        {
+          "displayName": "Mia Do",
+          "email": "mia.do@colen.test",
+          "jobTitle": "Designer"
+        }
+      ]
+    },
+    {
+      "name": "Quality",
+      "type": "FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Tuan Dao",
+          "email": "tuan.dao@colen.test",
+          "jobTitle": "QA Engineer"
+        },
+        {
+          "displayName": "Ruby Ha",
+          "email": "ruby.ha@colen.test",
+          "jobTitle": "QA Engineer"
+        },
+        {
+          "displayName": "Duy La",
+          "email": "duy.la@colen.test",
+          "jobTitle": "QA Engineer"
+        }
+      ]
+    },
+    {
+      "name": "Growth",
+      "type": "CROSS_FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Lena Phan",
+          "email": "lena.phan@colen.test",
+          "jobTitle": "Product Designer"
+        },
+        {
+          "displayName": "Kai Bui",
+          "email": "kai.bui@colen.test",
+          "jobTitle": "Developer"
+        },
+        {
+          "displayName": "Gia Le",
+          "email": "gia.le@colen.test",
+          "jobTitle": "QA Engineer"
+        }
+      ]
+    },
+    {
+      "name": "Billing",
+      "type": "CROSS_FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Son Ta",
+          "email": "son.ta@colen.test",
+          "jobTitle": "Product Designer"
+        },
+        {
+          "displayName": "Ella Truong",
+          "email": "ella.truong@colen.test",
+          "jobTitle": "Developer"
+        },
+        {
+          "displayName": "Luca Mai",
+          "email": "luca.mai@colen.test",
+          "jobTitle": "QA Engineer"
+        }
+      ]
+    },
+    {
+      "name": "Integrations",
+      "type": "CROSS_FUNCTIONAL",
+      "members": [
+        {
+          "displayName": "Kim Van",
+          "email": "kim.van@colen.test",
+          "jobTitle": "Product Designer"
+        },
+        {
+          "displayName": "Finn Cao",
+          "email": "finn.cao@colen.test",
+          "jobTitle": "Developer"
+        },
+        {
+          "displayName": "Lan Thai",
+          "email": "lan.thai@colen.test",
+          "jobTitle": "QA Engineer"
+        }
+      ]
+    }
   ]
 }

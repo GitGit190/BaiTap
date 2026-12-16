@@ -123,8 +123,7 @@ Khoảng cách theo hệ 4 px. Nét viền, vòng focus và bo góc có kích th
 | `--size-action` | 32 px | Chiều cao tối thiểu của nút desktop |
 | `--size-field` | 36 px | Input và Select desktop |
 | `--size-touch` | 44 px | Vùng chạm tối thiểu trên thiết bị cảm ứng, hàng List |
-| `--size-topbar` | 56 px | Thanh trên cùng |
-| `--size-navigation` | 240 px, thu gọn 64 px | Điều hướng bên |
+| `--size-navigation` | 190 px, thu gọn 64 px | Điều hướng bên, logo, ngôn ngữ và theme |
 | `--width-lane` | 280–320 px | Cột Board, cuộn ngang trong vùng Board khi thiếu chỗ |
 | `--width-detail` | Tối đa 640 px khi mở bên cạnh nội dung | Chi tiết task chiếm toàn màn hình trên điện thoại |
 
@@ -136,8 +135,8 @@ Chọn bố cục theo chiều rộng viewport tính bằng CSS px. Tên thiết
 | --- | --- | ---: | --- | --- |
 | iPhone và điện thoại | Dưới 768 px | 16 px | Nút menu mở sidebar phủ lên trang | Toàn màn hình, nút lưu luôn tiếp cận được |
 | Tablet | 768–1023 px | 20 px | Thanh icon 64 px, mở rộng dạng lớp phủ khi cần | Drawer tối đa 560 px |
-| Laptop | 1024–1535 px | 24 px | Mặc định 64 px dưới 1280 px, 240 px từ 1280 px, cho thu gọn | Drawer tối đa 640 px |
-| Màn hình lớn | Từ 1536 px | 32 px | Sidebar 240 px, cho thu gọn | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
+| Laptop | 1024–1535 px | 24 px | Mặc định 64 px dưới 1280 px, 190 px từ 1280 px, cho thu gọn | Drawer tối đa 640 px |
+| Màn hình lớn | Từ 1536 px | 32 px | Sidebar 190 px, cho thu gọn | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
 
 | Khu vực | iPhone | Tablet | Laptop | Màn hình lớn |
 | --- | --- | --- | --- | --- |
@@ -241,7 +240,7 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 | Màn hình | Nội dung và tương tác |
 | --- | --- |
 | Login | Nhãn email và mật khẩu rõ ràng, lỗi cạnh trường, nút gửi có trạng thái chờ. Reload xác minh phiên trước khi vẽ dữ liệu cá nhân. |
-| List | Thanh tìm kiếm theo mã hoặc tiêu đề, lọc nhóm, status, assignee, sprint, xóa lọc. TanStack Table điều khiển phân trang server. Mỗi hàng mở cùng drawer với Board. |
+| List | Thanh tìm kiếm theo mã hoặc tiêu đề, lọc nhóm, status, assignee, sprint, xóa lọc. List tải thêm khi cuộn, TanStack Virtual chỉ render các hàng gần vùng nhìn thấy. Mỗi hàng mở cùng drawer với Board. |
 | Chi tiết | Mã, tiêu đề, Markdown, trạng thái, reporter, assignee, priority, due date, sprint, bình luận, lịch sử. Hành động chuyển nhóm nêu rõ ảnh hưởng tới sprint và assignee. Hộp thoại xác nhận xóa mềm. |
 | Backlog | Nhóm theo các sprint dự kiến, sprint đang chạy và Backlog. Có hành động đưa vào hoặc gỡ khỏi sprint khi đủ quyền. Khóa thao tác sai cặp. |
 | Sprint | Admin sửa thứ tự sprint dự kiến, chọn bắt đầu hoặc đóng. Trước khi đóng hiển thị số Done, số trả về Backlog. Đã quá hạn có cảnh báo. |
@@ -270,6 +269,6 @@ Dùng trục Y số nguyên bắt đầu từ 0, một điểm cho mỗi ngày �
 ## Mobile và trạng thái ngoại lệ
 
 - Ở 375 px, sidebar chuyển thành menu, bộ lọc mở trong sheet và hiển thị số điều kiện đang áp dụng. List chuyển thành thẻ. Board cuộn ngang theo cột bên trong vùng làm việc. Drawer chi tiết chuyển thành màn hình đầy đủ.
-- Tách tay nắm kéo khỏi vùng cuộn. Nút quan trọng có vùng chạm khoảng 44 px. Dialog trả focus về nút mở khi đóng, Escape hoạt động, trạng thái chờ có thông báo cho trình đọc màn hình.
+- Kéo từ thân thẻ. Trên màn hình cảm ứng, nhấn giữ để kéo hoặc dùng menu trạng thái. Nút quan trọng có vùng chạm khoảng 44 px. Dialog trả focus về nút mở khi đóng, Escape hoạt động, trạng thái chờ có thông báo cho trình đọc màn hình.
 - Loading dùng skeleton. Phân biệt chưa có task với không khớp bộ lọc. Cung cấp nút tạo hoặc xóa lọc phù hợp. Lỗi mạng cho phép thử lại. Lỗi phiên đưa về login. Mất quyền phải dọn dữ liệu cũ khỏi màn hình.
 - Đổi VI/EN giữ nguyên project, team, query và dữ liệu nhập. Kiểm tra cả chuỗi dài, ngày tháng, thông báo lỗi và tooltip trên mobile.

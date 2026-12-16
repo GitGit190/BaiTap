@@ -40,7 +40,7 @@ export function Board(scope: ProjectScope) {
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, {
-      activationConstraint: { delay: 220, tolerance: 6 },
+      activationConstraint: { delay: 150, tolerance: 6 },
     }),
   );
   if (result.error || !result.currentData)
@@ -173,29 +173,19 @@ function Ticket({
     saving = useAppSelector((s) => !!s.changes[task.id]);
   const sprint = sprints?.find((s) => s.id === task.sprintId);
   const movable = editable && sprint?.state !== "COMPLETED";
-  const { listeners, attributes, setNodeRef, isDragging } = useDraggable({
-    id: task.id,
-    disabled: !movable || saving,
-  });
   const ahead = distance(sprints ?? [], task.sprintId);
   return (
-    <article
-      data-code={task.code}
-      aria-busy={saving}
-      ref={setNodeRef}
-      className={
-        "ticket panel" +
-        (active && task.sprintId !== active.id ? " dim" : "") +
-        (isDragging ? " dragging" : "")
-      }
+    <DraggableTicket
+      task={task}
+      saving={saving}
+      movable={movable}
+      dim={!!active && task.sprintId !== active.id}
     >
       <div className="ticket-head">
         <code>{task.code}</code>
         <Priority value={task.priority} />
         {movable && (
           <button
-            {...listeners}
-            {...attributes}
             disabled={saving}
             aria-label={t("drag", { code: task.code })}
             className="handle icon-button"
@@ -225,7 +215,12 @@ function Ticket({
         </span>
       )}
       <div className="ticket-head">
-        <Status task={task} editable={movable} />
+        <span
+          onMouseDown={(e) => e.stopPropagation()}
+          onTouchStart={(e) => e.stopPropagation()}
+        >
+          <Status task={task} editable={movable} />
+        </span>
         <span
           title={person?.displayName ?? t("unassigned")}
           aria-label={person?.displayName ?? t("unassigned")}
@@ -240,6 +235,40 @@ function Ticket({
             : "—"}
         </span>
       </div>
+    </DraggableTicket>
+  );
+}
+
+function DraggableTicket({
+  task,
+  saving,
+  movable,
+  dim,
+  children,
+}: {
+  task: TaskCard;
+  saving: boolean;
+  movable: boolean;
+  dim: boolean;
+  children: React.ReactNode;
+}) {
+  const { listeners, setNodeRef, isDragging } = useDraggable({
+    id: task.id,
+    disabled: !movable || saving,
+  });
+
+  return (
+    <article
+      {...listeners}
+      data-movable={movable && !saving}
+      data-code={task.code}
+      aria-busy={saving}
+      ref={setNodeRef}
+      className={
+        "ticket panel" + (dim ? " dim" : "") + (isDragging ? " dragging" : "")
+      }
+    >
+      {children}
     </article>
   );
 }

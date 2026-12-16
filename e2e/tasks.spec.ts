@@ -15,24 +15,29 @@ async function login(page: Page, admin = false) {
     timeout: 30000,
   });
 }
-test("T13 restores pagination and filters from URL", async ({ page }) => {
+test("T13 loads more tasks on scroll and restores URL filters", async ({
+  page,
+}) => {
   await login(page);
-  await expect(page.locator(".task-link")).toHaveCount(20);
-  await page.getByRole("button", { name: "Trang sau" }).click();
-  await expect(page.locator(".task-link")).toHaveCount(5);
-  await page.reload();
-  await expect(page.locator(".task-link")).toHaveCount(5);
+  const viewport = page.locator(".table-wrap");
+  const next = page.waitForResponse(
+    (response) => response.url().includes("page=2") && response.ok(),
+  );
+  await viewport.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await next;
+  await viewport.evaluate((el) => (el.scrollTop = el.scrollHeight));
+  await expect.poll(() => page.locator(".task-link").count()).toBeLessThan(25);
   const search = page.getByRole("searchbox");
   await search.fill("COL-1");
   await search.press("Enter");
   await expect(page).toHaveURL(/q=COL-1/);
   await page.goBack();
-  await expect(page.locator(".task-link")).toHaveCount(5);
+  await expect(page.locator(".task-link").first()).toBeVisible();
   await page.getByRole("combobox", { name: "Trạng thái" }).click();
   await page.getByRole("option", { name: "Hoàn thành" }).click();
   await expect(page).toHaveURL(/status=DONE/);
   await page.getByRole("button", { name: "Xóa bộ lọc" }).click();
-  await expect(page.locator(".task-link")).toHaveCount(20);
+  await expect(page.locator(".task-link").first()).toBeVisible();
 });
 test("T09 T10 creates edits comments and soft deletes", async ({ page }) => {
   await login(page);

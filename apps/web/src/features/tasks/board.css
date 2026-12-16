@@ -148,3 +148,11 @@
     width: 100%;
   }
 }
+
+.ticket[data-movable="true"] {
+  cursor: grab;
+  user-select: none;
+}
+.board:has(.dragging) {
+  scroll-snap-type: none;
+}

@@ -159,5 +159,45 @@ export async function seed(now = Date.now()): Promise<Db> {
       });
     }
   }
+  const demoPasswordHash = await hash("ColenDemo!24");
+  for (const [index, group] of fixture.groups.entries()) {
+    const team = {
+      id: uuid(),
+      name: group.name,
+      type:
+        group.type === "FUNCTIONAL"
+          ? ("FUNCTIONAL" as const)
+          : ("CROSS_FUNCTIONAL" as const),
+    };
+    const projectId = index % 2 ? pay.id : col.id;
+    const pair = { id: uuid(), projectId, teamId: team.id };
+    db.teams.push(team);
+    db.projectTeams.push(pair);
+    for (const [position, person] of group.members.entries()) {
+      const userId = uuid();
+      const preset = position ? "BASE_MEMBER" : "MANAGER";
+      db.users.push({
+        id: userId,
+        email: person.email,
+        displayName: person.displayName,
+        role: "MEMBER",
+        disabledAt: null,
+        passwordHash: demoPasswordHash,
+      });
+      db.teamMembers.push({
+        teamId: team.id,
+        userId,
+        jobTitle: person.jobTitle,
+      });
+      db.projectMembers.push({
+        projectId,
+        userId,
+        preset,
+        permissions: presets[preset],
+        version: 1,
+      });
+      db.projectTeamMembers.push({ projectTeamId: pair.id, userId });
+    }
+  }
   return db;
 }

@@ -30,7 +30,7 @@ test("T18 T20 keeps successful parallel drops and dims future sprints", async ({
   const lane = (status: string) => page.locator('[data-lane="' + status + '"]');
   const card = (n: number) => page.locator('[data-code="COL-' + n + '"]');
   for (const n of [11, 12, 13]) {
-    const handle = card(n).locator(".handle");
+    const handle = card(n).locator("code");
     await handle.hover();
     const from = (await handle.boundingBox())!;
     const to = (await lane("IN_PROGRESS").locator("h2").boundingBox())!;
@@ -51,14 +51,16 @@ test("T18 T20 keeps successful parallel drops and dims future sprints", async ({
   await held[0].continue();
   await expect(card(11)).toHaveAttribute("aria-busy", "false");
   await page.getByRole("link", { name: "Danh sách" }).click();
-  await page.getByRole("combobox", { name: "Số dòng mỗi trang" }).click();
-  await page.getByRole("option", { name: "50", exact: true }).click();
-  for (const n of [11, 12, 13])
+  for (const n of [11, 12, 13]) {
+    const search = page.getByRole("searchbox");
+    await search.fill("COL-" + n);
+    await search.press("Enter");
     await expect(
       page
         .locator("tbody tr")
         .filter({ has: page.getByText("COL-" + n, { exact: true }) }),
     ).toContainText(n === 12 ? "Cần làm" : "Đang làm");
+  }
 });
 test("T24 keeps local scrolling and working task drawers at responsive widths", async ({
   page,
