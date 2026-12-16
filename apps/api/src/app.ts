@@ -1,3 +1,5 @@
+import { endpoints } from "./hooks/authorize";
+import { projectRoutes } from "./modules/projects/projects.routes";
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import rateLimit from "@fastify/rate-limit";
@@ -35,5 +37,6 @@ export async function buildApp(dir = env.DATA_DIR) {
   });
   app.get("/api/v1/health", async () => healthSchema.parse({ status: "ok" }));
   authRoutes(app, store);
+  projectRoutes(endpoints(app, store));
   return app;
 }

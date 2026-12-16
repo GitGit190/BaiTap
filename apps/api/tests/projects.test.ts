@@ -1,0 +1,75 @@
+import { it, expect } from "vitest";
+import { fixture } from "./fixture";
+it("T05-T08 isolates memberships, permissions and archived resources", async () => {
+  const login = await fixture();
+  const { call, project, pair, profile } = await login("admin");
+  const manager = await login("minh");
+  const member = await login("an");
+  const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
+  expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
+  expect((await member.call("GET", project + "/members")).statusCode).toBe(403);
+  expect(
+    (
+      await manager.call(
+        "GET",
+        "/projects/" + profile.projects[1].id + "/members",
+      )
+    ).statusCode,
+  ).toBe(403);
+  const permissions =
+    project + "/members/" + member.profile.user.id + "/permissions";
+  const patch = {
+    permissions: ["VIEW_TASK", "ADD_COMMENT"],
+    preset: "BASE_MEMBER",
+  };
+  expect(
+    (await manager.call("PUT", permissions, { ...patch, preset: "MANAGER" }, 1))
+      .statusCode,
+  ).toBe(403);
+  expect((await manager.call("PUT", permissions, patch, 1)).statusCode).toBe(
+    200,
+  );
+  expect((await manager.call("PUT", permissions, patch, 1)).statusCode).toBe(
+    412,
+  );
+  expect((await member.call("GET", project)).json().permissions).toEqual(
+    patch.permissions,
+  );
+  expect(
+    (await call("GET", project + "/audit-logs")).json().items[0].action,
+  ).toBe("project.permissionsChanged");
+  expect((await call("POST", project + "/archive")).statusCode).toBe(409);
+  const p = (
+    await call("POST", "/projects", { name: "Project", key: "TEST" })
+  ).json();
+  const path = "/projects/" + p.id;
+  const userId = member.profile.user.id;
+  const teamId = profile.projects[0].teams[0].teamId;
+  expect((await call("POST", path + "/teams", { teamId })).statusCode).toBe(
+    201,
+  );
+  expect((await call("POST", path + "/teams", { teamId })).statusCode).toBe(
+    409,
+  );
+  const link = path + "/teams/" + teamId + "/members/" + userId;
+  expect((await call("PUT", link)).statusCode).toBe(422);
+  expect(
+    (await call("POST", path + "/members", { userId, preset: "BASE_MEMBER" }))
+      .statusCode,
+  ).toBe(201);
+  expect((await call("PUT", link)).statusCode).toBe(200);
+  expect((await call("POST", path + "/archive")).statusCode).toBe(200);
+  expect((await call("PATCH", path, { name: "changed" })).statusCode).toBe(409);
+  expect(
+    (await call("GET", pair + "/members/" + userId + "/impact")).json()
+      .assignedCount,
+  ).toBeGreaterThan(0);
+  expect(
+    (
+      await call("POST", pair + "/members/" + userId + "/remove", {
+        replacementId: manager.profile.user.id,
+      })
+    ).statusCode,
+  ).toBe(204);
+  expect((await member.call("GET", pair + "/members")).statusCode).toBe(404);
+}, 30000);
