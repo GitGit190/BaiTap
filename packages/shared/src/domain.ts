@@ -79,20 +79,18 @@ export const taskFields = z.strictObject({
   assigneeId: id.nullable().optional(),
   sprintId: id.nullable().optional(),
 });
-export const taskSchema = taskFields
-  .required()
-  .extend({
-    id,
-    code: text,
-    projectTeamId: id,
-    status,
-    reporterId: id,
-    createdAt: timestamp,
-    updatedAt: timestamp,
-    deletedAt: timestamp.nullable(),
-    deletedBy: id.nullable(),
-    version: z.int().positive(),
-  });
+export const taskSchema = taskFields.required().extend({
+  id,
+  code: text,
+  projectTeamId: id,
+  status,
+  reporterId: id,
+  createdAt: timestamp,
+  updatedAt: timestamp,
+  deletedAt: timestamp.nullable(),
+  deletedBy: id.nullable(),
+  version: z.int().positive(),
+});
 export const sprintSchema = z.strictObject({
   id,
   projectTeamId: id,

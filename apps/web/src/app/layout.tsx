@@ -32,3 +32,4 @@ export default async function RootLayout({
     </html>
   );
 }
+import "@/features/auth/auth.css";

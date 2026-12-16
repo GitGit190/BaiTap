@@ -1,7 +1,8 @@
-import type { Locale } from "./locales";
-import viCommon from "../../public/locales/vi/common.json";
-import enCommon from "../../public/locales/en/common.json";
+import vicommon from "../../public/locales/vi/common.json";
+import encommon from "../../public/locales/en/common.json";
+import viauth from "../../public/locales/vi/auth.json";
+import enauth from "../../public/locales/en/auth.json";
 export const messages = {
-  vi: { common: viCommon },
-  en: { common: enCommon },
-} satisfies Record<Locale, object>;
+  vi: { common: vicommon, auth: viauth },
+  en: { common: encommon, auth: enauth },
+};

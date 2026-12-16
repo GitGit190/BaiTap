@@ -1,16 +1,39 @@
 import Fastify from "fastify";
+import cookie from "@fastify/cookie";
+import rateLimit from "@fastify/rate-limit";
 import { healthSchema } from "@colen/shared";
 import { env } from "./config/env";
 import { registerErrors } from "./errors/errorHandler";
+import { AppError } from "./errors/AppError";
 import { registerRequestLogger } from "./hooks/requestLogger";
+import { JsonStore } from "./database/jsonStore";
+import { authRoutes } from "./modules/auth/auth.routes";
+import { requireUser, sessionHash } from "./hooks/authenticate";
 
-export function buildApp() {
+export async function buildApp(dir = env.DATA_DIR) {
+  const store = await JsonStore.load(dir);
   const app = Fastify({
     logger: { level: env.LOG_LEVEL },
     logController: new Fastify.LogController({ disableRequestLogging: true }),
   });
   registerErrors(app);
   registerRequestLogger(app);
+  await app.register(cookie);
+  await app.register(rateLimit, { global: false });
+  app.addHook("onRequest", async (req, reply) => {
+    reply.header("Cache-Control", "private, no-store");
+    if (
+      !["GET", "HEAD"].includes(req.method) &&
+      req.headers.origin !== env.WEB_ORIGIN
+    )
+      throw new AppError(403, "INVALID_ORIGIN");
+    if (
+      req.routeOptions.url &&
+      !["/api/v1/health", "/api/v1/auth/login"].includes(req.routeOptions.url)
+    )
+      store.read((db) => requireUser(db, sessionHash(req)));
+  });
   app.get("/api/v1/health", async () => healthSchema.parse({ status: "ok" }));
+  authRoutes(app, store);
   return app;
 }

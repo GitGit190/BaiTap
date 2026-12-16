@@ -28,11 +28,13 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 
 ## P2 · Lưu trữ và đăng nhập
 
-- [ ] Tạo schema DB, kiểm tra khóa ngoại, seed, backup, migration, hàng đợi ghi, thay file an toàn. Tách clock và đường dẫn dữ liệu để test.
-- [ ] Dựng repository user và session, hash mật khẩu, login, me, logout, kiểm tra Origin, thu hồi phiên, giới hạn thử login. Tạo tài khoản mẫu qua seed local.
-- [ ] Làm form đăng nhập, kiểm tra phiên khi reload, chặn hiển thị trước xác thực, xóa cache khi logout hoặc mất phiên.
+- [x] Tạo schema DB, kiểm tra khóa ngoại, seed, hàng đợi ghi và thay file an toàn. Tách clock và đường dẫn dữ liệu để test.
+- [x] Dựng repository user và session, hash mật khẩu, login, me, logout, kiểm tra Origin, thu hồi phiên, giới hạn thử login. Tạo tài khoản mẫu qua seed local.
+- [x] Làm form đăng nhập, kiểm tra phiên khi reload, chặn hiển thị trước xác thực, xóa cache khi logout hoặc mất phiên.
 
 **Nghiệm thu** · Khởi động lại vẫn còn dữ liệu. Logout khiến cookie cũ mất hiệu lực. Mô phỏng lỗi ghi không tạo phiên nửa chừng hoặc phá file.
+
+- [ ] Kiểm thử sao lưu, khôi phục, reset và quy trình migration trước khi đổi schema.
 
 ## P3 · Dự án, team và quyền
 
