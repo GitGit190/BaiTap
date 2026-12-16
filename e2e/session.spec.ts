@@ -2,7 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import type { SessionProfile } from "@colen/shared";
 
 async function signIn(page: Page, name: string) {
-  await page.goto("/login");
+  if (!page.url().endsWith("/login")) await page.goto("/login");
   await page.locator('input[name="email"]').fill(name + "@colen.test");
   await page.locator('input[name="password"]').fill("ColenDemo!24");
   await page.getByRole("button", { name: "Đăng nhập" }).click();
@@ -52,7 +52,8 @@ test("T03 T24 clears private views after permission revocation and account switc
     await setPermissions(prior.version + 1, prior.permissions);
   }
   await page.getByRole("button", { name: "Đăng xuất" }).click();
-  await page.waitForURL("**/login");
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole("button", { name: "Đăng nhập" })).toBeVisible();
   await signIn(page, "viewer");
   await page.getByRole("link", { name: "Colen Workspace" }).click();
   await page.locator(".task-link").first().click();

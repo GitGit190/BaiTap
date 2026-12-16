@@ -63,7 +63,7 @@ export function SignOut() {
           for (const req of dispatch(baseApi.util.getRunningQueriesThunk()))
             req.abort();
           dispatch(baseApi.util.resetApiState());
-          window.location.replace("/login");
+          // Session owns the redirect once the refreshed profile returns 401.
         }
       }}
     >
