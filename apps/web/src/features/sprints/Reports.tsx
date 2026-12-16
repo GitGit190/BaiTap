@@ -60,7 +60,7 @@ export function Progress({
   );
   const t = useTranslations("sprints");
   if (query.error || !query.currentData)
-    return chart ? <QueryState query={query} /> : null;
+    return chart ? <QueryState query={query} view="reports" /> : null;
   const {
     progress: { done, total, percent },
   } = query.currentData;

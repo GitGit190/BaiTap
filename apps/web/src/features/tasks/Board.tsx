@@ -43,7 +43,8 @@ export function Board(scope: ProjectScope) {
       activationConstraint: { delay: 220, tolerance: 6 },
     }),
   );
-  if (result.error || !result.currentData) return <QueryState query={result} />;
+  if (result.error || !result.currentData)
+    return <QueryState query={result} view="board" />;
   const { tasks, sprints } = result.currentData;
   const active = sprints?.find((s) => s.state === "ACTIVE");
   const rows = tasks.filter(

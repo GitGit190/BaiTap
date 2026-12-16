@@ -6,6 +6,7 @@ import { authApi } from "@/services/authApi";
 import { baseApi } from "@/services/baseApi";
 import { useAppDispatch } from "@/store/hooks";
 import { Login } from "./Login";
+import { RouteSkeleton } from "@/components/ui/Skeleton";
 import type { SessionProfile } from "@colen/shared";
 
 export function Session({
@@ -38,11 +39,7 @@ export function Session({
       </div>
     );
   if (!data || path === "/login" || path === "/")
-    return (
-      <div className="center" role="status">
-        {c("loading")}
-      </div>
-    );
+    return <RouteSkeleton />;
   return children(data);
 }
 export function SignOut() {

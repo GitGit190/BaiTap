@@ -17,7 +17,13 @@ export function Planning(scope: ProjectScope) {
   const query = tasksApi.useSprintsQuery(scope.teamBase, {
     refetchOnMountOrArgChange: true,
   });
-  if (query.error || !query.currentData) return <QueryState query={query} />;
+  if (query.error || !query.currentData)
+    return (
+      <QueryState
+        query={query}
+        view={scope.area === "reports" ? "reports" : "rows"}
+      />
+    );
   if (scope.area === "reports")
     return <Reports scope={scope} sprints={query.currentData} />;
   return <Sprints scope={scope} sprints={query.currentData} />;

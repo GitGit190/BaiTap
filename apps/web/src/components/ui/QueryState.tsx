@@ -1,7 +1,10 @@
 import { useTranslations } from "next-intl";
+import { ContentSkeleton, type SkeletonView } from "./Skeleton";
 export function QueryState({
   query,
+  view,
 }: {
+  view?: SkeletonView;
   query: { error?: unknown; refetch: () => unknown };
 }) {
   const t = useTranslations("common"),
@@ -16,5 +19,5 @@ export function QueryState({
         </button>
       </div>
     );
-  return <div className="skeleton" role="status" aria-label={t("loading")} />;
+  return <ContentSkeleton view={view} />;
 }
