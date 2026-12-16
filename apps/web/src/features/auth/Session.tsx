@@ -21,7 +21,7 @@ export function Session({
   const c = useTranslations("common");
   const denied = error && "status" in error && error.status === 401;
   useEffect(() => {
-    if (denied && path != "/login") router.replace("/login");
+    if (denied && path != "/login") window.location.replace("/login");
     else if (data && !error && (path === "/login" || path === "/"))
       router.replace("/projects");
   }, [data, denied, error, path, router]);

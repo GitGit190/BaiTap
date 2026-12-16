@@ -195,6 +195,11 @@ export function projectRoutes(route: Endpoint) {
     Object.assign(t, data);
     return t;
   });
+  route("GET", "/teams/:teamId/members", (ctx) => {
+    ctx.admin();
+    const team = find(ctx.db.teams.find((g) => g.id === ctx.params.teamId));
+    return ctx.db.teamMembers.filter((m) => m.teamId === team.id);
+  });
   const roster = "/teams/:teamId/members/:userId";
   route("PUT", roster, (ctx) => {
     ctx.admin();
@@ -464,6 +469,26 @@ export function projectRoutes(route: Endpoint) {
         (!q.actorId || l.actorId === q.actorId) &&
         (!q.action || l.action === q.action),
     );
-    return paginate(entries.reverse(), q);
+    const visible = entries
+      .filter((entry) => {
+        if (!entry.projectTeamId) return true;
+        const kind = entry.entityType;
+        if (
+          (kind === "task" || kind === "comment") &&
+          !ctx.can(p.id, "VIEW_TASK")
+        )
+          return false;
+        if (kind === "sprint" && !ctx.can(p.id, "VIEW_SPRINT")) return false;
+        return true;
+      })
+      .map((entry) => {
+        if (
+          entry.action === "task.moved" &&
+          !ctx.allowed.some((t) => t.id === entry.before?.projectTeamId)
+        )
+          return { ...entry, before: null };
+        return entry;
+      });
+    return paginate(visible.reverse(), q);
   });
 }

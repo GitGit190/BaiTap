@@ -171,6 +171,7 @@ export function ProjectTeams({ base, project }: ProjectScope) {
   const groups = projectsApi.useTeamsQuery(),
     members = projectsApi.useMembersQuery(base);
   const teamId = team || project.teams[0]?.teamId || "";
+  const roster = projectsApi.useRosterQuery(teamId, { skip: !teamId });
   const path = base + "/teams/" + teamId;
   const { currentData: people = [] } = projectsApi.useAssigneesQuery(path, {
     skip: !teamId,
@@ -222,7 +223,11 @@ export function ProjectTeams({ base, project }: ProjectScope) {
               label={t("user")}
               value={user}
               options={(members.currentData ?? [])
-                .filter((m) => !people.some((u) => u.id === m.user.id))
+                .filter(
+                  (m) =>
+                    roster.currentData?.some((r) => r.userId === m.user.id) &&
+                    !people.some((u) => u.id === m.user.id),
+                )
                 .map((m) => ({ value: m.user.id, label: m.user.displayName }))}
               onChange={setUser}
             />
@@ -241,7 +246,15 @@ export function ProjectTeams({ base, project }: ProjectScope) {
           <div className="panel rows">
             {people.map((u) => (
               <div className="row" key={u.id}>
-                <strong className="grow">{u.displayName}</strong>
+                <strong className="grow">
+                  {u.displayName}{" "}
+                  <small className="subtle">
+                    {
+                      roster.currentData?.find((m) => m.userId === u.id)
+                        ?.jobTitle
+                    }
+                  </small>
+                </strong>
                 <button
                   className="secondary"
                   onClick={() => {

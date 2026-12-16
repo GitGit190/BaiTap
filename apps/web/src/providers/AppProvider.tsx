@@ -1,5 +1,6 @@
 "use client";
-import { createContext, useContext, useState } from "react";
+import { setupListeners } from "@reduxjs/toolkit/query";
+import { createContext, useContext, useState, useEffect } from "react";
 import { Provider } from "react-redux";
 import { NextIntlClientProvider } from "next-intl";
 import { Toaster } from "sonner";
@@ -24,6 +25,7 @@ export function AppProvider({
   children: React.ReactNode;
 }) {
   const [store] = useState(makeStore);
+  useEffect(() => setupListeners(store.dispatch), [store]);
   const [prefs, setPrefs] = useState(initial);
   function update(changes: Partial<Preferences>) {
     const next = { ...prefs, ...changes };

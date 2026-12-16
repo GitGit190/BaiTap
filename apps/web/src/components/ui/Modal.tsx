@@ -1,4 +1,5 @@
 "use client";
+import { useState } from "react";
 import { Dialog } from "radix-ui";
 import { Cross2Icon } from "@radix-ui/react-icons";
 import { useTranslations } from "next-intl";
@@ -14,6 +15,9 @@ export function Modal({
   drawer?: boolean;
 }) {
   const t = useTranslations("common");
+  const [previous] = useState(() =>
+    typeof document !== "undefined" ? document.activeElement : null,
+  );
   return (
     <Dialog.Root
       open
@@ -26,6 +30,12 @@ export function Modal({
         <Dialog.Content
           className={drawer ? "modal drawer" : "modal"}
           aria-describedby={undefined}
+          onCloseAutoFocus={(e) => {
+            if (previous instanceof HTMLElement && previous.isConnected) {
+              e.preventDefault();
+              previous.focus();
+            }
+          }}
         >
           <div className="section-heading">
             <Dialog.Title>{title}</Dialog.Title>

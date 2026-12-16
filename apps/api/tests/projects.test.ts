@@ -51,6 +51,11 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
   expect((await call("POST", path + "/teams", { teamId })).statusCode).toBe(
     409,
   );
+  const roster = "/teams/" + teamId + "/members";
+  expect((await manager.call("GET", roster)).statusCode).toBe(403);
+  expect((await call("GET", roster)).json()).toContainEqual(
+    expect.objectContaining({ userId }),
+  );
   const link = path + "/teams/" + teamId + "/members/" + userId;
   expect((await call("PUT", link)).statusCode).toBe(422);
   expect(

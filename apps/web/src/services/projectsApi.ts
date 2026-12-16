@@ -37,6 +37,13 @@ export const projectsApi = baseApi.injectEndpoints({
       query: () => ({ url: "/teams" }),
       providesTags: ["Team"],
     }),
+    roster: build.query<
+      { userId: string; teamId: string; jobTitle: string | null }[],
+      string
+    >({
+      query: (teamId) => ({ url: "/teams/" + teamId + "/members" }),
+      providesTags: ["Team", "Member"],
+    }),
     members: build.query<Member[], string>({
       query: (url) => ({ url: url + "/members" }),
       providesTags: ["Member"],

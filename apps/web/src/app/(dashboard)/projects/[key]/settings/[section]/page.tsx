@@ -16,7 +16,13 @@ export default function Page() {
   return (
     <Workspace>
       {(scope) =>
-        scope.project && (section !== "teams" || scope.admin) ? (
+        scope.project &&
+        (section === "activity"
+          ? scope.project.permissions.includes("VIEW_AUDIT")
+          : !scope.project.archivedAt &&
+            (section === "teams"
+              ? scope.admin
+              : scope.project.permissions.includes("MANAGE_PERMISSIONS"))) ? (
           <Panel {...scope} project={scope.project} />
         ) : null
       }

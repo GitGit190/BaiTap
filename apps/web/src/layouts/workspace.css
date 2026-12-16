@@ -97,6 +97,7 @@
   display: none;
 }
 .workspace-main {
+  grid-column: 2;
   min-width: 0;
   padding: var(--inset-page);
 }

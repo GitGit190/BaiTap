@@ -18,6 +18,8 @@ export function Projects({ profile, admin }: Scope) {
   const t = useTranslations("projects"),
     c = useTranslations("common"),
     a = useTranslations("auth");
+  const [archived, setArchived] = useState(false);
+  const visible = profile.projects.filter((p) => !!p.archivedAt === archived);
   const [edit, set] = useState<Edit>();
   function form(p?: Scope["project"]) {
     set({
@@ -42,8 +44,19 @@ export function Projects({ profile, admin }: Scope) {
     <>
       <div className="toolbar">
         <span className="subtle">
-          {profile.projects.length} · {profile.user.displayName}
+          {visible.length} · {profile.user.displayName}
         </span>
+        {profile.projects.some((p) => p.archivedAt) && (
+          <Choice
+            label={t("projects")}
+            value={archived ? "archived" : "active"}
+            options={["active", "archived"].map((value) => ({
+              value,
+              label: t(value),
+            }))}
+            onChange={(v) => setArchived(v === "archived")}
+          />
+        )}
         {admin && (
           <button className="primary" onClick={() => form()}>
             <PlusIcon />
@@ -52,13 +65,13 @@ export function Projects({ profile, admin }: Scope) {
         )}
       </div>
       <div className="project-grid">
-        {profile.projects.map((p) => {
+        {visible.map((p) => {
           const href = "/projects/" + p.key;
           return (
             <article key={p.id} className="panel project-card">
               <div className="flex items-center justify-between">
                 <span className="project-code">{p.key}</span>
-                {admin && (
+                {admin && !p.archivedAt && (
                   <div>
                     <button
                       className="icon-button"
@@ -103,7 +116,7 @@ export function Projects({ profile, admin }: Scope) {
                     <ArrowRightIcon />
                   </Link>
                 ))}
-                {admin && (
+                {admin && !p.archivedAt && (
                   <Link href={href + "/settings/teams"}>{t("manage")}</Link>
                 )}
               </div>
@@ -111,9 +124,23 @@ export function Projects({ profile, admin }: Scope) {
           );
         })}
       </div>
-      {!profile.projects.length && <p className="empty">{a("noAccess")}</p>}
+      {!visible.length && <p className="empty">{a("noAccess")}</p>}
       {edit && <Editor {...edit} close={() => set(undefined)} />}
     </>
+  );
+}
+function Roster({ teamId }: { teamId: string }) {
+  const users = projectsApi.useUsersQuery(),
+    members = projectsApi.useRosterQuery(teamId);
+  return (
+    <ul className="subtle">
+      {members.currentData?.map((m) => (
+        <li key={m.userId}>
+          {users.data?.find((u) => u.id === m.userId)?.displayName}
+          {m.jobTitle ? " · " + m.jobTitle : ""}
+        </li>
+      ))}
+    </ul>
   );
 }
 export function Directory({ area }: Scope) {
@@ -222,6 +249,7 @@ export function Directory({ area }: Scope) {
                 <div key={team.id} className="row">
                   <div className="grow">
                     <strong>{team.name}</strong>
+                    <Roster teamId={team.id} />
                     <p className="subtle">
                       {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
                     </p>

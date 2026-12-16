@@ -90,6 +90,41 @@ test("T24 keeps local scrolling and working task drawers at responsive widths", 
     page.getByRole("dialog").getByRole("combobox", { name: "Sprint" }),
   ).toBeVisible();
 });
+test("T19 refetches after a stale version and a lost response", async ({
+  page,
+}) => {
+  await board(page);
+  const card = page.locator('[data-code="COL-14"]');
+  const select = async (label: string) => {
+    await card.getByRole("combobox").click();
+    await page.getByRole("option", { name: label, exact: true }).click();
+  };
+  await page.route(
+    "**/tasks/*/status",
+    async (route) => {
+      const result = await route.fetch({ data: { status: "IN_REVIEW" } });
+      expect(result.status()).toBe(200);
+      await route.continue();
+    },
+    { times: 1 },
+  );
+  await select("Đang làm");
+  await expect(card.getByRole("combobox")).toHaveText("Chờ duyệt");
+  await page.route(
+    "**/tasks/*/status",
+    async (route) => {
+      const result = await route.fetch();
+      expect(result.status()).toBe(200);
+      await route.abort("failed");
+    },
+    { times: 1 },
+  );
+  await select("Đang làm");
+  await expect(card).toHaveAttribute("aria-busy", "false");
+  await expect(card.getByRole("combobox")).toHaveText("Đang làm");
+  await page.reload();
+  await expect(card.getByRole("combobox")).toHaveText("Đang làm");
+});
 test("T16 T23 Admin closes a sprint and reads a frozen chart", async ({
   page,
 }) => {

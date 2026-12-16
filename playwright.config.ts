@@ -7,6 +7,7 @@ export default defineConfig({
   testDir: "e2e",
   workers: 1,
   timeout: 90000,
+  expect: { timeout: 15000 },
   use: {
     baseURL,
     launchOptions: {

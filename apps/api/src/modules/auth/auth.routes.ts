@@ -58,7 +58,7 @@ export function authRoutes(app: FastifyInstance, store: JsonStore) {
   app.get("/api/v1/auth/me", async (req) =>
     store.read((db) => {
       const user = publicUser(requireUser(db, sessionHash(req)));
-      return { user, projects: visibleProjects(db, user) };
+      return { user, projects: visibleProjects(db, user, true) };
     }),
   );
   app.post("/api/v1/auth/logout", async (req, reply) => {

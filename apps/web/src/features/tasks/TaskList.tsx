@@ -138,6 +138,8 @@ export function TaskList(scope: ProjectScope) {
           ? sprints.find((s) => s.id === r.sprintId)?.name
           : t("backlog"),
     });
+  // TanStack Table returns a mutable instance. Re-render this component on every query change.
+  // eslint-disable-next-line react-hooks/incompatible-library
   const table = useReactTable({
     data: items,
     columns,
@@ -197,7 +199,7 @@ export function TaskList(scope: ProjectScope) {
                 : "") + s.name,
           })),
         ])}
-      {project.permissions.includes("RESTORE_TASK") && (
+      {!project.archivedAt && project.permissions.includes("RESTORE_TASK") && (
         <Check
           label={t("deleted")}
           checked={query.deleted === "true"}

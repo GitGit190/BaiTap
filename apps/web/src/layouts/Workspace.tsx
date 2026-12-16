@@ -84,9 +84,13 @@ function Frame({
       links.push(["sprints", teamPage + "/sprints", TimerIcon]);
     if (project.permissions.includes("VIEW_REPORT"))
       links.push(["reports", teamPage + "/reports", BarChartIcon]);
-    if (project.permissions.includes("MANAGE_PERMISSIONS"))
+    if (
+      !project.archivedAt &&
+      project.permissions.includes("MANAGE_PERMISSIONS")
+    )
       links.push(["members", page + "/settings/members", PersonIcon]);
-    if (admin) links.push(["teams", page + "/settings/teams", GearIcon]);
+    if (admin && !project.archivedAt)
+      links.push(["teams", page + "/settings/teams", GearIcon]);
     if (project.permissions.includes("VIEW_AUDIT"))
       links.push(["activity", page + "/settings/activity", ActivityLogIcon]);
   }
@@ -95,7 +99,12 @@ function Frame({
       ["users", "/admin/users", PersonIcon],
       ["roster", "/admin/teams", MixerHorizontalIcon],
     );
-  const title = root === "admin" && area === "teams" ? "roster" : area;
+  const title =
+    root === "admin" && area === "teams"
+      ? "roster"
+      : t.has(area)
+        ? area
+        : "projects";
   const chooseTeam = project && group === "teams";
   const nav = (
     <nav>
@@ -131,7 +140,10 @@ function Frame({
           {project && (
             <>
               <ChevronRightIcon />
-              <Link href={page + "/list"}>{project.name}</Link>
+              <Link href={page + "/list"}>
+                {project.name}
+                {project.archivedAt ? " · " + t("archived") : ""}
+              </Link>
             </>
           )}
         </div>
@@ -144,7 +156,12 @@ function Frame({
           onClick={() => toggle(false)}
         />
       )}
-      <aside className="rail">
+      <aside
+        className="rail"
+        onKeyDown={(e) => {
+          if (e.key === "Escape") toggle(false);
+        }}
+      >
         {nav}
         <div className="account">
           <strong>{profile.user.displayName}</strong>
