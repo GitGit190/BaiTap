@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "users": [
+    ["admin", "Alex Morgan"],
+    ["minh", "Minh Nguyen"],
+    ["an", "An Tran"],
+    ["linh", "Linh Le"],
+    ["viewer", "Sam Lee"]
+  ],
+  "titles": [
+    "Design the project overview",
+    "Refine the sign-in form",
+    "Add board keyboard shortcuts",
+    "Review spacing on tablet",
+    "Sync list filters with the URL",
+    "Create team avatars",
+    "Build the sprint progress chart",
+    "Handle empty search results",
+    "Polish the project switcher",
+    "Test keyboard navigation",
+    "Update settings navigation",
+    "Add a due date picker",
+    "Review Vietnamese translations",
+    "Display task activity",
+    "Create a reusable status badge",
+    "Introduce mobile sheet navigation",
+    "Test session expiry",
+    "Audit color contrast",
+    "Update loading skeletons",
+    "Document the API",
+    "Add task history filters",
+    "Check sorting after edits",
+    "Prepare demo data",
+    "Refactor the sidebar",
+    "Adjust tooltip placement",
+    "Add payment confirmation",
+    "Review checkout address fields",
+    "Test refund summary",
+    "Support additional currencies",
+    "Improve receipt formatting",
+    "Show payment history"
+  ]
+}

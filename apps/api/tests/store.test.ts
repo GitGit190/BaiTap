@@ -1,0 +1,35 @@
+import { expect, it } from "vitest";
+import { mkdtemp, readFile, writeFile, rm } from "node:fs/promises";
+import { join } from "node:path";
+import { tmpdir } from "node:os";
+import { JsonStore } from "../src/database/jsonStore";
+it("T04 serializes writes, preserves the last good snapshot and refuses corrupted data", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "colen-store-"));
+  try {
+    const store = await JsonStore.load(dir);
+    await Promise.all(
+      [1, 2].map(() => store.write((db) => db.projects[0].nextTaskNumber++)),
+    );
+    expect(store.read((db) => db.revision)).toBe(2);
+    await expect(
+      store.write((db) => (db.tasks[0].projectTeamId = db.projectTeams[1].id)),
+    ).rejects.toThrow();
+    await store.write((db) => (db.projects[0].name = "Saved"));
+    const fail = await JsonStore.load(dir, async () => {
+      throw Error("Disk error");
+    });
+    await expect(fail.write((db) => (db.tasks.length = 0))).rejects.toThrow();
+    await expect(
+      fail.write((db) => (db.projects[0].name = "Lost")),
+    ).rejects.toThrow("Disk error");
+    expect(fail.read((db) => db.projects[0].name)).toBe("Saved");
+    const restored = await JsonStore.load(dir);
+    expect(restored.read((db) => db.revision)).toBe(3);
+    const path = join(dir, "db.json");
+    await writeFile(path, "{bad");
+    await expect(JsonStore.load(dir)).rejects.toThrow();
+    expect(await readFile(path, "utf8")).toBe("{bad");
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 30000);
