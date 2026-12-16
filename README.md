@@ -13,6 +13,19 @@ npm run dev
 
 Mở [localhost:3000](http://localhost:3000) và kiểm tra [health](http://localhost:3000/api/v1/health). Dùng đúng hostname vì Fastify kiểm tra Origin khi ghi. Web chuyển tiếp `/api/v1` đến Fastify. Để thử production, dừng dev rồi chạy `npm run build` và `npm start`.
 
+Nếu `localhost:3000` trỏ tới tiến trình IPv6 cũ, dùng hai cửa sổ PowerShell tại root cho bản IPv4. Chỉ chạy khi các cổng IPv4 tương ứng trống. Mở [127.0.0.1:3000](http://127.0.0.1:3000/login).
+
+```powershell
+# Terminal 1
+$env:WEB_ORIGIN = "http://127.0.0.1:3000"
+npm run dev -w @colen/api
+```
+
+```powershell
+# Terminal 2
+npm run dev -w @colen/web -- --hostname 127.0.0.1
+```
+
 ### Tài khoản demo
 
 Mật khẩu chung `ColenDemo!24`. Chỉ sử dụng dữ liệu giả trong môi trường local. Hai nút Admin và Member trên trang đăng nhập điền sẵn thông tin.
