@@ -1,0 +1,17 @@
+{
+  "MANAGE_PERMISSIONS": "Phân quyền",
+  "VIEW_TASK": "Xem công việc",
+  "CREATE_TASK": "Tạo công việc",
+  "EDIT_TASK": "Sửa công việc",
+  "CHANGE_STATUS": "Đổi trạng thái",
+  "ASSIGN_TASK": "Giao việc",
+  "MOVE_TASK": "Chuyển nhóm",
+  "DELETE_TASK": "Xóa công việc",
+  "RESTORE_TASK": "Khôi phục",
+  "ADD_COMMENT": "Bình luận",
+  "DELETE_OTHER_COMMENT": "Xóa bình luận khác",
+  "VIEW_SPRINT": "Xem sprint",
+  "MANAGE_SPRINT_TASKS": "Sắp xếp việc vào sprint",
+  "VIEW_REPORT": "Xem báo cáo",
+  "VIEW_AUDIT": "Xem nhật ký"
+}

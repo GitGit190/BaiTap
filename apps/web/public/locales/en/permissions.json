@@ -1,0 +1,17 @@
+{
+  "MANAGE_PERMISSIONS": "Manage permissions",
+  "VIEW_TASK": "View task",
+  "CREATE_TASK": "Create task",
+  "EDIT_TASK": "Edit task",
+  "CHANGE_STATUS": "Change status",
+  "ASSIGN_TASK": "Assign task",
+  "MOVE_TASK": "Move task",
+  "DELETE_TASK": "Delete task",
+  "RESTORE_TASK": "Restore task",
+  "ADD_COMMENT": "Add comment",
+  "DELETE_OTHER_COMMENT": "Delete other comment",
+  "VIEW_SPRINT": "View sprint",
+  "MANAGE_SPRINT_TASKS": "Manage sprint tasks",
+  "VIEW_REPORT": "View report",
+  "VIEW_AUDIT": "View audit"
+}

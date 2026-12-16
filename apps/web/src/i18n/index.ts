@@ -2,7 +2,21 @@ import vicommon from "../../public/locales/vi/common.json";
 import encommon from "../../public/locales/en/common.json";
 import viauth from "../../public/locales/vi/auth.json";
 import enauth from "../../public/locales/en/auth.json";
+import viprojects from "../../public/locales/vi/projects.json";
+import enprojects from "../../public/locales/en/projects.json";
+import vipermissions from "../../public/locales/vi/permissions.json";
+import enpermissions from "../../public/locales/en/permissions.json";
 export const messages = {
-  vi: { common: vicommon, auth: viauth },
-  en: { common: encommon, auth: enauth },
+  vi: {
+    common: vicommon,
+    auth: viauth,
+    projects: viprojects,
+    permissions: vipermissions,
+  },
+  en: {
+    common: encommon,
+    auth: enauth,
+    projects: enprojects,
+    permissions: enpermissions,
+  },
 };

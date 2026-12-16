@@ -1,0 +1,98 @@
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { useTranslations } from "next-intl";
+import { Choice } from "@/components/ui/Controls";
+import { Modal } from "@/components/ui/Modal";
+import { useWrite } from "@/hooks/useWrite";
+import type { RequestOptions } from "@/axios/axios";
+
+type Field = {
+  name: string;
+  label: string;
+  value?: string;
+  optional?: boolean;
+  type?: string;
+  options?: { value: string; label: string }[];
+  locked?: boolean;
+};
+export function Editor({
+  title,
+  fields,
+  request,
+  close,
+  note,
+}: {
+  title: string;
+  fields: Field[];
+  request: RequestOptions;
+  close: () => void;
+  note?: string;
+}) {
+  const c = useTranslations("common"),
+    t = useTranslations("projects");
+  const { write, isLoading } = useWrite();
+  const schema = z
+    .record(z.string(), z.string())
+    .refine((v) => fields.every((f) => f.optional || v[f.name]?.trim()));
+  const {
+    register,
+    handleSubmit,
+    control,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(schema),
+    defaultValues: Object.fromEntries(
+      fields.map((f) => [f.name, f.value ?? ""]),
+    ),
+  });
+  return (
+    <Modal title={title} close={close}>
+      <form
+        className="stack"
+        onSubmit={handleSubmit((values) => {
+          const data: Record<string, string | null> = {};
+          for (const f of fields)
+            if (!f.locked)
+              data[f.name] =
+                f.optional && !values[f.name] ? null : values[f.name];
+          void write({ ...request, ...(fields.length ? { data } : {}) }, close);
+        })}
+      >
+        {note && <p>{note}</p>}
+        {fields.map((f) => (
+          <label key={f.name}>
+            {f.label}
+            {f.options ? (
+              <Controller
+                name={f.name}
+                control={control}
+                render={({ field }) => (
+                  <Choice
+                    label={f.label}
+                    options={f.options!}
+                    value={field.value}
+                    onChange={field.onChange}
+                  />
+                )}
+              />
+            ) : (
+              <input
+                {...register(f.name)}
+                type={f.type}
+                required={!f.optional}
+                readOnly={f.locked}
+              />
+            )}
+          </label>
+        ))}
+        {Object.keys(errors).length > 0 && (
+          <span role="alert">{t("retry")}</span>
+        )}
+        <button disabled={isLoading} className="primary">
+          {c(fields.length ? "save" : "confirm")}
+        </button>
+      </form>
+    </Modal>
+  );
+}
