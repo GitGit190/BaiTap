@@ -1,0 +1,54 @@
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
+import { status, type TaskCard } from "@colen/shared";
+import { tasksApi } from "@/services/tasksApi";
+import { useAppSelector } from "@/store/hooks";
+import { Choice } from "@/components/ui/Controls";
+import { visibleStatus } from "./changes";
+export function useStatusChange() {
+  const t = useTranslations("tasks"),
+    p = useTranslations("projects");
+  const [change] = tasksApi.useChangeStatusMutation();
+  const pending = useAppSelector((s) => s.changes);
+  return async (task: TaskCard, value: string) => {
+    if (pending[task.id] || task.status === value) return;
+    const result = await change({
+      id: task.id,
+      status: status.parse(value),
+      version: task.version,
+    });
+    if (result.error)
+      toast.error(
+        "status" in result.error && result.error.status === 412
+          ? p("conflict")
+          : t("failed", { code: task.code }),
+      );
+  };
+}
+export function Status({
+  task,
+  editable = false,
+}: {
+  task: TaskCard;
+  editable?: boolean;
+}) {
+  const t = useTranslations("tasks"),
+    change = useStatusChange();
+  const pending = useAppSelector((s) => s.changes);
+  const value = visibleStatus(task, pending);
+  return (
+    <span className={"status " + value}>
+      {editable ? (
+        <Choice
+          label={t("status") + " " + task.code}
+          disabled={!!pending[task.id]}
+          value={value}
+          options={status.options.map((v) => ({ label: t(v), value: v }))}
+          onChange={(v) => change(task, v)}
+        />
+      ) : (
+        t(value)
+      )}
+    </span>
+  );
+}

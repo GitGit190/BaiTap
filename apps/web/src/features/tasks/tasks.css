@@ -1,0 +1,228 @@
+.skeleton {
+  height: 216px;
+  background: repeating-linear-gradient(
+    var(--surface-hover) 0 40px,
+    transparent 40px 48px
+  );
+  border-radius: 8px;
+}
+.status {
+  display: inline-flex;
+  white-space: nowrap;
+  align-items: center;
+  border-radius: 4px;
+  background: var(--badge);
+  color: var(--ink);
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+.status .choice {
+  border: 0;
+  background: transparent;
+  min-height: 28px;
+  padding: 4px;
+}
+.TODO {
+  --badge: var(--status-todo-surface);
+  --ink: var(--status-todo-text);
+}
+.IN_PROGRESS {
+  --badge: var(--status-in-progress-surface);
+  --ink: var(--status-in-progress-text);
+}
+.IN_REVIEW {
+  --badge: var(--status-in-review-surface);
+  --ink: var(--status-in-review-text);
+}
+.DONE {
+  --badge: var(--status-done-surface);
+  --ink: var(--status-done-text);
+}
+.HIGHEST {
+  color: var(--priority-highest);
+}
+.HIGH {
+  color: var(--priority-high);
+}
+.MEDIUM {
+  color: var(--priority-medium);
+}
+.LOW {
+  color: var(--priority-low);
+}
+.LOWEST {
+  color: var(--priority-lowest);
+}
+.detail {
+  overflow-wrap: anywhere;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+}
+.detail h2 {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+.detail h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+}
+.detail .toolbar {
+  margin-bottom: 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: minmax(100px, 32%) minmax(0, 1fr);
+  gap: 12px;
+  align-items: center;
+}
+.facts dt {
+  color: var(--text-muted);
+}
+.markdown a,
+.task-link:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+}
+.markdown ul,
+.markdown ol {
+  list-style: revert;
+  padding-left: 20px;
+}
+.markdown pre,
+.markdown blockquote {
+  background: var(--surface-page);
+  padding: 12px;
+}
+.markdown h1,
+.markdown h2,
+.markdown h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.filters .choice {
+  max-width: 200px;
+}
+.secondary.filter-toggle {
+  display: none;
+}
+.search {
+  display: flex;
+  position: relative;
+  max-width: 100%;
+}
+.search input[type="search"] {
+  padding-right: 36px;
+  width: 256px;
+}
+.search .icon-button {
+  position: absolute;
+  right: 2px;
+  top: 3px;
+}
+.table-wrap {
+  overflow: auto;
+}
+.task-table {
+  width: 100%;
+  text-align: left;
+  font-size: 0.8125rem;
+}
+.task-table th,
+.task-table td {
+  padding: 12px;
+  vertical-align: middle;
+  white-space: nowrap;
+}
+.task-table th {
+  font-weight: 500;
+  color: var(--text-muted);
+  background: var(--surface-hover);
+}
+.task-table tr + tr,
+.task-table tbody {
+  border-top: 1px solid var(--border-subtle);
+}
+.task-table tr:hover {
+  background: var(--surface-hover);
+}
+.task-table td:first-child {
+  width: 36%;
+  min-width: 240px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.task-link {
+  text-align: left;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.task-link code,
+.ticket code {
+  font: 500 0.8125rem var(--font-code);
+  color: var(--accent-strong);
+  margin-right: 12px;
+  white-space: nowrap;
+}
+.pagination {
+  margin-top: 16px;
+}
+@media (max-width: 767px) {
+  .filters,
+  .task-table thead {
+    display: none;
+  }
+  .secondary.filter-toggle {
+    display: inline-flex;
+  }
+  .search,
+  .search input[type="search"] {
+    width: 100%;
+  }
+  .task-table,
+  .task-table tbody,
+  .task-table td:first-child {
+    display: block;
+    width: 100%;
+  }
+  .task-table tr {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 12px;
+    gap: 8px 16px;
+  }
+  .task-table td {
+    padding: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .task-table td:not(:first-child, :nth-child(3))::before {
+    content: attr(data-label) " · ";
+    color: var(--text-muted);
+    font-size: 0.75rem;
+  }
+  .task-link {
+    font-size: 0.875rem;
+    min-height: 40px;
+  }
+  .stack input,
+  .stack textarea,
+  .search input {
+    font-size: 1rem;
+  }
+}
+@media (pointer: coarse) {
+  .workspace .icon-button,
+  .modal .icon-button,
+  .status .choice {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}

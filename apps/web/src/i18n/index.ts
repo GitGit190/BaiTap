@@ -6,17 +6,21 @@ import viprojects from "../../public/locales/vi/projects.json";
 import enprojects from "../../public/locales/en/projects.json";
 import vipermissions from "../../public/locales/vi/permissions.json";
 import enpermissions from "../../public/locales/en/permissions.json";
+import vitasks from "../../public/locales/vi/tasks.json";
+import entasks from "../../public/locales/en/tasks.json";
 export const messages = {
   vi: {
     common: vicommon,
     auth: viauth,
     projects: viprojects,
     permissions: vipermissions,
+    tasks: vitasks,
   },
   en: {
     common: encommon,
     auth: enauth,
     projects: enprojects,
     permissions: enpermissions,
+    tasks: entasks,
   },
 };

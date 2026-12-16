@@ -1,0 +1,141 @@
+import { baseApi } from "./baseApi";
+import type {
+  TaskCard,
+  Task,
+  Sprint,
+  Report,
+  Page,
+  Person,
+} from "@colen/shared";
+import type { RequestOptions } from "@/axios/axios";
+import { changes } from "@/features/tasks/changes";
+import type { RootState } from "@/store/store";
+type Comment = { id: string; author: Person; createdAt: string; body: string };
+type Event = { actor: Person; at: string; from: string | null; to: string };
+export const tasksApi = baseApi.injectEndpoints({
+  endpoints: (b) => ({
+    list: b.query<Page<TaskCard>, RequestOptions>({
+      query: (q) => q,
+      providesTags: ["Task"],
+    }),
+    board: b.query<{ tasks: TaskCard[]; sprints?: Sprint[] }, string>({
+      query: (url) => ({ url: url + "/board" }),
+      providesTags: ["Task", "Sprint"],
+    }),
+    backlog: b.query<TaskCard[], string>({
+      query: (url) => ({ url: url + "/backlog" }),
+      providesTags: ["Task"],
+    }),
+    task: b.query<Task, string>({
+      query: (id) => ({ url: "/tasks/" + id }),
+      providesTags: ["Task"],
+    }),
+    comments: b.query<Comment[], string>({
+      query: (id) => ({ url: "/tasks/" + id + "/comments" }),
+      providesTags: ["Task"],
+    }),
+    history: b.query<Event[], string>({
+      query: (id) => ({ url: "/tasks/" + id + "/history" }),
+      providesTags: ["Task"],
+    }),
+    sprints: b.query<Sprint[], string>({
+      query: (url) => ({ url: url + "/sprints" }),
+      providesTags: ["Sprint"],
+    }),
+    report: b.query<Report, string>({
+      query: (url) => ({ url: url + "/report" }),
+      providesTags: ["Report"],
+    }),
+    directory: b.query<
+      { people: Person[]; sprints: Sprint[] },
+      { teams: string[]; showSprints: boolean }
+    >({
+      async queryFn({ teams, showSprints }, _, _extra, send) {
+        const people = new Map<string, Person>(),
+          sprints: Sprint[] = [];
+        const results = await Promise.all(
+          teams.map(async (url) =>
+            Promise.all([
+              send({ url: url + "/members" }),
+              showSprints ? send({ url: url + "/sprints" }) : undefined,
+            ]),
+          ),
+        );
+        for (const [members, plans] of results) {
+          if (members.error) return { error: members.error };
+          if (plans?.error) return { error: plans.error };
+          for (const p of members.data as Person[]) people.set(p.id, p);
+          if (plans) sprints.push(...(plans.data as Sprint[]));
+        }
+        return { data: { people: [...people.values()], sprints } };
+      },
+      providesTags: ["Member", "Sprint"],
+    }),
+    changeStatus: b.mutation<Task, Pick<TaskCard, "id" | "version" | "status">>(
+      {
+        query: ({ id, version, status }) => ({
+          url: "/tasks/" + id + "/status",
+          version,
+          method: "PATCH",
+          data: { status },
+        }),
+        async onQueryStarted(
+          { id, status },
+          { dispatch, requestId, queryFulfilled, getState },
+        ) {
+          dispatch(changes.actions.begin({ id, status, requestId }));
+          try {
+            const { data } = await queryFulfilled;
+            const state = getState() as RootState;
+            function sync(rows: TaskCard[]) {
+              const task = rows.find((t) => t.id === id);
+              if (task && task.version < data.version)
+                Object.assign(task, {
+                  status: data.status,
+                  version: data.version,
+                });
+            }
+            for (const arg of tasksApi.util.selectCachedArgsForQuery(
+              state,
+              "board",
+            ))
+              dispatch(
+                tasksApi.util.updateQueryData("board", arg, (d) =>
+                  sync(d.tasks),
+                ),
+              );
+            for (const arg of tasksApi.util.selectCachedArgsForQuery(
+              state,
+              "list",
+            ))
+              dispatch(
+                tasksApi.util.updateQueryData("list", arg, (d) =>
+                  sync(d.items),
+                ),
+              );
+            for (const arg of tasksApi.util.selectCachedArgsForQuery(
+              state,
+              "backlog",
+            ))
+              dispatch(tasksApi.util.updateQueryData("backlog", arg, sync));
+            dispatch(
+              tasksApi.util.updateQueryData("task", id, (d) => sync([d])),
+            );
+          } catch {
+            /* The caller shows a localized error. */
+          } finally {
+            dispatch(changes.actions.finish({ id, requestId }));
+            dispatch(
+              baseApi.util.invalidateTags([
+                "Task",
+                "Audit",
+                "Report",
+                "Session",
+              ]),
+            );
+          }
+        },
+      },
+    ),
+  }),
+});
