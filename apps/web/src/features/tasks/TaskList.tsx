@@ -32,6 +32,38 @@ const keys = [
   "page",
   "pageSize",
 ];
+function TaskTitle({
+  task: r,
+  open,
+}: {
+  task: TaskCard;
+  open: (id: string) => void;
+}) {
+  const t = useTranslations("tasks");
+  const { write } = useWrite();
+  return r.deletedAt ? (
+    <>
+      {r.code} · {r.title}{" "}
+      <button
+        className="secondary"
+        onClick={() =>
+          write({
+            url: "/tasks/" + r.id + "/restore",
+            method: "POST",
+            version: r.version,
+          })
+        }
+      >
+        {t("restore")}
+      </button>
+    </>
+  ) : (
+    <button className="task-link" onClick={() => open(r.id)}>
+      <code>{r.code}</code>
+      {r.title}
+    </button>
+  );
+}
 export function TaskList(scope: ProjectScope) {
   const { base, path, project } = scope;
   const t = useTranslations("tasks"),
@@ -40,7 +72,6 @@ export function TaskList(scope: ProjectScope) {
     params = useSearchParams();
   const [sheet, setSheet] = useState(false);
   const { create, open, drawer } = useDrawer(scope);
-  const { write } = useWrite();
   const showSprints = project.permissions.includes("VIEW_SPRINT");
   const query = Object.fromEntries(
     keys.filter((k) => params.get(k)).map((k) => [k, params.get(k)!]),
@@ -73,29 +104,6 @@ export function TaskList(scope: ProjectScope) {
     {
       id: "title",
       header: t("title"),
-      cell: ({ row: { original: r } }) =>
-        r.deletedAt ? (
-          <>
-            {r.code} · {r.title}{" "}
-            <button
-              className="secondary"
-              onClick={() =>
-                write({
-                  url: "/tasks/" + r.id + "/restore",
-                  method: "POST",
-                  version: r.version,
-                })
-              }
-            >
-              {t("restore")}
-            </button>
-          </>
-        ) : (
-          <button className="task-link" onClick={() => open(r.id)}>
-            <code>{r.code}</code>
-            {r.title}
-          </button>
-        ),
     },
     {
       id: "team",
@@ -143,6 +151,7 @@ export function TaskList(scope: ProjectScope) {
   const table = useReactTable({
     data: items,
     columns,
+    getRowId: (task) => task.id,
     manualPagination: true,
     rowCount: meta?.total ?? 0,
     getCoreRowModel: getCoreRowModel(),
@@ -283,9 +292,13 @@ export function TaskList(scope: ProjectScope) {
                     <tr key={row.id}>
                       {row.getVisibleCells().map((cell) => (
                         <td key={cell.id} data-label={t(cell.column.id)}>
-                          {flexRender(
-                            cell.column.columnDef.cell,
-                            cell.getContext(),
+                          {cell.column.id === "title" ? (
+                            <TaskTitle task={row.original} open={open} />
+                          ) : (
+                            flexRender(
+                              cell.column.columnDef.cell,
+                              cell.getContext(),
+                            )
                           )}
                         </td>
                       ))}

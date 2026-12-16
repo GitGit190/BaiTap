@@ -15,6 +15,8 @@ export function Session({
 }) {
   const { data, error, refetch } = authApi.useMeQuery(undefined, {
     refetchOnMountOrArgChange: true,
+    pollingInterval: 30000,
+    skipPollingIfUnfocused: true,
   });
   const path = usePathname(),
     router = useRouter();

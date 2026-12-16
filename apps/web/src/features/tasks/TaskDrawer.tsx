@@ -5,6 +5,7 @@ import { PlusIcon, TrashIcon } from "@radix-ui/react-icons";
 import type { Task, Permission } from "@colen/shared";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { Choice } from "@/components/ui/Controls";
+import { QueryState } from "@/components/ui/QueryState";
 import { Modal } from "@/components/ui/Modal";
 import { useWrite } from "@/hooks/useWrite";
 import { useAppSelector } from "@/store/hooks";
@@ -45,17 +46,23 @@ function Detail({
   close: () => void;
 }) {
   const c = useTranslations("common"),
-    p = useTranslations("projects");
-  const { currentData: task, error } = tasksApi.useTaskQuery(id, {
+    t = useTranslations("tasks");
+  const query = tasksApi.useTaskQuery(id, {
     refetchOnMountOrArgChange: true,
   });
   return (
     <Modal
-      title={error ? p("noAccess") : (task?.code ?? c("loading"))}
+      title={
+        query.error ? t("title") : (query.currentData?.code ?? c("loading"))
+      }
       drawer
       close={close}
     >
-      {!error && task && <Content task={task} scope={scope} close={close} />}
+      {query.error || !query.currentData ? (
+        <QueryState query={query} />
+      ) : (
+        <Content task={query.currentData} scope={scope} close={close} />
+      )}
     </Modal>
   );
 }
@@ -96,7 +103,7 @@ function Content({
       timeStyle: "short",
     });
   const targets = scope.project.teams.filter((p) => p.teamId !== teamId);
-  if (editing)
+  if (editing && can("EDIT_TASK"))
     return (
       <TaskForm scope={scope} task={editing} done={() => edit(undefined)} />
     );
@@ -236,30 +243,34 @@ function Content({
           />
         )}
       <h3>{t("comments")}</h3>
-      {comments.currentData?.map((m) => (
-        <article key={m.id}>
-          <div className="toolbar">
-            <strong>{m.author.displayName}</strong>
-            <span className="subtle">{date(m.createdAt)}</span>
-            {can("DELETE_OTHER_COMMENT") && (
-              <button
-                className="icon-button"
-                aria-label={t("removeComment")}
-                onClick={() => {
-                  if (confirm(c("confirm")))
-                    void write({
-                      url: url + "/comments/" + m.id,
-                      method: "DELETE",
-                    });
-                }}
-              >
-                <TrashIcon />
-              </button>
-            )}
-          </div>
-          <p className="whitespace-pre-wrap">{m.body}</p>
-        </article>
-      ))}
+      {comments.error || !comments.currentData ? (
+        <QueryState query={comments} />
+      ) : (
+        comments.currentData.map((m) => (
+          <article key={m.id}>
+            <div className="toolbar">
+              <strong>{m.author.displayName}</strong>
+              <span className="subtle">{date(m.createdAt)}</span>
+              {can("DELETE_OTHER_COMMENT") && (
+                <button
+                  className="icon-button"
+                  aria-label={t("removeComment")}
+                  onClick={() => {
+                    if (confirm(c("confirm")))
+                      void write({
+                        url: url + "/comments/" + m.id,
+                        method: "DELETE",
+                      });
+                  }}
+                >
+                  <TrashIcon />
+                </button>
+              )}
+            </div>
+            <p className="whitespace-pre-wrap">{m.body}</p>
+          </article>
+        ))
+      )}
       {can("ADD_COMMENT") && (
         <form
           className="stack"
@@ -281,14 +292,18 @@ function Content({
         </form>
       )}
       <h3>{t("history")}</h3>
-      {history.currentData?.map((m, i) => (
-        <div className="toolbar" key={i}>
-          {m.actor.displayName}
-          <span className="subtle">{date(m.at)}</span>
-          {m.from && t(m.from) + " → "}
-          {t(m.to)}
-        </div>
-      ))}
+      {history.error || !history.currentData ? (
+        <QueryState query={history} />
+      ) : (
+        history.currentData.map((m, i) => (
+          <div className="toolbar" key={i}>
+            {m.actor.displayName}
+            <span className="subtle">{date(m.at)}</span>
+            {m.from && t(m.from) + " → "}
+            {t(m.to)}
+          </div>
+        ))
+      )}
     </div>
   );
 }

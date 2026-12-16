@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { permission, presets, type Permission } from "@colen/shared";
 import { Choice, Check } from "@/components/ui/Controls";
+import { QueryState } from "@/components/ui/QueryState";
 import { Modal } from "@/components/ui/Modal";
 import { projectsApi, type Member } from "@/services/projectsApi";
 import { useWrite } from "@/hooks/useWrite";
@@ -12,9 +13,10 @@ export function Members(scope: ProjectScope) {
   const t = useTranslations("projects"),
     c = useTranslations("common");
   const [edit, set] = useState<Member | null>();
-  const { currentData: list, error } = projectsApi.useMembersQuery(base);
+  const members = projectsApi.useMembersQuery(base);
+  const list = members.currentData;
   const users = projectsApi.useUsersQuery(undefined, { skip: !admin });
-  if (error) return <p>{t("noAccess")}</p>;
+  if (members.error || !list) return <QueryState query={members} />;
   return (
     <>
       {admin && (
@@ -272,7 +274,9 @@ export function ProjectTeams({ base, project }: ProjectScope) {
       {remove && (
         <Modal title={c("remove")} close={() => setRemove("")}>
           <div className="stack">
-            {impact.currentData && (
+            {impact.error || !impact.currentData ? (
+              <QueryState query={impact} />
+            ) : (
               <p>
                 {t("removeHint", { count: impact.currentData.assignedCount })}
               </p>
@@ -290,7 +294,7 @@ export function ProjectTeams({ base, project }: ProjectScope) {
             />
             <button
               className="primary"
-              disabled={!impact.currentData || isLoading}
+              disabled={!!impact.error || !impact.currentData || isLoading}
               onClick={() =>
                 write(
                   {
@@ -320,10 +324,11 @@ export function Activity({ base }: ProjectScope) {
   const [action, setAction] = useState(""),
     [actor, setActor] = useState(""),
     [page, setPage] = useState(1);
-  const { currentData: logs } = projectsApi.useAuditQuery({
+  const logsQuery = projectsApi.useAuditQuery({
     url: base + "/audit-logs",
     params: { action: action || undefined, actorId: actor || undefined, page },
   });
+  const logs = logsQuery.currentData;
   return (
     <>
       <div className="toolbar">
@@ -347,19 +352,23 @@ export function Activity({ base }: ProjectScope) {
         />
       </div>
       <div className="panel rows">
-        {logs?.items.map((l) => (
-          <details key={l.id}>
-            <summary>
-              {new Date(l.at).toLocaleString(locale, {
-                timeZone: "Asia/Ho_Chi_Minh",
-              })}{" "}
-              · {l.action} · {l.actorId}
-            </summary>
-            <pre>
-              {JSON.stringify({ before: l.before, after: l.after }, null, 2)}
-            </pre>
-          </details>
-        ))}
+        {logsQuery.error || !logs ? (
+          <QueryState query={logsQuery} />
+        ) : (
+          logs.items.map((l) => (
+            <details key={l.id}>
+              <summary>
+                {new Date(l.at).toLocaleString(locale, {
+                  timeZone: "Asia/Ho_Chi_Minh",
+                })}{" "}
+                · {l.action} · {l.actorId}
+              </summary>
+              <pre>
+                {JSON.stringify({ before: l.before, after: l.after }, null, 2)}
+              </pre>
+            </details>
+          ))
+        )}
       </div>
       <div className="toolbar">
         <button disabled={page === 1} onClick={() => setPage(page - 1)}>
