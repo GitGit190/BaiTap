@@ -6,11 +6,11 @@
 
 Fastify chạy một tiến trình ghi, dùng một file `db.json` trong `DATA_DIR`. File chứa trạng thái hiện tại và lịch sử. Mỗi repository chỉ làm việc trên snapshot hoặc bản nháp được cấp. Service gọi nhiều repository trong cùng một lần ghi khi chuyển nhóm, xóa thành viên hoặc đóng sprint.
 
-| Dữ liệu | Vị trí đề xuất | Quy tắc |
+| Dữ liệu | Vị trí | Quy tắc |
 | --- | --- | --- |
 | Dữ liệu hoạt động | `DATA_DIR/db.json` | Chỉ API truy cập. Không mount thư mục này vào web |
 | Ghi đang thực hiện | `DATA_DIR/db.<uuid>.tmp` | Cùng filesystem với file chính. Không đọc như bản đã commit |
-| Bản dự phòng | `DATA_DIR/backups/<revision>.json` | Giữ bản đã kiểm tra. Quyền truy cập như database |
+| Bản dự phòng | `DATA_DIR/backups/<revision>-<uuid>.json` | Giữ bản đã kiểm tra. Quyền truy cập như database |
 | Dữ liệu mẫu | `apps/api/src/database/seed/seed.json` | Dữ liệu giả có version. Tạo hash mật khẩu khi seed |
 | Test | Thư mục tạm riêng cho từng test | Không dùng lại dữ liệu dev |
 

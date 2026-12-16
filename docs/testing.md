@@ -2,7 +2,20 @@
 
 [Kế hoạch](implementation-plan.md) · [Nghiệp vụ](requirements.md) · [API](api.md)
 
-Đây là các ca nghiệm thu dự kiến. Chưa có test ứng dụng chạy trong giai đoạn viết tài liệu.
+## Kết quả kiểm tra local · 16/12/2026
+
+| Phạm vi | Bằng chứng | Kết quả |
+| --- | --- | --- |
+| Kiểu dữ liệu, ESLint, locale | `npm run typecheck` và `npm run lint` | Đạt trên monorepo, key và placeholder VI/EN khớp |
+| U01–U25 và tích hợp | `npm test` | 35 test Vitest đạt, gồm 25 unit test ưu tiên và 10 test khác |
+| R01–R04 | Fastify inject và Playwright | Giữ phiên, logout, quyền khác nhau giữa COL và PAY, giới hạn Manager, từ chối truy cập chéo, gắn nhóm và lưu trữ qua UI |
+| R05–R08 | Test API, List, Board | CRUD, bình luận, xóa mềm, lọc và phân trang, URL sau reload và Back, ba thẻ chờ ghi với một lỗi, xung đột version và mất phản hồi |
+| R09–R10 | Test API và biểu đồ | Một sprint active, lỗi lưu lúc đóng, snapshot 8/12, mốc nửa đêm UTC+7, Done cuối ngày 3, 3, 3, 2 và biểu đồ SVG |
+| R11 | `npm run test:e2e` | Tổng cộng 10 ca Playwright đạt. Chromium kiểm tra Board không tràn trang tại 16 độ rộng từ 375 đến 2560 px. WebKit mô phỏng iPhone 13, đổi trạng thái bằng cảm ứng và giữ nội dung đang sửa khi xoay ngang |
+| Production local | `npm ci`, `npm run build` trong bản sao sạch, `node scripts/smoke.mjs` | API và web khởi động lại với cùng thư mục tạm. Phiên, task, bình luận và lịch sử vẫn đọc được |
+| T25 Docker | `node scripts/smoke.mjs --docker` | Chưa chạy do thiếu Docker CLI và Engine. Đã kiểm tra tĩnh YAML, nguồn COPY, user, healthcheck và volume |
+
+Ma trận dưới đây mô tả cả các tình huống cần kiểm tra thủ công. Chưa xác nhận Safari trên iPhone thật, bàn phím ảo và safe area thực tế. Các test tự động chỉ chứng minh các thao tác đã chạy. Danh sách chi tiết nằm trong [test tích hợp](../apps/api/tests) và [Playwright](../e2e).
 
 ## Dữ liệu thử
 

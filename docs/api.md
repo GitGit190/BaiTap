@@ -1,8 +1,8 @@
-# REST API dự kiến
+# REST API
 
 [Phân quyền](permissions.md) · [Database](database.md) · [Ca kiểm thử](testing.md)
 
-Mở [openapi.json](openapi.json) trong Swagger Editor hoặc nhập vào Postman để tra cứu các thao tác. Đây là hợp đồng OpenAPI 3.0.3 dự kiến. Tên cookie phiên đề xuất là `colen_session`. Khi thay đổi endpoint, cập nhật cả hai file.
+Mở [openapi.json](openapi.json) trong Swagger Editor hoặc nhập vào Postman để tra cứu các thao tác. Hợp đồng dùng OpenAPI 3.0.3. Tên cookie phiên là `colen_session`. Khi thay đổi endpoint, cập nhật cả hai file.
 
 Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID dạng UUID. Ví dụ rút gọn ID cho dễ đọc. `P` viết tắt cho `/projects/:projectId`, `C` cho `/projects/:projectId/teams/:teamId` và `T` cho `/tasks/:taskId`. Backend tra cặp từ hai ID. URL UI dùng project key và đổi sang ID từ danh sách dự án được phép.
 
@@ -29,7 +29,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | --- | --- | --- |
 | `GET /health` | Trạng thái sẵn sàng, không có thông tin nhạy cảm | Công khai |
 | `POST /auth/login` | email, password → user công khai và Set-Cookie | Công khai |
-| `GET /auth/me` | Hồ sơ, role và danh sách dự án được phép | Đã đăng nhập |
+| `GET /auth/me` | Hồ sơ, role và dự án được phép, gồm cả dự án đã lưu trữ để tra cứu ở chế độ chỉ đọc | Đã đăng nhập |
 | `POST /auth/logout` | Thu hồi phiên, xóa cookie, 204 | Chủ phiên |
 | `GET /users`, `POST /users` | Danh sách hoặc tạo tài khoản với email, displayName, password, role | Admin |
 | `PATCH /users/:userId` | displayName, trạng thái tài khoản. Vô hiệu hóa thu hồi các phiên | Admin |

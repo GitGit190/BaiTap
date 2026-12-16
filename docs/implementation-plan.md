@@ -2,7 +2,7 @@
 
 [Phạm vi](requirements.md) · [Kiến trúc](architecture.md) · [Kiểm thử](testing.md) · [Quyết định](decisions.md)
 
-**Mốc hiện tại** · Đã dựng monorepo. Docker Compose đang chờ kiểm thử trên Docker Engine. Các checkbox từ P1 trở đi dành cho giai đoạn code. Thực hiện mỗi phase thành một phần chạy được, kiểm thử cả API và UI liên quan rồi mới đánh dấu hoàn thành. Ưu tiên đủ chức năng bắt buộc trước khi tinh chỉnh hình ảnh.
+**Mốc hiện tại** · Đã triển khai P1–P6. Đã kiểm tra production local, Chromium và WebKit mô phỏng. P7 còn kiểm tra Docker Engine và đối chiếu trên iPhone thật. Xem [kết quả kiểm thử](testing.md).
 
 | Phase | Phụ thuộc | Kết quả nhìn thấy được | Kiểm tra |
 | --- | --- | --- | --- |
@@ -34,37 +34,37 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 
 **Nghiệm thu** · Khởi động lại vẫn còn dữ liệu. Logout khiến cookie cũ mất hiệu lực. Mô phỏng lỗi ghi không tạo phiên nửa chừng hoặc phá file.
 
-- [ ] Kiểm thử sao lưu, khôi phục, reset và quy trình migration trước khi đổi schema.
+- [x] Kiểm thử sao lưu, khôi phục, reset và quy trình migration trước khi đổi schema.
 
 ## P3 · Dự án, team và quyền
 
-- [ ] Admin tạo tài khoản, tạo/sửa/lưu trữ dự án, quản lý nhóm chuyên môn và đa chuyên môn, chức danh, gắn nhóm và chọn thành viên theo cặp.
-- [ ] Áp dụng preset và quyền tùy chỉnh, kiểm tra giới hạn Manager ở service. Ghi audit trong cùng lần lưu. Xây màn hình cài đặt và lọc nhật ký.
-- [ ] Tạo bộ chọn dự án, team, phạm vi List và kiểm tra ID chéo trực tiếp qua API. Triển khai gỡ membership và nối xử lý task ở P4.
+- [x] Admin tạo tài khoản, tạo/sửa/lưu trữ dự án, quản lý nhóm chuyên môn và đa chuyên môn, chức danh, gắn nhóm và chọn thành viên theo cặp.
+- [x] Áp dụng preset và quyền tùy chỉnh, kiểm tra giới hạn Manager ở service. Ghi audit trong cùng lần lưu. Xây màn hình cài đặt và lọc nhật ký.
+- [x] Tạo bộ chọn dự án, team, phạm vi List và kiểm tra ID chéo trực tiếp qua API. Triển khai gỡ membership và nối xử lý task ở P4.
 
 **Nghiệm thu** · Một người có quyền khác nhau ở hai project. Biết ID của nhóm kế bên vẫn không đọc được dữ liệu. Không cấp quyền quản lý vòng qua preset.
 
 ## P4 · Task và List
 
-- [ ] Cấp code theo project, CRUD, soft delete, restore, thay assignee, chuyển nhóm, bình luận, status event, version và audit. Gắn xử lý đổi assignee khi gỡ membership.
-- [ ] Hoàn thiện drawer task, React Hook Form + Zod, Markdown an toàn, ưu tiên, hạn chót và lịch sử. Dùng chung drawer cho List và Board.
-- [ ] Xây List phân trang server, giữ query trên URL, scope trước khi tính total. Kiểm thử bằng nhiều hơn một trang dữ liệu. Chuẩn bị filter sprint, kết nối danh sách sprint thật ở P5.
+- [x] Cấp code theo project, CRUD, soft delete, restore, thay assignee, chuyển nhóm, bình luận, status event, version và audit. Gắn xử lý đổi assignee khi gỡ membership.
+- [x] Hoàn thiện drawer task, React Hook Form + Zod, Markdown an toàn, ưu tiên, hạn chót và lịch sử. Dùng chung drawer cho List và Board.
+- [x] Xây List phân trang server, giữ query trên URL, scope trước khi tính total. Kiểm thử bằng nhiều hơn một trang dữ liệu. Chuẩn bị filter sprint, kết nối danh sách sprint thật ở P5.
 
 **Nghiệm thu** · Tạo đồng thời không trùng mã. Hai người sửa một task có xử lý version cũ. Bộ lọc giữ nguyên sau reload. Chuyển nhóm giữ đúng thông tin và quyền.
 
 ## P5 · Sprint, Backlog và dữ liệu báo cáo
 
-- [ ] Tạo và sắp lịch sprint, kiểm tra duy nhất một ACTIVE cho từng cặp ngay trong hàng đợi. Thêm, gỡ và đổi sprint cho task, ghi event.
-- [ ] Xây Backlog, nhóm task theo sprint, filter sprint trên List và xác nhận đóng sprint. Hiển thị cảnh báo quá hạn. Kiểm tra thao tác chuyển nhóm khi task có sprint.
-- [ ] Tính chuỗi Done theo UTC+7, lưu snapshot trước khi trả task dở dang về Backlog. Đóng sprint và audit cùng lần ghi. Thử lỗi giữa thao tác.
+- [x] Tạo và sắp lịch sprint, kiểm tra duy nhất một ACTIVE cho từng cặp ngay trong hàng đợi. Thêm, gỡ và đổi sprint cho task, ghi event.
+- [x] Xây Backlog, nhóm task theo sprint, filter sprint trên List và xác nhận đóng sprint. Hiển thị cảnh báo quá hạn. Kiểm tra thao tác chuyển nhóm khi task có sprint.
+- [x] Tính chuỗi Done theo UTC+7, lưu snapshot trước khi trả task dở dang về Backlog. Đóng sprint và audit cùng lần ghi. Thử lỗi giữa thao tác.
 
 **Nghiệm thu** · Hai cặp chạy song song, cùng cặp không thể khởi động hai sprint. Thử đóng sprint có 8/12 Done, kết quả giữ 67% sau khi mở lại ứng dụng.
 
 ## P6 · Board và trực quan hóa
 
-- [ ] Dựng bốn cột, quick filter, badge khoảng cách sprint, độ sáng 90% cho thẻ ngoài sprint, dnd-kit và menu thay thế trên mobile.
-- [ ] Dùng trạng thái chờ riêng từng task trong Board, List, drawer. Xử lý thành công, lỗi một phần, timeout, version cũ và query lọc thay đổi.
-- [ ] Tích hợp ECharts và thanh tiến độ, tooltip theo locale, dữ liệu không có task, snapshot đã đóng và ngày đang diễn ra.
+- [x] Dựng bốn cột, quick filter, badge khoảng cách sprint, độ sáng 90% cho thẻ ngoài sprint, dnd-kit và menu thay thế trên mobile.
+- [x] Dùng trạng thái chờ riêng từng task trong Board, List, drawer. Xử lý thành công, lỗi một phần, timeout, version cũ và query lọc thay đổi.
+- [x] Tích hợp ECharts và thanh tiến độ, tooltip theo locale, dữ liệu không có task, snapshot đã đóng và ngày đang diễn ra.
 
 **Nghiệm thu** · Kéo A, B, C liên tiếp, ép B lỗi và đảo thứ tự phản hồi. Chỉ B trở về. Biểu đồ tái hiện đúng ngày 3 Done rồi thêm 1 và mở lại 1 vẫn là 3.
 
@@ -72,8 +72,8 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 
 - [ ] Kiểm thử ma trận quyền và T24 trên màn hình lớn, laptop, tablet và iPhone. Kiểm tra xoay màn hình, bàn phím, cảm ứng, trạng thái loading/rỗng/lỗi, vi/en và chuyển tài khoản. Chạy test tích hợp với DB tạm.
 - [ ] Kiểm tra Docker CLI và Compose trước khi chạy. Hoàn thiện image, volume, healthcheck và quyền ghi file. Thử từ checkout sạch, tạo lại container và xác nhận persistence.
-- [ ] Hoàn thiện README với biến môi trường, lệnh chạy npm và Docker, tài khoản demo local, seed/reset có xác nhận, khôi phục backup, giới hạn và kịch bản trình diễn.
-- [ ] Ghi kết quả lint, typecheck, test, E2E và production build. So sánh hành vi với R01–R11. Ghi rõ những bước chưa chạy.
+- [x] Hoàn thiện README với biến môi trường, lệnh chạy npm và Docker, tài khoản demo local, seed/reset có xác nhận, khôi phục backup, giới hạn và kịch bản trình diễn.
+- [x] Ghi kết quả lint, typecheck, test, E2E và production build. So sánh hành vi với R01–R11. Ghi rõ những bước chưa chạy.
 
 **Nghiệm thu** · Người khác có thể dựng ứng dụng bằng tài liệu, chạy demo với Admin và Member, kiểm tra dữ liệu sau restart. Không đưa file DB cá nhân vào Git.
 

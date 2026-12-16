@@ -2,7 +2,7 @@
 
 [Trang chính](../README.md) · [Quyết định](decisions.md) · [Kế hoạch](implementation-plan.md)
 
-Đây là kiến trúc đích. Chuyển Next.js starter vào workspace web ở phase P1. Một lệnh ở root điều phối hai tiến trình local. Trình duyệt gọi đường dẫn cùng origin, Fastify quyết định quyền và sở hữu dữ liệu.
+Next.js nằm trong workspace web. Một lệnh ở root điều phối hai tiến trình local. Trình duyệt gọi đường dẫn cùng origin, Fastify quyết định quyền và sở hữu dữ liệu.
 
 ```mermaid
 flowchart LR
@@ -17,14 +17,14 @@ flowchart LR
     Contracts -.-> API
 ```
 
-## Cây thư mục dự kiến
+## Cây thư mục chính
 
 ```text
 colen/
 ├── apps/
 │   ├── web/
 │   │   ├── public/locales/
-│   │   │   ├── vi/{common,auth,projects,teams,members,tasks,board,sprints,reports}.json
+│   │   │   ├── vi/{common,auth,projects,permissions,tasks,sprints}.json
 │   │   │   └── en/…                         # cùng namespace và key
 │   │   ├── scripts/check-locales.mjs
 │   │   ├── src/
@@ -35,19 +35,19 @@ colen/
 │   │   │   │   ├── (dashboard)/projects/page.tsx
 │   │   │   │   └── (dashboard)/projects/[key]/
 │   │   │   │       ├── list/page.tsx
-│   │   │   │       ├── teams/[teamId]/{board,backlog,sprints,reports}/page.tsx
-│   │   │   │       └── settings/{members,teams,activity}/page.tsx
+│   │   │   │       ├── teams/[teamId]/[section]/page.tsx
+│   │   │   │       └── settings/[section]/page.tsx
 │   │   │   ├── assets/icons/
 │   │   │   ├── axios/axios.ts
 │   │   │   ├── components/{ui,shared}/
-│   │   │   ├── features/{auth,projects,teams,members,tasks,board,backlog,sprints,reports,audit}/
-│   │   │   ├── i18n/{index.ts,locales.ts,formatters.ts,setLocale.ts,useLocale.ts}
+│   │   │   ├── features/{auth,projects,tasks,sprints}/
+│   │   │   ├── i18n/{index.ts,locales.ts}
 │   │   │   ├── layouts/
 │   │   │   ├── providers/
-│   │   │   ├── services/{baseApi,authApi,projectsApi,teamsApi,tasksApi,sprintsApi,…}.ts
-│   │   │   ├── store/{store.ts,hooks.ts,slices/}
+│   │   │   ├── services/{baseApi,authApi,projectsApi,tasksApi}.ts
+│   │   │   ├── store/{store.ts,hooks.ts}
 │   │   │   ├── hooks/
-│   │   │   └── type/
+│   │   │   └── svg.d.ts
 │   │   ├── next.config.ts
 │   │   ├── Dockerfile
 │   │   └── package.json
@@ -56,16 +56,15 @@ colen/
 │       │   ├── app.ts                       # buildApp cho test và server
 │       │   ├── server.ts                    # cấu hình và listen
 │       │   ├── config/
-│       │   ├── plugins/{cookie,rateLimit}.ts
 │       │   ├── hooks/{authenticate,authorize,requestLogger}.ts
-│       │   ├── errors/{AppError,errorCodes,errorHandler,notFoundHandler}.ts
-│       │   ├── database/{jsonStore,schema,seed,migrations}/
-│       │   └── modules/{auth,users,projects,teams,permissions,tasks,sprints,reports,audit}/
+│       │   ├── errors/{AppError,errorHandler}.ts
+│       │   ├── database/{jsonStore.ts,schema.ts,seed/,maintenance.ts,cli.ts}
+│       │   └── modules/{auth,projects,permissions,tasks,sprints}/
 │       ├── data/                            # dữ liệu local, loại khỏi Git
 │       ├── tests/
 │       ├── Dockerfile
 │       └── package.json
-├── packages/shared/src/{schemas,contracts,constants}/
+├── packages/shared/src/{domain.ts,index.ts}
 ├── docs/
 ├── AGENTS.md
 ├── compose.yaml
@@ -106,7 +105,7 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 
 **Phân quyền.** Tách kiểm tra quyền khỏi việc render menu. Service dùng [chính sách](permissions.md) ngay trước thao tác. Web chỉ dùng các quyền được trả về để điều chỉnh UI. Dữ liệu cá nhân hóa cần `Cache-Control: private, no-store` trên HTTP.
 
-## Môi trường chạy dự kiến
+## Môi trường chạy
 
 | Môi trường     | Web              | API nội bộ                          | Dữ liệu                  |
 | -------------- | ---------------- | ----------------------------------- | ------------------------ |
@@ -117,4 +116,4 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 - Web đọc cookie `colen_locale` để chọn bản dịch. Cả hai ngôn ngữ dùng chung URL và cây route. Việc đổi ngôn ngữ do web xử lý, độc lập với phiên Fastify.
 - Cấu hình server riêng gồm `WEB_ORIGIN`, `DATA_DIR`, `LOG_LEVEL` và thông tin seed local. Chỉ web mở cổng ra host trong Compose. Cấu hình healthcheck cho API sau khi xác minh database. Không chạy nhiều API dùng cùng file.
 - Dockerfile từng app dùng build context từ root để đọc lockfile và shared. Chạy dưới user không đặc quyền, kiểm tra quyền ghi volume. Dừng và tạo lại container phải giữ dữ liệu.
-- Mục tiêu P1 là `npm run dev` ở root. Mục tiêu P7 là `docker compose up --build`. Đây là hai lệnh của hệ thống đích, chưa phải hướng dẫn chạy app hoàn chỉnh hôm nay.
+- Xem [README](../README.md) để chạy local, build production và kiểm tra Compose.

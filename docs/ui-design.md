@@ -51,7 +51,7 @@ Trên hai nền cam, chữ `#3D1000` đạt **6,97:1** ở trạng thái thườ
 
 ### Typography và phân cấp nội dung
 
-Dùng `next/font/google` tại root layout. **Tải đủ các weight thực dùng** với `display: "swap"`, nạp subset `latin` và `vietnamese`. Áp dụng font lên body lẫn control kế thừa. Tránh để Arial trong starter ghi đè font chính.
+Root layout import CSS từ `@fontsource/inter` và `@fontsource/geist-mono` để build độc lập với Google Fonts. **Tải đủ các weight thực dùng** với `font-display: swap`, nạp subset `latin` và `vietnamese`. Áp dụng font lên body lẫn control kế thừa. Tránh để Arial trong starter ghi đè font chính.
 
 | Token | Font và fallback | Weight cần tải | Phạm vi |
 | --- | --- | --- | --- |
