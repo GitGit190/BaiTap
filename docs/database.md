@@ -8,7 +8,7 @@ Fastify chạy một tiến trình ghi, dùng một file `db.json` trong `DATA_D
 
 | Dữ liệu | Vị trí | Quy tắc |
 | --- | --- | --- |
-| Dữ liệu hoạt động | `DATA_DIR/db.json` | Chỉ API truy cập. Không mount thư mục này vào web |
+| Dữ liệu hoạt động | `DATA_DIR/db.json` | Chỉ API truy cập. Web chỉ đọc dữ liệu qua REST API |
 | Ghi đang thực hiện | `DATA_DIR/db.<uuid>.tmp` | Cùng filesystem với file chính. Không đọc như bản đã commit |
 | Bản dự phòng | `DATA_DIR/backups/<revision>-<uuid>.json` | Giữ bản đã kiểm tra. Quyền truy cập như database |
 | Dữ liệu mẫu | `apps/api/src/database/seed/seed.json` | Dữ liệu giả có version. Tạo hash mật khẩu khi seed |
@@ -110,9 +110,9 @@ sequenceDiagram
     Q-->>S: Trả dữ liệu đã lưu
 ```
 
-- Khởi động với dữ liệu hợp lệ thì nạp một lần. Chỉ seed khi khởi tạo mới có chủ đích. Nếu file lỗi, có version lạ hoặc thiếu trong volume đã dùng, dừng ghi, báo lỗi và giữ nguyên file để kiểm tra.
+- Khởi động với dữ liệu hợp lệ thì nạp một lần. Chỉ seed khi khởi tạo mới có chủ đích. Nếu file lỗi, có version lạ hoặc thiếu trong thư mục dữ liệu đã dùng, dừng ghi, báo lỗi và giữ nguyên file để kiểm tra.
 - Truy vấn đọc nhận snapshot đã công bố gần nhất. Hàng đợi bao trọn đọc–sửa–ghi. Hai request cùng version phải có tối đa một request thành công trên cùng task. Lỗi một thao tác không được làm kẹt hàng đợi.
-- Lỗi trước khi rename thành công thì bỏ draft, giữ snapshot cũ, dọn đúng file tạm và trả lỗi. Không xóa file chính trước khi thay. Sau rename, nếu phản hồi bị mất, lần đọc lại dùng dữ liệu đã lưu. Kiểm tra rename trên Windows và Docker volume thực tế.
+- Lỗi trước khi rename thành công thì bỏ draft, giữ snapshot cũ, dọn đúng file tạm và trả lỗi. Không xóa file chính trước khi thay. Sau rename, nếu phản hồi bị mất, lần đọc lại dùng dữ liệu đã lưu. Kiểm tra rename trên hệ thống file local.
 - Trước migration hoặc reset có chủ đích, sao lưu bản hợp lệ. Phục hồi khi API đã dừng, bảo toàn file lỗi, kiểm tra schema và quan hệ của backup trước khi thay. Khởi động lại và đối chiếu revision cùng số lượng bản ghi. Ghi rõ revision có thể mất khi dùng backup cũ.
 - Phù hợp demo local với file nhỏ. Chi phí sao chép và ghi tăng theo kích thước file. Hàng đợi trong bộ nhớ không điều phối được nhiều tiến trình và rename không bảo đảm chống mọi sự cố mất điện.
 

@@ -1,9 +1,0 @@
-**/node_modules
-**/dist
-**/.next
-**/data
-**/.env*
-.git
-test-results
-playwright-report
-**/*.tsbuildinfo

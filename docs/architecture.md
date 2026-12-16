@@ -12,7 +12,7 @@ flowchart LR
     Auth --> Service["Service nghiệp vụ"]
     Service --> Repo["Repository theo module"]
     Repo --> File["JsonStore · một tiến trình ghi"]
-    File --> Volume[("Volume /data/db.json")]
+    File --> Database[("apps/api/data/db.json")]
     Contracts["Shared · DTO và Zod"] -.-> Web
     Contracts -.-> API
 ```
@@ -49,7 +49,6 @@ colen/
 │   │   │   ├── hooks/
 │   │   │   └── svg.d.ts
 │   │   ├── next.config.ts
-│   │   ├── Dockerfile
 │   │   └── package.json
 │   └── api/
 │       ├── src/
@@ -62,12 +61,10 @@ colen/
 │       │   └── modules/{auth,projects,permissions,tasks,sprints}/
 │       ├── data/                            # dữ liệu local, loại khỏi Git
 │       ├── tests/
-│       ├── Dockerfile
 │       └── package.json
 ├── packages/shared/src/{domain.ts,index.ts}
 ├── docs/
 ├── AGENTS.md
-├── compose.yaml
 ├── .env.example
 ├── package-lock.json
 └── package.json
@@ -110,10 +107,8 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 | Môi trường     | Web              | API nội bộ                          | Dữ liệu                  |
 | -------------- | ---------------- | ----------------------------------- | ------------------------ |
 | npm workspaces | `localhost:3000` | `http://127.0.0.1:4000`             | `apps/api/data/db.json`  |
-| Docker Compose | `localhost:3000` | `http://api:4000` trên mạng Compose | named volume tại `/data` |
 
 - Next rewrite chuyển tiếp `/api/v1/:path*` sang Fastify. Cấu hình `API_INTERNAL_URL` đúng môi trường khi build rewrite. Giữ cookie phiên và mã lỗi khi proxy.
 - Web đọc cookie `colen_locale` để chọn bản dịch. Cả hai ngôn ngữ dùng chung URL và cây route. Việc đổi ngôn ngữ do web xử lý, độc lập với phiên Fastify.
-- Cấu hình server riêng gồm `WEB_ORIGIN`, `DATA_DIR`, `LOG_LEVEL` và thông tin seed local. Chỉ web mở cổng ra host trong Compose. Cấu hình healthcheck cho API sau khi xác minh database. Không chạy nhiều API dùng cùng file.
-- Dockerfile từng app dùng build context từ root để đọc lockfile và shared. Chạy dưới user không đặc quyền, kiểm tra quyền ghi volume. Dừng và tạo lại container phải giữ dữ liệu.
-- Xem [README](../README.md) để chạy local, build production và kiểm tra Compose.
+- Cấu hình server riêng gồm `WEB_ORIGIN`, `DATA_DIR`, `LOG_LEVEL` và thông tin seed local. Cấu hình healthcheck cho API sau khi xác minh database. Không chạy nhiều API dùng cùng file.
+- Xem [README](../README.md) để chạy local, build production và kiểm tra dữ liệu qua các lần khởi động lại.

@@ -53,16 +53,6 @@ Các giá trị mặc định cho phép chạy ngay. Xem [mẫu](.env.example). 
 | DATA_DIR | data | Thư mục dưới apps/api khi chạy qua npm workspace. Ưu tiên đường dẫn tuyệt đối nếu thay đổi |
 | LOG_LEVEL | info | Mức Pino. Dùng silent khi chạy test |
 
-## Docker Compose
-
-```sh
-docker compose up --build -d
-docker compose ps
-docker compose logs api
-```
-
-Mở cùng địa chỉ web. API dùng `/data/db.json` trên volume `colen-data`. Chỉ web công bố cổng trên loopback. Tạo task và thêm bình luận, ghi mã task, chạy `docker compose down` rồi `docker compose up -d` và mở lại task để kiểm tra lịch sử. Tránh tùy chọn `-v` nếu cần giữ dữ liệu.
-
 ## Quản lý JSON
 
 Mỗi thư mục dữ liệu chỉ được có **một API ghi**. Khi thư mục trống, API khởi tạo seed. Nếu file hiện có sai cấu trúc hoặc thư mục có dữ liệu nhưng thiếu db.json, API dừng để tránh ghi đè.
@@ -84,7 +74,7 @@ npm run db -w @colen/api -- restore data/backups/REVISION-UUID.json --confirm
 npm run db -w @colen/api -- reset --confirm
 ```
 
-Chạy lại check, đối chiếu revision và số task trước khi bật API. Với Docker, dừng service api và dùng `docker compose run --rm --no-deps api node apps/api/dist/database/cli.js check`. Thay check bằng thao tác tương ứng, dùng đường dẫn dưới `/data/backups`.
+Chạy lại check, đối chiếu revision và số task trước khi bật API.
 
 ## Kiểm thử
 
@@ -97,13 +87,13 @@ npm run test:e2e
 npm run build
 ```
 
-Sau build, chạy `node scripts/smoke.mjs` để thử đăng nhập và lưu dữ liệu qua hai lần khởi động production local. Lệnh `node scripts/smoke.mjs --docker` chạy kịch bản tương tự qua Compose, dùng tên project ngẫu nhiên và dọn volume thử nghiệm sau khi xong. Hai lệnh cần cổng 3000 và 4000 đang trống.
+Sau build, dừng các máy chủ dev và chạy `node scripts/smoke.mjs --browser` để kiểm tra hai lần khởi động production local với cùng thư mục JSON tạm. Script kiểm tra phiên, task, bình luận và lịch sử qua API, rồi mở lại task bằng Chromium. Bỏ `--browser` nếu chỉ cần kiểm tra API. Mặc định dùng cổng 3000 và 4000. Nếu đổi API_PORT, đặt API_INTERNAL_URL trỏ đến cổng đó trước khi build.
 
 Dừng dev trước khi chạy E2E. Playwright dùng cổng 3100 và 4100, seed riêng trong thư mục tạm. Vitest kiểm tra quyền, giao dịch JSON, phân trang, snapshot và mốc ngày UTC+7. Xem [kịch bản và mức xác minh](docs/testing.md).
 
 ## Giới hạn
 
-- Demo local dùng kho JSON trong bộ nhớ và ghi nguyên file. Không chạy nhiều replica API cùng volume.
+- Demo local dùng kho JSON trong bộ nhớ và ghi nguyên file. Mỗi thư mục dữ liệu chỉ dùng một tiến trình API.
 - Q29 còn chờ nghiệp vụ. Task Done của sprint đã đóng giữ nguyên liên kết và không thể mở lại. Sprint đang chạy cho phép mở lại.
 - Giao diện mặc định tiếng Việt, theme sáng. Ngôn ngữ và theme lưu bằng cookie. Nội dung người dùng nhập giữ nguyên khi đổi ngôn ngữ.
 
@@ -113,7 +103,7 @@ Dừng dev trước khi chạy E2E. Playwright dùng cổng 3100 và 4100, seed 
 | --- | --- |
 | [Kế hoạch triển khai](docs/implementation-plan.md) | Xem thứ tự làm, điều kiện nghiệm thu và phạm vi từng phase |
 | [Yêu cầu](docs/requirements.md) | Tra quy tắc nghiệp vụ và ví dụ tính tiến độ |
-| [Kiến trúc](docs/architecture.md) | Xem cấu trúc monorepo, luồng request và Docker |
+| [Kiến trúc](docs/architecture.md) | Xem cấu trúc monorepo, luồng request và cách chạy local |
 | [Quyết định thiết kế](docs/decisions.md) | Xem lý do chọn Fastify, JSON và các giả định còn mở |
 | [Phân quyền](docs/permissions.md) | Tra quyền mặc định và giới hạn ủy quyền |
 | [Database](docs/database.md) | Xem ERD, định dạng JSON, quy trình ghi và khôi phục |

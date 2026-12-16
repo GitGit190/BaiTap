@@ -2,7 +2,7 @@
 
 [Phạm vi](requirements.md) · [Kiến trúc](architecture.md) · [Kiểm thử](testing.md) · [Quyết định](decisions.md)
 
-**Mốc hiện tại** · Đã triển khai P1–P6. Đã kiểm tra production local, Chromium và WebKit mô phỏng. P7 còn kiểm tra Docker Engine và đối chiếu trên iPhone thật. Xem [kết quả kiểm thử](testing.md).
+**Mốc hiện tại** · Đã triển khai P1–P6. Đã kiểm tra production local, Chromium và WebKit mô phỏng. Chưa đối chiếu trên iPhone thật. Xem [kết quả kiểm thử](testing.md).
 
 | Phase | Phụ thuộc | Kết quả nhìn thấy được | Kiểm tra |
 | --- | --- | --- | --- |
@@ -12,7 +12,7 @@
 | P4 | P3 | Task, chi tiết, bình luận, List theo URL | T09–T13 |
 | P5 | P4 | Sprint và Backlog độc lập, chốt snapshot | T14–T17 |
 | P6 | P4, P5 | Board kéo thả, đồng bộ và báo cáo | T18–T23 |
-| P7 | P1–P6 | Chạy Docker Compose, nghiệm thu và bàn giao | T24–T26 |
+| P7 | P1–P6 | Kiểm tra bản production local, nghiệm thu và bàn giao | T24–T26 |
 
 Mỗi module hoàn thành cần có test liên quan và một commit riêng theo [quy ước Git](conventions.md). Triển khai dần 25 unit test U01–U25 trong P1–P6. T01–T26 là kịch bản nghiệm thu, ưu tiên luồng thường dùng và các lỗi có tác động lớn.
 
@@ -22,7 +22,7 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 - [x] Tạo npm workspaces cho web, api và shared. Tách TypeScript config cho web và Node. Dùng một lockfile, scripts root cho dev, lint, typecheck, build và test.
 - [x] Tạo Fastify buildApp, kiểm tra env, cấu hình Pino và pino-http, middleware qua hooks, global error handler, healthcheck và proxy `/api/v1`. Kiểm tra mỗi request có một log kết quả đã che dữ liệu nhạy cảm.
 - [x] Thiết lập Redux Provider và RTK Query dùng chung axiosBaseQuery. Cấu hình SVGR, kiểm tra import SVG khi dev và build, tạo wrapper Radix UI cho form và danh sách chọn.
-- [x] Dựng khung dashboard, Radix UI và Icons, Tailwind, file dịch theo namespace và kiểm tra key. Đọc và ghi cookie `colen_locale` trong web. Tạo Dockerfile và Compose tối thiểu để phát hiện sớm vấn đề build monorepo.
+- [x] Dựng khung dashboard, Radix UI và Icons, Tailwind, file dịch theo namespace và kiểm tra key. Đọc và ghi cookie `colen_locale` trong web.
 
 **Nghiệm thu** · Một lệnh dev chạy hai app. Healthcheck hoạt động qua web. Đổi ngôn ngữ giữ nguyên URL và lựa chọn vẫn có hiệu lực sau khi tải lại. Build và typecheck thành công từ root.
 
@@ -71,8 +71,8 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 ## P7 · Bàn giao
 
 - [ ] Kiểm thử ma trận quyền và T24 trên màn hình lớn, laptop, tablet và iPhone. Kiểm tra xoay màn hình, bàn phím, cảm ứng, trạng thái loading/rỗng/lỗi, vi/en và chuyển tài khoản. Chạy test tích hợp với DB tạm.
-- [ ] Kiểm tra Docker CLI và Compose trước khi chạy. Hoàn thiện image, volume, healthcheck và quyền ghi file. Thử từ checkout sạch, tạo lại container và xác nhận persistence.
-- [x] Hoàn thiện README với biến môi trường, lệnh chạy npm và Docker, tài khoản demo local, seed/reset có xác nhận, khôi phục backup, giới hạn và kịch bản trình diễn.
+- [x] Build từ bản sao sạch, chạy web và API bằng Node.js, kiểm tra health và xác nhận dữ liệu JSON sau khi khởi động lại.
+- [x] Hoàn thiện README với biến môi trường, lệnh chạy npm, tài khoản demo local, seed/reset có xác nhận, khôi phục backup, giới hạn và kịch bản trình diễn.
 - [x] Ghi kết quả lint, typecheck, test, E2E và production build. So sánh hành vi với R01–R11. Ghi rõ những bước chưa chạy.
 
 **Nghiệm thu** · Người khác có thể dựng ứng dụng bằng tài liệu, chạy demo với Admin và Member, kiểm tra dữ liệu sau restart. Không đưa file DB cá nhân vào Git.

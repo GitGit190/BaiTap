@@ -14,7 +14,7 @@
 
 ### D03 · Monorepo và ứng dụng web
 
-Tách web Next.js và API Fastify trong npm workspaces, chia sẻ DTO qua một package. [Next.js cho phép đặt code dùng chung ngoài app](https://nextjs.org/docs/app/getting-started/project-structure). Mượn cách tách [services](https://github.com/GitGit190/week3-2/tree/main/src/services) và [i18n](https://github.com/GitGit190/week3-2/tree/main/src/i18n) của week3-2. Dùng [Axios qua RTK Query](https://redux-toolkit.js.org/rtk-query/usage/customizing-queries#axios-basequery). Store không lưu thêm một bản sao dữ liệu API. [Docker volume](https://docs.docker.com/engine/storage/volumes/) giữ DB qua các lần thay container.
+Tách web Next.js và API Fastify trong npm workspaces, chia sẻ DTO qua một package. [Next.js cho phép đặt code dùng chung ngoài app](https://nextjs.org/docs/app/getting-started/project-structure). Mượn cách tách [services](https://github.com/GitGit190/week3-2/tree/main/src/services) và [i18n](https://github.com/GitGit190/week3-2/tree/main/src/i18n) của week3-2. Dùng [Axios qua RTK Query](https://redux-toolkit.js.org/rtk-query/usage/customizing-queries#axios-basequery). Store không lưu thêm một bản sao dữ liệu API. Fastify lưu dữ liệu trong file JSON tại `DATA_DIR` để có thể đọc lại sau khi khởi động lại.
 
 ### D04 · Quyền theo dự án và thành viên theo cặp
 

@@ -12,8 +12,7 @@
 | R05–R08 | Test API, List, Board | CRUD, bình luận, xóa mềm, lọc và phân trang, URL sau reload và Back, ba thẻ chờ ghi với một lỗi, xung đột version và mất phản hồi |
 | R09–R10 | Test API và biểu đồ | Một sprint active, lỗi lưu lúc đóng, snapshot 8/12, mốc nửa đêm UTC+7, Done cuối ngày 3, 3, 3, 2 và biểu đồ SVG |
 | R11 | `npm run test:e2e` | Tổng cộng 10 ca Playwright đạt. Chromium kiểm tra Board không tràn trang tại 16 độ rộng từ 375 đến 2560 px. WebKit mô phỏng iPhone 13, đổi trạng thái bằng cảm ứng và giữ nội dung đang sửa khi xoay ngang |
-| Production local | `npm ci`, `npm run build` trong bản sao sạch, `node scripts/smoke.mjs` | API và web khởi động lại với cùng thư mục tạm. Phiên, task, bình luận và lịch sử vẫn đọc được |
-| T25 Docker | `node scripts/smoke.mjs --docker` | Chưa chạy do thiếu Docker CLI và Engine. Đã kiểm tra tĩnh YAML, nguồn COPY, user, healthcheck và volume |
+| T25 Production local | `npm ci`, `npm run build` trong bản sao sạch, `node scripts/smoke.mjs --browser` | Sau khi cả hai tiến trình khởi động lại với cùng thư mục JSON, API vẫn đọc được phiên, task, bình luận và lịch sử. Chromium đăng nhập và tìm lại task theo mã để kiểm tra bình luận |
 
 Ma trận dưới đây mô tả cả các tình huống cần kiểm tra thủ công. Chưa xác nhận Safari trên iPhone thật, bàn phím ảo và safe area thực tế. Các test tự động chỉ chứng minh các thao tác đã chạy. Danh sách chi tiết nằm trong [test tích hợp](../apps/api/tests) và [Playwright](../e2e).
 
@@ -86,7 +85,7 @@ T01–T26 là checklist kiểm thử luồng hoàn chỉnh, tách khỏi 25 unit
 | T22 | R10 | Kiểm tra mốc thời gian bên dưới, thêm một task đã Done giữa sprint và đổi trạng thái nhiều lần cùng ngày | Mỗi task tối đa một lần ở cuối ngày, chỉ tính từ khi thuộc sprint. Ngày đóng dùng snapshot |
 | T23 | R10, R11 | Sprint rỗng, đang chạy, đóng giữa ngày và đổi ngôn ngữ | Không chia cho 0. Tooltip và nhãn được dịch, số liệu giữ nguyên. Không vẽ ngày tương lai |
 | T24 | R11 | Thử bốn nhóm viewport bên dưới, bàn phím, cảm ứng, dialog, lỗi mạng và quyền bị thu hồi | Không tràn ngang toàn trang, có menu đổi trạng thái, focus trở về đúng chỗ, bỏ dữ liệu vừa mất quyền |
-| T25 | R01–R11 | Build từ checkout sạch, chạy Compose, lưu task, dừng và tạo lại container giữ volume | Healthcheck pass, UI gọi API, dữ liệu và lịch sử còn nguyên. Không cần DB ngoài |
+| T25 | R01–R11 | Cài từ lockfile, build production, lưu task và bình luận, khởi động lại cả hai tiến trình với cùng DATA_DIR | Healthcheck qua web đạt, phiên còn hiệu lực, task, bình luận và lịch sử vẫn đọc được |
 | T26 | R04, R05 | Chỉ cấp xem và bình luận. Gọi thẳng PATCH, DELETE, đổi assignee và gán sprint qua body tạo/sửa | Không thể thay đổi trái phép. Comment hợp lệ thành công. Không lưu bản ghi thiếu quyền |
 
 ### Ma trận viewport cho T24
@@ -116,4 +115,4 @@ Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. 
 2. Minh đăng nhập, lọc List, reload, mở task, thêm bình luận và chuyển trạng thái trên Board. Đổi tiếng Anh rồi trở lại tiếng Việt.
 3. Dùng môi trường test trình diễn ba thao tác kéo với một request lỗi. Kiểm tra List và lịch sử.
 4. Admin đóng sprint, đối chiếu Backlog và báo cáo 8/12. Đăng nhập tài khoản giới hạn, minh họa quyền UI và kết quả API.
-5. Khởi động lại với volume cũ và mở lại báo cáo. Đối chiếu kết quả với snapshot.
+5. Khởi động lại với cùng thư mục dữ liệu JSON và mở lại báo cáo. Đối chiếu kết quả với snapshot.
