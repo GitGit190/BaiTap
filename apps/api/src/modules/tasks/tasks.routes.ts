@@ -1,0 +1,276 @@
+import { randomUUID } from "node:crypto";
+import { z } from "zod";
+import {
+  id,
+  status,
+  taskFields,
+  text,
+  type TaskRecord,
+  type Permission,
+} from "@colen/shared";
+import {
+  ensure,
+  find,
+  paginate,
+  P,
+  C,
+  T,
+  type Context,
+  type Endpoint,
+} from "../../hooks/authorize";
+import {
+  card,
+  detail,
+  filterTasks,
+  actor,
+  listQuery,
+  sprintFilter,
+} from "./tasks.repository";
+import {
+  target,
+  newTask,
+  record,
+  checkAssignment,
+  eligible,
+  checkSprint,
+} from "./tasks.service";
+
+export function taskRoutes(route: Endpoint) {
+  route("GET", P + "/tasks", (ctx) => {
+    const q = listQuery.parse(ctx.req.query);
+    const p = ctx.project(ctx.params.projectId, "VIEW_TASK");
+    if (q.deleted === "true") ensure(ctx.can(p.id, "RESTORE_TASK"));
+    if (q.sprintId) ensure(ctx.can(p.id, "VIEW_SPRINT"));
+    const pairs = ctx.allowed.filter((x) => x.projectId === p.id);
+    if (q.teamId) find(pairs.find((x) => x.teamId === q.teamId));
+    const page = paginate(filterTasks(ctx.db.tasks, pairs, q), q);
+    return { ...page, items: page.items.map((t) => card(ctx, t)) };
+  });
+  route("GET", C + "/board", (ctx) => {
+    const pair = ctx.pair("VIEW_TASK");
+    const { sprintId } = z
+      .strictObject({ sprintId: sprintFilter })
+      .parse(ctx.req.query);
+    const visible = ctx.can(pair.projectId, "VIEW_SPRINT");
+    if (sprintId) ensure(visible);
+    const tasks = filterTasks(ctx.db.tasks, [pair], { sprintId }).map((t) =>
+      card(ctx, t),
+    );
+    return {
+      tasks,
+      ...(visible
+        ? {
+            sprints: ctx.db.sprints
+              .filter((s) => s.projectTeamId === pair.id)
+              .sort((a, b) => a.position - b.position),
+          }
+        : {}),
+    };
+  });
+  route("GET", C + "/backlog", (ctx) =>
+    filterTasks(ctx.db.tasks, [ctx.pair("VIEW_TASK")], {
+      sprintId: "backlog",
+    }).map((t) => card(ctx, t)),
+  );
+  route(
+    "POST",
+    C + "/tasks",
+    (ctx) => {
+      const pair = ctx.pair("VIEW_TASK", "CREATE_TASK");
+      const input = taskFields.parse(ctx.req.body);
+      if (input.assigneeId) {
+        ctx.pair("ASSIGN_TASK");
+        checkAssignment(ctx.db, pair.id, input.assigneeId);
+      }
+      if (input.sprintId) {
+        ctx.pair("VIEW_SPRINT", "MANAGE_SPRINT_TASKS");
+        checkSprint(ctx.db, pair.id, input.sprintId);
+      }
+      const task = newTask(ctx.project(), pair.id, ctx.user.id, ctx.now, input);
+      ctx.db.tasks.push(task);
+      record(ctx, task, null, "created");
+      return detail(ctx, task);
+    },
+    201,
+  );
+  route("GET", T, (ctx) => detail(ctx, target(ctx)));
+  function change(
+    method: "POST" | "PATCH" | "DELETE",
+    suffix: string,
+    key: Permission,
+    action: string,
+    apply: (ctx: Context, t: TaskRecord) => void,
+  ) {
+    route(
+      method,
+      T + suffix,
+      (ctx) => {
+        const t = target(ctx, key);
+        ctx.version(t);
+        const old = { ...t };
+        apply(ctx, t);
+        if (JSON.stringify(old) !== JSON.stringify(t))
+          record(ctx, t, old, action);
+        if (method !== "DELETE") return detail(ctx, t);
+      },
+      method === "DELETE" ? 204 : 200,
+    );
+  }
+  change("PATCH", "", "EDIT_TASK", "updated", (ctx, t) => {
+    Object.assign(
+      t,
+      taskFields
+        .omit({ assigneeId: true, sprintId: true })
+        .partial()
+        .refine((body) => Object.keys(body).length > 0)
+        .parse(ctx.req.body),
+    );
+  });
+  change("PATCH", "/status", "CHANGE_STATUS", "statusChanged", (ctx, t) => {
+    const body = z.strictObject({ status }).parse(ctx.req.body);
+    if (body.status !== t.status)
+      checkSprint(ctx.db, t.projectTeamId, t.sprintId);
+    t.status = body.status;
+  });
+  change("PATCH", "/assignee", "ASSIGN_TASK", "assigned", (ctx, t) => {
+    const { assigneeId } = z
+      .strictObject({ assigneeId: id.nullable() })
+      .parse(ctx.req.body);
+    checkAssignment(ctx.db, t.projectTeamId, assigneeId);
+    t.assigneeId = assigneeId;
+  });
+  change(
+    "PATCH",
+    "/sprint",
+    "MANAGE_SPRINT_TASKS",
+    "sprintChanged",
+    (ctx, t) => {
+      ctx.project(
+        find(ctx.allowed.find((p) => p.id === t.projectTeamId)).projectId,
+        "VIEW_SPRINT",
+      );
+      const { sprintId } = z
+        .strictObject({ sprintId: id.nullable() })
+        .parse(ctx.req.body);
+      checkSprint(ctx.db, t.projectTeamId, t.sprintId);
+      checkSprint(ctx.db, t.projectTeamId, sprintId);
+      t.sprintId = sprintId;
+    },
+  );
+  change("POST", "/move", "MOVE_TASK", "moved", (ctx, t) => {
+    const { targetTeamId } = z
+      .strictObject({ targetTeamId: id })
+      .parse(ctx.req.body);
+    const p = find(ctx.allowed.find((x) => x.id === t.projectTeamId));
+    const next = find(
+      ctx.allowed.find(
+        (x) => x.projectId === p.projectId && x.teamId === targetTeamId,
+      ),
+    );
+    ensure(next.id !== p.id, 422, "SAME_TEAM");
+    if (t.sprintId)
+      ctx.project(p.projectId, "MANAGE_SPRINT_TASKS", "VIEW_SPRINT");
+    checkSprint(ctx.db, p.id, t.sprintId);
+    t.projectTeamId = next.id;
+    t.sprintId = null;
+    if (t.assigneeId && !eligible(ctx.db, next.id, t.assigneeId))
+      t.assigneeId = null;
+  });
+  change("DELETE", "", "DELETE_TASK", "deleted", (ctx, t) => {
+    t.deletedAt = ctx.now;
+    t.deletedBy = ctx.user.id;
+  });
+  change("POST", "/restore", "RESTORE_TASK", "restored", (ctx, t) => {
+    t.deletedAt = t.deletedBy = null;
+    if (t.assigneeId && !eligible(ctx.db, t.projectTeamId, t.assigneeId))
+      t.assigneeId = null;
+    const snapshot = ctx.db.sprintSnapshots.find(
+      (s) => s.sprintId === t.sprintId,
+    );
+    if (
+      snapshot &&
+      !snapshot.tasks.some((x) => x.id === t.id && x.status === "DONE")
+    )
+      t.sprintId = null;
+  });
+  route("GET", T + "/history", (ctx) => {
+    const task = target(ctx);
+    return ctx.db.taskEvents
+      .filter(
+        (e) => e.taskId === task.id && e.before?.status !== e.after.status,
+      )
+      .map((e) => ({
+        actor: actor(ctx, e.actorId),
+        at: e.at,
+        from: e.before?.status ?? null,
+        to: e.after.status,
+      }));
+  });
+  route("GET", T + "/comments", (ctx) => {
+    const task = target(ctx);
+    return ctx.db.comments
+      .filter((c) => c.taskId === task.id && !c.deletedAt)
+      .map(({ authorId, taskId, id, body, createdAt }) => ({
+        author: actor(ctx, authorId),
+        taskId,
+        id,
+        body,
+        createdAt,
+      }));
+  });
+  route(
+    "POST",
+    T + "/comments",
+    (ctx) => {
+      const task = target(ctx, "ADD_COMMENT");
+      const data = {
+        id: randomUUID(),
+        taskId: task.id,
+        body: z.strictObject({ body: text }).parse(ctx.req.body).body,
+        createdAt: ctx.now,
+      };
+      ctx.db.comments.push({
+        ...data,
+        authorId: ctx.user.id,
+        deletedAt: null,
+        deletedBy: null,
+      });
+      ctx.audit(
+        "comment.added",
+        data.id,
+        null,
+        { taskId: task.id },
+        find(ctx.allowed.find((p) => p.id === task.projectTeamId)).projectId,
+        task.projectTeamId,
+      );
+      return { ...data, author: actor(ctx, ctx.user.id) };
+    },
+    201,
+  );
+  route(
+    "DELETE",
+    T + "/comments/:commentId",
+    (ctx) => {
+      const task = target(ctx, "DELETE_OTHER_COMMENT");
+      const comment = find(
+        ctx.db.comments.find(
+          (c) =>
+            c.taskId === task.id &&
+            c.id === ctx.params.commentId &&
+            !c.deletedAt,
+        ),
+      );
+      comment.deletedAt = ctx.now;
+      comment.deletedBy = ctx.user.id;
+      ctx.audit(
+        "comment.deleted",
+        comment.id,
+        { taskId: task.id },
+        null,
+        find(ctx.allowed.find((p) => p.id === task.projectTeamId)).projectId,
+        task.projectTeamId,
+      );
+    },
+    204,
+  );
+}

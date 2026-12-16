@@ -1,3 +1,4 @@
+import { taskRoutes } from "./modules/tasks/tasks.routes";
 import { endpoints } from "./hooks/authorize";
 import { projectRoutes } from "./modules/projects/projects.routes";
 import Fastify from "fastify";
@@ -38,5 +39,6 @@ export async function buildApp(dir = env.DATA_DIR) {
   app.get("/api/v1/health", async () => healthSchema.parse({ status: "ok" }));
   authRoutes(app, store);
   projectRoutes(endpoints(app, store));
+  taskRoutes(endpoints(app, store));
   return app;
 }
