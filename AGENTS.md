@@ -1,3 +1,21 @@
+# Colen · Hướng dẫn làm việc
+
+Đọc [kế hoạch](docs/implementation-plan.md) và [nghiệp vụ](docs/requirements.md) trước khi thay đổi tính năng. Repo đang ở giai đoạn thiết kế. Các đường dẫn trong [kiến trúc](docs/architecture.md) mô tả đích đến sau khi chuyển sang npm workspaces. Kiểm tra cây thư mục và các script hiện có trước khi chạy lệnh.
+
+- Viết code bằng tiếng Anh, bao gồm tên file, thư mục, biến, hàm, kiểu, component, API, key i18n, comment, log và test. Dùng tiếng Anh trong OpenAPI. Tài liệu Markdown và trao đổi dùng tiếng Việt.
+- Giao diện mặc định là tiếng Việt (`vi`), hỗ trợ tiếng Anh (`en`). Lưu lựa chọn trong cookie `colen_locale`, giữ URL độc lập với ngôn ngữ. Lấy chuỗi hiển thị qua i18n, giữ nguyên nội dung do người dùng nhập. Tuân thủ [quy ước](docs/conventions.md) và [thiết kế UI](docs/ui-design.md).
+- Đặt routing, layout và ghép trang trong `apps/web/src/app`. Giữ Axios, RTK Query, Redux store và i18n bên ngoài thư mục này. Bổ sung cả bản dịch vi và en cho mỗi chuỗi hiển thị.
+- Áp dụng DRY. Dùng Radix UI cho control và danh sách chọn, Radix Icons cho icon chuẩn, SVGR cho SVG riêng. Mọi request API từ web đi qua RTK Query và Axios. State lớn hoặc dùng nhiều trang đặt trong Redux Toolkit, dữ liệu API do RTK Query quản lý.
+- Dùng Fastify hooks cho middleware, đăng ký global error handler ở root. Dùng Pino cho ứng dụng và pino-http cho HTTP, tránh ghi trùng request.
+- Ưu tiên 25 unit test trong [kế hoạch kiểm thử](docs/testing.md) và các luồng thường gặp. Khi hoàn tất mỗi module, kiểm tra diff, chạy kiểm thử liên quan và commit riêng module theo Conventional Commits tiếng Anh.
+- Fastify sở hữu logic nghiệp vụ. Kiểm tra [quyền](docs/permissions.md) ở API cho từng tài nguyên. Project quyết định bộ quyền, cặp project–team quyết định phạm vi dữ liệu. Không dựa vào nút bị ẩn để bảo vệ dữ liệu.
+- Chỉ lớp lưu trữ được đọc/ghi `db.json`. Mọi thay đổi liên quan, lịch sử và audit phải thành công cùng nhau. Xem [database](docs/database.md) trước khi thay đổi model, [API](docs/api.md) trước khi đổi contract.
+- Bảo toàn dữ liệu demo của người dùng. Dùng thư mục tạm riêng cho test. Không commit dữ liệu chạy thật, cookie, mật khẩu hay backup.
+- Q29 còn mở. Chưa triển khai reopen task Done của sprint đã đóng cho đến khi có quyết định. Reopen trong sprint đang chạy vẫn thuộc phạm vi bắt buộc.
+- Cập nhật tài liệu và [test tương ứng](docs/testing.md) khi đổi hành vi. Chỉ đánh dấu hoàn thành phase đã có bằng chứng kiểm thử. Nêu lệnh đã chạy và phần chưa kiểm tra.
+
+Giữ nguyên các khối do Next.js quản lý bên dưới.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

@@ -1,0 +1,106 @@
+# Kế hoạch kiểm thử và demo
+
+[Kế hoạch](implementation-plan.md) · [Nghiệp vụ](requirements.md) · [API](api.md)
+
+Đây là các ca nghiệm thu dự kiến. Chưa có test ứng dụng chạy trong giai đoạn viết tài liệu.
+
+## Dữ liệu thử
+
+- Dự án COL có Web và Checkout. PAY cũng có Web. Tạo Web kiểu FUNCTIONAL, Checkout kiểu CROSS_FUNCTIONAL. Có tối thiểu 25 task trong COL/Web và vài task riêng ở hai cặp còn lại.
+- Admin toàn quyền. Minh là Manager của COL và Base Member của PAY, tham gia hai nhóm Web. An chỉ tham gia COL/Web với Base Member. Linh tham gia COL/Checkout. Thêm một Member chỉ xem, bình luận và đọc báo cáo. Dùng tài khoản giả dành cho local.
+- Chuẩn bị hai sprint PLANNED và một ACTIVE trong COL/Web, một ACTIVE trong PAY/Web. Tách fixture cho các ca cần cặp chưa có sprint chạy. Dùng đồng hồ giả và thư mục dữ liệu riêng cho từng test.
+- Unit dùng Vitest cho quyền, bộ lọc, sự kiện, ngày và tiến độ. Test tích hợp dùng Fastify inject, cookie và file thật trong thư mục tạm. E2E dùng Playwright cho URL, kéo thả và viewport. Chỉ làm chậm hoặc ép lỗi request trong môi trường test.
+
+## 25 unit test ưu tiên
+
+Mỗi dòng là một test Vitest độc lập, viết cùng module tương ứng. Thứ tự ưu tiên dựa trên tần suất dự kiến của luồng sử dụng và tác động khi sai, chưa có số liệu sử dụng thực tế.
+
+| ID | Phase | Đầu vào hoặc thao tác | Kết quả kỳ vọng |
+| --- | --- | --- | --- |
+| U01 | P1 | Đọc cookie ngôn ngữ khi chưa có lựa chọn | Chọn vi |
+| U02 | P2 | Kiểm tra phiên còn hạn sau reload | Nhận đúng user |
+| U03 | P2 | Kiểm tra phiên đã thu hồi | Từ chối phiên |
+| U04 | P3 | Áp dụng Base Member khi thêm người vào dự án | Có quyền sửa task, thiếu quyền xóa |
+| U05 | P3 | Kiểm tra user thuộc team nhưng chưa được chọn vào cặp | Từ chối truy cập |
+| U06 | P3 | Manager thử cấp MANAGE_PERMISSIONS | Từ chối thay đổi |
+| U07 | P4 | Tạo task với tiêu đề chỉ có khoảng trắng | Trả lỗi trường title |
+| U08 | P4 | Tạo task chỉ có tiêu đề hợp lệ | TODO, MEDIUM, chưa có sprint và assignee |
+| U09 | P4 | Cấp mã tiếp theo cho nhóm khác trong COL | Dùng cùng bộ đếm dự án |
+| U10 | P4 | Gán người ngoài cặp | Trả ASSIGNEE_OUTSIDE_TEAM |
+| U11 | P4 | Chuyển TODO sang IN_PROGRESS | Tăng version và thêm một mốc trạng thái |
+| U12 | P4 | Tìm kiếm theo tiêu đề khác hoa thường và dư khoảng trắng | Trả task khớp |
+| U13 | P4 | Lọc đồng thời nhóm, trạng thái, assignee và sprint | Chỉ giữ task khớp cả bốn điều kiện |
+| U14 | P4 | Phân trang 25 task được phép và 3 task ngoài quyền | Trang 2 có 5 mục, total 25 với pageSize 20 |
+| U15 | P4 | Đọc danh sách sau khi xóa mềm | Loại task đã xóa khỏi cả items và total |
+| U16 | P5 | Lấy Backlog khi có task thuộc nhiều cặp | Chỉ giữ task chưa gắn sprint của đúng cặp |
+| U17 | P5 | Đưa task vào sprint cùng team nhưng khác dự án | Từ chối gán |
+| U18 | P5 | Bắt đầu sprint thứ hai trong cùng cặp | Trả ACTIVE_SPRINT_EXISTS |
+| U19 | P5 | Đóng sprint có task Done và task đang làm | Giữ liên kết Done, trả task dở dang về Backlog |
+| U20 | P5 | Chốt sprint có 8 trong 12 task Done | Snapshot giữ tổng 12 và tiến độ 67% |
+| U21 | P5 | Hôm qua 3 Done, hôm nay thêm 1 và mở lại 1 | Chuỗi Done cuối ngày là 3, 3 |
+| U22 | P6 | Kéo một thẻ sang cột mới khi request đang chờ | Selector Board và List trả cùng trạng thái tạm |
+| U23 | P6 | Ba thẻ đang lưu, thẻ thứ hai lỗi | Chỉ hoàn tác thẻ thứ hai |
+| U24 | P6 | Hai sprint PLANNED có position 10 và 30 sau sprint active | Thẻ ở sprint thứ hai hiện còn 2 sprint |
+| U25 | P6 | Tính tiến độ khi chưa có task | Trả 0%, không chia cho 0 |
+
+## Ma trận nghiệm thu
+
+T01–T26 là checklist kiểm thử luồng hoàn chỉnh, tách khỏi 25 unit test. Khi chạy nhanh, ưu tiên đăng nhập, tạo và sửa task, lọc List, kéo thả, đóng sprint và xem báo cáo (T02, T09, T10, T13, T18, T16, T21). Kiểm tra riêng các rủi ro vượt quyền và mất dữ liệu trước khi bàn giao.
+
+| ID | Yêu cầu | Thao tác | Kết quả cần quan sát |
+| --- | --- | --- | --- |
+| T01 | R11 | Mở `/projects/COL/list?page=2#filters` với phiên hợp lệ. Thử thiếu hoặc sai cookie ngôn ngữ, chuyển sang EN rồi tải lại. Gọi health qua proxy và thử thiếu key dịch | Mặc định VI. Sau khi đổi, `colen_locale=en`, giao diện và `html lang` giữ EN qua reload. URL, phiên và bộ lọc giữ nguyên. Healthcheck thành công. Phát hiện đúng key thiếu |
+| T02 | R01 | Thử mật khẩu đúng và sai, tải lại trang, khởi động lại API, logout rồi dùng lại cookie. Giả lập hết 7 ngày | Phiên còn hiệu lực sau khi tải lại trang và khởi động lại API. Cookie cũ trả 401 sau logout hoặc hết hạn. Không lộ hash |
+| T03 | R01 | Thử request ghi từ Origin khác, đọc API không cookie, đổi tài khoản trên cùng trình duyệt | Từ chối request không hợp lệ. Dữ liệu tài khoản cũ biến mất, Pino không có bí mật |
+| T04 | R01, R09 | Thử DB hỏng, lỗi ghi tạm, lỗi rename và restart | Không tự seed đè file. Không công bố draft lỗi. Khi hết lỗi, lượt ghi mới chạy được. Khôi phục backup hợp lệ |
+| T05 | R02, R03 | Gắn Web vào COL và PAY, chọn thành viên khác nhau, thử gắn trùng và chọn người ngoài danh mục | Chỉ một bản ghi mỗi cặp. Danh sách đúng theo cặp. Từ chối liên kết sai |
+| T06 | R04 | Minh truy cập COL/Checkout bằng ID biết trước qua task, comment, board, sprint và report | 404, không rò dữ liệu trong nội dung, bộ lọc hoặc tổng số. Quyền COL không áp dụng cho PAY |
+| T07 | R04 | Manager tự tăng quyền, sửa Manager khác, cấp MANAGE_PERMISSIONS, gửi preset trái phép, sau đó sửa quyền hợp lệ của An | Từ chối các yêu cầu sai. Thay đổi hợp lệ có audit trước/sau, hiệu lực ngay cả với phiên đang mở |
+| T08 | R02, R04 | Thử đổi role qua body, lưu trữ khi còn sprint active rồi thử lại sau khi đóng | Từ chối vượt quyền. Theo mặc định đề xuất, phải đóng sprint trước, dữ liệu archive chỉ đọc |
+| T09 | R05 | Tạo song song ở hai team của COL. Thử title rỗng, assignee ngoài nhóm, giả reporter và sửa key | Code khác nhau, đúng reporter, chặn dữ liệu sai, không tái sử dụng mã |
+| T10 | R05 | Sửa ưu tiên, bình luận, đổi status, gửi lại cùng trạng thái, xóa mềm và khôi phục | Lịch sử chỉ có thay đổi thực, giữ bình luận, danh sách loại task đã xóa. Kiểm tra lại liên kết khi restore |
+| T11 | R03, R05 | Gỡ người đang phụ trách nhiều task, thử người thay ngoài nhóm rồi chọn bỏ gán | Lỗi không gỡ dở dang. Thành công cập nhật đúng task và quyền trong cặp, giữ lịch sử và cặp khác |
+| T12 | R05, R08 | Chuyển COL/Web sang COL/Checkout, thử chuyển qua PAY hoặc thiếu quyền đích | Cùng project giữ mã và lịch sử, rời sprint, bỏ gán nếu cần. Sai phạm vi không ghi dữ liệu |
+| T13 | R06 | Tìm theo mã rồi tiêu đề, phối hợp bốn filter, chuyển trang, copy URL, reload, Back và xóa lọc | API lọc trước phân trang. 25 task với pageSize 20 cho 20 rồi 5 trên tập tương ứng. Không tính task ngoài quyền |
+| T14 | R08, R09 | Gán task vào sprint khác team cùng project, cùng team khác project, sprint đóng, rồi sprint hợp lệ | Ba lần đầu không thay đổi dữ liệu. Gán hợp lệ rời Backlog, gỡ trở lại đúng cặp |
+| T15 | R09 | Gửi đồng thời hai lệnh start khác sprint cùng cặp. Start thêm ở cặp khác | Một thành công và một 409 trong cặp đầu. Cặp khác độc lập. Quá hạn không tự đóng |
+| T16 | R09, R10 | Đóng sprint có 8 Done và 4 chưa Done. Gọi đóng lại và restart | 4 về Backlog, 8 giữ liên kết, đúng một snapshot 8/12, 67%. Không ghi audit đóng trùng |
+| T17 | R09 | Ép lỗi ghi ngay trước thay file lúc complete | Sprint vẫn active, chưa trả task, không tạo snapshot hoặc audit đóng. Retry hợp lệ thành công một lần |
+| T18 | R07 | Kéo A, B, C. Trả C thành công, B lỗi, A thành công. Mở List và chi tiết | Cả ba cập nhật ngay. Chỉ B hoàn tác. Thẻ khác giữ đúng trạng thái, bộ lọc và total được cập nhật |
+| T19 | R07 | Kéo cùng thẻ hai lần, hai tab cùng version, giả mất phản hồi sau khi server ghi | Lần kéo lặp đang chờ bị khóa. Tab cũ nhận 412, tải bản mới. Sau timeout đồng bộ lại server |
+| T20 | R07, R11 | Xếp lại PLANNED có vị trí không liên tiếp, thử thiếu sprint active và hover/focus | Badge còn 1 hoặc 2 sprint tính theo thứ tự. Thẻ tối vẫn mở/kéo được theo quyền. Không active thì độ sáng bình thường |
+| T21 | R10 | Ngày đầu 3 Done, hôm sau thêm 1 mở lại 1, hôm kế không đổi, sau đó gỡ một Done | Chuỗi 3, 3, 3, 2. Ngày cũ giữ nguyên. Xóa mềm hôm nay không xóa kết quả ngày trước |
+| T22 | R10 | Kiểm tra mốc thời gian bên dưới, thêm một task đã Done giữa sprint và đổi trạng thái nhiều lần cùng ngày | Mỗi task tối đa một lần ở cuối ngày, chỉ tính từ khi thuộc sprint. Ngày đóng dùng snapshot |
+| T23 | R10, R11 | Sprint rỗng, đang chạy, đóng giữa ngày và đổi ngôn ngữ | Không chia cho 0. Tooltip và nhãn được dịch, số liệu giữ nguyên. Không vẽ ngày tương lai |
+| T24 | R11 | Thử bốn nhóm viewport bên dưới, bàn phím, cảm ứng, dialog, lỗi mạng và quyền bị thu hồi | Không tràn ngang toàn trang, có menu đổi trạng thái, focus trở về đúng chỗ, bỏ dữ liệu vừa mất quyền |
+| T25 | R01–R11 | Build từ checkout sạch, chạy Compose, lưu task, dừng và tạo lại container giữ volume | Healthcheck pass, UI gọi API, dữ liệu và lịch sử còn nguyên. Không cần DB ngoài |
+| T26 | R04, R05 | Chỉ cấp xem và bình luận. Gọi thẳng PATCH, DELETE, đổi assignee và gán sprint qua body tạo/sửa | Không thể thay đổi trái phép. Comment hợp lệ thành công. Không lưu bản ghi thiếu quyền |
+
+### Ma trận viewport cho T24
+
+| Thiết bị đại diện | Viewport mẫu (CSS px) | Kiểm tra trọng tâm |
+| --- | --- | --- |
+| Màn hình lớn | 1920×1080, 2560×1440 | Bốn cột Board, giới hạn chiều rộng nội dung, biểu đồ co giãn khi mở chi tiết |
+| Laptop | 1366×768, 1440×900 | Thu gọn sidebar, toolbar không che nút tạo, cuộn cục bộ nếu không đủ bốn cột |
+| Tablet | 768×1024, 820×1180 và chiều ngang tương ứng | Điều hướng gọn, mở drawer, xoay khi đang sửa task, thao tác cảm ứng không cần hover |
+| iPhone | 375×812, 390×844, 430×932 và chiều ngang tương ứng | List dạng thẻ khi dọc, vuốt Board, safe area, bàn phím ảo, nút lưu và menu đổi trạng thái |
+
+Kiểm tra hai phía mỗi mốc 767/768, 1023/1024, 1279/1280 và 1535/1536 px. Dùng Playwright cho kiểm tra kích thước và WebKit cho luồng iPhone. Đối chiếu bàn phím ảo và vùng an toàn trên Safari iPhone thật khi có thiết bị. Ghi rõ kết quả mô phỏng và kết quả trên thiết bị thật.
+
+### Mốc kiểm tra ngày cho T22
+
+| UTC | Giờ Việt Nam | Kỳ vọng |
+| --- | --- | --- |
+| `2026-12-01T16:59:59.999Z` | 23:59:59.999 ngày 01/12 | Task vào Done được tính ngày 01 |
+| `2026-12-01T17:00:00.000Z` | 00:00 ngày 02/12 | Mở lại thuộc ngày 02. Kết quả ngày 01 vẫn giữ |
+| `2026-12-02T04:00:00.000Z` | 11:00 ngày 02/12 | Đóng sprint chốt ngay. Thay đổi sau đó không tính ngược |
+
+Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. Sau khi có quyết định mới, thêm ca riêng cho task ở sprint đã đóng.
+
+## Kịch bản demo ngắn
+
+1. Admin tạo hai cặp cùng dùng một team, thiết lập quyền khác nhau cho Minh. Cho thấy hai sprint chạy độc lập.
+2. Minh đăng nhập, lọc List, reload, mở task, thêm bình luận và chuyển trạng thái trên Board. Đổi tiếng Anh rồi trở lại tiếng Việt.
+3. Dùng môi trường test trình diễn ba thao tác kéo với một request lỗi. Kiểm tra List và lịch sử.
+4. Admin đóng sprint, đối chiếu Backlog và báo cáo 8/12. Đăng nhập tài khoản giới hạn, minh họa quyền UI và kết quả API.
+5. Khởi động lại với volume cũ và mở lại báo cáo. Đối chiếu kết quả với snapshot.

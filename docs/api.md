@@ -1,0 +1,137 @@
+# REST API dự kiến
+
+[Phân quyền](permissions.md) · [Database](database.md) · [Ca kiểm thử](testing.md)
+
+Mở [openapi.json](openapi.json) trong Swagger Editor hoặc nhập vào Postman để tra cứu các thao tác. Đây là hợp đồng OpenAPI 3.0.3 dự kiến. Tên cookie phiên đề xuất là `colen_session`. Khi thay đổi endpoint, cập nhật cả hai file.
+
+Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID dạng UUID. Ví dụ rút gọn ID cho dễ đọc. `P` viết tắt cho `/projects/:projectId`, `C` cho `/projects/:projectId/teams/:teamId` và `T` cho `/tasks/:taskId`. Backend tra cặp từ hai ID. URL UI dùng project key và đổi sang ID từ danh sách dự án được phép.
+
+## Quy ước chung
+
+- `200` trả đối tượng hoặc danh sách, `201` khi tạo, `204` khi xóa hoặc logout thành công không có body. Mọi route cần phiên trừ login và healthcheck.
+- Với task, sprint và quyền Member, trả `version` trong tài nguyên và nhận `If-Match: "7"` khi sửa hoặc xóa bản version 7. Kiểm tra lại khi đến lượt ghi. Thiếu điều kiện trả `428`, sai version trả `412` và client tải bản mới. Xung đột nghiệp vụ trả `409`.
+- `400` sai schema, `401` phiên không hợp lệ, `403` thiếu quyền, `404` ngoài phạm vi hoặc không tồn tại, `422` vi phạm quan hệ đầu vào, `500` lỗi nội bộ, `503` kho dữ liệu chưa sẵn sàng. Không trả stack trace, token hoặc đường dẫn file.
+- Lỗi gồm mã cố định, requestId và chi tiết trường nếu có. UI dịch theo mã. Ví dụ khi gán sai nhóm, với người dùng được thấy cả hai tài nguyên:
+
+```json
+{
+  "error": {
+    "code": "ASSIGNEE_OUTSIDE_TEAM",
+    "fields": { "assigneeId": "NOT_A_MEMBER" },
+    "requestId": "req-19"
+  }
+}
+```
+
+## Phiên và quản trị
+
+| Method và route | Đầu vào hoặc phản hồi | Quyền |
+| --- | --- | --- |
+| `GET /health` | Trạng thái sẵn sàng, không có thông tin nhạy cảm | Công khai |
+| `POST /auth/login` | email, password → user công khai và Set-Cookie | Công khai |
+| `GET /auth/me` | Hồ sơ, role và danh sách dự án được phép | Đã đăng nhập |
+| `POST /auth/logout` | Thu hồi phiên, xóa cookie, 204 | Chủ phiên |
+| `GET /users`, `POST /users` | Danh sách hoặc tạo tài khoản với email, displayName, password, role | Admin |
+| `PATCH /users/:userId` | displayName, trạng thái tài khoản. Vô hiệu hóa thu hồi các phiên | Admin |
+| `GET /projects`, `GET P` | Danh sách hoặc chi tiết, key, quyền hiệu lực và các cặp được xem | Theo phạm vi |
+| `POST /projects`, `PATCH P` | key, name, description. Khóa key sau khi đã cấp mã | Admin |
+| `POST P/archive` | Lưu trữ dự án | Admin |
+| `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục team, name, type | Admin |
+| `PUT /teams/:teamId/members/:userId`, `DELETE /teams/:teamId/members/:userId` | Gán jobTitle hoặc gỡ thành viên. Nếu còn tham gia cặp thì trả 409 để xử lý từng cặp trước | Admin |
+| `GET P/teams` | Các nhóm được phép trong dự án | Theo phạm vi |
+| `POST P/teams` | teamId → projectTeam | Admin |
+| `GET P/members` | User hiển thị, preset, permissions, version | Admin hoặc MANAGE_PERMISSIONS |
+| `POST P/members` | userId, preset, permissions tùy chỉnh | Admin |
+| `PUT P/members/:userId/permissions` | preset, permissions và If-Match | Theo giới hạn ủy quyền |
+| `GET C/members` | id và displayName của ứng viên có thể gán task | Thành viên có VIEW_TASK hoặc Admin |
+| `PUT C/members/:userId` | Chọn người đã thuộc team và project | Admin |
+| `GET C/members/:userId/impact` | Số task đang phụ trách trong cặp | Admin |
+| `POST C/members/:userId/remove` | replacementId hoặc null, kiểm tra lại trong lần ghi | Admin |
+| `GET P/audit-logs` | actorId, action, page, pageSize. Lọc sự kiện theo phạm vi | VIEW_AUDIT |
+
+Phiên dùng token ngẫu nhiên, cookie HttpOnly, SameSite=Lax, Path=/, bật Secure trên HTTPS. TTL tuyệt đối 7 ngày. Kiểm tra Origin theo WEB_ORIGIN với request thay đổi dữ liệu, kể cả login. Chỉ nhận JSON cho thao tác có body. Giới hạn thử đăng nhập, trả lỗi chung cho email hoặc password sai. Lưu mật khẩu bằng Argon2id với salt riêng. Không gửi passwordHash hay tokenHash cho client.
+
+## Task và List
+
+| Method và route | Đầu vào hoặc phản hồi | Quyền Member |
+| --- | --- | --- |
+| `GET P/tasks` | Danh sách phân trang theo bộ lọc bên dưới | VIEW_TASK |
+| `POST C/tasks` | title, description?, dueDate?, priority?, assigneeId?, sprintId? → Task | CREATE_TASK và quyền cho trường kèm theo |
+| `GET T` | Task, reporter, assignee, sprint, version | VIEW_TASK |
+| `PATCH T` | Chỉ title, description, priority, dueDate | EDIT_TASK |
+| `PATCH T/status` | status → Task và version mới | CHANGE_STATUS |
+| `PATCH T/assignee` | assigneeId hoặc null | ASSIGN_TASK |
+| `PATCH T/sprint` | sprintId hoặc null. Cùng cặp, đích PLANNED hoặc ACTIVE | MANAGE_SPRINT_TASKS |
+| `POST T/move` | targetTeamId trong dự án hiện tại | MOVE_TASK và các điều kiện chuyển |
+| `DELETE T`, `POST T/restore` | Xóa mềm hoặc khôi phục | DELETE_TASK hoặc RESTORE_TASK tương ứng |
+| `GET T/comments`, `POST T/comments` | Danh sách hoặc tạo với body | VIEW_TASK hoặc ADD_COMMENT tương ứng |
+| `DELETE T/comments/:commentId` | Xóa bình luận của người khác, kiểm tra comment thuộc task | DELETE_OTHER_COMMENT |
+| `GET T/history` | Mốc tạo và chuyển trạng thái, actor, thời điểm | VIEW_TASK |
+| `GET C/board` | Toàn bộ thẻ của cặp và sprint có thể hiển thị, lọc sprint tùy chọn | VIEW_TASK |
+| `GET C/backlog` | Task chưa vào sprint của cặp | VIEW_TASK |
+
+Các quyền ghi còn yêu cầu quyền đọc tương ứng. Task đã xóa chỉ xuất hiện trong `GET P/tasks?deleted=true` với RESTORE_TASK. API trả version để phục hồi. Khi cần đặt task vào sprint ngay lúc tạo, kiểm tra cả quyền, cặp và trạng thái sprint.
+
+**Ví dụ đổi trạng thái từ Board**
+
+```http
+PATCH /api/v1/tasks/k1/status
+Content-Type: application/json
+If-Match: "7"
+
+{"status":"IN_PROGRESS"}
+```
+
+Nếu thành công, API trả task có `version: 8`. Request khác vẫn dùng version 7 nhận `412 VERSION_CONFLICT`. Nếu sprint đã đóng, yêu cầu mở lại task bị chặn theo Q29 với `409 SPRINT_CLOSED` trong thời gian chờ xác nhận. Một request bị từ chối không tạo mốc đổi trạng thái.
+
+**Ví dụ List**
+
+```http
+GET /api/v1/projects/p1/tasks?q=COL&teamId=t1&status=TODO&assigneeId=u1&sprintId=s2&page=1&pageSize=20
+```
+
+```json
+{
+  "items": [
+    {
+      "id": "k1", "code": "COL-7", "title": "Fix task filters",
+      "projectTeamId": "pt1", "teamId": "t1", "assigneeId": "u1",
+      "status": "TODO", "priority": "MEDIUM", "sprintId": "s2",
+      "dueDate": null, "version": 7
+    }
+  ],
+  "meta": { "page": 1, "pageSize": 20, "total": 1, "totalPages": 1 }
+}
+```
+
+`q` tìm chuỗi con theo mã hoặc tiêu đề, bỏ khoảng trắng hai đầu và không phân biệt hoa thường. Kết hợp các bộ lọc bằng AND. `assigneeId=unassigned`, `sprintId=backlog` là hai giá trị đặc biệt. Trang bắt đầu từ 1, mặc định 20, tối đa 100 mục. Sau khi lọc quyền và điều kiện, sắp `updatedAt` giảm dần rồi `id` tăng dần, đếm và cắt trang. Trang vượt tổng trả items rỗng. Thay bộ lọc đặt lại trang 1.
+
+## Sprint và báo cáo
+
+| Method và route | Nội dung | Quyền |
+| --- | --- | --- |
+| `GET C/sprints` | Danh sách theo trạng thái và position, có thời điểm thực tế, version | VIEW_SPRINT |
+| `POST C/sprints` | name, plannedStart, plannedEnd → PLANNED | Admin |
+| `PATCH C/sprints/:sprintId` | name, plannedStart, plannedEnd hoặc position của sprint PLANNED. Cập nhật vị trí liên quan trong cùng lần ghi | Admin |
+| `POST C/sprints/:sprintId/start` | Bắt đầu hoặc 409 ACTIVE_SPRINT_EXISTS | Admin |
+| `POST C/sprints/:sprintId/complete` | Chốt snapshot, trả số task Done, tổng, số trả về Backlog | Admin |
+| `GET C/sprints/:sprintId/report` | Số liệu đang chạy hoặc snapshot đã đóng. Sprint PLANNED chưa có dữ liệu thực tế | VIEW_SPRINT và VIEW_REPORT |
+
+Khi thiếu VIEW_SPRINT, bỏ thông tin sprint khỏi card, bộ lọc và dữ liệu chi tiết trả về. Xác minh sprint thuộc cặp trong URL cho mọi thao tác. Không mở endpoint reopen sau khi đóng khi Q29 chưa được quyết định.
+
+```json
+{
+  "sprintId": "s2",
+  "state": "COMPLETED",
+  "timeZone": "Asia/Ho_Chi_Minh",
+  "asOf": "2026-12-03T09:00:00Z",
+  "progress": { "done": 8, "total": 12, "percent": 67 },
+  "daily": [
+    { "date": "2026-12-01", "done": 3 },
+    { "date": "2026-12-02", "done": 3 },
+    { "date": "2026-12-03", "done": 8 }
+  ]
+}
+```
+
+Các nguồn cho thiết kế xác thực gồm [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) và [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).

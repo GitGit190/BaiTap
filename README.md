@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Colen
 
-## Getting Started
+Ứng dụng quản lý công việc theo dự án và nhóm. List tổng hợp các nhóm được phép trong một dự án. Board, Backlog, Sprint và báo cáo thuộc **một cặp dự án–nhóm**.
 
-First, run the development server:
+**Trạng thái hiện tại** · Đã lập kế hoạch và đặc tả. Source hiện là Next.js starter. API, tài khoản mẫu, Docker và các bài test trong kế hoạch chưa được triển khai.
 
-```bash
+## Bắt đầu đọc
+
+| Tài liệu | Dùng khi cần |
+| --- | --- |
+| [Kế hoạch triển khai](docs/implementation-plan.md) | Xem thứ tự làm, điều kiện nghiệm thu và phạm vi từng phase |
+| [Yêu cầu](docs/requirements.md) | Tra quy tắc nghiệp vụ và ví dụ tính tiến độ |
+| [Kiến trúc](docs/architecture.md) | Xem cấu trúc monorepo, luồng request và Docker |
+| [Quyết định thiết kế](docs/decisions.md) | Xem lý do chọn Fastify, JSON và các giả định còn mở |
+| [Phân quyền](docs/permissions.md) | Tra quyền mặc định và giới hạn ủy quyền |
+| [Database](docs/database.md) | Xem ERD, định dạng JSON, quy trình ghi và khôi phục |
+| [REST API](docs/api.md) | Tra endpoint, payload, lỗi và phân trang |
+| [OpenAPI 3.0.3](docs/openapi.json) | Nhập hợp đồng API vào Swagger Editor hoặc Postman |
+| [UI](docs/ui-design.md) | Xem luồng desktop, mobile, Board và báo cáo |
+| [Quy ước](docs/conventions.md) | Thống nhất TypeScript, API, i18n và tổ chức code |
+| [Kiểm thử](docs/testing.md) | Chuẩn bị dữ liệu, test tích hợp và kịch bản demo |
+| [AGENTS.md](AGENTS.md) | Hướng dẫn cho coding agent |
+
+## Chạy starter hiện tại
+
+Tại thư mục gốc, với Node.js và npm, chạy lần lượt các lệnh sau.
+
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Mở [localhost:3000](http://localhost:3000). Các lệnh hiện có gồm `npm run lint`, `npm run build` và `npm start` sau khi build. Khi hoàn tất monorepo, README sẽ bổ sung cách khởi động hai ứng dụng, cấu hình môi trường, tài khoản demo và cách giữ dữ liệu qua các lần chạy.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**Nghiệp vụ đang chờ** · Q29 chỉ liên quan đến việc mở lại task Done sau khi đóng sprint. Báo cáo lịch sử của sprint đã đóng phải giữ nguyên dù quyết định sau này là gì.
