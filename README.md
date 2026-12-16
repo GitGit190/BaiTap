@@ -4,27 +4,20 @@ Colen quản lý công việc theo dự án và nhóm. List tổng hợp các nh
 
 ## Chạy local
 
-Dùng Node.js 24 và npm tại thư mục gốc. Lần đầu cài dependency có thể cần tải các gói native cho Argon2 và Next.js.
+Dùng Node.js 24 và npm tại thư mục gốc. Khi cài lần đầu hoặc sau khi đổi lockfile, dừng các tiến trình Colen bằng `Ctrl+C` rồi chạy `npm ci`. Chờ lệnh hoàn tất trước khi bật ứng dụng.
+
+Để chạy hằng ngày, mở một terminal tại thư mục gốc và chạy lệnh sau.
 
 ```sh
-npm ci
 npm run dev
 ```
 
-Mở [localhost:3000](http://localhost:3000) và kiểm tra [health](http://localhost:3000/api/v1/health). Dùng đúng hostname vì Fastify kiểm tra Origin khi ghi. Web chuyển tiếp `/api/v1` đến Fastify. Để thử production, dừng dev rồi chạy `npm run build` và `npm start`.
+Lệnh này chạy cả Next.js và Fastify. Mở [localhost:3000/login](http://localhost:3000/login) và kiểm tra [health](http://localhost:3000/api/v1/health). Giữ đúng hostname đã khai báo trong `WEB_ORIGIN` khi đăng nhập. Để thử production, dừng dev rồi chạy `npm run build` và `npm start`.
 
-Nếu `localhost:3000` trỏ tới tiến trình IPv6 cũ, dùng hai cửa sổ PowerShell tại root cho bản IPv4. Chỉ chạy khi các cổng IPv4 tương ứng trống. Mở [127.0.0.1:3000](http://127.0.0.1:3000/login).
+### Xử lý lỗi khi chạy local trên Windows
 
-```powershell
-# Terminal 1
-$env:WEB_ORIGIN = "http://127.0.0.1:3000"
-npm run dev -w @colen/api
-```
-
-```powershell
-# Terminal 2
-npm run dev -w @colen/web -- --hostname 127.0.0.1
-```
+- Nếu `localhost:3000` trả 500 còn `127.0.0.1:3000` hoạt động, kiểm tra tiến trình nghe trên từng địa chỉ bằng `Get-NetTCPConnection -LocalPort 3000 -State Listen | Select-Object LocalAddress,OwningProcess`. Dừng các phiên Colen cũ trong terminal đã mở chúng rồi chạy lại `npm run dev` một lần từ root.
+- Nếu `npm ci` báo `EPERM` với `next-swc.win32-x64-msvc.node`, dừng các phiên dev và test đang dùng thư mục dự án trước khi chạy lại `npm ci`. Lần cài bị ngắt có thể để lại `node_modules` thiếu gói.
 
 ### Tài khoản demo
 
