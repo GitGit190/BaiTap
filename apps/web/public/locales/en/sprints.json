@@ -1,0 +1,19 @@
+{
+  "create": "Create sprint",
+  "name": "Sprint name",
+  "startDate": "Start date",
+  "endDate": "End date",
+  "start": "Start",
+  "complete": "Complete sprint",
+  "up": "Move up",
+  "down": "Move down",
+  "confirm": "{done} done. {rest} will return to the backlog.",
+  "progress": "Progress",
+  "daily": "Done at end of day",
+  "today": "Today through {time} (GMT+7), provisional",
+  "table": "View data",
+  "date": "Date",
+  "empty": "No sprints have started",
+  "add": "Add to sprint",
+  "remove": "Return to backlog"
+}

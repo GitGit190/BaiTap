@@ -8,6 +8,8 @@ import vipermissions from "../../public/locales/vi/permissions.json";
 import enpermissions from "../../public/locales/en/permissions.json";
 import vitasks from "../../public/locales/vi/tasks.json";
 import entasks from "../../public/locales/en/tasks.json";
+import visprints from "../../public/locales/vi/sprints.json";
+import ensprints from "../../public/locales/en/sprints.json";
 export const messages = {
   vi: {
     common: vicommon,
@@ -15,6 +17,7 @@ export const messages = {
     projects: viprojects,
     permissions: vipermissions,
     tasks: vitasks,
+    sprints: visprints,
   },
   en: {
     common: encommon,
@@ -22,5 +25,6 @@ export const messages = {
     projects: enprojects,
     permissions: enpermissions,
     tasks: entasks,
+    sprints: ensprints,
   },
 };

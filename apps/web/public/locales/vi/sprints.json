@@ -1,0 +1,19 @@
+{
+  "create": "Tạo sprint",
+  "name": "Tên sprint",
+  "startDate": "Ngày bắt đầu",
+  "endDate": "Ngày kết thúc",
+  "start": "Bắt đầu",
+  "complete": "Kết thúc sprint",
+  "up": "Đưa lên",
+  "down": "Đưa xuống",
+  "confirm": "{done} đã hoàn thành. {rest} sẽ trở về Backlog.",
+  "progress": "Tiến độ",
+  "daily": "Công việc hoàn thành cuối ngày",
+  "today": "Hôm nay tạm tính đến {time} (GMT+7)",
+  "table": "Xem số liệu",
+  "date": "Ngày",
+  "empty": "Chưa có sprint bắt đầu",
+  "add": "Đưa vào sprint",
+  "remove": "Trả về Backlog"
+}
