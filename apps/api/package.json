@@ -1,0 +1,26 @@
+{
+  "name": "@colen/api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/server.ts",
+    "build": "esbuild src/server.ts --platform=node --bundle --packages=external --alias:@colen/shared=../../packages/shared/src/index.ts --format=esm --outfile=dist/server.js",
+    "start": "node dist/server.js"
+  },
+  "dependencies": {
+    "@colen/shared": "*",
+    "zod": "^4",
+    "fastify": "^5",
+    "@fastify/cookie": "^11",
+    "@fastify/rate-limit": "^10",
+    "pino": "^10",
+    "pino-http": "^11",
+    "argon2": "^0.44.0"
+  },
+  "devDependencies": {
+    "tsx": "^4",
+    "esbuild": "^0.27"
+  }
+}

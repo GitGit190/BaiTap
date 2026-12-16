@@ -2,25 +2,28 @@
   "name": "colen",
   "version": "0.1.0",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint"
-  },
-  "dependencies": {
-    "next": "16.5.2",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "dev": "concurrently -k -n api,web \"npm run dev -w @colen/api\" \"npm run dev -w @colen/web\"",
+    "build": "npm run build --workspaces --if-present",
+    "start": "concurrently -k -n api,web \"npm start -w @colen/api\" \"npm start -w @colen/web\"",
+    "lint": "eslint . && npm run check:locales -w @colen/web",
+    "typecheck": "npm run typecheck --workspaces",
+    "test": "vitest run --exclude \"**/e2e/**\"",
+    "test:e2e": "playwright test",
+    "format": "prettier --write apps/web/src apps/api/src apps/api/tests packages/shared/src"
   },
   "devDependencies": {
-    "@tailwindcss/turbopack": "4.3.3",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
     "eslint": "^10",
+    "typescript": "^5",
     "eslint-config-next": "16.5.2",
-    "tailwindcss": "4.3.3",
-    "typescript": "^5"
+    "@types/node": "^24",
+    "concurrently": "^9",
+    "prettier": "^3",
+    "vitest": "^4",
+    "@playwright/test": "^1"
   }
 }

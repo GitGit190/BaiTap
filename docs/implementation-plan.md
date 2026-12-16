@@ -2,7 +2,7 @@
 
 [Phạm vi](requirements.md) · [Kiến trúc](architecture.md) · [Kiểm thử](testing.md) · [Quyết định](decisions.md)
 
-**Mốc hiện tại** · Thiết kế và tài liệu. Các checkbox từ P1 trở đi dành cho giai đoạn code. Thực hiện mỗi phase thành một phần chạy được, kiểm thử cả API và UI liên quan rồi mới đánh dấu hoàn thành. Ưu tiên đủ chức năng bắt buộc trước khi tinh chỉnh hình ảnh.
+**Mốc hiện tại** · Đã dựng monorepo. Docker Compose đang chờ kiểm thử trên Docker Engine. Các checkbox từ P1 trở đi dành cho giai đoạn code. Thực hiện mỗi phase thành một phần chạy được, kiểm thử cả API và UI liên quan rồi mới đánh dấu hoàn thành. Ưu tiên đủ chức năng bắt buộc trước khi tinh chỉnh hình ảnh.
 
 | Phase | Phụ thuộc | Kết quả nhìn thấy được | Kiểm tra |
 | --- | --- | --- | --- |
@@ -18,11 +18,11 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 
 ## P1 · Khung monorepo và kết nối
 
-- [ ] Ghi nhận baseline của starter. Chuyển Next.js vào `apps/web`, đưa App Router vào `src/app`, chỉnh alias, giữ config Next và kiểm tra tài liệu local đúng phiên bản trước khi sửa code.
-- [ ] Tạo npm workspaces cho web, api và shared. Tách TypeScript config cho web và Node. Dùng một lockfile, scripts root cho dev, lint, typecheck, build và test.
-- [ ] Tạo Fastify buildApp, kiểm tra env, cấu hình Pino và pino-http, middleware qua hooks, global error handler, healthcheck và proxy `/api/v1`. Kiểm tra mỗi request có một log kết quả đã che dữ liệu nhạy cảm.
-- [ ] Thiết lập Redux Provider và RTK Query dùng chung axiosBaseQuery. Cấu hình SVGR, kiểm tra import SVG khi dev và build, tạo wrapper Radix UI cho form và danh sách chọn.
-- [ ] Dựng khung dashboard, Radix UI và Icons, Tailwind, file dịch theo namespace và kiểm tra key. Đọc và ghi cookie `colen_locale` trong web. Tạo Dockerfile và Compose tối thiểu để phát hiện sớm vấn đề build monorepo.
+- [x] Ghi nhận baseline của starter. Chuyển Next.js vào `apps/web`, đưa App Router vào `src/app`, chỉnh alias, giữ cấu hình Turbopack và dùng render động theo cookie và kiểm tra tài liệu local đúng phiên bản trước khi sửa code.
+- [x] Tạo npm workspaces cho web, api và shared. Tách TypeScript config cho web và Node. Dùng một lockfile, scripts root cho dev, lint, typecheck, build và test.
+- [x] Tạo Fastify buildApp, kiểm tra env, cấu hình Pino và pino-http, middleware qua hooks, global error handler, healthcheck và proxy `/api/v1`. Kiểm tra mỗi request có một log kết quả đã che dữ liệu nhạy cảm.
+- [x] Thiết lập Redux Provider và RTK Query dùng chung axiosBaseQuery. Cấu hình SVGR, kiểm tra import SVG khi dev và build, tạo wrapper Radix UI cho form và danh sách chọn.
+- [x] Dựng khung dashboard, Radix UI và Icons, Tailwind, file dịch theo namespace và kiểm tra key. Đọc và ghi cookie `colen_locale` trong web. Tạo Dockerfile và Compose tối thiểu để phát hiện sớm vấn đề build monorepo.
 
 **Nghiệm thu** · Một lệnh dev chạy hai app. Healthcheck hoạt động qua web. Đổi ngôn ngữ giữ nguyên URL và lựa chọn vẫn có hiệu lực sau khi tải lại. Build và typecheck thành công từ root.
 

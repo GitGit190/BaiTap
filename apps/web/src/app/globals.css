@@ -1,0 +1,238 @@
+@import "tailwindcss";
+:root {
+  --surface-page: #f7f8f9;
+  --surface-raised: #ffffff;
+  --surface-hover: #f1f2f4;
+  --surface-selected: #ffe9e0;
+  --text-primary: #3d1000;
+  --text-secondary: #4b1907;
+  --text-muted: #67544d;
+  --action-primary: #ff875c;
+  --action-primary-hover: #ff4b0a;
+  --on-primary: #3d1000;
+  --accent-strong: #993100;
+  --border-subtle: #dcdfe4;
+  --border-control: #806961;
+  --focus-ring: #813000;
+  --surface-disabled: #e9e7e6;
+  --warning: #ffd400;
+  --danger: #ae2e24;
+  --on-danger: #ffffff;
+  --success: #216e4e;
+  --info: #0055cc;
+  --status-todo-surface: #dcdfe4;
+  --status-todo-text: #253858;
+  --status-in-progress-surface: #cce0ff;
+  --status-in-progress-text: #0055cc;
+  --status-in-review-surface: #dfd8fd;
+  --status-in-review-text: #5745a4;
+  --status-done-surface: #baf3db;
+  --status-done-text: #216e4e;
+  --priority-highest: #ae2e24;
+  --priority-high: #a33d00;
+  --priority-medium: #805400;
+  --priority-low: #0055cc;
+  --priority-lowest: #44546f;
+  --surface-scrim: rgb(20 12 8 / 40%);
+  --font-interface: "Inter", system-ui, sans-serif;
+  --font-code: "Geist Mono", monospace;
+  --radius-control: 4px;
+  --radius-surface: 6px;
+  --radius-overlay: 12px;
+  --inset-page: 16px;
+  --shadow-raised: 0 1px 2px rgb(0 0 0/0.14);
+  --shadow-floating: 0 4px 12px rgb(0 0 0/0.18);
+  --duration-feedback: 100ms;
+}
+:root[data-theme="dark"] {
+  --surface-page: #181413;
+  --surface-raised: #241f1d;
+  --surface-hover: #332b28;
+  --surface-selected: #512919;
+  --text-primary: #fff2ec;
+  --text-secondary: #ebd0c6;
+  --text-muted: #c9b1a8;
+  --action-primary: #ff875c;
+  --action-primary-hover: #ff4b0a;
+  --on-primary: #3d1000;
+  --accent-strong: #ffae8d;
+  --border-subtle: #493d38;
+  --border-control: #b5998e;
+  --focus-ring: #ffd2be;
+  --surface-disabled: #38302d;
+  --warning: #ffd400;
+  --danger: #ff9c8f;
+  --on-danger: #3d1000;
+  --success: #7ee2b8;
+  --info: #85b8ff;
+  --status-todo-surface: #353b43;
+  --status-todo-text: #dee4ea;
+  --status-in-progress-surface: #123263;
+  --status-in-progress-text: #a3caff;
+  --status-in-review-surface: #352c63;
+  --status-in-review-text: #d8ceff;
+  --status-done-surface: #164332;
+  --status-done-text: #9ff3cf;
+  --priority-highest: #ff9c8f;
+  --priority-high: #ffab80;
+  --priority-medium: #ffd65c;
+  --priority-low: #85b8ff;
+  --priority-lowest: #b6c2cf;
+  color-scheme: dark;
+  --surface-scrim: rgb(0 0 0/0.64);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] {
+    --surface-page: #181413;
+    --surface-raised: #241f1d;
+    --surface-hover: #332b28;
+    --surface-selected: #512919;
+    --text-primary: #fff2ec;
+    --text-secondary: #ebd0c6;
+    --text-muted: #c9b1a8;
+    --action-primary: #ff875c;
+    --action-primary-hover: #ff4b0a;
+    --on-primary: #3d1000;
+    --accent-strong: #ffae8d;
+    --border-subtle: #493d38;
+    --border-control: #b5998e;
+    --focus-ring: #ffd2be;
+    --surface-disabled: #38302d;
+    --warning: #ffd400;
+    --danger: #ff9c8f;
+    --on-danger: #3d1000;
+    --success: #7ee2b8;
+    --info: #85b8ff;
+    --status-todo-surface: #353b43;
+    --status-todo-text: #dee4ea;
+    --status-in-progress-surface: #123263;
+    --status-in-progress-text: #a3caff;
+    --status-in-review-surface: #352c63;
+    --status-in-review-text: #d8ceff;
+    --status-done-surface: #164332;
+    --status-done-text: #9ff3cf;
+    --priority-highest: #ff9c8f;
+    --priority-high: #ffab80;
+    --priority-medium: #ffd65c;
+    --priority-low: #85b8ff;
+    --priority-lowest: #b6c2cf;
+    color-scheme: dark;
+    --surface-scrim: rgb(0 0 0/0.64);
+  }
+}
+@theme inline {
+  --font-sans: var(--font-interface);
+  --font-mono: var(--font-code);
+  --color-action-primary: var(--action-primary);
+  --color-surface: var(--surface-raised);
+  --color-muted: var(--text-muted);
+  --color-error: var(--danger);
+}
+body {
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font: 400 0.875rem/1.43 var(--font-interface);
+}
+button,
+[role="option"] {
+  cursor: pointer;
+}
+:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+.brand,
+.choice,
+.option,
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.brand {
+  font-size: 1.375rem;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+.choice,
+.option {
+  justify-content: space-between;
+  padding: 6px 12px;
+  min-height: 36px;
+  border-radius: var(--radius-control);
+  font-weight: 500;
+}
+.choice {
+  border: 1px solid var(--border-control);
+  background: var(--surface-raised);
+  max-width: 100%;
+}
+.choice > span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.menu {
+  background: var(--surface-raised);
+  padding: 4px;
+  border-radius: 8px;
+  box-shadow: var(--shadow-floating);
+  min-width: var(--radix-select-trigger-width);
+  max-height: var(--radix-select-content-available-height);
+  z-index: 50;
+  overflow: auto;
+}
+.option {
+  display: flex;
+  outline: none;
+}
+.option[data-highlighted],
+.choice:hover {
+  background: var(--surface-hover);
+}
+.option[data-state="checked"] {
+  background: var(--surface-selected);
+}
+.check button {
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-control);
+  border-radius: 4px;
+}
+.check button[data-state="checked"] {
+  background: var(--action-primary);
+  color: var(--on-primary);
+}
+@media (pointer: coarse) {
+  .choice,
+  .option,
+  .check {
+    min-height: 44px;
+  }
+}
+@media (min-width: 768px) {
+  :root {
+    --inset-page: 20px;
+  }
+}
+@media (min-width: 1024px) {
+  :root {
+    --inset-page: 24px;
+  }
+}
+@media (min-width: 1536px) {
+  :root {
+    --inset-page: 32px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0ms !important;
+    transition-duration: 0ms !important;
+  }
+}

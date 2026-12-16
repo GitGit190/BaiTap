@@ -1,6 +1,6 @@
 # Colen · Hướng dẫn làm việc
 
-Đọc [kế hoạch](docs/implementation-plan.md) và [nghiệp vụ](docs/requirements.md) trước khi thay đổi tính năng. Repo đang ở giai đoạn thiết kế. Các đường dẫn trong [kiến trúc](docs/architecture.md) mô tả đích đến sau khi chuyển sang npm workspaces. Kiểm tra cây thư mục và các script hiện có trước khi chạy lệnh.
+Đọc [kế hoạch](docs/implementation-plan.md) và [nghiệp vụ](docs/requirements.md) trước khi thay đổi tính năng. Monorepo dùng npm workspaces theo [kiến trúc](docs/architecture.md). Kiểm tra cây thư mục và các script hiện có trước khi chạy lệnh.
 
 - Viết code bằng tiếng Anh, bao gồm tên file, thư mục, biến, hàm, kiểu, component, API, key i18n, comment, log và test. Dùng tiếng Anh trong OpenAPI. Tài liệu Markdown và trao đổi dùng tiếng Việt.
 - Giao diện mặc định là tiếng Việt (`vi`), hỗ trợ tiếng Anh (`en`). Lưu lựa chọn trong cookie `colen_locale`, giữ URL độc lập với ngôn ngữ. Lấy chuỗi hiển thị qua i18n, giữ nguyên nội dung do người dùng nhập. Tuân thủ [quy ước](docs/conventions.md) và [thiết kế UI](docs/ui-design.md).

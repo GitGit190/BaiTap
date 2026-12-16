@@ -1,0 +1,20 @@
+{
+  "language": "Language",
+  "theme": "Appearance",
+  "light": "Light",
+  "dark": "Dark",
+  "system": "System",
+  "ready": "Connected",
+  "loading": "Loading…",
+  "offline": "Could not connect",
+  "retry": "Retry",
+  "close": "Close",
+  "cancel": "Cancel",
+  "save": "Save",
+  "confirm": "Confirm",
+  "search": "Search",
+  "create": "Create",
+  "edit": "Edit",
+  "remove": "Delete",
+  "empty": "No data yet"
+}
