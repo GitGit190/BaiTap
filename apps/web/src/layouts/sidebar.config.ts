@@ -98,7 +98,8 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
       },
       {
         labelKey: "sprints",
-        href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/sprints`,
+        href: ({ role, projectPagePath, projectTeamPagePath }) =>
+          role === "ADMIN" ? `${projectPagePath}/sprints` : `${projectTeamPagePath}/sprints`,
         icon: TimerIcon,
         permissions: ["VIEW_SPRINT"],
         requiresTeam: true,

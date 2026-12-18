@@ -128,7 +128,9 @@ function Frame({
           ? "userDetail"
           : routeRoot === "admin" && activeSection === "teams"
             ? "roster"
-            : t.has(activeSection)
+              : projectSubroute === "sprints"
+                ? "sprints"
+                : t.has(activeSection)
               ? activeSection
               : "projects";
   const chooseTeam = project && projectSubroute === "teams";

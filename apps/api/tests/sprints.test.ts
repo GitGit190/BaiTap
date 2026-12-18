@@ -2,8 +2,9 @@ import { expect, it } from "vitest";
 import type { Sprint, TaskCard } from "@colen/shared";
 import { fixture } from "./fixture";
 it("T14-T16 protects sprint scope and preserves the snapshot after completion", async () => {
-  const admin = await (await fixture())("admin");
-  const { call, pair, profile } = admin;
+  const login = await fixture();
+  const admin = await login("admin");
+  const { call, pair, profile, project } = admin;
   const path = pair + "/sprints";
   const [s, a, b] = (await call("GET", path)).json<Sprint[]>();
   expect(
@@ -13,6 +14,46 @@ it("T14-T16 protects sprint scope and preserves the snapshot after completion", 
   const tasks = (await call("GET", pair + "/board?sprintId=" + s.id)).json()
     .tasks as TaskCard[];
   expect(tasks.length).toBe(12);
+  const projectSprints = (await call("GET", project + "/sprints")).json<
+    Sprint[]
+  >();
+  expect(new Set(projectSprints.map((sprint) => sprint.projectTeamId))).toEqual(
+    new Set(profile.projects[0].teams.map((team) => team.id)),
+  );
+  const member = await login("minh");
+  expect((await member.call("GET", project + "/sprints")).statusCode).toBe(403);
+  const checkout = profile.projects[0].teams.find(
+    (team) => team.name === "Checkout",
+  )!;
+  const checkoutSprint = projectSprints.find(
+    (sprint) => sprint.projectTeamId === checkout.id,
+  )!;
+  const checkoutTasks =
+    project +
+    "/teams/" +
+    checkout.teamId +
+    "/sprints/" +
+    checkoutSprint.id +
+    "/tasks";
+  expect((await call("GET", checkoutTasks)).statusCode).toBe(200);
+  expect((await member.call("GET", checkoutTasks)).statusCode).toBe(404);
+  expect(
+    (await call("GET", path + "/" + checkoutSprint.id + "/tasks")).statusCode,
+  ).toBe(404);
+  const detail = path + "/" + s.id + "/tasks";
+  const first = (await call("GET", detail + "?pageSize=5")).json();
+  const second = (await call("GET", detail + "?pageSize=5&page=2")).json();
+  expect(first.meta).toMatchObject({ total: 12, totalPages: 3 });
+  expect(first.items).toHaveLength(5);
+  expect(first.items.map((task: TaskCard) => task.id)).not.toContain(
+    second.items[0].id,
+  );
+  expect((await call("GET", detail)).json().items).toEqual(
+    expect.arrayContaining([
+      expect.objectContaining({ assigneeId: null }),
+      expect.objectContaining({ assigneeName: expect.any(String) }),
+    ]),
+  );
   const other = profile.projects[1];
   const otherSprint = (
     await call(
@@ -55,6 +96,13 @@ it("T14-T16 protects sprint scope and preserves the snapshot after completion", 
     returnedToBacklog: 4,
   });
   expect((await call("GET", pair + "/backlog")).json().length).toBe(before + 4);
+  const historical = (await call("GET", detail)).json();
+  expect(historical.sprint.state).toBe("COMPLETED");
+  expect(historical.items).toHaveLength(12);
+  expect(
+    historical.items.filter((task: TaskCard) => task.status !== "DONE"),
+  ).toHaveLength(4);
+  expect(historical.items[0]).not.toHaveProperty("title");
   const report = async () =>
     (await call("GET", path + "/" + s.id + "/report")).json();
   const saved = await report();

@@ -1,6 +1,11 @@
 {
   "create": "Create sprint",
   "name": "Sprint name",
+  "taskCode": "Task code",
+  "snapshotTasks": "Tasks and their statuses when the sprint was completed.",
+  "taskPage": "Page {page}/{pages} · {total} tasks",
+  "previousPage": "Previous page",
+  "nextPage": "Next page",
   "startDate": "Start date",
   "endDate": "End date",
   "start": "Start",

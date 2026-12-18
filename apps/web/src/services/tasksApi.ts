@@ -94,6 +94,17 @@ export const tasksApi = baseApi.injectEndpoints({
       query: (url) => ({ url: url + "/sprints" }),
       providesTags: ["Sprint"],
     }),
+    projectSprints: b.query<Sprint[], string>({
+      query: (url) => ({ url: url + "/sprints" }),
+      providesTags: ["Sprint", "Project"],
+    }),
+    sprintTasks: b.query<
+      Page<Pick<TaskCard, "id" | "code" | "status"> | (TaskCard & { assigneeName: string | null })> & { sprint: Sprint },
+      { url: string; page: number }
+    >({
+      query: ({ url, page }) => ({ url: url + "/tasks", params: { page } }),
+      providesTags: ["Task", "Sprint", "Member"],
+    }),
     report: b.query<Report, string>({
       query: (url) => ({ url: url + "/report" }),
       providesTags: ["Report"],

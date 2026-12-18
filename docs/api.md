@@ -119,6 +119,8 @@ GET /api/v1/projects/p1/tasks?q=COL&teamId=t1&status=TODO&assigneeId=u1&sprintId
 | Method và route | Nội dung | Quyền |
 | --- | --- | --- |
 | `GET C/sprints` | Danh sách theo trạng thái và position, có thời điểm thực tế, version | VIEW_SPRINT |
+| `GET P/sprints` | Sprint của tất cả nhóm trong dự án, có `projectTeamId` | Admin |
+| `GET C/sprints/:sprintId/tasks` | Sprint, `items` và `meta`. Nhận `page`, `pageSize`. Sprint đang mở trả task và `assigneeName`. Sprint đã đóng trả `id`, `code`, `status` từ snapshot. | VIEW_TASK và VIEW_SPRINT trên đúng cặp |
 | `POST C/sprints` | name, plannedStart, plannedEnd → PLANNED | Admin |
 | `PATCH C/sprints/:sprintId` | name, plannedStart, plannedEnd hoặc position của sprint PLANNED. Cập nhật vị trí liên quan trong cùng lần ghi | Admin |
 | `POST C/sprints/:sprintId/start` | Bắt đầu hoặc 409 ACTIVE_SPRINT_EXISTS | Admin |

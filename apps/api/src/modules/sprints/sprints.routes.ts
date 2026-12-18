@@ -1,14 +1,19 @@
 import { randomUUID } from "node:crypto";
+import { z } from "zod";
 import { sprintSchema, type Sprint } from "@colen/shared";
 import {
   C,
+  P,
   S,
+  pageFields,
+  paginate,
   ensure,
   find,
   type Endpoint,
   type Context,
 } from "../../hooks/authorize";
 import { assertCanStart, report, complete } from "./reports";
+import { card, filterTasks } from "../tasks/tasks.repository";
 
 const input = sprintSchema.pick({
   name: true,
@@ -33,6 +38,43 @@ function load(ctx: Context) {
   return sprint;
 }
 export function sprintRoutes(route: Endpoint) {
+  route("GET", P + "/sprints", (ctx) => {
+    ctx.admin();
+    const project = ctx.project(ctx.params.projectId, "VIEW_SPRINT");
+    const pairs = new Set(
+      ctx.allowed
+        .filter((pair) => pair.projectId === project.id)
+        .map((pair) => pair.id),
+    );
+    return ctx.db.sprints
+      .filter((sprint) => pairs.has(sprint.projectTeamId))
+      .sort((a, b) => a.position - b.position || a.id.localeCompare(b.id));
+  });
+  route("GET", S + "/tasks", (ctx) => {
+    const pair = ctx.pair("VIEW_TASK", "VIEW_SPRINT");
+    const sprint = load(ctx);
+    const query = z.strictObject(pageFields).parse(ctx.req.query);
+    if (sprint.state === "COMPLETED") {
+      const snapshot = find(
+        ctx.db.sprintSnapshots.find((item) => item.sprintId === sprint.id),
+      );
+      return { sprint, ...paginate(snapshot.tasks, query) };
+    }
+    const page = paginate(
+      filterTasks(ctx.db.tasks, [pair], { sprintId: sprint.id }),
+      query,
+    );
+    return {
+      sprint,
+      meta: page.meta,
+      items: page.items.map((task) => ({
+        ...card(ctx, task),
+        assigneeName:
+          ctx.db.users.find((user) => user.id === task.assigneeId)
+            ?.displayName ?? null,
+      })),
+    };
+  });
   route("GET", C + "/sprints", (ctx) => {
     const pair = ctx.pair("VIEW_SPRINT");
     return ctx.db.sprints

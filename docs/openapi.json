@@ -2884,6 +2884,91 @@
         }
       }
     },
+    "/projects/{projectId}/sprints": {
+      "parameters": [{ "$ref": "#/components/parameters/projectId" }],
+      "get": {
+        "tags": ["Sprint"],
+        "summary": "List sprints across all teams in the project",
+        "description": "Administrators only. Every sprint identifies its project-team pair.",
+        "operationId": "listProjectSprints",
+        "responses": {
+          "200": {
+            "description": "Project sprints",
+            "content": {
+              "application/json": {
+                "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Sprint" } }
+              }
+            }
+          },
+          "403": { "description": "Administrator access required" },
+          "404": { "description": "Project not found" }
+        }
+      }
+    },
+    "/projects/{projectId}/teams/{teamId}/sprints/{sprintId}/tasks": {
+      "parameters": [
+        { "$ref": "#/components/parameters/projectId" },
+        { "$ref": "#/components/parameters/teamId" },
+        { "$ref": "#/components/parameters/sprintId" }
+      ],
+      "get": {
+        "tags": ["Sprint"],
+        "summary": "List tasks in a sprint",
+        "description": "Requires VIEW_TASK and VIEW_SPRINT. Completed sprints return task codes and statuses captured at completion.",
+        "operationId": "listSprintTasks",
+        "parameters": [
+          { "$ref": "#/components/parameters/Page" },
+          { "$ref": "#/components/parameters/PageSize" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Sprint and a page of its tasks",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["sprint", "items", "meta"],
+                  "properties": {
+                    "sprint": { "$ref": "#/components/schemas/Sprint" },
+                    "meta": { "$ref": "#/components/schemas/PageMeta" },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "required": ["id", "code", "status", "title", "assigneeName"],
+                            "properties": {
+                              "id": { "type": "string", "format": "uuid" },
+                              "code": { "type": "string" },
+                              "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"] },
+                              "title": { "type": "string" },
+                              "assigneeName": { "type": ["string", "null"] }
+                            }
+                          },
+                          {
+                            "type": "object",
+                            "additionalProperties": false,
+                            "required": ["id", "code", "status"],
+                            "properties": {
+                              "id": { "type": "string", "format": "uuid" },
+                              "code": { "type": "string" },
+                              "status": { "type": "string", "enum": ["TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"] }
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "403": { "description": "Task and sprint permissions required" },
+          "404": { "description": "Sprint or team not found in the requested scope" }
+        }
+      }
+    },
     "/projects/{projectId}/teams/{teamId}/sprints": {
       "parameters": [
         {
