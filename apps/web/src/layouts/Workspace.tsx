@@ -3,19 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import {
-  DashboardIcon,
-  PersonIcon,
-  ReaderIcon,
-  ColumnsIcon,
-  LayersIcon,
-  BarChartIcon,
-  TimerIcon,
-  GearIcon,
-  ActivityLogIcon,
-  ChevronDownIcon,
-  MixerHorizontalIcon,
-} from "@radix-ui/react-icons";
+import { ChevronDownIcon } from "@radix-ui/react-icons";
+import { resolveSidebarGroups } from "./sidebar.config";
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
 import { Brand } from "@/components/shared/Brand";
@@ -71,49 +60,15 @@ function Frame({
   const projectTeamApiPath =
     project && pair ? `${projectApiPath}/teams/${pair.teamId}` : "";
   const projectPagePath = project ? `/projects/${project.key}` : "";
-  const links: NavLink[] = [];
-  if (project) {
-    const projectTeamPagePath =
-      projectPagePath + "/teams/" + (pair?.teamId ?? "choose");
-    if (project.permissions.includes("VIEW_TASK"))
-      links.push(
-        ["list", projectPagePath + "/list", ReaderIcon],
-        ["board", projectTeamPagePath + "/board", ColumnsIcon],
-        ["backlog", projectTeamPagePath + "/backlog", LayersIcon],
-      );
-    if (project.permissions.includes("VIEW_SPRINT"))
-      links.push(["sprints", projectTeamPagePath + "/sprints", TimerIcon]);
-    if (project.permissions.includes("VIEW_REPORT"))
-      links.push(["reports", projectTeamPagePath + "/reports", BarChartIcon]);
-    if (
-      !project.archivedAt &&
-      project.permissions.includes("MANAGE_PERMISSIONS")
-    )
-      links.push([
-        "members",
-        projectPagePath + "/settings/members",
-        PersonIcon,
-      ]);
-    if (admin && !project.archivedAt)
-      links.push(["teams", projectPagePath + "/settings/teams", GearIcon]);
-    if (project.permissions.includes("VIEW_AUDIT"))
-      links.push([
-        "activity",
-        projectPagePath + "/settings/activity",
-        ActivityLogIcon,
-      ]);
-  }
-  const globalLinks: NavLink[] = [["projects", "/projects", DashboardIcon]];
-  if (admin)
-    globalLinks.push(
-      ["users", "/admin/users", PersonIcon],
-      ["roster", "/admin/teams", MixerHorizontalIcon],
-    );
-  else
-    globalLinks.push(
-      ["myTasks", "/my-tasks", ColumnsIcon],
-      ["myTeams", "/my-teams", MixerHorizontalIcon],
-    );
+  const navigationGroups = resolveSidebarGroups({
+    role: profile.user.role,
+    project,
+    projectPagePath,
+    projectTeamPagePath:
+      projectPagePath + "/teams/" + (pair?.teamId ?? "choose"),
+  });
+  const groupLabel = (group: (typeof navigationGroups)[number]) =>
+    group.labelKey ? t(group.labelKey) : group.label;
   const title =
     routeRoot === "my-tasks"
       ? "myTasks"
@@ -125,15 +80,15 @@ function Frame({
             ? activeSection
             : "projects";
   const chooseTeam = project && projectSubroute === "teams";
-  const renderLinks = (items: NavLink[]) =>
-    items.map(([label, href, Icon]) => (
+  const renderLinks = (items: (typeof navigationGroups)[number]["items"]) =>
+    items.map(({ labelKey, href, icon: Icon }) => (
       <Link
         key={href}
         aria-current={path === href ? "page" : undefined}
         href={href}
       >
         <Icon width={18} height={18} aria-hidden />
-        <span>{t(label)}</span>
+        <span>{t(labelKey)}</span>
       </Link>
     ));
   return (
@@ -143,18 +98,18 @@ function Frame({
           <Brand />
         </Link>
         <nav className="rail-navigation">
-          {admin ? (
-            <NavigationGroup label={t("administrator")}>
-              {renderLinks(globalLinks)}
-            </NavigationGroup>
-          ) : (
-            <div className="navigation-links">{renderLinks(globalLinks)}</div>
-          )}
-          {project && links.length > 0 && (
-            <NavigationGroup key={project.id} label={project.name}>
-              {renderLinks(links)}
-            </NavigationGroup>
-          )}
+          {navigationGroups.map((group) => {
+            const label = groupLabel(group);
+            return label ? (
+              <NavigationGroup key={group.id} label={label}>
+                {renderLinks(group.items)}
+              </NavigationGroup>
+            ) : (
+              <div key={group.id} className="navigation-links">
+                {renderLinks(group.items)}
+              </div>
+            );
+          })}
         </nav>
         <div className="rail-preferences">
           <Preferences />
@@ -216,8 +171,6 @@ function Frame({
     </div>
   );
 }
-
-type NavLink = [label: string, href: string, icon: typeof DashboardIcon];
 
 function NavigationGroup({
   label,
