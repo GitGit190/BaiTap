@@ -1,9 +1,6 @@
 {
   "language": "Language",
-  "theme": "Appearance",
-  "light": "Light",
-  "dark": "Dark",
-  "system": "System",
+  "darkMode": "Dark mode",
   "ready": "Connected",
   "loading": "Loading…",
   "offline": "Could not connect",

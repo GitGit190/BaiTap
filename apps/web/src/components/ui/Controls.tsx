@@ -1,7 +1,7 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { useId } from "react";
-import { Select, Checkbox } from "radix-ui";
+import { useId, type ReactNode } from "react";
+import { Select, Checkbox, Switch } from "radix-ui";
 import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 type Option = { value: string; label: string };
 export function Choice({
@@ -86,5 +86,38 @@ export function Check({
       </Checkbox.Root>
       {label}
     </label>
+  );
+}
+
+export function ToggleSwitch({
+  label,
+  checked,
+  onChange,
+  children,
+}: {
+  label: string;
+  checked: boolean;
+  onChange: (value: boolean) => void;
+  children?: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <span className="choice-field">
+      <label htmlFor={id} className="choice-field-label cursor-pointer">
+        {label}
+      </label>
+      <Switch.Root
+        id={id}
+        className="toggle-switch"
+        checked={checked}
+        onCheckedChange={onChange}
+      >
+        <span className="toggle-switch-track" aria-hidden="true">
+          <Switch.Thumb className="toggle-switch-thumb">
+            {children}
+          </Switch.Thumb>
+        </span>
+      </Switch.Root>
+    </span>
   );
 }

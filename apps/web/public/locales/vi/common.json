@@ -1,9 +1,6 @@
 {
   "language": "Ngôn ngữ",
-  "theme": "Giao diện",
-  "light": "Sáng",
-  "dark": "Tối",
-  "system": "Theo thiết bị",
+  "darkMode": "Chế độ tối",
   "ready": "Đã kết nối",
   "loading": "Đang tải…",
   "offline": "Không thể kết nối",

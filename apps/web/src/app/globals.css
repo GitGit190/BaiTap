@@ -369,3 +369,23 @@ button,
   font: var(--type-caption-weight)
     var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
 }
+
+.toggle-switch {
+  @apply grid min-h-(--size-field) min-w-11 cursor-pointer place-items-center justify-self-start rounded-full;
+}
+.toggle-switch-track {
+  @apply flex h-6 w-11 items-center rounded-full border border-(--border-control) bg-(--surface-hover) px-0.5;
+}
+.toggle-switch-thumb {
+  @apply grid size-[18px] place-items-center rounded-full bg-(--text-primary) text-(--surface-raised);
+  transition: translate var(--duration-toggle) ease-out;
+}
+.toggle-switch-thumb > svg {
+  @apply size-3;
+}
+.toggle-switch[data-state="checked"] .toggle-switch-track {
+  @apply border-(--action-primary) bg-(--action-primary);
+}
+.toggle-switch-thumb[data-state="checked"] {
+  @apply translate-x-5 bg-(--on-primary) text-(--action-primary);
+}

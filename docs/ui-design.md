@@ -10,7 +10,7 @@ Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích
 
 ### Màu và theme
 
-Mặc định **Light**. Lưu `light`, `dark` hoặc `system` trong cookie `colen_theme`. Cookie thiếu hoặc sai dùng Light. Chỉ theo `prefers-color-scheme` khi chọn System. Đặt chế độ trên `html` từ lần render đầu, áp dụng cùng theme cho Radix Portal và cập nhật ECharts khi theme đổi.
+Mặc định **Light**. Công tắc Radix “Chế độ tối” bật Dark và tắt về Light, với biểu tượng mặt trăng và mặt trời tương ứng. Lựa chọn lưu thành `light` hoặc `dark` trong cookie `colen_theme`. Cookie thiếu hoặc sai dùng Light. Cookie `system` đã lưu tiếp tục theo `prefers-color-scheme` cho đến khi người dùng gạt công tắc. Đặt chế độ trên `html` từ lần render đầu, áp dụng cùng theme cho Radix Portal và cập nhật ECharts khi theme đổi.
 
 | Semantic token | Light | Dark | Dùng cho |
 | --- | --- | --- | --- |
@@ -194,7 +194,7 @@ Dùng `--ease-enter` = `ease-out` khi mở và `--ease-exit` = `ease-in` khi đ�
 
 Khai báo giá trị semantic trong `:root` và ghi đè theo theme ở `globals.css`. Ánh xạ sang utility bằng `@theme inline`, ví dụ `--color-action-primary: var(--action-primary)` để dùng `bg-action-primary`. Đây là ánh xạ tên cho Tailwind, không thêm tầng token thiết kế. Các wrapper Radix dùng cùng utility. ECharts đọc màu CSS đã phân giải khi khởi tạo và đổi theme.
 
-- Kiểm tra Light, Dark và System trên cả bốn nhóm màn hình theo [T24](testing.md#ma-trận-viewport-cho-t24) cho cả VI/EN. Xác minh theme lưu sau reload, kể cả khi hệ điều hành đang dùng Dark nhưng người dùng chưa chọn theme.
+- Kiểm tra công tắc Light/Dark trên cả bốn nhóm màn hình theo [T24](testing.md#ma-trận-viewport-cho-t24) cho cả VI/EN. Xác minh theme lưu sau reload, mặc định Light khi hệ điều hành dùng Dark và cookie `system` cũ vẫn theo hệ điều hành trước lần gạt đầu tiên.
 - Kiểm tra contrast trên nền thực tế và thẻ giảm sáng. Chữ thường đạt ít nhất 4.5:1, dấu hiệu trạng thái và ranh giới control cần thiết đạt 3:1. Kiểm tra cả hover, focus, pressed và selected.
 - Kiểm tra bàn phím, zoom 200%, giảm chuyển động và font tải thực tế trong trình duyệt. Không để font, trạng thái hoặc màu mặc định của starter ghi đè các quy tắc trên.
 
@@ -229,7 +229,7 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 └───────────────┴──────────────────────────────────────────────────────────────┘
 ```
 
-- Các nhóm điều hướng có thể thu gọn độc lập. Đầu trang Board hiển thị tên dự án và bộ chọn nhóm. Sidebar chứa bộ chọn ngôn ngữ, theme và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
+- Các nhóm điều hướng có thể thu gọn độc lập. Đầu trang Board hiển thị tên dự án và bộ chọn nhóm. Sidebar chứa bộ chọn ngôn ngữ, công tắc chế độ tối và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
 - Dùng màu theo [design token](#design-token) của theme hiện tại. Giữ tiêu đề 1–2 dòng, hiển thị mã, ưu tiên, avatar, hạn và badge sprint.
 - Dùng bộ lọc Tất cả, Đang chạy, Backlog hoặc sprint cụ thể. Board mặc định hiển thị mọi task chưa xóa trong cặp. Thẻ ngoài sprint active giảm khoảng 10% độ sáng của nền và chữ. Khi hover hoặc focus, trả độ sáng bình thường. Không bỏ pointer events. Giữ độ tương phản chữ thường tối thiểu 4.5:1 theo [WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - Client sắp các sprint PLANNED theo `position` tăng dần. Khi có sprint ACTIVE, nhãn của sprint kế tiếp là “Còn 1 sprint”, tiếp nữa là “Còn 2 sprint”. Tính theo thứ tự dự kiến hiện tại và cập nhật khi sắp lại. Không trừ ID. Backlog và sprint đã đóng có nhãn riêng. Nếu chưa có ACTIVE hoặc thiếu quyền xem sprint, giữ độ sáng bình thường.

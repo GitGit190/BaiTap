@@ -1,11 +1,37 @@
 "use client";
 import { useTranslations } from "next-intl";
-import { Choice } from "@/components/ui/Controls";
-import { themes, resolveLocale, resolveTheme } from "@/i18n/locales";
+import { MoonIcon, SunIcon } from "@radix-ui/react-icons";
+import { useSyncExternalStore } from "react";
+import { Choice, ToggleSwitch } from "@/components/ui/Controls";
+import { resolveLocale } from "@/i18n/locales";
 import { usePreferences } from "@/providers/AppProvider";
+
+const darkColorScheme = "(prefers-color-scheme: dark)";
+
+function subscribeToColorScheme(onChange: () => void) {
+  const media = window.matchMedia(darkColorScheme);
+  media.addEventListener("change", onChange);
+  return () => media.removeEventListener("change", onChange);
+}
+
+function systemUsesDarkMode() {
+  return window.matchMedia(darkColorScheme).matches;
+}
+
+function getServerColorScheme() {
+  return false;
+}
+
 export function Preferences() {
   const t = useTranslations("common"),
     { prefs, update } = usePreferences();
+  const systemDark = useSyncExternalStore(
+    subscribeToColorScheme,
+    systemUsesDarkMode,
+    getServerColorScheme,
+  );
+  const darkMode =
+    prefs.theme === "dark" || (prefs.theme === "system" && systemDark);
   return (
     <div className="flex gap-2">
       <Choice
@@ -17,12 +43,13 @@ export function Preferences() {
           { value: "en", label: "EN" },
         ]}
       />
-      <Choice
-        label={t("theme")}
-        value={prefs.theme}
-        onChange={(v) => update({ theme: resolveTheme(v) })}
-        options={themes.map((value) => ({ value, label: t(value) }))}
-      />
+      <ToggleSwitch
+        label={t("darkMode")}
+        checked={darkMode}
+        onChange={(checked) => update({ theme: checked ? "dark" : "light" })}
+      >
+        {darkMode ? <MoonIcon /> : <SunIcon />}
+      </ToggleSwitch>
     </div>
   );
 }
