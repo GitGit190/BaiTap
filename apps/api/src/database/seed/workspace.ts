@@ -2,6 +2,7 @@ import { randomUUID as uuid } from "node:crypto";
 import { presets, priority, status } from "@colen/shared";
 import { newTask } from "../../modules/tasks/tasks.service";
 import type { Db } from "../schema";
+import { enrichMinhWorkspace } from "./minh-workspace";
 
 const projects = [
   {
@@ -236,6 +237,8 @@ export function enrichWorkspace(db: Db, now = Date.now()) {
       }
     }
   }
+
+  enrichMinhWorkspace(db, now);
 
   return {
     projects: db.projects.length,

@@ -126,3 +126,5 @@ Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xá
 Kiểm tra sidebar Admin và Member trên desktop và menu Điều hướng dưới logo trên tablet và điện thoại. Kiểm tra menu tài khoản cùng hàng với logo, đổi ngôn ngữ, bật chế độ tối, đăng xuất và chuyển qua lại mốc 1024 px khi menu đang mở. Kiểm tra nhóm điều hướng thu gọn riêng trên desktop, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.
 
 Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.
+
+Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas, task của mình và task của đồng đội, báo cáo có hoàn thành và mở lại, task ở sprint kế hoạch và Backlog.

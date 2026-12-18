@@ -89,6 +89,25 @@ it("seeds five projects, at least five tasks per project team and two teams per 
         db.teamMembers.filter((member) => member.userId === user.id),
       ).toHaveLength(2);
     }
+    const minh = db.users.find((user) => user.email === "minh@colen.test")!;
+    const exampleTasks = db.tasks.filter((task) => task.reporterId === minh.id);
+    expect(exampleTasks).toHaveLength(15);
+    expect(
+      exampleTasks.filter((task) => task.assigneeId === minh.id),
+    ).toHaveLength(12);
+    const reopened = exampleTasks.find(
+      (task) => task.title === "Preserve the profile draft on a failed save",
+    )!;
+    expect(
+      db.taskEvents
+        .filter((event) => event.taskId === reopened.id)
+        .map((event) => event.after.status),
+    ).toEqual(["TODO", "IN_PROGRESS", "DONE", "IN_PROGRESS"]);
+    expect(
+      db.comments.filter((comment) =>
+        exampleTasks.some((task) => task.id === comment.taskId),
+      ),
+    ).toHaveLength(15);
     const before = structuredClone(db);
     enrichWorkspace(db);
     expect(db).toEqual(before);

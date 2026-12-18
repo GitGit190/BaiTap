@@ -69,7 +69,9 @@ it("T02 T03 verifies origin, restores sessions across restart and revokes cookie
     ).toEqual([
       ["COL", 1],
       ["PAY", 1],
-      ["ATLAS", 1],
+      ["ATLAS", 2],
+      ["PULSE", 1],
+      ["ORBIT", 1],
     ]);
     expect(
       (
