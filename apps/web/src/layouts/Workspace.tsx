@@ -243,9 +243,12 @@ function WorkspaceAccount({
     <div className="account">
       <div className="account-identity">
         <strong title={user.displayName}>{user.displayName}</strong>
-        <span title={user.email}>{user.email}</span>
+        {!compact && <span title={user.email}>{user.email}</span>}
       </div>
-      <AccountMenu preferences={compact ? <Preferences /> : undefined} />
+      <AccountMenu
+        preferences={compact ? <Preferences /> : undefined}
+        email={compact ? user.email : undefined}
+      />
     </div>
   );
 }

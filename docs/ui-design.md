@@ -138,6 +138,8 @@ Chọn bố cục theo chiều rộng viewport tính bằng CSS px. Tên thiết
 | Laptop | 1024–1535 px | 24 px | Sidebar 190 px | Drawer tối đa 640 px |
 | Màn hình lớn | Từ 1536 px | 32 px | Sidebar 190 px | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
 
+Trên điện thoại và tablet, khung tài khoản bo tròn và hiển thị tên ở cỡ 12/16. Email nằm trong menu tùy chọn tài khoản.
+
 | Khu vực | iPhone | Tablet | Laptop | Màn hình lớn |
 | --- | --- | --- | --- | --- |
 | List | Thẻ xếp dọc, ưu tiên mã, tiêu đề, trạng thái và assignee | Bảng gọn, đưa cột phụ vào chi tiết | Bảng đầy đủ, cuộn trong vùng bảng nếu cần | Tăng chỗ cho tiêu đề và cột phụ, giữ chiều cao hàng |

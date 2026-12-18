@@ -63,8 +63,11 @@ test("T24 puts navigation below the logo and account preferences in the top row"
   const logo = page.getByRole("link", { name: "Colen", exact: true });
   const navigation = page.getByRole("button", { name: "Điều hướng" });
   const account = page.getByRole("button", { name: "Tùy chọn tài khoản" });
+  const { user } = await (await page.request.get("/api/v1/auth/me")).json();
+  const accountEmail = page.getByText(user.email, { exact: true });
   await expect(navigation).toBeVisible();
   await expect(account).toBeVisible();
+  await expect(accountEmail).toBeHidden();
   const logoBox = (await logo.boundingBox())!;
   const accountBox = (await account.boundingBox())!;
   const navigationBox = (await navigation.boundingBox())!;
@@ -79,6 +82,7 @@ test("T24 puts navigation below the logo and account preferences in the top row"
 
   await account.tap();
   const panel = page.getByRole("dialog", { name: "Tùy chọn tài khoản" });
+  await expect(panel.getByText(user.email, { exact: true })).toBeVisible();
   const theme = panel.getByRole("switch", { name: "Chế độ tối" });
   await theme.tap();
   await expect(theme).toBeChecked();
@@ -94,8 +98,11 @@ test("T24 puts navigation below the logo and account preferences in the top row"
     page.getByRole("navigation", { name: "Navigation" }),
   ).toBeVisible();
   await expect(page.getByRole("dialog")).toHaveCount(0);
-  await page.setViewportSize({ width: 1023, height: 1180 });
+  await expect(accountEmail).toBeVisible();
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(accountEmail).toBeHidden();
   await page.getByRole("button", { name: "Account options" }).tap();
+  await expect(accountEmail).toBeVisible();
   await page.getByRole("button", { name: "Sign out" }).tap();
   await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
 });

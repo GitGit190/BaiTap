@@ -280,6 +280,9 @@ pre {
   }
   .rail-header .account {
     @apply min-w-0 m-0;
+    border-radius: 9999px;
+    font-size: var(--type-size-12);
+    line-height: var(--type-leading-16);
   }
   .rail-header .account-more {
     @apply size-(--size-touch);
@@ -314,8 +317,13 @@ pre {
     border: 1px solid var(--border-subtle);
   }
   .compact-account-preferences {
-    @apply px-3 pt-5 pb-3;
+    @apply px-3 py-3;
     border-bottom: 1px solid var(--border-subtle);
+  }
+  .compact-account-email {
+    @apply px-3 pt-2 text-(--text-muted) wrap-anywhere;
+    font-size: var(--type-size-12);
+    line-height: var(--type-leading-16);
   }
   .compact-account-popover .option:hover {
     @apply bg-(--surface-hover);

@@ -45,8 +45,10 @@ export function Session({
 }
 export function AccountMenu({
   preferences,
+  email,
 }: {
   preferences?: React.ReactNode;
+  email?: string;
 }) {
   const dispatch = useAppDispatch(),
     t = useTranslations("auth"),
@@ -95,6 +97,7 @@ export function AccountMenu({
             sideOffset={8}
             collisionPadding={8}
           >
+            {email && <p className="compact-account-email">{email}</p>}
             <div className="compact-account-preferences">{preferences}</div>
             <button
               type="button"
