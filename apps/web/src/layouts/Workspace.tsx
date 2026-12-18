@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -65,8 +65,14 @@ function Frame({
   profile: SessionProfile;
   overlay: boolean;
 }) {
-  const path = usePathname(),
-    router = useRouter(),
+  const pathname = usePathname();
+  const previousPath = useRef(pathname);
+  const isUserDetailRoute = /^\/admin\/users\/[^/]+\/?$/.test(pathname);
+  const path = !overlay && isUserDetailRoute ? previousPath.current : pathname;
+  useEffect(() => {
+    if (!isUserDetailRoute) previousPath.current = pathname;
+  }, [isUserDetailRoute, pathname]);
+  const router = useRouter(),
     t = useTranslations("projects");
   const compact = useSyncExternalStore(
     subscribeToCompactNavigation,

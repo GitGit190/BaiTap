@@ -14,6 +14,7 @@ import { Choice, Check } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
 import { Modal } from "@/components/ui/Modal";
 import { projectsApi, type Member } from "@/services/projectsApi";
+import type { User } from "@colen/shared";
 import { useWrite } from "@/hooks/useWrite";
 import type { ProjectScope } from "@/layouts/Workspace";
 
@@ -148,54 +149,224 @@ export function Members(scope: ProjectScope) {
         ))}
       </Accordion.Root>
       {edit !== undefined && (
-        <PermissionForm
-          scope={scope}
-          member={edit}
-          options={(users.data ?? [])
-            .filter(
-              (u) =>
-                !u.disabledAt &&
-                u.role === "MEMBER" &&
-                !list?.some((m) => m.user.id === u.id),
-            )
-            .map((u) => ({ label: u.email, value: u.id }))}
-          close={() => set(undefined)}
-        />
+        edit ? (
+          <PermissionForm
+            scope={scope}
+            member={edit}
+            close={() => set(undefined)}
+          />
+        ) : (
+          <AddProjectMembersDialog
+            scope={scope}
+            members={list}
+            users={users.data ?? []}
+            close={() => set(undefined)}
+          />
+        )
       )}
     </>
   );
 }
-function PermissionForm({
+function AddProjectMembersDialog({
   scope,
-  member,
-  options,
+  members,
+  users,
   close,
 }: {
   scope: ProjectScope;
-  member: Member | null;
-  options: { label: string; value: string }[];
+  members: (Member & { teamIds: string[] })[];
+  users: User[];
   close: () => void;
 }) {
   const t = useTranslations("projects"),
     c = useTranslations("common"),
     p = useTranslations("permissions");
-  const [uid, setUid] = useState(member?.user.id ?? ""),
-    [preset, setPreset] = useState(member?.preset ?? "BASE_MEMBER"),
+  const [teamId, setTeamId] = useState("");
+  const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const [preset, setPreset] = useState<"BASE_MEMBER" | "MANAGER">("BASE_MEMBER");
+  const [keys, setKeys] = useState<Permission[]>(presets.BASE_MEMBER);
+  const [failed, setFailed] = useState<string[]>([]);
+  const roster = projectsApi.useRosterQuery(teamId, { skip: !teamId });
+  const [manage, { isLoading }] = projectsApi.useManageMutation();
+  const rosterIds = new Set((roster.currentData ?? []).map((row) => row.userId));
+  const normalize = (value: string) =>
+    value
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("đ", "d");
+  const term = normalize(search.trim());
+  const available = users.filter(
+    (user) =>
+      !user.disabledAt &&
+      user.role === "MEMBER" &&
+      rosterIds.has(user.id) &&
+      !members.some((member) => member.user.id === user.id && member.teamIds.includes(teamId)) &&
+      normalize(`${user.displayName} ${user.email}`).includes(term),
+  );
+
+  async function addSelected() {
+    if (!teamId || !selected.length || isLoading) return;
+    const failedIds: string[] = [];
+    let added = 0;
+    for (const userId of selected) {
+      const existing = members.find((member) => member.user.id === userId);
+      if (!existing) {
+        const created = await manage({
+          method: "POST",
+          url: scope.projectApiPath + "/members",
+          data: { userId, preset, permissions: keys },
+        });
+        const alreadyMember =
+          created.error &&
+          "code" in created.error &&
+          created.error.code === "ALREADY_MEMBER";
+        if (created.error && !alreadyMember) {
+          failedIds.push(userId);
+          continue;
+        }
+      }
+      const assigned = await manage({
+        method: "PUT",
+        url: `${scope.projectApiPath}/teams/${teamId}/members/${userId}`,
+      });
+      if (assigned.error) failedIds.push(userId);
+      else added++;
+    }
+    setFailed(failedIds);
+    setSelected(failedIds);
+    if (failedIds.length) {
+      toast.error(t("addProjectMembersFailed", { count: failedIds.length }));
+    } else {
+      toast.success(t("projectMembersAdded", { count: added }));
+      close();
+    }
+  }
+
+  return (
+    <Modal title={t("addMember")} close={close}>
+      <div className="stack">
+        <Choice
+          label={t("team")}
+          value={teamId}
+          options={scope.project.teams.map(({ teamId: id, name }) => ({
+            value: id,
+            label: name,
+          }))}
+          placeholder={t("chooseTeamForMembers")}
+          onChange={(id) => {
+            setTeamId(id);
+            setSelected([]);
+            setFailed([]);
+          }}
+        />
+        {teamId && (
+          <>
+            <SearchBox
+              label={t("searchTeamMembers")}
+              value={search}
+              onChange={setSearch}
+            />
+            {!roster.currentData ? (
+              <QueryState query={roster} />
+            ) : available.length ? (
+              <div className="panel rows max-h-[min(38vh,20rem)] overflow-y-auto">
+                {available.map((user) => (
+                  <div className="row" key={user.id}>
+                    <Check
+                      label={`${user.displayName} · ${user.email}`}
+                      checked={selected.includes(user.id)}
+                      onChange={(checked) => {
+                        setFailed((ids) => ids.filter((id) => id !== user.id));
+                        setSelected((ids) =>
+                          checked
+                            ? [...ids, user.id]
+                            : ids.filter((id) => id !== user.id),
+                        );
+                      }}
+                    />
+                    {failed.includes(user.id) && (
+                      <span className="subtle">{t("retry")}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="empty">
+                {term ? t("noMatchingMembers") : t("noAvailableTeamMembers")}
+              </p>
+            )}
+            <Choice
+              label={t("role")}
+              value={preset}
+              options={[
+                { value: "BASE_MEMBER", label: t("base") },
+                { value: "MANAGER", label: t("manager") },
+              ]}
+              onChange={(value) => {
+                const next = value === "MANAGER" ? "MANAGER" : "BASE_MEMBER";
+                setPreset(next);
+                setKeys(presets[next]);
+              }}
+            />
+            <small className="subtle">{t("roleOnlyForNewProjectMembers")}</small>
+            <div className="check-grid">
+              {permission.options.map((key) => (
+                <Check
+                  key={key}
+                  label={p(key)}
+                  checked={keys.includes(key)}
+                  onChange={(checked) =>
+                    setKeys((current) =>
+                      checked
+                        ? [...current, key]
+                        : current.filter((item) => item !== key),
+                    )
+                  }
+                />
+              ))}
+            </div>
+          </>
+        )}
+        <div className="row justify-end">
+          <button type="button" className="secondary" onClick={close}>
+            {c("cancel")}
+          </button>
+          <button
+            type="button"
+            className="primary"
+            disabled={!teamId || !selected.length || isLoading}
+            onClick={addSelected}
+          >
+            {t("addSelectedProjectMembers", { count: selected.length })}
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
+
+function PermissionForm({
+  scope,
+  member,
+  close,
+}: {
+  scope: ProjectScope;
+  member: Member;
+  close: () => void;
+}) {
+  const t = useTranslations("projects"),
+    c = useTranslations("common"),
+    p = useTranslations("permissions");
+  const [preset, setPreset] = useState(member.preset),
     [keys, setKeys] = useState<Permission[]>(
-      member?.permissions ?? presets.BASE_MEMBER,
+      member.permissions,
     );
   const { write, isLoading } = useWrite();
   return (
     <Modal title={member?.user.displayName ?? t("addMember")} close={close}>
       <div className="stack">
-        {!member && (
-          <Choice
-            label={t("user")}
-            value={uid}
-            options={options}
-            onChange={setUid}
-          />
-        )}
         <Choice
           label={t("role")}
           disabled={!scope.admin}
@@ -229,22 +400,15 @@ function PermissionForm({
         </div>
         {!scope.admin && <small>{t("locked")}</small>}
         <button
-          disabled={!uid || isLoading}
+          disabled={isLoading}
           className="primary"
           onClick={() =>
             write(
               {
-                url:
-                  scope.projectApiPath +
-                  "/members" +
-                  (member ? "/" + uid + "/permissions" : ""),
-                method: member ? "PUT" : "POST",
-                version: member?.version,
-                data: {
-                  preset,
-                  permissions: keys,
-                  ...(!member ? { userId: uid } : {}),
-                },
+                url: scope.projectApiPath + "/members/" + member.user.id + "/permissions",
+                method: "PUT",
+                version: member.version,
+                data: { preset, permissions: keys },
               },
               close,
             )

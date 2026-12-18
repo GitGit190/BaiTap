@@ -17,6 +17,7 @@ test("administrator opens a user profile and navigates completion periods", asyn
   await expect(dialog).toBeVisible();
   await expect(dialog).toHaveClass(/user-detail-overlay/);
   await expect(page.locator(".user-detail-scrim")).toBeVisible();
+  await expect(page.getByRole("searchbox")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Chi tiết người dùng" }),
   ).toBeVisible();
