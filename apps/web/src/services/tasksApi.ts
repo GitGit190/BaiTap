@@ -27,7 +27,10 @@ export const tasksApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Task"],
     }),
-    myTasks: b.query<(TaskCard & { canChangeStatus: boolean })[], void>({
+    myTasks: b.query<
+      (TaskCard & { assignee: Person | null; canChangeStatus: boolean })[],
+      void
+    >({
       query: () => ({ url: "/me/tasks" }),
       providesTags: ["Task", "Project", "Member", "Sprint"],
     }),

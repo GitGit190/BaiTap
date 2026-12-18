@@ -81,13 +81,13 @@ export function Board(scope: ProjectScope) {
     </>
   );
 }
-export function BoardGrid({
+export function BoardGrid<T extends TaskCard>({
   rows,
   ticketProps,
 }: {
-  rows: TaskCard[];
+  rows: T[];
   ticketProps: (
-    task: TaskCard,
+    task: T,
   ) => Omit<React.ComponentProps<typeof Ticket>, "task">;
 }) {
   const [drag, setDrag] = useState<TaskCard>();

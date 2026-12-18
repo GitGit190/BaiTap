@@ -60,6 +60,7 @@ export function taskRoutes(route: Endpoint) {
       assigneeId: ctx.user.id,
     }).map((task) => ({
       ...card(ctx, task),
+      assignee: task.assigneeId ? actor(ctx, task.assigneeId) : null,
       canChangeStatus:
         writableProjects.has(projectsByPair.get(task.projectTeamId) ?? "") &&
         (!task.sprintId || !closedSprints.has(task.sprintId)),

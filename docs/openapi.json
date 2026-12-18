@@ -3656,7 +3656,7 @@
         ],
         "summary": "List my assigned tasks",
         "operationId": "listMyTasks",
-        "description": "Returns non-deleted tasks assigned to the authenticated user within their authorized project–team pairs.",
+        "description": "Returns non-deleted tasks assigned to the authenticated user within their authorized project–team pairs, including each assignee's id and display name.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -5384,6 +5384,7 @@
           "assigneeId",
           "dueDate",
           "version",
+          "assignee",
           "canChangeStatus"
         ],
         "properties": {
@@ -5440,6 +5441,24 @@
             "type": "string",
             "format": "date-time",
             "nullable": true
+          },
+          "assignee": {
+            "type": "object",
+            "required": [
+              "id",
+              "displayName"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "displayName": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "\\S"
+              }
+            }
           },
           "canChangeStatus": {
             "type": "boolean"

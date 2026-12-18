@@ -15,7 +15,8 @@ export function MyTasks(scope: Scope) {
   const [selected, select] = useState("");
   const [projectFilter, setProjectFilter] = useState("all");
   const [teamFilter, setTeamFilter] = useState("all");
-  if (!query.currentData || query.error)
+  const tasks = query.currentData;
+  if (!tasks || query.error)
     return <QueryState query={query} view="board" />;
   const projects = scope.profile.projects.filter((project) =>
     project.permissions.includes("VIEW_TASK"),
@@ -29,7 +30,7 @@ export function MyTasks(scope: Scope) {
     ),
   );
   const pairIds = new Set(filteredProject?.teams.map((pair) => pair.id));
-  const rows = query.currentData.filter(
+  const rows = tasks.filter(
     (task) =>
       (!filteredProject || pairIds.has(task.projectTeamId)) &&
       (teamFilter === "all" || task.teamId === teamFilter),
@@ -84,7 +85,7 @@ export function MyTasks(scope: Scope) {
         rows={rows}
         ticketProps={(task) => ({
           open: select,
-          person: scope.profile.user,
+          person: task.assignee ?? undefined,
           assignment: { teamName: teams.get(task.teamId) },
           editable: editable.has(task.id),
         })}

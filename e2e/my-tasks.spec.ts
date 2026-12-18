@@ -16,7 +16,8 @@ test("My Tasks filters all assigned tasks by project and team", async ({
   expect(profileResponse.ok()).toBeTruthy();
   expect(tasksResponse.ok()).toBeTruthy();
   const profile: SessionProfile = await profileResponse.json();
-  const tasks: TaskCard[] = await tasksResponse.json();
+  const tasks: (TaskCard & { assignee: { id: string; displayName: string } })[] =
+    await tasksResponse.json();
   const project = profile.projects.find(({ key }) => key === "COL")!;
   const projectTasks = tasks.filter((task) =>
     project.teams.some((team) => team.id === task.projectTeamId),
@@ -40,6 +41,20 @@ test("My Tasks filters all assigned tasks by project and team", async ({
   const projectFilter = page.getByRole("combobox", { name: "Dự án" });
   const teamFilter = page.getByRole("combobox", { name: "Nhóm" });
   const cards = page.locator(".board article[data-code]");
+  async function expectAssignees(expected: typeof tasks) {
+    for (const task of expected) {
+      const matchingCard = page.locator(
+        `.board article[data-code="${task.code}"]`,
+      );
+      await expect(matchingCard.locator(".avatar")).not.toHaveText("—");
+      await expect(
+        matchingCard
+          .locator(".avatar")
+          .locator("xpath=..")
+          .locator(".subtle.wrap-anywhere"),
+      ).toHaveText(task.assignee.displayName);
+    }
+  }
   async function expectTasks(expected: TaskCard[]) {
     await expect
       .poll(async () =>
@@ -53,6 +68,7 @@ test("My Tasks filters all assigned tasks by project and team", async ({
   }
 
   await expectTasks(tasks);
+  await expectAssignees(tasks);
   await teamFilter.click();
   await page.getByRole("option", { name: team.name, exact: true }).click();
   await expectTasks(teamTasks);
