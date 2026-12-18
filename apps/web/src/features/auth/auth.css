@@ -1,152 +1,112 @@
+@reference "../../app/globals.css";
 .center {
-  display: grid;
-  place-content: center;
-  min-height: 100dvh;
-  gap: 16px;
+  @apply grid place-content-center min-h-dvh gap-4;
 }
 h1 {
-  font-weight: 600;
+  @apply font-semibold;
   letter-spacing: -0.025em;
 }
 .primary,
 .secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: var(--size-action);
+  @apply inline-flex items-center justify-center gap-2 min-h-(--size-action);
   padding: 6px 12px;
-  font-weight: 500;
-  border-radius: var(--radius-control);
+  @apply font-medium rounded-(--radius-control);
 }
 .primary {
-  background: var(--action-primary);
-  color: var(--on-primary);
+  @apply bg-(--action-primary) text-(--on-primary);
 }
 .primary:active {
-  background: var(--action-primary-hover);
+  @apply bg-(--action-primary-hover);
   box-shadow: inset 0 0 0 2px var(--on-primary);
 }
 .primary:hover {
-  background: var(--action-primary-hover);
+  @apply bg-(--action-primary-hover);
 }
 .secondary {
-  background: var(--surface-raised);
+  @apply bg-(--surface-raised);
   border: 1px solid var(--border-subtle);
 }
 .secondary:hover {
-  background: var(--surface-hover);
+  @apply bg-(--surface-hover);
 }
 input:not([type="checkbox"]),
 textarea {
-  background: var(--surface-raised);
+  @apply bg-(--surface-raised);
   border: 1px solid var(--border-control);
-  min-height: var(--size-field);
-  border-radius: var(--radius-control);
-  padding: 8px 12px;
-  color: var(--text-primary);
-  font-weight: 400;
-  max-width: 100%;
+  @apply min-h-(--size-field) rounded-(--radius-control) py-2 px-3 text-(--text-primary) font-normal max-w-full;
 }
 [role="alert"] {
-  color: var(--danger);
+  @apply text-(--danger);
   font-size: 0.8125rem;
 }
 .entry {
-  display: grid;
-  min-height: 100dvh;
+  @apply grid min-h-dvh;
   grid-template-columns: 1fr 1fr;
-  padding: 16px;
-  background: var(--surface-raised);
+  @apply p-4 bg-(--surface-raised);
   grid-template-rows: auto 1fr;
 }
 .entry header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+  @apply flex items-center justify-between;
   padding: 20px clamp(8px, 3vw, 64px);
-  gap: 8px;
-  flex-wrap: wrap;
+  @apply gap-2 flex-wrap;
 }
 .entry header .choice {
   border: 0;
 }
 .sign {
-  align-self: center;
-  justify-self: center;
+  @apply self-center justify-self-center;
   width: min(100% - 32px, 388px);
   padding: 40px 0 100px;
 }
 .sign h1 {
-  margin-bottom: 8px;
+  @apply mb-2;
 }
 .sign label {
-  display: grid;
-  gap: 8px;
-  margin-top: 20px;
+  @apply grid gap-2 mt-5;
   font-size: 0.8125rem;
-  font-weight: 500;
+  @apply font-medium;
 }
 .sign label input {
-  width: 100%;
+  @apply w-full;
   font-size: 0.875rem;
-  height: 44px;
+  @apply h-11;
 }
 .password {
-  position: relative;
-  display: flex;
+  @apply relative flex;
 }
 .password input {
-  padding-right: 48px;
+  @apply pr-12;
 }
 .password button {
-  position: absolute;
-  right: 0;
-  top: 0;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
+  @apply absolute right-0 top-0 grid place-items-center w-11 h-11;
 }
 .sign .primary {
-  width: 100%;
-  height: 44px;
-  margin-top: 24px;
+  @apply w-full h-11 mt-6;
 }
 .demo {
   border-top: 1px solid var(--border-subtle);
-  margin-top: 32px;
-  padding-top: 24px;
-  color: var(--text-muted);
+  @apply mt-8 pt-6 text-(--text-muted);
   font-size: 0.8125rem;
 }
 .demo > div {
-  display: flex;
-  gap: 12px;
-  margin-top: 12px;
-  color: var(--text-primary);
+  @apply flex gap-3 mt-3 text-(--text-primary);
 }
 .demo button {
-  flex: 1;
-  min-height: 40px;
+  @apply flex-1 min-h-10;
 }
 .poster {
   grid-area: 1/2/3/3;
-  background: var(--surface-brand);
-  color: var(--text-on-brand);
+  @apply bg-(--surface-brand) text-(--text-on-brand);
   border-radius: 24px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+  @apply flex flex-col justify-center items-center;
   gap: clamp(40px, 7vh, 100px);
-  position: relative;
+  @apply relative;
   isolation: isolate;
-  overflow: hidden;
+  @apply overflow-hidden;
 }
 .poster:before,
 .poster:after {
-  position: absolute;
+  @apply absolute;
   content: "";
   z-index: -1;
   width: 120%;
@@ -174,45 +134,35 @@ textarea {
   font-size: clamp(32px, 3.2vw, 56px);
   line-height: 1.14;
   letter-spacing: -0.04em;
-  font-weight: 600;
+  @apply font-semibold;
 }
 .poster-copy p {
-  margin-top: 12px;
-  color: var(--text-on-brand-muted);
+  @apply mt-3 text-(--text-on-brand-muted);
   font-size: 1.125rem;
 }
 .preview {
-  display: grid;
-  gap: 20px;
+  @apply grid gap-5;
 }
 .preview-card {
-  display: flex;
-  align-items: center;
-  gap: 16px;
+  @apply flex items-center gap-4;
   background: var(--text-on-brand);
-  color: var(--on-primary);
-  padding: 16px 20px;
+  @apply text-(--on-primary) py-4 px-5;
   border-radius: 12px;
   width: 88%;
   box-shadow: var(--shadow-overlay);
-  font-weight: 600;
+  @apply font-semibold;
 }
 .preview-card span,
 .preview-card b {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
+  @apply grid place-items-center w-10 h-10;
   border-radius: 10px;
-  background: var(--surface-illustration);
+  @apply bg-(--surface-illustration);
 }
 .preview-card b {
   margin-left: auto;
   font-size: 0.75rem;
   border-radius: 50%;
-  width: 32px;
-  height: 32px;
-  background: var(--surface-illustration-review);
+  @apply w-8 h-8 bg-(--surface-illustration-review);
 }
 .preview-card small {
   font: var(--type-identifier-weight)
@@ -220,7 +170,7 @@ textarea {
 }
 .preview-card:nth-child(2) {
   margin-left: 6%;
-  background: var(--action-primary);
+  @apply bg-(--action-primary);
 }
 .preview-card:nth-child(2) b {
   background: var(--text-on-brand);
@@ -230,22 +180,22 @@ textarea {
 }
 .preview-card:last-child span,
 .preview-card:last-child b {
-  background: var(--surface-illustration-done);
+  @apply bg-(--surface-illustration-done);
 }
 @media (max-width: 900px) {
   .entry {
     grid-template-columns: 1fr;
   }
   .poster {
-    display: none;
+    @apply hidden;
   }
   .sign {
-    padding-bottom: 48px;
+    @apply pb-12;
   }
 }
 @media (max-width: 767px) {
   .entry {
-    padding: 8px;
+    @apply p-2;
   }
   .sign label input {
     font-size: 1rem;
@@ -258,6 +208,6 @@ textarea {
   .primary,
   .secondary,
   .demo button {
-    min-height: var(--size-touch);
+    @apply min-h-(--size-touch);
   }
 }

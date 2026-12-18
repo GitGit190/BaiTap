@@ -80,3 +80,5 @@ Giữ cấu trúc [i18n của repo tham khảo](https://github.com/GitGit190/wee
 Trước khi kết thúc một thay đổi, chạy lint, typecheck và test có liên quan khi các script đã tồn tại. Với thay đổi schema, kiểm tra đọc dữ liệu cũ và phục hồi. Với UI, kiểm tra cả hai locale và thiết bị. Nếu đổi contract hoặc hành vi, đồng bộ docs và test tương ứng.
 
 Mỗi select cần nhãn hiển thị phía trên và tên truy cập tương ứng. Dùng `Choice` để hiện nhãn chung, hoặc `externalLabel` khi form đã có nhãn phía trên. Placeholder hoặc giá trị lọc “Tất cả” có nội dung riêng.
+
+Nạp Tailwind v4 bằng `@import "tailwindcss"` trong `apps/web/src/app/globals.css`. Các stylesheet tính năng dùng `@reference` trỏ về file này để dùng chung token và viết `@apply` mà không lặp base styles. Giữ CSS thường cho biến runtime, selector của Radix và các khai báo phức hợp.

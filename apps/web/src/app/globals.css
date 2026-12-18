@@ -245,7 +245,7 @@ h6 {
     var(--type-detail-size)/var(--type-detail-leading) var(--font-interface);
 }
 :is(b, strong) {
-  font-weight: 600;
+  @apply font-semibold;
 }
 
 @theme inline {
@@ -257,18 +257,17 @@ h6 {
   --color-error: var(--danger);
 }
 body {
-  background: var(--surface-page);
-  color: var(--text-primary);
+  @apply bg-(--surface-page) text-(--text-primary);
   font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading)
     var(--font-interface);
   font-synthesis: none;
 }
 button,
 [role="option"] {
-  cursor: pointer;
+  @apply cursor-pointer;
 }
 :disabled {
-  cursor: not-allowed;
+  @apply cursor-not-allowed;
 }
 :focus-visible {
   outline: 2px solid var(--focus-ring);
@@ -279,45 +278,33 @@ button,
 .choice,
 .option,
 .check {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  @apply inline-flex items-center gap-2;
 }
 .brand {
   font-size: 1.375rem;
-  font-weight: 600;
+  @apply font-semibold;
   letter-spacing: -0.04em;
 }
 .choice,
 .option {
-  justify-content: space-between;
+  @apply justify-between;
   padding: 6px 12px;
-  min-height: var(--size-field);
-  border-radius: var(--radius-control);
-  font-weight: 500;
+  @apply min-h-(--size-field) rounded-(--radius-control) font-medium;
 }
 .choice {
   border: 1px solid var(--border-control);
-  background: var(--surface-raised);
-  max-width: 100%;
+  @apply bg-(--surface-raised) max-w-full;
 }
 .choice > span:first-child {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  @apply whitespace-nowrap overflow-hidden text-ellipsis;
 }
 .menu {
-  background: var(--surface-raised);
-  padding: 4px;
-  border-radius: var(--radius-floating);
+  @apply bg-(--surface-raised) p-1 rounded-(--radius-floating);
   box-shadow: var(--shadow-floating);
-  min-width: var(--radix-select-trigger-width);
-  max-height: var(--radix-select-content-available-height);
-  z-index: var(--layer-floating);
-  overflow: auto;
+  @apply min-w-(--radix-select-trigger-width) max-h-(--radix-select-content-available-height) z-(--layer-floating) overflow-auto;
 }
 .option {
-  display: flex;
+  @apply flex;
   outline: none;
 }
 .option[data-highlighted] {
@@ -330,26 +317,24 @@ button,
 }
 .option[data-highlighted],
 .choice:hover {
-  background: var(--surface-hover);
+  @apply bg-(--surface-hover);
 }
 .option[data-state="checked"] {
-  background: var(--surface-selected);
+  @apply bg-(--surface-selected);
 }
 .check button {
-  width: 16px;
-  height: 16px;
+  @apply w-4 h-4;
   border: 1px solid var(--border-control);
-  border-radius: var(--radius-control);
+  @apply rounded-(--radius-control);
 }
 .check button[data-state="checked"] {
-  background: var(--action-primary);
-  color: var(--on-primary);
+  @apply bg-(--action-primary) text-(--on-primary);
 }
 @media (pointer: coarse) {
   .choice,
   .option,
   .check {
-    min-height: var(--size-touch);
+    @apply min-h-(--size-touch);
   }
 }
 @media (min-width: 768px) {
@@ -377,13 +362,10 @@ button,
 }
 
 .choice-field {
-  display: inline-grid;
-  gap: 4px;
-  min-width: 0;
-  max-width: 100%;
+  @apply inline-grid gap-1 min-w-0 max-w-full;
 }
 .choice-field-label {
-  color: var(--text-muted);
+  @apply text-(--text-muted);
   font: var(--type-caption-weight)
     var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
 }

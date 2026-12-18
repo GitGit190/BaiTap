@@ -1,49 +1,37 @@
+@reference "../../app/globals.css";
 .board {
-  display: grid;
+  @apply grid;
   grid-template-columns: repeat(4, minmax(var(--width-lane), 1fr));
-  align-items: stretch;
-  gap: 12px;
-  overflow: auto;
+  @apply items-stretch gap-3 overflow-auto;
   scroll-snap-type: x proximity;
   max-height: calc(100dvh - 216px);
-  padding-bottom: 8px;
+  @apply pb-2;
 }
 .lane {
-  background: var(--surface-page);
+  @apply bg-(--surface-page);
   border: 1px solid var(--border-subtle);
   box-shadow: var(--shadow-flat);
   border-radius: 8px;
   padding: 0 8px 12px;
-  min-height: 320px;
+  @apply min-h-80;
   scroll-snap-align: start;
-  display: grid;
-  gap: var(--gap-related);
-  align-content: start;
-  min-width: 0;
+  @apply grid gap-(--gap-related) content-start min-w-0;
 }
 .lane.target {
   box-shadow: inset 0 0 0 2px var(--focus-ring);
-  background: var(--surface-selected);
+  @apply bg-(--surface-selected);
 }
 .canvas .lane h2 {
   font: var(--type-group-weight)
     var(--type-group-size)/var(--type-group-leading) var(--font-interface);
-  display: flex;
-  align-items: center;
-  gap: var(--gap-related);
-  position: sticky;
-  top: 0;
+  @apply flex items-center gap-(--gap-related) sticky top-0;
   z-index: 1;
   background: inherit;
   padding: 12px 8px 8px;
   letter-spacing: 0.02em;
 }
 .ticket {
-  padding: var(--inset-compact);
-  border-radius: var(--radius-surface);
-  display: grid;
-  gap: var(--gap-related);
-  overflow-wrap: anywhere;
+  @apply p-(--inset-compact) rounded-(--radius-surface) grid gap-(--gap-related) wrap-anywhere;
   transition: filter var(--duration-feedback);
 }
 .ticket.dim:not(:hover):not(:focus-within) {
@@ -56,10 +44,7 @@
 }
 .ticket-head,
 .progress {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-related);
-  flex-wrap: wrap;
+  @apply flex items-center gap-(--gap-related) flex-wrap;
   font-size: 0.8125rem;
 }
 .ticket-head > code,
@@ -67,72 +52,55 @@
   margin-right: auto;
 }
 .handle {
-  cursor: grab;
-  touch-action: none;
+  @apply cursor-grab touch-none;
   margin-block: -6px;
 }
 .ticket.dragging {
-  opacity: 0.25;
+  @apply opacity-25;
 }
 .floating {
   transform: rotate(-2deg);
   box-shadow: var(--shadow-dragging);
 }
 .avatar {
-  border-radius: var(--radius-round);
-  height: 28px;
-  width: 28px;
-  display: grid;
-  place-items: center;
-  background: var(--surface-selected);
-  color: var(--accent-strong);
+  @apply rounded-(--radius-round) h-7 w-7 grid place-items-center bg-(--surface-selected) text-(--accent-strong);
   font-size: 0.75rem;
-  font-weight: 600;
+  @apply font-semibold;
 }
 .progress {
-  max-width: 100%;
-  overflow-wrap: anywhere;
+  @apply max-w-full wrap-anywhere;
 }
 .progress progress {
-  height: 8px;
-  min-width: 76px;
-  max-width: 100%;
-  flex: 1;
-  appearance: none;
+  @apply h-2 min-w-19 max-w-full flex-1 appearance-none;
   border-radius: 8px;
-  overflow: hidden;
-  background: var(--surface-hover);
+  @apply overflow-hidden bg-(--surface-hover);
   border: 1px solid var(--accent-strong);
   accent-color: var(--action-primary);
 }
 .progress progress::-webkit-progress-bar {
-  background: var(--surface-hover);
+  @apply bg-(--surface-hover);
 }
 .progress progress::-webkit-progress-value {
-  background: var(--action-primary);
+  @apply bg-(--action-primary);
 }
 .progress progress::-moz-progress-bar {
-  background: var(--action-primary);
+  @apply bg-(--action-primary);
 }
 .daily-table {
-  font-variant-numeric: tabular-nums;
-  width: 100%;
-  text-align: left;
+  @apply tabular-nums w-full text-left;
 }
 .daily-table :is(th, td) {
-  padding: var(--gap-related);
+  @apply p-(--gap-related);
   border-bottom: 1px solid var(--border-subtle);
 }
 .daily-table :is(th, td):last-child {
-  text-align: right;
+  @apply text-right;
 }
 .late {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-inline);
+  @apply inline-flex items-center gap-(--gap-inline);
   padding: 2px 8px;
   background: var(--warning);
-  color: var(--on-primary);
+  @apply text-(--on-primary);
   border-radius: 4px;
 }
 @media (max-width: 767px) {
@@ -141,17 +109,16 @@
     max-height: calc(100dvh - 244px);
   }
   .ticket .task-link {
-    min-height: 44px;
+    @apply min-h-11;
   }
   .toolbar .progress {
     order: 5;
-    width: 100%;
+    @apply w-full;
   }
 }
 
 .ticket[data-movable="true"] {
-  cursor: grab;
-  user-select: none;
+  @apply cursor-grab select-none;
 }
 .board:has(.dragging) {
   scroll-snap-type: none;

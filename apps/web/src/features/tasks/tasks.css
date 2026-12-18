@@ -1,10 +1,8 @@
+@reference "../../app/globals.css";
 .status {
-  display: inline-flex;
-  white-space: nowrap;
-  align-items: center;
-  border-radius: var(--radius-tag);
+  @apply inline-flex whitespace-nowrap items-center rounded-(--radius-tag);
   background: var(--badge);
-  color: var(--ink);
+  @apply text-(--ink);
   padding: 2px 8px;
   font: var(--type-badge-weight)
     var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
@@ -12,8 +10,7 @@
 .status .choice {
   border: 0;
   background: transparent;
-  min-height: 28px;
-  padding: 4px;
+  @apply min-h-7 p-1;
 }
 .TODO {
   --badge: var(--status-todo-surface);
@@ -32,34 +29,32 @@
   --ink: var(--status-done-text);
 }
 .priority {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--gap-inline);
+  @apply inline-flex items-center gap-(--gap-inline);
 }
 .destructive {
-  color: var(--danger);
+  @apply text-(--danger);
 }
 .destructive:hover {
   background: var(--danger);
-  color: var(--on-danger);
+  @apply text-(--on-danger);
 }
 .HIGHEST {
-  color: var(--priority-highest);
+  @apply text-(--priority-highest);
 }
 .HIGH {
-  color: var(--priority-high);
+  @apply text-(--priority-high);
 }
 .MEDIUM {
-  color: var(--priority-medium);
+  @apply text-(--priority-medium);
 }
 .LOW {
-  color: var(--priority-low);
+  @apply text-(--priority-low);
 }
 .LOWEST {
-  color: var(--priority-lowest);
+  @apply text-(--priority-lowest);
 }
 .detail {
-  overflow-wrap: anywhere;
+  @apply wrap-anywhere;
   padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 .detail h2 {
@@ -70,38 +65,36 @@
   font: var(--type-subsection-weight)
     var(--type-subsection-size)/var(--type-subsection-leading)
     var(--font-interface);
-  padding-top: 16px;
+  @apply pt-4;
   border-top: 1px solid var(--border-subtle);
 }
 .detail .toolbar {
-  margin-bottom: 0;
+  @apply mb-0;
 }
 .facts {
-  display: grid;
+  @apply grid;
   grid-template-columns: minmax(100px, 32%) minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
+  @apply gap-3 items-center;
 }
 .facts dt {
-  color: var(--text-muted);
+  @apply text-(--text-muted);
 }
 .markdown a,
 .task-link:hover {
-  color: var(--accent-strong);
+  @apply text-(--accent-strong);
   text-decoration: underline;
 }
 .markdown ul,
 .markdown ol {
   list-style: revert;
-  padding-left: 20px;
+  @apply pl-5;
 }
 .markdown pre,
 .markdown blockquote {
-  background: var(--surface-page);
-  padding: 12px;
+  @apply bg-(--surface-page) p-3;
 }
 .markdown {
-  max-width: var(--width-reading);
+  @apply max-w-(--width-reading);
   font: var(--type-reading-weight)
     var(--type-reading-size)/var(--type-reading-leading) var(--font-interface);
 }
@@ -112,125 +105,106 @@
     var(--font-interface);
 }
 .filters {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  flex-wrap: wrap;
+  @apply flex items-center gap-2 flex-wrap;
 }
 .filters .choice {
-  max-width: 200px;
+  @apply max-w-50;
 }
 .secondary.filter-toggle {
-  display: none;
+  @apply hidden;
 }
 .search {
-  display: flex;
-  position: relative;
-  max-width: 100%;
+  @apply flex relative max-w-full;
 }
 .search input[type="search"] {
-  padding-right: 36px;
-  width: 256px;
+  @apply pr-9 w-64;
 }
 .search .icon-button {
-  position: absolute;
+  @apply absolute;
   right: 2px;
   top: 3px;
 }
 .table-wrap {
-  overflow: auto;
+  @apply overflow-auto;
 }
 .task-table {
-  width: 100%;
-  text-align: left;
+  @apply w-full text-left;
   font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading)
     var(--font-interface);
 }
 .task-table th,
 .task-table td {
-  padding: 12px;
-  vertical-align: middle;
-  white-space: nowrap;
+  @apply p-3 align-middle whitespace-nowrap;
 }
 .task-table th {
   font: var(--type-label-weight)
     var(--type-label-size)/var(--type-label-leading) var(--font-interface);
-  color: var(--text-muted);
-  background: var(--surface-hover);
+  @apply text-(--text-muted) bg-(--surface-hover);
 }
 .task-table tr + tr,
 .task-table tbody {
   border-top: 1px solid var(--border-subtle);
 }
 .task-table tr:hover {
-  background: var(--surface-hover);
+  @apply bg-(--surface-hover);
 }
 .task-table td:first-child {
   width: 36%;
-  min-width: 240px;
-  white-space: normal;
-  overflow-wrap: anywhere;
+  @apply min-w-60 whitespace-normal wrap-anywhere;
 }
 .task-link {
-  text-align: left;
+  @apply text-left;
   font: var(--type-body-medium-weight)
     var(--type-body-medium-size)/var(--type-body-medium-leading)
     var(--font-interface);
-  overflow-wrap: anywhere;
+  @apply wrap-anywhere;
 }
 .task-link code,
 .ticket code {
   font: var(--type-identifier-weight)
     var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
-  color: var(--accent-strong);
-  margin-right: 12px;
-  white-space: nowrap;
+  @apply text-(--accent-strong) mr-3 whitespace-nowrap;
 }
 .pagination,
 .progress,
 .task-table {
-  font-variant-numeric: tabular-nums;
+  @apply tabular-nums;
 }
 .pagination {
-  margin-top: 16px;
+  @apply mt-4;
 }
 @media (max-width: 767px) {
   .filters,
   .task-table thead {
-    display: none;
+    @apply hidden;
   }
   .secondary.filter-toggle {
-    display: inline-flex;
+    @apply inline-flex;
   }
   .search,
   .search input[type="search"] {
-    width: 100%;
+    @apply w-full;
   }
   .task-table,
   .task-table tbody,
   .task-table td:first-child {
-    display: block;
-    width: 100%;
+    @apply block w-full;
   }
   .task-table tr {
-    display: flex;
-    flex-wrap: wrap;
-    padding: 12px;
+    @apply flex flex-wrap p-3;
     gap: 8px 16px;
   }
   .task-table td {
-    padding: 0;
-    white-space: normal;
-    overflow-wrap: anywhere;
+    @apply p-0 whitespace-normal wrap-anywhere;
   }
   .task-table td:not(:first-child, :nth-child(3))::before {
     content: attr(data-label) " · ";
-    color: var(--text-muted);
+    @apply text-(--text-muted);
     font-size: 0.75rem;
   }
   .task-link {
     font-size: 0.875rem;
-    min-height: 40px;
+    @apply min-h-10;
   }
   .stack input,
   .stack textarea,
@@ -242,7 +216,6 @@
   .workspace .icon-button,
   .modal .icon-button,
   .status .choice {
-    min-height: 44px;
-    min-width: 44px;
+    @apply min-h-11 min-w-11;
   }
 }
