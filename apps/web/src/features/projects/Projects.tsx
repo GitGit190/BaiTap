@@ -1,7 +1,12 @@
 import { useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { PlusIcon, Pencil1Icon, ArchiveIcon } from "@radix-ui/react-icons";
+import {
+  PlusIcon,
+  Pencil1Icon,
+  ArchiveIcon,
+  GearIcon,
+} from "@radix-ui/react-icons";
 import type { Scope } from "@/layouts/Workspace";
 import { Editor } from "./Editor";
 import { projectsApi } from "@/services/projectsApi";
@@ -113,7 +118,13 @@ export function Projects({ profile, admin }: Scope) {
                   </Link>
                 ))}
                 {admin && !p.archivedAt && (
-                  <Link href={href + "/settings/teams"}>{t("manage")}</Link>
+                  <Link
+                    className="ml-auto gap-1"
+                    href={href + "/settings/teams"}
+                  >
+                    <GearIcon aria-hidden="true" />
+                    {t("manage")}
+                  </Link>
                 )}
               </div>
             </article>

@@ -203,7 +203,7 @@ Khai báo giá trị semantic trong `:root` và ghi đè theo theme ở `globals
 | Màn hình | Đường dẫn chung cho VI và EN | Phạm vi |
 | --- | --- | --- |
 | Đăng nhập | `/login` | Công khai |
-| Danh sách dự án | `/projects` | Mỗi thẻ dự án hiển thị số nhóm cùng hàng với các liên kết tên nhóm dạng pill chỉ có chữ. Các pill xuống dòng khi thiếu chỗ. |
+| Danh sách dự án | `/projects` | Mỗi thẻ dự án hiển thị số nhóm cùng hàng với các liên kết tên nhóm dạng pill chỉ có chữ. Các pill xuống dòng khi thiếu chỗ. Liên kết quản lý có biểu tượng bánh răng và căn sát mép phải của hàng. |
 | List | `/projects/[key]/list` | Một dự án, nhiều nhóm được phép |
 | Board, Backlog, Sprint, Reports | `/projects/[key]/teams/[teamId]/…` | Một cặp dự án–nhóm |
 | Thành viên, nhóm và nhật ký | `/projects/[key]/settings/…` | Theo quyền quản trị dự án |
