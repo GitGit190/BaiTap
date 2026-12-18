@@ -1,4 +1,4 @@
-import { useRef, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useVirtualizer } from "@tanstack/react-virtual";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -91,7 +91,11 @@ export function TaskList(scope: ProjectScope) {
   );
   const pages = result.currentData?.pages;
   const meta = pages?.[0]?.meta;
-  const items = pages?.flatMap((page) => page.items) ?? [];
+  const items = useMemo(
+    () => pages?.flatMap((page) => page.items) ?? [],
+    [pages],
+  );
+  const getItemKey = useCallback((index: number) => items[index].id, [items]);
   const viewport = useRef<HTMLDivElement>(null);
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtual = useVirtualizer({
@@ -99,7 +103,7 @@ export function TaskList(scope: ProjectScope) {
     getScrollElement: () => viewport.current,
     estimateSize: () => 64,
     overscan: 4,
-    getItemKey: (index) => items[index].id,
+    getItemKey,
   });
   const visible = virtual.getVirtualItems();
   const lastIndex = visible.at(-1)?.index ?? -1;
@@ -158,6 +162,7 @@ export function TaskList(scope: ProjectScope) {
           : t("backlog"),
     });
   const table = useReactTable({
+    autoResetPageIndex: false,
     data: items,
     columns,
     getRowId: (task) => task.id,
