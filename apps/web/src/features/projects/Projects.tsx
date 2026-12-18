@@ -1,12 +1,7 @@
 import { useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import {
-  PlusIcon,
-  Pencil1Icon,
-  ArchiveIcon,
-  ArrowRightIcon,
-} from "@radix-ui/react-icons";
+import { PlusIcon, Pencil1Icon, ArchiveIcon } from "@radix-ui/react-icons";
 import type { Scope } from "@/layouts/Workspace";
 import { Editor } from "./Editor";
 import { projectsApi } from "@/services/projectsApi";
@@ -103,17 +98,18 @@ export function Projects({ profile, admin }: Scope) {
               <h2>
                 <Link href={href + "/list"}>{p.name}</Link>
               </h2>
-              <p className="subtle">
-                {p.description || a("teamCount", { count: p.teams.length })}
-              </p>
+              {p.description && <p className="subtle">{p.description}</p>}
               <div className="project-links">
+                <span className="subtle">
+                  {a("teamCount", { count: p.teams.length })}
+                </span>
                 {p.teams.map((team) => (
                   <Link
                     key={team.id}
+                    className="team-pill"
                     href={href + "/teams/" + team.teamId + "/board"}
                   >
                     {team.name}
-                    <ArrowRightIcon />
                   </Link>
                 ))}
                 {admin && !p.archivedAt && (
