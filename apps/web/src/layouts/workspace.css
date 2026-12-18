@@ -14,6 +14,9 @@
 .rail-preferences {
   @apply p-3 overflow-hidden;
 }
+.rail-brand {
+  @apply block;
+}
 .rail-preferences {
   margin-top: auto;
 }
@@ -254,7 +257,7 @@ pre {
     width: min(560px, 100vw);
   }
 }
-@media (max-width: 767px) {
+@media (width < 1024px) {
   .workspace {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
@@ -267,21 +270,58 @@ pre {
     height: auto;
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
-    @apply grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    @apply overflow-visible px-(--inset-page) pb-2;
   }
-  .rail-navigation {
-    grid-column: 1 / -1;
+  .rail-header {
+    @apply flex items-center justify-between gap-2;
   }
-  .rail .navigation-links {
-    @apply flex flex-wrap;
+  .rail-brand {
+    @apply shrink-0 px-0;
   }
-  .rail .rail-preferences {
-    @apply mt-0;
+  .rail-header .account {
+    @apply min-w-0 m-0;
   }
-  .rail .account {
-    @apply min-w-0;
+  .rail-header .account-more {
+    @apply size-(--size-touch);
   }
+  .compact-navigation-trigger {
+    @apply inline-flex min-h-(--size-touch) items-center gap-2 rounded-(--radius-control) px-2;
+  }
+  .compact-navigation-trigger:hover,
+  .compact-navigation-trigger[data-state="open"] {
+    @apply bg-(--surface-hover);
+  }
+  .compact-navigation-menu {
+    width: min(18rem, var(--radix-dropdown-menu-content-available-width));
+    max-height: var(--radix-dropdown-menu-content-available-height);
+  }
+  .compact-navigation-menu .option,
+  .compact-account-popover .option {
+    @apply w-full min-h-(--size-touch) justify-start gap-2 rounded-(--radius-control) text-start;
+  }
+  .compact-navigation-menu .option svg {
+    @apply shrink-0;
+  }
+  .compact-navigation-menu .option[aria-current="page"] {
+    @apply bg-(--surface-selected) text-(--text-primary);
+    box-shadow: inset 3px 0 var(--accent-strong);
+  }
+  .compact-account-popover {
+    width: min(15rem, var(--radix-popover-content-available-width));
+    max-height: var(--radix-popover-content-available-height);
+    @apply overflow-auto z-(--layer-floating) rounded-(--radius-floating) bg-(--surface-raised) p-2;
+    box-shadow: var(--shadow-floating);
+    border: 1px solid var(--border-subtle);
+  }
+  .compact-account-preferences {
+    @apply px-3 pt-5 pb-3;
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .compact-account-popover .option:hover {
+    @apply bg-(--surface-hover);
+  }
+}
+@media (max-width: 767px) {
   .modal.drawer {
     width: 100vw;
     padding: calc(16px + env(safe-area-inset-top)) 16px

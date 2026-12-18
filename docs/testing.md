@@ -123,6 +123,6 @@ Với danh bạ Users, thử tìm theo tên và email viết hoa, kết hợp va
 
 Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xác minh email trùng bị từ chối, không thể hạ quyền Admin hoạt động cuối cùng và Member không gọi được API sửa user.
 
-Kiểm tra sidebar Admin và Member ở desktop và điện thoại, nhóm điều hướng thu gọn riêng, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.
+Kiểm tra sidebar Admin và Member trên desktop và menu Điều hướng dưới logo trên tablet và điện thoại. Kiểm tra menu tài khoản cùng hàng với logo, đổi ngôn ngữ, bật chế độ tối, đăng xuất và chuyển qua lại mốc 1024 px khi menu đang mở. Kiểm tra nhóm điều hướng thu gọn riêng trên desktop, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.
 
 Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.

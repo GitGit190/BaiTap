@@ -1,5 +1,5 @@
 "use client";
-import { DropdownMenu } from "radix-ui";
+import { DropdownMenu, Popover } from "radix-ui";
 import { DotsVerticalIcon, ExitIcon } from "@radix-ui/react-icons";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
@@ -43,22 +43,76 @@ export function Session({
   if (!data || path === "/login" || path === "/") return <RouteSkeleton />;
   return children(data);
 }
-export function AccountMenu() {
+export function AccountMenu({
+  preferences,
+}: {
+  preferences?: React.ReactNode;
+}) {
   const dispatch = useAppDispatch(),
     t = useTranslations("auth"),
     c = useTranslations("common");
   const [logout, result] = authApi.useLogoutMutation();
+
+  async function signOut() {
+    const response = await logout();
+    if (
+      !response.error ||
+      ("status" in response.error && response.error.status === 401)
+    ) {
+      for (const req of dispatch(baseApi.util.getRunningQueriesThunk())) {
+        req.abort();
+      }
+      dispatch(baseApi.util.resetApiState());
+      // Session owns the redirect once the refreshed profile returns 401.
+    }
+  }
+
+  const trigger = (
+    <button
+      type="button"
+      className="icon-button account-more"
+      aria-label={t("accountMenu")}
+    >
+      <DotsVerticalIcon width={18} height={18} aria-hidden />
+    </button>
+  );
+  const signOutContent = (
+    <>
+      <ExitIcon aria-hidden />
+      {result.isError ? c("retry") : t("signOut")}
+    </>
+  );
+
+  if (preferences) {
+    return (
+      <Popover.Root>
+        <Popover.Trigger asChild>{trigger}</Popover.Trigger>
+        <Popover.Portal>
+          <Popover.Content
+            aria-label={t("accountMenu")}
+            className="compact-account-popover"
+            align="end"
+            sideOffset={8}
+            collisionPadding={8}
+          >
+            <div className="compact-account-preferences">{preferences}</div>
+            <button
+              type="button"
+              className="option"
+              disabled={result.isLoading}
+              onClick={signOut}
+            >
+              {signOutContent}
+            </button>
+          </Popover.Content>
+        </Popover.Portal>
+      </Popover.Root>
+    );
+  }
+
   return (
     <DropdownMenu.Root>
-      <DropdownMenu.Trigger asChild>
-        <button
-          type="button"
-          className="icon-button account-more"
-          aria-label={t("accountMenu")}
-        >
-          <DotsVerticalIcon width={18} height={18} />
-        </button>
-      </DropdownMenu.Trigger>
+      <DropdownMenu.Trigger asChild>{trigger}</DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
           className="menu account-menu"
@@ -70,24 +124,12 @@ export function AccountMenu() {
           <DropdownMenu.Item
             className="option"
             disabled={result.isLoading}
-            onSelect={async (event) => {
+            onSelect={(event) => {
               event.preventDefault();
-              const response = await logout();
-              if (
-                !response.error ||
-                ("status" in response.error && response.error.status === 401)
-              ) {
-                for (const req of dispatch(
-                  baseApi.util.getRunningQueriesThunk(),
-                ))
-                  req.abort();
-                dispatch(baseApi.util.resetApiState());
-                // Session owns the redirect once the refreshed profile returns 401.
-              }
+              void signOut();
             }}
           >
-            <ExitIcon aria-hidden />
-            {result.isError ? c("retry") : t("signOut")}
+            {signOutContent}
           </DropdownMenu.Item>
         </DropdownMenu.Content>
       </DropdownMenu.Portal>

@@ -93,12 +93,14 @@ export function Check({
 
 export function ToggleSwitch({
   label,
+  hideLabel,
   checked,
   onChange,
   className,
   children,
 }: {
   label: string;
+  hideLabel?: boolean;
   checked: boolean;
   onChange: (value: boolean) => void;
   className?: string;
@@ -107,7 +109,10 @@ export function ToggleSwitch({
   const id = useId();
   return (
     <span className="choice-field">
-      <label htmlFor={id} className="choice-field-label cursor-pointer">
+      <label
+        htmlFor={id}
+        className={hideLabel ? "sr-only" : "choice-field-label cursor-pointer"}
+      >
         {label}
       </label>
       <Switch.Root

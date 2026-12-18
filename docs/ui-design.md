@@ -133,8 +133,8 @@ Chọn bố cục theo chiều rộng viewport tính bằng CSS px. Tên thiết
 
 | Màn hình | Chiều rộng | Lề trang | Điều hướng | Chi tiết task |
 | --- | --- | ---: | --- | --- |
-| iPhone và điện thoại | Dưới 768 px | 16 px | Nút menu mở sidebar phủ lên trang | Toàn màn hình, nút lưu luôn tiếp cận được |
-| Tablet | 768–1023 px | 20 px | Thanh icon Sidebar 190 px | Drawer tối đa 560 px |
+| iPhone và điện thoại | Dưới 768 px | 16 px | Menu điều hướng dưới logo, tài khoản ở góc trên bên phải | Toàn màn hình, nút lưu luôn tiếp cận được |
+| Tablet | 768–1023 px | 20 px | Menu điều hướng dưới logo, tài khoản ở góc trên bên phải | Drawer tối đa 560 px |
 | Laptop | 1024–1535 px | 24 px | Sidebar 190 px | Drawer tối đa 640 px |
 | Màn hình lớn | Từ 1536 px | 32 px | Sidebar 190 px | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
 
@@ -273,7 +273,7 @@ Dùng trục Y số nguyên bắt đầu từ 0, một điểm cho mỗi ngày �
 - Loading dùng skeleton. Phân biệt chưa có task với không khớp bộ lọc. Cung cấp nút tạo hoặc xóa lọc phù hợp. Lỗi mạng cho phép thử lại. Lỗi phiên đưa về login. Mất quyền phải dọn dữ liệu cũ khỏi màn hình.
 - Đổi VI/EN giữ nguyên project, team, query và dữ liệu nhập. Kiểm tra cả chuỗi dài, ngày tháng, thông báo lỗi và tooltip trên mobile.
 
-Tài khoản ở cuối sidebar hiển thị tên và email trong một pill. Nút ba chấm dọc bên phải mở menu Radix chứa thao tác đăng xuất.
+Tài khoản hiển thị tên và email cạnh nút ba chấm dọc. Từ 1024 px, cụm tài khoản nằm cuối sidebar. Dưới 1024 px, cụm tài khoản nằm bên phải cùng hàng với logo và nút ba chấm mở bảng chứa ngôn ngữ, chế độ tối và đăng xuất. Nút Điều hướng nằm ngay dưới logo.
 
 Danh bạ Users hiển thị vai trò trong cột riêng. Admin dùng pill đỏ nhạt, Member dùng pill xám. Trên điện thoại, thao tác của hàng nằm bên dưới tên, email và vai trò.
 

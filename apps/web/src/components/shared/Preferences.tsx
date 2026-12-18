@@ -45,6 +45,7 @@ export function Preferences() {
       />
       <ToggleSwitch
         label={t("darkMode")}
+        hideLabel
         checked={darkMode}
         onChange={(checked) => update({ theme: checked ? "dark" : "light" })}
       >

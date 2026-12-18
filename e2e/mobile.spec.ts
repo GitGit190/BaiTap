@@ -11,8 +11,13 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
   await page
     .getByRole("link", { name: "Colen Workspace", exact: true })
     .tap({ timeout: 30000 });
-  await page.getByRole("link", { name: "Bảng công việc" }).tap();
+  await page.waitForURL("**/list");
+  const navigation = page.getByRole("button", { name: "Điều hướng" });
+  await expect(navigation).toHaveAttribute("aria-expanded", "false");
+  await navigation.tap();
+  await page.getByRole("menuitem", { name: "Bảng công việc" }).tap();
   await page.waitForURL("**/board");
+  await expect(page.getByRole("menu")).toHaveCount(0);
   const team = page.getByRole("combobox", { name: "Nhóm", exact: true });
   if ((await team.textContent()) !== "Web") {
     await team.tap();
@@ -44,4 +49,53 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
   await expect(
     page.getByRole("dialog").getByText("Lịch sử trạng thái"),
   ).toBeVisible();
+});
+
+test("T24 puts navigation below the logo and account preferences in the top row", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 820, height: 1180 });
+  await page.goto("/login");
+  await page.getByRole("button", { name: "Thành viên", exact: true }).tap();
+  await page.getByRole("button", { name: "Đăng nhập" }).tap();
+  await page.waitForURL("**/projects");
+
+  const logo = page.getByRole("link", { name: "Colen", exact: true });
+  const navigation = page.getByRole("button", { name: "Điều hướng" });
+  const account = page.getByRole("button", { name: "Tùy chọn tài khoản" });
+  await expect(navigation).toBeVisible();
+  await expect(account).toBeVisible();
+  const logoBox = (await logo.boundingBox())!;
+  const accountBox = (await account.boundingBox())!;
+  const navigationBox = (await navigation.boundingBox())!;
+  expect(accountBox.x).toBeGreaterThan(logoBox.x + logoBox.width);
+  expect(accountBox.y).toBeLessThan(logoBox.y + logoBox.height);
+  expect(navigationBox.y).toBeGreaterThanOrEqual(logoBox.y + logoBox.height);
+  await navigation.focus();
+  await navigation.press("Enter");
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(navigation).toBeFocused();
+
+  await account.tap();
+  const panel = page.getByRole("dialog", { name: "Tùy chọn tài khoản" });
+  const theme = panel.getByRole("switch", { name: "Chế độ tối" });
+  await theme.tap();
+  await expect(theme).toBeChecked();
+  await panel.getByRole("combobox", { name: "Ngôn ngữ" }).tap();
+  await page.getByRole("option", { name: "EN", exact: true }).tap();
+  await expect(page.locator("html")).toHaveAttribute("lang", "en");
+  await expect(
+    page.getByRole("dialog", { name: "Account options" }),
+  ).toBeVisible();
+
+  await page.setViewportSize({ width: 1024, height: 1180 });
+  await expect(
+    page.getByRole("navigation", { name: "Navigation" }),
+  ).toBeVisible();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.setViewportSize({ width: 1023, height: 1180 });
+  await page.getByRole("button", { name: "Account options" }).tap();
+  await page.getByRole("button", { name: "Sign out" }).tap();
+  await expect(page.getByRole("button", { name: "Sign in" })).toBeVisible();
 });
