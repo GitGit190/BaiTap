@@ -4,8 +4,8 @@
   background: var(--badge);
   @apply text-(--ink);
   padding: 2px 8px;
-  font: var(--type-badge-weight)
-    var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 @layer components {
   .status .choice {
@@ -60,12 +60,15 @@
   padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 .detail h2 {
-  font: var(--type-section-weight)
-    var(--type-section-size)/var(--type-section-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-20)/var(--type-leading-28)
+    var(--font-interface);
+  @media (max-width: 767px) {
+    font-size: var(--type-size-18);
+    line-height: var(--type-leading-24);
+  }
 }
 .detail > h3 {
-  font: var(--type-subsection-weight)
-    var(--type-subsection-size)/var(--type-subsection-leading)
+  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
     var(--font-interface);
   @apply pt-4;
   border-top: 1px solid var(--border-subtle);
@@ -97,13 +100,12 @@
 }
 .markdown {
   @apply max-w-(--width-reading);
-  font: var(--type-reading-weight)
-    var(--type-reading-size)/var(--type-reading-leading) var(--font-interface);
+  font: var(--type-weight-regular) var(--type-size-16)/var(--type-leading-24)
+    var(--font-interface);
 }
 .markdown h1,
 .markdown h2 {
-  font: var(--type-subsection-weight)
-    var(--type-subsection-size)/var(--type-subsection-leading)
+  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
     var(--font-interface);
 }
 .filters {
@@ -116,7 +118,7 @@
 }
 @media (min-width: 768px) {
   .task-list-toolbar {
-    --filter-label-space: calc(var(--type-caption-leading) + 8px);
+    --filter-label-space: calc(var(--type-leading-16) + 8px);
     padding-block-start: var(--filter-label-space);
     row-gap: var(--filter-label-space);
   }
@@ -158,7 +160,7 @@
 }
 .task-table {
   @apply w-full text-left;
-  font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading)
+  font: var(--type-weight-regular) var(--type-size-14)/var(--type-leading-20)
     var(--font-interface);
 }
 .task-table th,
@@ -166,8 +168,8 @@
   @apply p-3 align-middle whitespace-nowrap;
 }
 .task-table th {
-  font: var(--type-label-weight)
-    var(--type-label-size)/var(--type-label-leading) var(--font-interface);
+  font: var(--type-weight-medium) var(--type-size-13)/var(--type-leading-18)
+    var(--font-interface);
   @apply text-(--text-muted) bg-(--surface-hover);
 }
 .task-table tr + tr,
@@ -183,15 +185,14 @@
 }
 .task-link {
   @apply text-left;
-  font: var(--type-body-medium-weight)
-    var(--type-body-medium-size)/var(--type-body-medium-leading)
+  font: var(--type-weight-medium) var(--type-size-14)/var(--type-leading-20)
     var(--font-interface);
   @apply wrap-anywhere;
 }
 .task-link code,
 .ticket code {
-  font: var(--type-identifier-weight)
-    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
+  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
+    var(--font-code);
   @apply text-(--accent-strong) mr-3 whitespace-nowrap;
 }
 .pagination,

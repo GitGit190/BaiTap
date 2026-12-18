@@ -58,7 +58,7 @@ Root layout import CSS từ `@fontsource/inter` và `@fontsource/geist-mono` đ�
 | `--font-interface` | Inter, system-ui, sans-serif | 400 Regular, 500 Medium, 600 SemiBold | Giao diện, nội dung, nhãn, trục và tooltip |
 | `--font-code` | Geist Mono, ui-monospace, monospace | 400 Regular, 500 Medium | Mã task, ID, dữ liệu kỹ thuật |
 
-Dùng `rem` cho cỡ chữ, quy đổi theo gốc 16 px của trình duyệt. Bảng ghi **cỡ chữ / chiều cao dòng** theo px để đối chiếu thiết kế. Mỗi vai trò dưới đây có ba biến cùng cấp, ví dụ `--type-page-size`, `--type-page-leading` và `--type-page-weight`. Không dùng đậm giả. Khi nghiệm thu, kiểm tra font thực tế của chuỗi “Đã hoàn thành · Nguyễn Thị Ánh” ở cả ba độ đậm.
+Dùng chung token `--type-size-*` cho cỡ chữ, `--type-leading-*` cho chiều cao dòng và `--type-weight-*` cho độ đậm. Số cuối tên token là số px quy đổi theo gốc 16 px, còn giá trị trong CSS dùng `rem`. Ví dụ chữ 14 px, dòng 20 px và độ đậm 500 dùng `--type-size-14`, `--type-leading-20` và `--type-weight-medium`. Bảng dưới đây ghi các tổ hợp theo ngữ cảnh. Khi nghiệm thu, kiểm tra font thực tế của chuỗi “Đã hoàn thành · Nguyễn Thị Ánh” ở cả ba độ đậm.
 
 | Cấp | Vai trò | Desktop | Mobile | Weight | Khi dùng |
 | --- | --- | --- | --- | ---: | --- |
@@ -69,7 +69,7 @@ Dùng `rem` cho cỡ chữ, quy đổi theo gốc 16 px của trình duyệt. B�
 | H5 | `subgroup` | 13 / 18 | 13 / 18 | 600 | Nhóm con có nội dung riêng, ví dụ Quyền chỉnh sửa trong Quyền task |
 | H6 | `detail` | 12 / 16 | 12 / 16 | 600 | Tiểu mục sâu nhất của tài liệu Markdown nhiều cấp, hiếm dùng trong dashboard |
 
-Chọn thẻ heading theo cấu trúc nội dung, rồi chọn kiểu chữ theo vai trò hiển thị. Không nhảy cấp để giảm cỡ chữ. Ví dụ khi bốn cột nằm ngay dưới H1 Board, tên cột dùng H2 với kiểu `group` để giữ mật độ gọn. Tiêu đề dialog dùng Radix Title với kiểu `section`. Tiêu đề task dạng liên kết trong card dùng `body-medium`.
+Chọn thẻ heading theo cấu trúc nội dung, rồi chọn cỡ chữ và chiều cao dòng phù hợp. Ví dụ tên cột nằm ngay dưới H1 Board dùng H2 với cỡ 14/20, độ đậm 600. Tiêu đề dialog dùng Radix Title với cỡ 20/28 trên desktop và 18/24 trên mobile, độ đậm 600. Tiêu đề task dạng liên kết trong thẻ dùng cỡ 14/20, độ đậm 500.
 
 | Vai trò | Cỡ / dòng | Weight | Khi dùng |
 | --- | --- | ---: | --- |
@@ -177,7 +177,7 @@ Dùng viền subtle kèm shadow trên Dark. Thứ tự z-index từ thấp lên 
 | Checkbox, Radio | Dấu chọn 16 px, vùng chạm bao gồm label. Phân biệt checked, unchecked và indeterminate bằng hình dạng. |
 | Table, List | Tiêu đề cột dùng label, ô dùng body. Hover dùng surface-hover, chọn dùng surface-selected và dấu kiểm. |
 | Card, cột Board | Cột dùng nền page. Thẻ dùng raised, inset-compact và shadow-raised. Khi kéo đổi sang shadow-dragging. `--brightness-deferred` bằng 0.9 cho thẻ ngoài sprint, trả về 1 khi hover hoặc focus-within. Giữ rõ focus và tương phản trong cả hai theme. |
-| Dialog, drawer | Nền raised, lớp phủ scrim, shadow-overlay, title kiểu section. Trả focus về điểm mở khi đóng. |
+| Dialog, drawer | Nền raised, lớp phủ scrim, shadow-overlay và cỡ tiêu đề theo bảng typography. Trả focus về điểm mở khi đóng. |
 | Toast | Nền raised, chữ primary, icon theo mức độ. Lỗi cần xử lý vẫn hiện cạnh trường hoặc thẻ sau khi toast biến mất. |
 
 | Token | Thời lượng | Dùng khi |
@@ -281,4 +281,4 @@ Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò
 
 Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 khi đủ chỗ, ví dụ tên và vai trò, email và trạng thái, tên task và ưu tiên. Màn hình hẹp xếp các trường theo chiều dọc.
 
-Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng token caption và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.
+Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng cỡ 12/16, độ đậm 400 và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.

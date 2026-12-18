@@ -121,48 +121,22 @@
   }
 }
 :root {
-  --type-page-size: 1.5rem;
-  --type-page-leading: 2rem;
-  --type-page-weight: 600;
-  --type-section-size: 1.25rem;
-  --type-section-leading: 1.75rem;
-  --type-section-weight: 600;
-  --type-subsection-size: 1rem;
-  --type-subsection-leading: 1.5rem;
-  --type-subsection-weight: 600;
-  --type-group-size: 0.875rem;
-  --type-group-leading: 1.25rem;
-  --type-group-weight: 600;
-  --type-subgroup-size: 0.8125rem;
-  --type-subgroup-leading: 1.125rem;
-  --type-subgroup-weight: 600;
-  --type-detail-size: 0.75rem;
-  --type-detail-leading: 1rem;
-  --type-detail-weight: 600;
-  --type-reading-size: 1rem;
-  --type-reading-leading: 1.5rem;
-  --type-reading-weight: 400;
-  --type-body-size: 0.875rem;
-  --type-body-leading: 1.25rem;
-  --type-body-weight: 400;
-  --type-body-medium-size: 0.875rem;
-  --type-body-medium-leading: 1.25rem;
-  --type-body-medium-weight: 500;
-  --type-label-size: 0.8125rem;
-  --type-label-leading: 1.125rem;
-  --type-label-weight: 500;
-  --type-caption-size: 0.75rem;
-  --type-caption-leading: 1rem;
-  --type-caption-weight: 400;
-  --type-badge-size: 0.75rem;
-  --type-badge-leading: 1rem;
-  --type-badge-weight: 600;
-  --type-identifier-size: 0.75rem;
-  --type-identifier-leading: 1rem;
-  --type-identifier-weight: 500;
-  --type-code-size: 0.8125rem;
-  --type-code-leading: 1.25rem;
-  --type-code-weight: 400;
+  --type-size-12: 0.75rem;
+  --type-size-13: 0.8125rem;
+  --type-size-14: 0.875rem;
+  --type-size-16: 1rem;
+  --type-size-18: 1.125rem;
+  --type-size-20: 1.25rem;
+  --type-size-24: 1.5rem;
+  --type-leading-16: 1rem;
+  --type-leading-18: 1.125rem;
+  --type-leading-20: 1.25rem;
+  --type-leading-24: 1.5rem;
+  --type-leading-28: 1.75rem;
+  --type-leading-32: 2rem;
+  --type-weight-regular: 400;
+  --type-weight-medium: 500;
+  --type-weight-semibold: 600;
   --gap-inline: 4px;
   --gap-related: 8px;
   --gap-content: 16px;
@@ -205,14 +179,6 @@
   --surface-illustration-review: #dfd8fd;
   --surface-illustration-done: #baf3db;
 }
-@media (max-width: 767px) {
-  :root {
-    --type-page-size: 1.25rem;
-    --type-page-leading: 1.75rem;
-    --type-section-size: 1.125rem;
-    --type-section-leading: 1.5rem;
-  }
-}
 @media (pointer: coarse) {
   :root {
     --size-action: var(--size-touch);
@@ -220,29 +186,36 @@
   }
 }
 h1 {
-  font: var(--type-page-weight) var(--type-page-size)/var(--type-page-leading)
+  font: var(--type-weight-semibold) var(--type-size-24)/var(--type-leading-32)
     var(--font-interface);
+  @media (max-width: 767px) {
+    font-size: var(--type-size-20);
+    line-height: var(--type-leading-28);
+  }
 }
 h2 {
-  font: var(--type-section-weight)
-    var(--type-section-size)/var(--type-section-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-20)/var(--type-leading-28)
+    var(--font-interface);
+  @media (max-width: 767px) {
+    font-size: var(--type-size-18);
+    line-height: var(--type-leading-24);
+  }
 }
 h3 {
-  font: var(--type-subsection-weight)
-    var(--type-subsection-size)/var(--type-subsection-leading)
+  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
     var(--font-interface);
 }
 h4 {
-  font: var(--type-group-weight)
-    var(--type-group-size)/var(--type-group-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-14)/var(--type-leading-20)
+    var(--font-interface);
 }
 h5 {
-  font: var(--type-subgroup-weight)
-    var(--type-subgroup-size)/var(--type-subgroup-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-13)/var(--type-leading-18)
+    var(--font-interface);
 }
 h6 {
-  font: var(--type-detail-weight)
-    var(--type-detail-size)/var(--type-detail-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 :is(b, strong) {
   @apply font-semibold;
@@ -258,7 +231,7 @@ h6 {
 }
 body {
   @apply bg-(--surface-page) text-(--text-primary);
-  font: var(--type-body-weight) var(--type-body-size)/var(--type-body-leading)
+  font: var(--type-weight-regular) var(--type-size-14)/var(--type-leading-20)
     var(--font-interface);
   font-synthesis: none;
 }
@@ -351,8 +324,8 @@ button,
 }
 .choice-field-label {
   @apply text-(--text-muted);
-  font: var(--type-caption-weight)
-    var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
+  font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 
 @layer components {

@@ -167,8 +167,8 @@ textarea {
   @apply w-8 h-8 bg-(--surface-illustration-review);
 }
 .preview-card small {
-  font: var(--type-identifier-weight)
-    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
+  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
+    var(--font-code);
 }
 .preview-card:nth-child(2) {
   margin-left: 6%;

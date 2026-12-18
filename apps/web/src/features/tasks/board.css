@@ -22,8 +22,8 @@
   @apply bg-(--surface-selected);
 }
 .canvas .lane h2 {
-  font: var(--type-group-weight)
-    var(--type-group-size)/var(--type-group-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-14)/var(--type-leading-20)
+    var(--font-interface);
   @apply flex items-center gap-(--gap-related) sticky top-0;
   z-index: 1;
   background: inherit;

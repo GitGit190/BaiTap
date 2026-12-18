@@ -71,8 +71,8 @@
 .account span,
 .subtle {
   @apply text-(--text-muted);
-  font: var(--type-caption-weight)
-    var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
+  font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 
 .workspace-main {
@@ -103,8 +103,8 @@
   border-radius: 999px;
   background: var(--status-todo-surface);
   @apply text-(--status-todo-text);
-  font: var(--type-badge-weight)
-    var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 .user-role-pill[data-role="ADMIN"] {
   background: color-mix(in srgb, var(--danger) 14%, var(--surface-raised));
@@ -123,8 +123,12 @@
 }
 .section-heading h2,
 .canvas h2 {
-  font: var(--type-section-weight)
-    var(--type-section-size)/var(--type-section-leading) var(--font-interface);
+  font: var(--type-weight-semibold) var(--type-size-20)/var(--type-leading-28)
+    var(--font-interface);
+  @media (max-width: 767px) {
+    font-size: var(--type-size-18);
+    line-height: var(--type-leading-24);
+  }
 }
 .toolbar {
   @apply gap-(--gap-related);
@@ -147,8 +151,8 @@
 }
 .project-code {
   @apply bg-(--surface-selected) text-(--accent-strong);
-  font: var(--type-identifier-weight)
-    var(--type-identifier-size)/var(--type-identifier-leading) var(--font-code);
+  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
+    var(--font-code);
   padding: 6px 10px;
   @apply rounded-(--radius-surface);
 }
@@ -181,7 +185,7 @@ summary {
 }
 pre {
   @apply whitespace-pre-wrap;
-  font: var(--type-code-weight) var(--type-code-size)/var(--type-code-leading)
+  font: var(--type-weight-regular) var(--type-size-13)/var(--type-leading-20)
     var(--font-code);
 }
 .empty {
@@ -193,8 +197,8 @@ pre {
 .stack label:not(.check) {
   @apply grid;
   gap: 6px;
-  font: var(--type-label-weight)
-    var(--type-label-size)/var(--type-label-leading) var(--font-interface);
+  font: var(--type-weight-medium) var(--type-size-13)/var(--type-leading-18)
+    var(--font-interface);
 }
 .stack input,
 .stack textarea {
@@ -352,8 +356,8 @@ pre {
   @apply flex items-center justify-between gap-(--gap-inline) w-full text-start;
   padding: 6px 10px;
   @apply text-(--text-muted);
-  font: var(--type-caption-weight)
-    var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
+  font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
 }
 .navigation-group-label span {
   @apply min-w-0 wrap-anywhere;
