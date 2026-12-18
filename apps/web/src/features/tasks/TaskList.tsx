@@ -23,6 +23,7 @@ import { Priority } from "./Priority";
 import { useAppSelector } from "@/store/hooks";
 import { visibleStatus } from "./changes";
 import { useDrawer } from "./TaskDrawer";
+import "./task-list-columns.css";
 const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted"];
 
 function ListStatusPill({ task }: { task: TaskCard }) {
@@ -325,7 +326,7 @@ export function TaskList(scope: ProjectScope) {
                   {table.getHeaderGroups().map((group) => (
                     <tr key={group.id}>
                       {group.headers.map((h) => (
-                        <th key={h.id}>
+                        <th key={h.id} data-column={h.column.id}>
                           {flexRender(
                             h.column.columnDef.header,
                             h.getContext(),

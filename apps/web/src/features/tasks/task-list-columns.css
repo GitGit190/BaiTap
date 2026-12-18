@@ -1,0 +1,77 @@
+@reference "../../app/globals.css";
+
+@media (width >= 768px) {
+  .table-wrap:has(.task-table) {
+    scrollbar-gutter: stable;
+  }
+
+  .table-wrap .task-table {
+    @apply table-fixed;
+    min-width: 52rem;
+  }
+
+  .task-table th[data-column="team"] {
+    width: 7rem;
+  }
+  .task-table th[data-column="status"] {
+    width: 8rem;
+  }
+  .task-table th[data-column="assignee"] {
+    width: 9rem;
+  }
+  .task-table th[data-column="priority"],
+  .task-table th[data-column="dueDate"] {
+    width: 7rem;
+  }
+  .task-table th[data-column="sprint"] {
+    width: 7rem;
+  }
+
+  .table-wrap .task-table td {
+    @apply whitespace-normal wrap-anywhere;
+  }
+  .table-wrap .task-table td:first-child {
+    @apply w-auto min-w-0;
+  }
+}
+
+@media (width >= 1024px) {
+  .table-wrap .task-table {
+    min-width: 60rem;
+  }
+
+  .task-table th[data-column="team"],
+  .task-table th[data-column="sprint"] {
+    width: 8rem;
+  }
+  .task-table th[data-column="assignee"] {
+    width: 11rem;
+  }
+}
+
+@media (width >= 1536px) {
+  .task-table th[data-column="team"],
+  .task-table th[data-column="sprint"] {
+    width: 10rem;
+  }
+  .task-table th[data-column="status"] {
+    width: 9rem;
+  }
+  .task-table th[data-column="assignee"] {
+    width: 13rem;
+  }
+  .task-table th[data-column="priority"],
+  .task-table th[data-column="dueDate"] {
+    width: 8rem;
+  }
+}
+
+@media (width < 768px) {
+  .table-wrap .task-table tr:not([aria-hidden]) {
+    @apply grid grid-cols-2;
+  }
+
+  .table-wrap .task-table td:first-child {
+    @apply col-span-full min-w-0;
+  }
+}

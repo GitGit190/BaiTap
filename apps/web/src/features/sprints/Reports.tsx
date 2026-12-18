@@ -171,11 +171,13 @@ function Daily({ report }: { report: Report }) {
       )}
       <details>
         <summary>{t("table")}</summary>
-        <table className="daily-table">
+        <table className="daily-table w-full table-fixed">
           <thead>
             <tr>
-              <th>{t("date")}</th>
-              <th>{done}</th>
+              <th scope="col">{t("date")}</th>
+              <th scope="col" className="w-28 md:w-40 lg:w-48">
+                {done}
+              </th>
             </tr>
           </thead>
           <tbody>

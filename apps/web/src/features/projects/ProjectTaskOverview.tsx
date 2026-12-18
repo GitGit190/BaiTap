@@ -34,12 +34,16 @@ export function ProjectTaskOverview({ tasks }: { tasks: TaskCard[] }) {
               role="region"
               aria-label={taskLabel("IN_PROGRESS")}
             >
-              <table className={styles.taskPreview}>
+              <table className={`${styles.taskPreview} table-fixed`}>
                 <thead>
                   <tr>
                     <th scope="col">{taskLabel("title")}</th>
-                    <th scope="col">{taskLabel("priority")}</th>
-                    <th scope="col">{t("taskDue")}</th>
+                    <th scope="col" className="w-24 lg:w-28">
+                      {taskLabel("priority")}
+                    </th>
+                    <th scope="col" className="w-24 lg:w-28">
+                      {t("taskDue")}
+                    </th>
                   </tr>
                 </thead>
                 <tbody>
