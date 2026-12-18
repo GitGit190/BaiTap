@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
+import { AlertDialog } from "radix-ui";
 import { useTranslations, useLocale } from "next-intl";
 import Markdown from "react-markdown";
 import { PlusIcon, TrashIcon } from "@radix-ui/react-icons";
@@ -84,6 +85,80 @@ export function TaskDetail({
         />
       )}
     </Modal>
+  );
+}
+
+function DeleteTaskDialog({
+  disabled,
+  onDelete,
+  onDeleted,
+}: {
+  disabled: boolean;
+  onDelete: () => Promise<boolean>;
+  onDeleted: () => void;
+}) {
+  const t = useTranslations("tasks");
+  const c = useTranslations("common");
+  const [open, setOpen] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const inFlight = useRef(false);
+
+  async function confirmDelete() {
+    if (inFlight.current || disabled) return;
+    inFlight.current = true;
+    setDeleting(true);
+    try {
+      if (await onDelete()) {
+        setOpen(false);
+        onDeleted();
+      }
+    } finally {
+      inFlight.current = false;
+      setDeleting(false);
+    }
+  }
+
+  return (
+    <AlertDialog.Root
+      open={open}
+      onOpenChange={(next) => {
+        if (!inFlight.current) setOpen(next);
+      }}
+    >
+      <AlertDialog.Trigger
+        className="secondary destructive ml-auto"
+        disabled={disabled}
+      >
+        <TrashIcon />
+        {t("removeTask")}
+      </AlertDialog.Trigger>
+      <AlertDialog.Portal>
+        <AlertDialog.Overlay className="scrim z-(--layer-overlay)!" />
+        <AlertDialog.Content className="modal stack" aria-busy={deleting}>
+          <AlertDialog.Title className="font-semibold">
+            {t("removeTask")}
+          </AlertDialog.Title>
+          <AlertDialog.Description>
+            {t("confirmDelete")}
+          </AlertDialog.Description>
+          <div className="flex justify-end gap-2">
+            <AlertDialog.Cancel className="secondary" disabled={deleting}>
+              {c("cancel")}
+            </AlertDialog.Cancel>
+            <AlertDialog.Action
+              className="secondary destructive"
+              disabled={disabled || deleting}
+              onClick={(event) => {
+                event.preventDefault();
+                void confirmDelete();
+              }}
+            >
+              {deleting ? t("saving") : c("remove")}
+            </AlertDialog.Action>
+          </div>
+        </AlertDialog.Content>
+      </AlertDialog.Portal>
+    </AlertDialog.Root>
   );
 }
 
@@ -205,17 +280,11 @@ function Content({
             : scope.project.teams.find((p) => p.teamId === teamId)?.name}
         </span>
         {can("DELETE_TASK") && (
-          <button
-            className="secondary destructive ml-auto"
+          <DeleteTaskDialog
             disabled={busy}
-            onClick={() => {
-              if (confirm(t("confirmDelete")))
-                void write({ url, version, method: "DELETE" }, close);
-            }}
-          >
-            <TrashIcon />
-            {t("removeTask")}
-          </button>
+            onDelete={() => write({ url, version, method: "DELETE" })}
+            onDeleted={close}
+          />
         )}
       </div>
       {editable ? (

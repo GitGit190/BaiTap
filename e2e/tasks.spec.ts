@@ -63,10 +63,18 @@ test("T09 T10 creates edits comments and soft deletes", async ({ page }) => {
   await dialog.getByRole("textbox", { name: "Bình luận" }).fill("Looks good");
   await dialog.getByRole("button", { name: "Gửi bình luận" }).click();
   await expect(dialog.getByText("Looks good")).toBeVisible();
-  page.once("dialog", (d) => d.accept());
-  await dialog
-    .getByRole("button", { name: "Xóa công việc", exact: true })
-    .click();
+  const remove = dialog.getByRole("button", {
+    name: "Xóa công việc",
+    exact: true,
+  });
+  const confirmation = page.getByRole("alertdialog");
+  await remove.click();
+  await confirmation.getByRole("button", { name: "Hủy", exact: true }).click();
+  await expect(
+    dialog.getByRole("heading", { name: "Updated example" }),
+  ).toBeVisible();
+  await remove.click();
+  await confirmation.getByRole("button", { name: "Xóa", exact: true }).click();
   await expect(dialog).toHaveCount(0);
   await expect(page.getByText("Updated example")).toHaveCount(0);
   await page.getByRole("checkbox", { name: "Đã xóa" }).click();
