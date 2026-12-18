@@ -49,6 +49,37 @@ const projectBody = projectSchema
   .partial({ description: true });
 const teamBody = teamSchema.pick({ name: true, type: true });
 export function projectRoutes(route: Endpoint) {
+  route("GET", "/directory/users", (ctx) => {
+    ctx.admin();
+    const page = paginate(
+      ctx.db.users,
+      z.object(pageFields).parse(ctx.req.query),
+    );
+    return { ...page, items: page.items.map(publicUser) };
+  });
+  route("GET", "/directory/teams", (ctx) => {
+    ctx.admin();
+    const page = paginate(
+      ctx.db.teams,
+      z.object(pageFields).parse(ctx.req.query),
+    );
+    const people = new Map(
+      ctx.db.users.map((user) => [user.id, user.displayName]),
+    );
+    return {
+      ...page,
+      items: page.items.map((team) => ({
+        ...team,
+        members: ctx.db.teamMembers
+          .filter((member) => member.teamId === team.id)
+          .map((member) => ({
+            userId: member.userId,
+            displayName: people.get(member.userId)!,
+            jobTitle: member.jobTitle,
+          })),
+      })),
+    };
+  });
   route("GET", "/users", (ctx) => {
     ctx.admin();
     return ctx.db.users.map(publicUser);

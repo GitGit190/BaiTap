@@ -2,6 +2,7 @@ import { randomUUID as uuid } from "node:crypto";
 import { hash } from "argon2";
 import { presets, priority, type Sprint, type TaskRecord } from "@colen/shared";
 import type { Db } from "../schema";
+import { expandDirectory } from "./directory";
 import fixture from "./seed.json";
 export async function seed(now = Date.now()): Promise<Db> {
   const day = (n: number) => new Date(now + n * 86400000).toISOString();
@@ -199,5 +200,6 @@ export async function seed(now = Date.now()): Promise<Db> {
       db.projectTeamMembers.push({ projectTeamId: pair.id, userId });
     }
   }
+  expandDirectory(db, demoPasswordHash);
   return db;
 }

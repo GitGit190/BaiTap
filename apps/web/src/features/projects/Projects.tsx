@@ -1,4 +1,13 @@
-import { useState, type ComponentProps } from "react";
+import { useVirtualizer } from "@tanstack/react-virtual";
+import { QueryState } from "@/components/ui/QueryState";
+import {
+  useMemo,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type ComponentProps,
+} from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
@@ -136,20 +145,6 @@ export function Projects({ profile, admin }: Scope) {
     </>
   );
 }
-function Roster({ teamId }: { teamId: string }) {
-  const users = projectsApi.useUsersQuery(),
-    members = projectsApi.useRosterQuery(teamId);
-  return (
-    <ul className="subtle">
-      {members.currentData?.map((m) => (
-        <li key={m.userId}>
-          {users.data?.find((u) => u.id === m.userId)?.displayName}
-          {m.jobTitle ? " · " + m.jobTitle : ""}
-        </li>
-      ))}
-    </ul>
-  );
-}
 export function Directory({ area }: Scope) {
   const t = useTranslations("projects"),
     a = useTranslations("auth"),
@@ -157,17 +152,64 @@ export function Directory({ area }: Scope) {
   const [edit, set] = useState<Edit>(),
     [member, choose] = useState("");
   const { write } = useWrite();
-  const users = projectsApi.useUsersQuery(),
-    teams = projectsApi.useTeamsQuery();
-  const accounts = area === "users",
-    label = accounts ? t("newUser") : t("newTeam");
+  const accounts = area === "users";
+  const users = projectsApi.useUsersQuery(undefined, { skip: accounts });
+  const userQuery = projectsApi.useDirectoryUsersInfiniteQuery(undefined, {
+    skip: !accounts,
+  });
+  const teamQuery = projectsApi.useDirectoryTeamsInfiniteQuery(undefined, {
+    skip: accounts,
+  });
+  const query = accounts ? userQuery : teamQuery;
+  const userPages = userQuery.currentData?.pages,
+    teamPages = teamQuery.currentData?.pages;
+  const rows = useMemo(
+    () =>
+      accounts
+        ? (userPages?.flatMap((page) => page.items) ?? [])
+        : (teamPages?.flatMap((page) => page.items) ?? []),
+    [accounts, userPages, teamPages],
+  );
+  const itemKey = useCallback((index: number) => rows[index].id, [rows]);
+  const userPicker = useMemo(
+    () => (
+      <Choice
+        label={t("user")}
+        options={(users.data ?? []).map((u) => ({
+          label: u.email,
+          value: u.id,
+        }))}
+        value={member}
+        onChange={choose}
+      />
+    ),
+    [t, users.data, member],
+  );
+  const viewport = useRef<HTMLDivElement>(null);
+  // eslint-disable-next-line react-hooks/incompatible-library
+  const virtual = useVirtualizer({
+    count: rows.length,
+    getScrollElement: () => viewport.current,
+    estimateSize: () => (accounts ? 72 : 130),
+    overscan: 4,
+    getItemKey: itemKey,
+  });
+  const visible = virtual.getVirtualItems();
+  const lastIndex = visible.at(-1)?.index ?? -1;
+  const { hasNextPage, isFetching, isError, fetchNextPage } = query;
+  useEffect(() => {
+    if (lastIndex >= rows.length - 4 && hasNextPage && !isFetching && !isError)
+      void fetchNextPage();
+  }, [lastIndex, rows.length, hasNextPage, isFetching, isError, fetchNextPage]);
+  const label = accounts ? t("newUser") : t("newTeam");
   const typeOptions = [
     { value: "FUNCTIONAL", label: t("functional") },
     { value: "CROSS_FUNCTIONAL", label: t("cross") },
   ];
   function open(id?: string) {
-    const u = users.data?.find((x) => x.id === id),
-      team = teams.data?.find((x) => x.id === id);
+    const record = rows.find((row) => row.id === id);
+    const u = record && "email" in record ? record : undefined;
+    const team = record && "type" in record ? record : undefined;
     set({
       title: id ? c("edit") : label,
       request: {
@@ -211,94 +253,126 @@ export function Directory({ area }: Scope) {
           <PlusIcon />
           {label}
         </button>
-        {!accounts && (
-          <Choice
-            label={t("user")}
-            options={(users.data ?? []).map((u) => ({
-              label: u.email,
-              value: u.id,
-            }))}
-            value={member}
-            onChange={choose}
+        {!accounts && userPicker}
+      </div>
+      <div
+        ref={viewport}
+        className="panel"
+        style={{ maxHeight: "70dvh", overflow: "auto" }}
+      >
+        <div style={{ height: virtual.getTotalSize(), position: "relative" }}>
+          {visible.map((item) => {
+            const row = rows[item.index];
+            const url = "/teams/" + row.id + "/members/" + member;
+            return (
+              <div
+                key={row.id}
+                ref={virtual.measureElement}
+                data-index={item.index}
+                className="rows"
+                style={{
+                  position: "absolute",
+                  width: "100%",
+                  top: 0,
+                  transform: "translateY(" + item.start + "px)",
+                }}
+              >
+                {"email" in row ? (
+                  <div key={row.id} className="row">
+                    <div className="grow">
+                      <strong>{row.displayName}</strong>
+                      <div className="subtle">
+                        {row.email} ·{" "}
+                        {a(row.role === "ADMIN" ? "admin" : "member")}
+                      </div>
+                    </div>
+                    <button className="secondary" onClick={() => open(row.id)}>
+                      {c("edit")}
+                    </button>
+                    <button
+                      className="secondary"
+                      onClick={() =>
+                        write({
+                          url: "/users/" + row.id,
+                          method: "PATCH",
+                          data: { disabled: !row.disabledAt },
+                        })
+                      }
+                    >
+                      {t(row.disabledAt ? "enable" : "disabled")}
+                    </button>
+                  </div>
+                ) : (
+                  <div key={row.id} className="row">
+                    <div className="grow">
+                      <strong>{row.name}</strong>
+                      <ul className="subtle">
+                        {row.members.map((m) => (
+                          <li key={m.userId}>
+                            {m.displayName}
+                            {m.jobTitle && " · " + m.jobTitle}
+                          </li>
+                        ))}
+                      </ul>
+                      <p className="subtle">
+                        {t(row.type === "FUNCTIONAL" ? "functional" : "cross")}
+                      </p>
+                    </div>
+                    <button className="secondary" onClick={() => open(row.id)}>
+                      {c("edit")}
+                    </button>
+                    <button
+                      className="secondary"
+                      disabled={!member}
+                      onClick={() =>
+                        set({
+                          title: t("addMember"),
+                          fields: [
+                            {
+                              name: "jobTitle",
+                              label: t("job"),
+                              optional: true,
+                            },
+                          ],
+                          request: { url, method: "PUT" },
+                        })
+                      }
+                    >
+                      {t("addMember")}
+                    </button>
+                    <button
+                      className="secondary"
+                      disabled={!member}
+                      onClick={() =>
+                        set({
+                          title: c("remove"),
+                          fields: [],
+                          note:
+                            row.name +
+                            " · " +
+                            users.data?.find((u) => u.id === member)?.email,
+                          request: { url, method: "DELETE" },
+                        })
+                      }
+                    >
+                      {c("remove")}
+                    </button>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        {(query.isFetching || query.isError) && (
+          <QueryState
+            query={{
+              error: query.error,
+              refetch: query.isFetchNextPageError
+                ? query.fetchNextPage
+                : query.refetch,
+            }}
           />
         )}
-      </div>
-      <div className="panel rows">
-        {accounts
-          ? users.data?.map((u) => (
-              <div key={u.id} className="row">
-                <div className="grow">
-                  <strong>{u.displayName}</strong>
-                  <div className="subtle">
-                    {u.email} · {a(u.role === "ADMIN" ? "admin" : "member")}
-                  </div>
-                </div>
-                <button className="secondary" onClick={() => open(u.id)}>
-                  {c("edit")}
-                </button>
-                <button
-                  className="secondary"
-                  onClick={() =>
-                    write({
-                      url: "/users/" + u.id,
-                      method: "PATCH",
-                      data: { disabled: !u.disabledAt },
-                    })
-                  }
-                >
-                  {t(u.disabledAt ? "enable" : "disabled")}
-                </button>
-              </div>
-            ))
-          : teams.data?.map((team) => {
-              const url = "/teams/" + team.id + "/members/" + member;
-              return (
-                <div key={team.id} className="row">
-                  <div className="grow">
-                    <strong>{team.name}</strong>
-                    <Roster teamId={team.id} />
-                    <p className="subtle">
-                      {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
-                    </p>
-                  </div>
-                  <button className="secondary" onClick={() => open(team.id)}>
-                    {c("edit")}
-                  </button>
-                  <button
-                    className="secondary"
-                    disabled={!member}
-                    onClick={() =>
-                      set({
-                        title: t("addMember"),
-                        fields: [
-                          { name: "jobTitle", label: t("job"), optional: true },
-                        ],
-                        request: { url, method: "PUT" },
-                      })
-                    }
-                  >
-                    {t("addMember")}
-                  </button>
-                  <button
-                    className="secondary"
-                    disabled={!member}
-                    onClick={() =>
-                      set({
-                        title: c("remove"),
-                        fields: [],
-                        note:
-                          team.name +
-                          " · " +
-                          users.data?.find((u) => u.id === member)?.email,
-                        request: { url, method: "DELETE" },
-                      })
-                    }
-                  >
-                    {c("remove")}
-                  </button>
-                </div>
-              );
-            })}
       </div>
       {edit && <Editor {...edit} close={() => set(undefined)} />}
     </>

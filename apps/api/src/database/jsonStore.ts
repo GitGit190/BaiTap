@@ -69,13 +69,12 @@ export class JsonStore {
   async backup() {
     await this.queue;
     await mkdir(join(this.dir, "backups"), { recursive: true });
-    await copyFile(
-      join(this.dir, "db.json"),
-      join(
-        this.dir,
-        "backups",
-        this.current.revision + "-" + randomUUID() + ".json",
-      ),
+    const backup = join(
+      this.dir,
+      "backups",
+      this.current.revision + "-" + randomUUID() + ".json",
     );
+    await copyFile(join(this.dir, "db.json"), backup);
+    return backup;
   }
 }

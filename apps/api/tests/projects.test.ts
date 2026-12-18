@@ -5,6 +5,17 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
   const { call, project, pair, profile } = await login("admin");
   const manager = await login("minh");
   const member = await login("an");
+  for (const [resource, total] of [
+    ["users", 500],
+    ["teams", 1000],
+  ] as const) {
+    const path =
+      "/directory/" + resource + "?pageSize=40&page=" + Math.ceil(total / 40);
+    const result = (await call("GET", path)).json();
+    expect(result.meta.total).toBe(total);
+    expect(result.items).toHaveLength(total % 40 || 40);
+    expect((await member.call("GET", path)).statusCode).toBe(403);
+  }
   const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
   expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
   expect((await member.call("GET", project + "/members")).statusCode).toBe(403);

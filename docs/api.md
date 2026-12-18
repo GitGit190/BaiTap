@@ -136,3 +136,5 @@ Khi thiếu VIEW_SPRINT, bỏ thông tin sprint khỏi card, bộ lọc và dữ
 ```
 
 Các nguồn cho thiết kế xác thực gồm [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) và [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
+
+Hai endpoint dành cho Admin, `GET /directory/users` và `GET /directory/teams`, nhận `page` và `pageSize`, trả `items` và `meta`. Trang team chứa luôn thành viên và chức danh. Giao diện tải thêm 40 dòng mỗi lượt cuộn.

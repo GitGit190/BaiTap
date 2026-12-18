@@ -1,13 +1,29 @@
 import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
-import { persist } from "./jsonStore";
+import { hash } from "argon2";
+import { expandDirectory } from "./seed/directory";
+import { JsonStore, persist } from "./jsonStore";
 import { validate } from "./schema";
 import { seed } from "./seed";
 const read = async (path: string) =>
   validate(JSON.parse(await readFile(path, "utf8")));
 export async function maintain(dir: string, args: string[]) {
   const [command, ...flags] = args;
+  if (command === "expand-directory") {
+    const store = await JsonStore.load(dir);
+    const backup = await store.backup();
+    const passwordHash = await hash("ColenDemo!24");
+    return store.write((db) => {
+      expandDirectory(db, passwordHash);
+      return {
+        backup,
+        revision: db.revision,
+        users: db.users.length,
+        teams: db.teams.length,
+      };
+    });
+  }
   const file = join(dir, "db.json"),
     folder = join(dir, "backups");
   if (!["check", "backup", "restore", "reset", "migrate"].includes(command))

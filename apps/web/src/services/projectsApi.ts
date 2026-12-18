@@ -14,6 +14,14 @@ export type Member = {
   permissions: Permission[];
   version: number;
 };
+type DirectoryTeam = Team & {
+  members: { userId: string; displayName: string; jobTitle: string | null }[];
+};
+const directoryPages = {
+  initialPageParam: 1,
+  getNextPageParam: ({ meta }: Page<unknown>) =>
+    meta.page < meta.totalPages ? meta.page + 1 : undefined,
+};
 type Audit = {
   id: string;
   actorId: string;
@@ -28,6 +36,22 @@ export const projectsApi = baseApi.injectEndpoints({
     projects: build.query<Project[], void>({
       query: () => ({ url: "/projects" }),
       providesTags: ["Project"],
+    }),
+    directoryUsers: build.infiniteQuery<Page<User>, void, number>({
+      infiniteQueryOptions: directoryPages,
+      query: ({ pageParam }) => ({
+        url: "/directory/users",
+        params: { page: pageParam, pageSize: 40 },
+      }),
+      providesTags: ["Member"],
+    }),
+    directoryTeams: build.infiniteQuery<Page<DirectoryTeam>, void, number>({
+      infiniteQueryOptions: directoryPages,
+      query: ({ pageParam }) => ({
+        url: "/directory/teams",
+        params: { page: pageParam, pageSize: 40 },
+      }),
+      providesTags: ["Member", "Team"],
     }),
     users: build.query<User[], void>({
       query: () => ({ url: "/users" }),

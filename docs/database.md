@@ -123,3 +123,5 @@ Dùng cùng `taskEvents` cho lịch sử trạng thái và tư cách tham gia sp
 Với sprint đang chạy, xét cả task từng thuộc sprint, kể cả task đã chuyển đi. Sắp event theo `(at, revision, seq)`. Khởi tạo trạng thái trước mốc bắt đầu, quét các event đến từng mốc ngày. Trừ đóng góp trước event và cộng đóng góp sau event khi trạng thái thỏa `sprintId = S && status = DONE && !deleted`. Không lọc bỏ event rời sprint. Mốc đúng 00:00 giờ Việt Nam thuộc ngày mới.
 
 Khi đóng, lấy số liệu **trước** event trả task về Backlog. Ghi snapshot, đánh dấu completed, gỡ sprint của từng task chưa Done, tăng version, ghi event và audit trong một draft. Chỉ bỏ liên kết sprint, giữ trạng thái task dở dang. Báo cáo sprint đã đóng đọc snapshot, kể cả khi dữ liệu hiện tại thay đổi sau đó.
+
+Seed tạo 500 tài khoản và 1.000 nhóm. Các nhóm bổ sung thuộc danh bạ chung, có thể gắn vào dự án khi cần. Để bổ sung vào database hiện có, dừng API rồi chạy `npm run db -w @colen/api -- expand-directory` từ root. Lệnh sao lưu trước khi thêm và bảo toàn các bản ghi hiện có.
