@@ -33,11 +33,11 @@ export function useDrawer(scope: ProjectScope) {
         <TaskForm scope={scope} done={close} />
       </Modal>
     ) : id ? (
-      <Detail id={id} scope={scope} close={close} />
+      <TaskDetail id={id} scope={scope} close={close} />
     ) : null;
   return { create, drawer, open };
 }
-function Detail({
+export function TaskDetail({
   scope,
   id,
   close,

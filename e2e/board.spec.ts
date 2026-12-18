@@ -9,10 +9,15 @@ async function board(page: Page, admin = false) {
     .click({ timeout: 30000 });
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await page
-    .locator(".project-card")
-    .filter({ hasText: "Colen Workspace" })
-    .getByRole("link", { name: "Web", exact: true })
+    .getByRole("link", { name: "Colen Workspace", exact: true })
     .click({ timeout: 30000 });
+  await page.getByRole("link", { name: "Bảng công việc" }).click();
+  await page.waitForURL("**/board");
+  const team = page.getByRole("combobox", { name: "Nhóm", exact: true });
+  if ((await team.textContent()) !== "Web") {
+    await team.click();
+    await page.getByRole("option", { name: "Web", exact: true }).click();
+  }
   await expect(page.locator(".ticket")).toHaveCount(25, { timeout: 30000 });
 }
 test("T18 T20 keeps successful parallel drops and dims future sprints", async ({

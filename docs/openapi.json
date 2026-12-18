@@ -3128,6 +3128,77 @@
           }
         ]
       }
+    },
+    "/me/teams": {
+      "get": {
+        "tags": [
+          "Teams"
+        ],
+        "summary": "List my teams",
+        "operationId": "listMyTeams",
+        "description": "Returns teams whose roster includes the authenticated user.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Team"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
+    },
+    "/me/tasks": {
+      "get": {
+        "tags": [
+          "Tasks"
+        ],
+        "summary": "List my assigned tasks",
+        "operationId": "listMyTasks",
+        "description": "Returns non-deleted tasks assigned to the authenticated user within their authorized project–team pairs.",
+        "responses": {
+          "200": {
+            "description": "Success.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AssignedTaskCard"
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
+      }
     }
   },
   "components": {
@@ -4793,6 +4864,82 @@
                 }
               }
             }
+          }
+        }
+      },
+      "AssignedTaskCard": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "code",
+          "projectTeamId",
+          "teamId",
+          "title",
+          "status",
+          "priority",
+          "assigneeId",
+          "dueDate",
+          "version",
+          "canChangeStatus"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "projectTeamId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "teamId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S",
+            "maxLength": 255
+          },
+          "status": {
+            "$ref": "#/components/schemas/TaskStatus"
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "assigneeId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true
+          },
+          "sprintId": {
+            "type": "string",
+            "format": "uuid",
+            "nullable": true,
+            "description": "Omitted without VIEW_SPRINT. Null for backlog tasks."
+          },
+          "dueDate": {
+            "type": "string",
+            "format": "date",
+            "nullable": true
+          },
+          "version": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "deletedAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "canChangeStatus": {
+            "type": "boolean"
           }
         }
       }

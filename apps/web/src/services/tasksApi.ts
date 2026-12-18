@@ -26,6 +26,10 @@ export const tasksApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Task"],
     }),
+    myTasks: b.query<(TaskCard & { canChangeStatus: boolean })[], void>({
+      query: () => ({ url: "/me/tasks" }),
+      providesTags: ["Task", "Project", "Member", "Sprint"],
+    }),
     board: b.query<{ tasks: TaskCard[]; sprints?: Sprint[] }, string>({
       query: (url) => ({ url: url + "/board" }),
       providesTags: ["Task", "Sprint"],
@@ -126,6 +130,7 @@ export const tasksApi = baseApi.injectEndpoints({
               "backlog",
             ))
               dispatch(tasksApi.util.updateQueryData("backlog", arg, sync));
+            dispatch(tasksApi.util.updateQueryData("myTasks", undefined, sync));
             dispatch(
               tasksApi.util.updateQueryData("task", id, (d) => sync([d])),
             );

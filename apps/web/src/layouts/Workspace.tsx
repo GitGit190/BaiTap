@@ -13,7 +13,7 @@ import {
   TimerIcon,
   GearIcon,
   ActivityLogIcon,
-  HamburgerMenuIcon,
+  ChevronDownIcon,
   MixerHorizontalIcon,
 } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
@@ -55,7 +55,6 @@ function Frame({
   const path = usePathname(),
     router = useRouter(),
     t = useTranslations("projects");
-  const [toggled, toggle] = useState(false);
   const [, root, key, group, teamId] = path.split("/");
   const project = profile.projects.find((p) => p.key === key);
   const pair =
@@ -68,9 +67,7 @@ function Frame({
     base = project ? "/projects/" + project.id : "",
     teamBase = pair ? base + "/teams/" + pair.teamId : "",
     page = project ? "/projects/" + project.key : "";
-  const links: [string, string, typeof DashboardIcon][] = [
-    ["projects", "/projects", DashboardIcon],
-  ];
+  const links: NavLink[] = [];
   if (project) {
     const teamPage = page + "/teams/" + (pair?.teamId ?? "choose");
     if (project.permissions.includes("VIEW_TASK"))
@@ -93,64 +90,59 @@ function Frame({
     if (project.permissions.includes("VIEW_AUDIT"))
       links.push(["activity", page + "/settings/activity", ActivityLogIcon]);
   }
+  const globalLinks: NavLink[] = [["projects", "/projects", DashboardIcon]];
   if (admin)
-    links.push(
+    globalLinks.push(
       ["users", "/admin/users", PersonIcon],
       ["roster", "/admin/teams", MixerHorizontalIcon],
     );
+  else
+    globalLinks.push(
+      ["myTasks", "/my-tasks", ColumnsIcon],
+      ["myTeams", "/my-teams", MixerHorizontalIcon],
+    );
   const title =
-    root === "admin" && area === "teams"
-      ? "roster"
-      : t.has(area)
-        ? area
-        : "projects";
+    root === "my-tasks"
+      ? "myTasks"
+      : root === "my-teams"
+        ? "myTeams"
+        : root === "admin" && area === "teams"
+          ? "roster"
+          : t.has(area)
+            ? area
+            : "projects";
   const chooseTeam = project && group === "teams";
-  const nav = (
-    <nav>
-      {links.map(([label, href, Icon]) => (
-        <Link
-          key={href}
-          title={t(label)}
-          aria-label={t(label)}
-          aria-current={path === href ? "page" : undefined}
-          href={href}
-          onClick={() => toggle(false)}
-        >
-          <Icon width={18} height={18} />
-          <span>{t(label)}</span>
-        </Link>
-      ))}
-    </nav>
-  );
-  return (
-    <div className={"workspace " + (toggled ? "toggled" : "")}>
-      {toggled && (
-        <button
-          aria-label={t("collapse")}
-          className="nav-shade"
-          onClick={() => toggle(false)}
-        />
-      )}
-      <aside
-        className="rail"
-        onKeyDown={(e) => {
-          if (e.key === "Escape") toggle(false);
-        }}
+  const renderLinks = (items: NavLink[]) =>
+    items.map(([label, href, Icon]) => (
+      <Link
+        key={href}
+        aria-current={path === href ? "page" : undefined}
+        href={href}
       >
+        <Icon width={18} height={18} aria-hidden />
+        <span>{t(label)}</span>
+      </Link>
+    ));
+  return (
+    <div className="workspace">
+      <aside className="rail">
         <Link className="rail-brand" href="/projects">
           <Brand />
         </Link>
-        {project && (
-          <Link
-            className="rail-project"
-            title={project.name}
-            href={page + "/list"}
-          >
-            {project.name}
-            {project.archivedAt ? " · " + t("archived") : ""}
-          </Link>
-        )}
-        {nav}
+        <nav className="rail-navigation">
+          {admin ? (
+            <NavigationGroup label={t("administrator")}>
+              {renderLinks(globalLinks)}
+            </NavigationGroup>
+          ) : (
+            <div className="navigation-links">{renderLinks(globalLinks)}</div>
+          )}
+          {project && links.length > 0 && (
+            <NavigationGroup key={project.id} label={project.name}>
+              {renderLinks(links)}
+            </NavigationGroup>
+          )}
+        </nav>
         <div className="rail-preferences">
           <Preferences />
         </div>
@@ -167,17 +159,11 @@ function Frame({
       <main className="workspace-main">
         <div className="canvas">
           <div className="section-heading">
-            <button
-              className="icon-button"
-              aria-label={t("collapse")}
-              onClick={() => toggle(!toggled)}
-            >
-              <HamburgerMenuIcon width={19} height={19} />
-            </button>
-            <h1>{t(title)}</h1>
+            <h1>{project && area === "board" ? project.name : t(title)}</h1>
             {chooseTeam && project.teams.length > 0 && (
               <Choice
-                label={t("choose")}
+                label={t("team")}
+                placeholder={t("choose")}
                 value={pair?.teamId ?? ""}
                 options={project.teams.map((p) => ({
                   value: p.teamId,
@@ -210,5 +196,31 @@ function Frame({
         </div>
       </main>
     </div>
+  );
+}
+
+type NavLink = [label: string, href: string, icon: typeof DashboardIcon];
+
+function NavigationGroup({
+  label,
+  children,
+}: {
+  label: string;
+  children: React.ReactNode;
+}) {
+  const [expanded, setExpanded] = useState(true);
+  return (
+    <section>
+      <button
+        type="button"
+        className="navigation-group-label"
+        aria-expanded={expanded}
+        onClick={() => setExpanded(!expanded)}
+      >
+        <span>{label}</span>
+        <ChevronDownIcon aria-hidden />
+      </button>
+      {expanded && <div className="navigation-links">{children}</div>}
+    </section>
   );
 }

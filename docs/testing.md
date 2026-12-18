@@ -122,3 +122,5 @@ Danh bạ demo có 500 người dùng và 100 nhóm. Kiểm tra bằng tài kho�
 Với danh bạ Users, thử tìm theo tên và email viết hoa, kết hợp vai trò, rồi đối chiếu tổng kết quả API trước khi cuộn tải thêm.
 
 Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xác minh email trùng bị từ chối, không thể hạ quyền Admin hoạt động cuối cùng và Member không gọi được API sửa user.
+
+Kiểm tra sidebar Admin và Member ở desktop và điện thoại, nhóm điều hướng thu gọn riêng, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.

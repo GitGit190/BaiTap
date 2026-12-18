@@ -49,6 +49,14 @@ const projectBody = projectSchema
   .partial({ description: true });
 const teamBody = teamSchema.pick({ name: true, type: true });
 export function projectRoutes(route: Endpoint) {
+  route("GET", "/me/teams", (ctx) => {
+    const teamIds = new Set(
+      ctx.db.teamMembers
+        .filter((member) => member.userId === ctx.user.id)
+        .map((member) => member.teamId),
+    );
+    return ctx.db.teams.filter((team) => teamIds.has(team.id));
+  });
   route("GET", "/directory/users", (ctx) => {
     ctx.admin();
     const filters = z

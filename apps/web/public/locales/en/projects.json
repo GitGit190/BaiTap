@@ -1,4 +1,7 @@
 {
+  "administrator": "Administrator",
+  "myTasks": "My tasks",
+  "myTeams": "My teams",
   "projects": "Projects",
   "admin": "Admin",
   "newProject": "Create project",

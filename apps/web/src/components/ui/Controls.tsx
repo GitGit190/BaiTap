@@ -1,4 +1,6 @@
 "use client";
+import { useTranslations } from "next-intl";
+import { useId } from "react";
 import { Select, Checkbox } from "radix-ui";
 import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 type Option = { value: string; label: string };
@@ -8,17 +10,27 @@ export function Choice({
   options,
   onChange,
   disabled,
+  placeholder,
+  externalLabel,
 }: {
   label: string;
+  placeholder?: string;
+  externalLabel?: boolean;
   value: string;
   options: Option[];
   onChange: (value: string) => void;
   disabled?: boolean;
 }) {
-  return (
+  const labelId = useId();
+  const t = useTranslations("common");
+  const select = (
     <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
-      <Select.Trigger className="choice" aria-label={label}>
-        <Select.Value placeholder={label} />
+      <Select.Trigger
+        className="choice"
+        aria-label={externalLabel ? label : undefined}
+        aria-labelledby={externalLabel ? undefined : labelId}
+      >
+        <Select.Value placeholder={placeholder ?? t("selectOption")} />
         <Select.Icon>
           <ChevronDownIcon />
         </Select.Icon>
@@ -38,6 +50,16 @@ export function Choice({
         </Select.Content>
       </Select.Portal>
     </Select.Root>
+  );
+  return externalLabel ? (
+    select
+  ) : (
+    <span className="choice-field">
+      <span id={labelId} className="choice-field-label">
+        {label}
+      </span>
+      {select}
+    </span>
   );
 }
 export function Check({

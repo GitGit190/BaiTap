@@ -119,29 +119,31 @@ export function Projects({ profile, admin }: Scope) {
                 <Link href={href + "/list"}>{p.name}</Link>
               </h2>
               {p.description && <p className="subtle">{p.description}</p>}
-              <div className="project-links">
-                <span className="subtle">
-                  {a("teamCount", { count: p.teams.length })}
-                </span>
-                {p.teams.map((team) => (
-                  <Link
-                    key={team.id}
-                    className="team-pill"
-                    href={href + "/teams/" + team.teamId + "/board"}
-                  >
-                    {team.name}
-                  </Link>
-                ))}
-                {admin && !p.archivedAt && (
-                  <Link
-                    className="ml-auto gap-1"
-                    href={href + "/settings/teams"}
-                  >
-                    <GearIcon aria-hidden="true" />
-                    {t("manage")}
-                  </Link>
-                )}
-              </div>
+              {admin && (
+                <div className="project-links">
+                  <span className="subtle">
+                    {a("teamCount", { count: p.teams.length })}
+                  </span>
+                  {p.teams.map((team) => (
+                    <Link
+                      key={team.id}
+                      className="team-pill"
+                      href={href + "/teams/" + team.teamId + "/board"}
+                    >
+                      {team.name}
+                    </Link>
+                  ))}
+                  {admin && !p.archivedAt && (
+                    <Link
+                      className="ml-auto gap-1"
+                      href={href + "/settings/teams"}
+                    >
+                      <GearIcon aria-hidden="true" />
+                      {t("manage")}
+                    </Link>
+                  )}
+                </div>
+              )}
             </article>
           );
         })}

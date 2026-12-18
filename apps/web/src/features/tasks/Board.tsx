@@ -29,20 +29,11 @@ export function Board(scope: ProjectScope) {
   const { teamBase, project } = scope,
     t = useTranslations("tasks");
   const { create, drawer, open } = useDrawer(scope);
-  const [filter, setFilter] = useState("all"),
-    [drag, setDrag] = useState<TaskCard>();
+  const [filter, setFilter] = useState("all");
   const result = tasksApi.useBoardQuery(teamBase, {
     refetchOnMountOrArgChange: true,
   });
   const members = projectsApi.useAssigneesQuery(teamBase);
-  const pending = useAppSelector((s) => s.changes);
-  const change = useStatusChange();
-  const sensors = useSensors(
-    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
-    useSensor(TouchSensor, {
-      activationConstraint: { delay: 150, tolerance: 6 },
-    }),
-  );
   if (result.error || !result.currentData)
     return <QueryState query={result} view="board" />;
   const { tasks, sprints } = result.currentData;
@@ -74,60 +65,77 @@ export function Board(scope: ProjectScope) {
         )}
         {create}
       </div>
-      <DndContext
-        sensors={sensors}
-        collisionDetection={pointerWithin}
-        onDragStart={({ active }) =>
-          setDrag(tasks.find((r) => r.id === active.id))
-        }
-        onDragCancel={() => setDrag(undefined)}
-        onDragEnd={({ active, over }) => {
-          const moved = tasks.find((task) => task.id === active.id);
-          if (moved && over) void change(moved, String(over.id));
-          setDrag(undefined);
-        }}
-      >
-        <div className="board">
-          {status.options.map((value) => {
-            const group = rows.filter(
-              (task) => visibleStatus(task, pending) === value,
-            );
-            return (
-              <Lane key={value} value={value} count={group.length}>
-                {group.map((task) => (
-                  <Ticket
-                    key={task.id}
-                    task={task}
-                    open={open}
-                    sprints={sprints}
-                    active={active}
-                    editable={
-                      !project.archivedAt &&
-                      project.permissions.includes("CHANGE_STATUS")
-                    }
-                    person={members.currentData?.find(
-                      (p) => p.id === task.assigneeId,
-                    )}
-                  />
-                ))}
-              </Lane>
-            );
-          })}
-        </div>
-        <DragOverlay
-          dropAnimation={null}
-          style={{ zIndex: "var(--layer-drag)" }}
-        >
-          {drag && (
-            <div className="panel ticket floating">
-              <code>{drag.code}</code>
-              {drag.title}
-            </div>
-          )}
-        </DragOverlay>
-      </DndContext>
+      <BoardGrid
+        rows={rows}
+        ticketProps={(task) => ({
+          open,
+          sprints,
+          active,
+          editable:
+            !project.archivedAt &&
+            project.permissions.includes("CHANGE_STATUS"),
+          person: members.currentData?.find((p) => p.id === task.assigneeId),
+        })}
+      />
       {drawer}
     </>
+  );
+}
+export function BoardGrid({
+  rows,
+  ticketProps,
+}: {
+  rows: TaskCard[];
+  ticketProps: (
+    task: TaskCard,
+  ) => Omit<React.ComponentProps<typeof Ticket>, "task">;
+}) {
+  const [drag, setDrag] = useState<TaskCard>();
+  const pending = useAppSelector((s) => s.changes);
+  const change = useStatusChange();
+  const sensors = useSensors(
+    useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 150, tolerance: 6 },
+    }),
+  );
+  return (
+    <DndContext
+      sensors={sensors}
+      collisionDetection={pointerWithin}
+      onDragStart={({ active }) =>
+        setDrag(rows.find((r) => r.id === active.id))
+      }
+      onDragCancel={() => setDrag(undefined)}
+      onDragEnd={({ active, over }) => {
+        const moved = rows.find((task) => task.id === active.id);
+        if (moved && over) void change(moved, String(over.id));
+        setDrag(undefined);
+      }}
+    >
+      <div className="board">
+        {status.options.map((value) => {
+          const group = rows.filter(
+            (task) => visibleStatus(task, pending) === value,
+          );
+          return (
+            <Lane key={value} value={value} count={group.length}>
+              {group.map((task) => (
+                <Ticket key={task.id} task={task} {...ticketProps(task)} />
+              ))}
+            </Lane>
+          );
+        })}
+      </div>
+      <DragOverlay dropAnimation={null} style={{ zIndex: "var(--layer-drag)" }}>
+        {drag && (
+          <div className="panel ticket floating">
+            <code>{drag.code}</code>
+            {drag.title}
+          </div>
+        )}
+      </DragOverlay>
+    </DndContext>
   );
 }
 function Lane({

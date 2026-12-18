@@ -74,6 +74,7 @@ export function Editor({
                 render={({ field }) => (
                   <Choice
                     label={f.label}
+                    externalLabel
                     options={f.options!}
                     value={field.value}
                     disabled={f.locked}

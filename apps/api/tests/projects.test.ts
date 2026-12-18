@@ -60,6 +60,19 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
     disabledAt: expect.any(String),
   });
   expect(update.json()).not.toHaveProperty("passwordHash");
+  const ownTasks = (await manager.call("GET", "/me/tasks")).json();
+  expect(ownTasks.length).toBeGreaterThan(0);
+  expect(
+    ownTasks.every(
+      (task: { assigneeId: string; projectTeamId: string }) =>
+        task.assigneeId === manager.profile.user.id &&
+        manager.profile.projects.some((project) =>
+          project.teams.some((pair) => pair.id === task.projectTeamId),
+        ),
+    ),
+  ).toBe(true);
+  const ownTeams = (await manager.call("GET", "/me/teams")).json();
+  expect(ownTeams.map((team: { name: string }) => team.name)).toEqual(["Web"]);
   const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
   expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
   expect((await member.call("GET", project + "/members")).statusCode).toBe(403);

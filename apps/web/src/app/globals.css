@@ -375,3 +375,15 @@ button,
     transition-duration: 0ms !important;
   }
 }
+
+.choice-field {
+  display: inline-grid;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+.choice-field-label {
+  color: var(--text-muted);
+  font: var(--type-caption-weight)
+    var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
+}

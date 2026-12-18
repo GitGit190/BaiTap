@@ -142,3 +142,5 @@ Hai endpoint dành cho Admin, `GET /directory/users` và `GET /directory/teams`,
 Danh bạ người dùng nhận thêm `q` để tìm trong tên hoặc email, không phân biệt hoa thường, và `role` để lọc `ADMIN` hoặc `MEMBER`. API áp dụng cả hai trước khi phân trang.
 
 Admin có thể sửa `displayName`, `email`, `role` và trạng thái `disabled` qua `PATCH /users/{userId}`. Email được chuẩn hóa chữ thường và kiểm tra trùng. API từ chối hạ vai trò của Admin đang hoạt động cuối cùng và từ chối tự vô hiệu hóa.
+
+`GET /me/tasks` trả task chưa xóa được giao cho tài khoản hiện tại trong phạm vi `VIEW_TASK`, cùng cờ `canChangeStatus`. `GET /me/teams` trả các nhóm có tài khoản hiện tại trong roster.

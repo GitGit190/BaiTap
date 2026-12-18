@@ -36,6 +36,35 @@ import {
 } from "./tasks.service";
 
 export function taskRoutes(route: Endpoint) {
+  route("GET", "/me/tasks", (ctx) => {
+    const allowedPairs = ctx.allowed.filter((pair) =>
+      ctx.can(pair.projectId, "VIEW_TASK"),
+    );
+    const writableProjects = new Set(
+      ctx.db.projects
+        .filter(
+          (project) =>
+            !project.archivedAt && ctx.can(project.id, "CHANGE_STATUS"),
+        )
+        .map((project) => project.id),
+    );
+    const projectsByPair = new Map(
+      allowedPairs.map((pair) => [pair.id, pair.projectId]),
+    );
+    const closedSprints = new Set(
+      ctx.db.sprints
+        .filter((sprint) => sprint.state === "COMPLETED")
+        .map((sprint) => sprint.id),
+    );
+    return filterTasks(ctx.db.tasks, allowedPairs, {
+      assigneeId: ctx.user.id,
+    }).map((task) => ({
+      ...card(ctx, task),
+      canChangeStatus:
+        writableProjects.has(projectsByPair.get(task.projectTeamId) ?? "") &&
+        (!task.sprintId || !closedSprints.has(task.sprintId)),
+    }));
+  });
   route("GET", P + "/tasks", (ctx) => {
     const q = listQuery.parse(ctx.req.query);
     const p = ctx.project(ctx.params.projectId, "VIEW_TASK");

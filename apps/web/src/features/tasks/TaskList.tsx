@@ -178,7 +178,7 @@ export function TaskList(scope: ProjectScope) {
         label={t(label)}
         value={query[key] || "all"}
         onChange={(v) => update(key, v)}
-        options={[{ value: "all", label: t(label) }, ...options]}
+        options={[{ value: "all", label: t("all") }, ...options]}
       />
     );
   }

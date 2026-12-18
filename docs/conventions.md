@@ -78,3 +78,5 @@ Giữ cấu trúc [i18n của repo tham khảo](https://github.com/GitGit190/wee
 - Nhánh dùng `codex/<module>-<change>` như `codex/tasks-list`. Khi hoàn tất từng module, chạy kiểm tra, xem diff, stage đúng file thuộc module và **commit ngay** kèm test và tài liệu liên quan. Dùng Conventional Commits tiếng Anh như `feat(tasks): add paginated task list`. Tách thay đổi không liên quan khỏi commit.
 
 Trước khi kết thúc một thay đổi, chạy lint, typecheck và test có liên quan khi các script đã tồn tại. Với thay đổi schema, kiểm tra đọc dữ liệu cũ và phục hồi. Với UI, kiểm tra cả hai locale và thiết bị. Nếu đổi contract hoặc hành vi, đồng bộ docs và test tương ứng.
+
+Mỗi select cần nhãn hiển thị phía trên và tên truy cập tương ứng. Dùng `Choice` để hiện nhãn chung, hoặc `externalLabel` khi form đã có nhãn phía trên. Placeholder hoặc giá trị lọc “Tất cả” có nội dung riêng.

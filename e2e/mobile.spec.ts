@@ -9,10 +9,15 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
     .tap({ timeout: 30000 });
   await page.getByRole("button", { name: "Đăng nhập" }).tap();
   await page
-    .locator(".project-card")
-    .filter({ hasText: "Colen Workspace" })
-    .getByRole("link", { name: "Web", exact: true })
+    .getByRole("link", { name: "Colen Workspace", exact: true })
     .tap({ timeout: 30000 });
+  await page.getByRole("link", { name: "Bảng công việc" }).tap();
+  await page.waitForURL("**/board");
+  const team = page.getByRole("combobox", { name: "Nhóm", exact: true });
+  if ((await team.textContent()) !== "Web") {
+    await team.tap();
+    await page.getByRole("option", { name: "Web", exact: true }).tap();
+  }
   const ticket = page.locator('[data-lane="TODO"] .ticket').first();
   await expect(ticket).toBeVisible({ timeout: 30000 });
   for (const target of [

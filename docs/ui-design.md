@@ -123,7 +123,7 @@ Khoảng cách theo hệ 4 px. Nét viền, vòng focus và bo góc có kích th
 | `--size-action` | 32 px | Chiều cao tối thiểu của nút desktop |
 | `--size-field` | 36 px | Input và Select desktop |
 | `--size-touch` | 44 px | Vùng chạm tối thiểu trên thiết bị cảm ứng, hàng List |
-| `--size-navigation` | 190 px, thu gọn 64 px | Điều hướng bên, logo, ngôn ngữ và theme |
+| `--size-navigation` | 190 px | Điều hướng bên, logo, ngôn ngữ và theme |
 | `--width-lane` | 280–320 px | Cột Board, cuộn ngang trong vùng Board khi thiếu chỗ |
 | `--width-detail` | Tối đa 640 px khi mở bên cạnh nội dung | Chi tiết task chiếm toàn màn hình trên điện thoại |
 
@@ -134,9 +134,9 @@ Chọn bố cục theo chiều rộng viewport tính bằng CSS px. Tên thiết
 | Màn hình | Chiều rộng | Lề trang | Điều hướng | Chi tiết task |
 | --- | --- | ---: | --- | --- |
 | iPhone và điện thoại | Dưới 768 px | 16 px | Nút menu mở sidebar phủ lên trang | Toàn màn hình, nút lưu luôn tiếp cận được |
-| Tablet | 768–1023 px | 20 px | Thanh icon 64 px, mở rộng dạng lớp phủ khi cần | Drawer tối đa 560 px |
-| Laptop | 1024–1535 px | 24 px | Mặc định 64 px dưới 1280 px, 190 px từ 1280 px, cho thu gọn | Drawer tối đa 640 px |
-| Màn hình lớn | Từ 1536 px | 32 px | Sidebar 190 px, cho thu gọn | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
+| Tablet | 768–1023 px | 20 px | Thanh icon Sidebar 190 px | Drawer tối đa 560 px |
+| Laptop | 1024–1535 px | 24 px | Sidebar 190 px | Drawer tối đa 640 px |
+| Màn hình lớn | Từ 1536 px | 32 px | Sidebar 190 px | Hiện cạnh nội dung khi đủ chỗ, nếu thiếu dùng drawer 640 px |
 
 | Khu vực | iPhone | Tablet | Laptop | Màn hình lớn |
 | --- | --- | --- | --- | --- |
@@ -229,7 +229,7 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 └───────────────┴──────────────────────────────────────────────────────────────┘
 ```
 
-- Sidebar có thể thu gọn. Header giữ tên dự án, nhóm, nút tạo có điều kiện, chuyển ngôn ngữ và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
+- Các nhóm điều hướng có thể thu gọn độc lập. Đầu trang Board hiển thị tên dự án và bộ chọn nhóm. Sidebar chứa bộ chọn ngôn ngữ, theme và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
 - Dùng màu theo [design token](#design-token) của theme hiện tại. Giữ tiêu đề 1–2 dòng, hiển thị mã, ưu tiên, avatar, hạn và badge sprint.
 - Dùng bộ lọc Tất cả, Đang chạy, Backlog hoặc sprint cụ thể. Board mặc định hiển thị mọi task chưa xóa trong cặp. Thẻ ngoài sprint active giảm khoảng 10% độ sáng của nền và chữ. Khi hover hoặc focus, trả độ sáng bình thường. Không bỏ pointer events. Giữ độ tương phản chữ thường tối thiểu 4.5:1 theo [WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - Client sắp các sprint PLANNED theo `position` tăng dần. Khi có sprint ACTIVE, nhãn của sprint kế tiếp là “Còn 1 sprint”, tiếp nữa là “Còn 2 sprint”. Tính theo thứ tự dự kiến hiện tại và cập nhật khi sắp lại. Không trừ ID. Backlog và sprint đã đóng có nhãn riêng. Nếu chưa có ACTIVE hoặc thiếu quyền xem sprint, giữ độ sáng bình thường.
@@ -280,3 +280,5 @@ Danh bạ Users hiển thị vai trò trong cột riêng. Admin dùng pill đỏ
 Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò cùng nhóm bên trái. Nút tạo người dùng nằm ở mép phải.
 
 Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 khi đủ chỗ, ví dụ tên và vai trò, email và trạng thái, tên task và ưu tiên. Màn hình hẹp xếp các trường theo chiều dọc.
+
+Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng token caption và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.

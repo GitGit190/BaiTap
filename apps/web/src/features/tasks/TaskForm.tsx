@@ -88,6 +88,7 @@ export function TaskForm({
         {t("priority")}
         <Choice
           label={t("priority")}
+          externalLabel
           options={priority.options.map((value) => ({
             value,
             label: t(value),

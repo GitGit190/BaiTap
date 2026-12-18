@@ -112,9 +112,11 @@ export function RouteSkeleton() {
   const view =
     path === "/" || path === "/projects"
       ? "projects"
-      : section === "board" || section === "reports"
-        ? section
-        : "rows";
+      : section === "my-tasks"
+        ? "board"
+        : section === "board" || section === "reports"
+          ? section
+          : "rows";
   return (
     <LoadingStatus>
       <div className="flex">
