@@ -288,3 +288,5 @@ Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò
 Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 khi đủ chỗ, ví dụ tên và vai trò, email và trạng thái, tên task và ưu tiên. Màn hình hẹp xếp các trường theo chiều dọc.
 
 Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng cỡ 12/16, độ đậm 400 và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.
+
+Trong Quản lý nhóm, nút Xem tất cả và Thu gọn nằm ngay dưới danh sách thành viên. Khi thao tác thêm hoặc gỡ thành viên bị vô hiệu hóa, rê chuột hoặc dùng Tab để xem lý do.

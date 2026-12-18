@@ -105,8 +105,19 @@
   display: none;
 }
 
-.toggle {
+.card .toggle {
   justify-self: start;
+  min-height: 28px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: var(--type-size-12);
+  line-height: var(--type-leading-16);
+}
+
+@media (pointer: coarse) {
+  .card .toggle {
+    min-height: 44px;
+  }
 }
 
 @media (max-width: 767px) {

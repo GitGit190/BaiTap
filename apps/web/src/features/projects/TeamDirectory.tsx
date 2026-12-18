@@ -1,4 +1,11 @@
-import { useEffect, useId, useState, type ComponentProps } from "react";
+import {
+  useEffect,
+  useId,
+  useState,
+  type ComponentProps,
+  type ReactElement,
+} from "react";
+import { Tooltip } from "radix-ui";
 import { useTranslations } from "next-intl";
 import { TrashIcon } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
@@ -107,7 +114,11 @@ export function TeamDirectoryFilters({
               {t("moreUserResults")}
             </button>
           ) : null}
-          {status && <span className="subtle" role="status">{status}</span>}
+          {status && (
+            <span className="subtle" role="status">
+              {status}
+            </span>
+          )}
         </div>
       )}
     </div>
@@ -136,6 +147,16 @@ export function TeamDirectoryCard({
   const memberUrl = teamUrl + "/members/" + member?.id;
   const membership = team.members.find(({ userId }) => userId === member?.id);
   const memberAction = membership ? "editJob" : "addMember";
+  const addDisabledReason = !member
+    ? t("selectMemberForAction")
+    : member.disabledAt
+      ? t("inactiveMemberForAction")
+      : undefined;
+  const removeDisabledReason = !member
+    ? t("selectMemberForAction")
+    : !membership
+      ? t("notOnTeamForAction")
+      : undefined;
 
   return (
     <article className={styles.card} aria-labelledby={heading}>
@@ -165,17 +186,6 @@ export function TeamDirectoryCard({
       {team.description && (
         <p className={styles.description}>{team.description}</p>
       )}
-      {team.members.length > 3 && (
-        <button
-          className={`secondary ${styles.toggle}`}
-          data-narrow-only={team.members.length <= 6}
-          aria-expanded={expanded}
-          aria-controls={rosterId}
-          onClick={toggle}
-        >
-          {t(expanded ? "collapseRoster" : "showAllMembers")}
-        </button>
-      )}
       {team.members.length > 0 && (
         <ul
           id={rosterId}
@@ -198,43 +208,92 @@ export function TeamDirectoryCard({
           ))}
         </ul>
       )}
-      <div className={styles.memberActions}>
+      {team.members.length > 3 && (
         <button
-          className="secondary"
-          disabled={!member || !!member.disabledAt}
-          onClick={() =>
-            openEditor({
-              title: t(memberAction),
-              note: team.name + " · " + member?.email,
-              fields: [
-                {
-                  name: "jobTitle",
-                  label: t("job"),
-                  optional: true,
-                  value: membership?.jobTitle ?? undefined,
-                },
-              ],
-              request: { url: memberUrl, method: "PUT" },
-            })
-          }
+          className={`secondary ${styles.toggle}`}
+          data-narrow-only={team.members.length <= 6}
+          aria-expanded={expanded}
+          aria-controls={rosterId}
+          onClick={toggle}
         >
-          {t(memberAction)}
+          {t(expanded ? "collapseRoster" : "showAllMembers")}
         </button>
-        <button
-          className="secondary"
-          disabled={!membership}
-          onClick={() =>
-            openEditor({
-              title: t("removeTeamMember"),
-              fields: [],
-              note: team.name + " · " + member?.email,
-              request: { url: memberUrl, method: "DELETE" },
-            })
-          }
-        >
-          {t("removeTeamMember")}
-        </button>
-      </div>
+      )}
+      <Tooltip.Provider>
+        <div className={styles.memberActions}>
+          <MemberActionTooltip reason={addDisabledReason}>
+            <button
+              className="secondary"
+              disabled={!!addDisabledReason}
+              onClick={() =>
+                openEditor({
+                  title: t(memberAction),
+                  note: team.name + " · " + member?.email,
+                  fields: [
+                    {
+                      name: "jobTitle",
+                      label: t("job"),
+                      optional: true,
+                      value: membership?.jobTitle ?? undefined,
+                    },
+                  ],
+                  request: { url: memberUrl, method: "PUT" },
+                })
+              }
+            >
+              {t(memberAction)}
+            </button>
+          </MemberActionTooltip>
+          <MemberActionTooltip reason={removeDisabledReason}>
+            <button
+              className="secondary"
+              disabled={!!removeDisabledReason}
+              onClick={() =>
+                openEditor({
+                  title: t("removeTeamMember"),
+                  fields: [],
+                  note: team.name + " · " + member?.email,
+                  request: { url: memberUrl, method: "DELETE" },
+                })
+              }
+            >
+              {t("removeTeamMember")}
+            </button>
+          </MemberActionTooltip>
+        </div>
+      </Tooltip.Provider>
     </article>
+  );
+}
+
+function MemberActionTooltip({
+  reason,
+  children,
+}: {
+  reason?: string;
+  children: ReactElement;
+}) {
+  if (!reason) return children;
+
+  return (
+    <Tooltip.Root>
+      <Tooltip.Trigger asChild>
+        <span
+          tabIndex={0}
+          className="inline-flex cursor-not-allowed [&>button]:pointer-events-none"
+        >
+          {children}
+        </span>
+      </Tooltip.Trigger>
+      <Tooltip.Portal>
+        <Tooltip.Content
+          sideOffset={6}
+          collisionPadding={12}
+          className="menu max-w-[min(20rem,calc(100vw-24px))] px-3 py-2 text-sm wrap-anywhere"
+        >
+          {reason}
+        </Tooltip.Content>
+      </Tooltip.Portal>
+    </Tooltip.Root>
   );
 }

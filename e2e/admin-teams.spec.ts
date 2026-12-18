@@ -34,6 +34,15 @@ test("admin manages a late-page team and finds members across result pages", asy
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(card.getByText(/Support process/)).toBeVisible();
   await expect(card.getByRole("button", { name: "Xem tất cả" })).toHaveCount(0);
+  for (const name of ["Thêm thành viên", "Gỡ thành viên"]) {
+    const action = card.getByRole("button", { name, exact: true });
+    await expect(action).toBeDisabled();
+    await action.locator("..").focus();
+    await expect(page.getByRole("tooltip")).toHaveText(
+      "Tìm và chọn người dùng trước.",
+    );
+    await page.keyboard.press("Escape");
+  }
 
   await card.getByRole("button", { name: "Sửa nhóm" }).click();
   await expect(dialog.getByLabel("Mô tả")).toHaveValue(description);
