@@ -12,6 +12,7 @@ export function Choice({
   disabled,
   placeholder,
   externalLabel,
+  className,
 }: {
   label: string;
   placeholder?: string;
@@ -20,13 +21,14 @@ export function Choice({
   options: Option[];
   onChange: (value: string) => void;
   disabled?: boolean;
+  className?: string;
 }) {
   const labelId = useId();
   const t = useTranslations("common");
   const select = (
     <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
       <Select.Trigger
-        className="choice"
+        className={className ? `choice ${className}` : "choice"}
         aria-label={externalLabel ? label : undefined}
         aria-labelledby={externalLabel ? undefined : labelId}
       >
@@ -93,11 +95,13 @@ export function ToggleSwitch({
   label,
   checked,
   onChange,
+  className,
   children,
 }: {
   label: string;
   checked: boolean;
   onChange: (value: boolean) => void;
+  className?: string;
   children?: ReactNode;
 }) {
   const id = useId();
@@ -108,7 +112,7 @@ export function ToggleSwitch({
       </label>
       <Switch.Root
         id={id}
-        className="toggle-switch"
+        className={className ? `toggle-switch ${className}` : "toggle-switch"}
         checked={checked}
         onCheckedChange={onChange}
       >
