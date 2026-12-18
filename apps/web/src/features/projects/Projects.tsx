@@ -278,29 +278,34 @@ export function Directory({ area }: Scope) {
                 }}
               >
                 {"email" in row ? (
-                  <div key={row.id} className="row">
-                    <div className="grow">
+                  <div key={row.id} className="row user-directory-row">
+                    <div>
                       <strong>{row.displayName}</strong>
-                      <div className="subtle">
-                        {row.email} ·{" "}
-                        {a(row.role === "ADMIN" ? "admin" : "member")}
-                      </div>
+                      <div className="subtle">{row.email}</div>
                     </div>
-                    <button className="secondary" onClick={() => open(row.id)}>
-                      {c("edit")}
-                    </button>
-                    <button
-                      className="secondary"
-                      onClick={() =>
-                        write({
-                          url: "/users/" + row.id,
-                          method: "PATCH",
-                          data: { disabled: !row.disabledAt },
-                        })
-                      }
-                    >
-                      {t(row.disabledAt ? "enable" : "disabled")}
-                    </button>
+                    <span className="user-role-pill" data-role={row.role}>
+                      {a(row.role === "ADMIN" ? "admin" : "member")}
+                    </span>
+                    <div className="user-directory-actions">
+                      <button
+                        className="secondary"
+                        onClick={() => open(row.id)}
+                      >
+                        {c("edit")}
+                      </button>
+                      <button
+                        className="secondary"
+                        onClick={() =>
+                          write({
+                            url: "/users/" + row.id,
+                            method: "PATCH",
+                            data: { disabled: !row.disabledAt },
+                          })
+                        }
+                      >
+                        {t(row.disabledAt ? "enable" : "disabled")}
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <div key={row.id} className="row">

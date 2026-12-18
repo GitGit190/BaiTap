@@ -125,6 +125,37 @@
 .toolbar {
   margin-bottom: 20px;
 }
+.user-directory-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.3fr) 11rem;
+}
+.user-directory-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--gap-related);
+}
+.user-role-pill {
+  justify-self: start;
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: var(--status-todo-surface);
+  color: var(--status-todo-text);
+  font: var(--type-badge-weight)
+    var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
+}
+.user-role-pill[data-role="ADMIN"] {
+  background: color-mix(in srgb, var(--danger) 14%, var(--surface-raised));
+  color: var(--danger);
+}
+@media (max-width: 767px) {
+  .user-directory-row {
+    grid-template-columns: minmax(0, 1fr) 7rem;
+  }
+  .user-directory-actions {
+    grid-column: 1 / -1;
+  }
+}
 .section-heading {
   justify-content: space-between;
 }

@@ -274,3 +274,5 @@ Dùng trục Y số nguyên bắt đầu từ 0, một điểm cho mỗi ngày �
 - Đổi VI/EN giữ nguyên project, team, query và dữ liệu nhập. Kiểm tra cả chuỗi dài, ngày tháng, thông báo lỗi và tooltip trên mobile.
 
 Tài khoản ở cuối sidebar hiển thị tên và email trong một pill. Nút ba chấm dọc bên phải mở menu Radix chứa thao tác đăng xuất.
+
+Danh bạ Users hiển thị vai trò trong cột riêng. Admin dùng pill đỏ nhạt, Member dùng pill xám. Trên điện thoại, thao tác của hàng nằm bên dưới tên, email và vai trò.
