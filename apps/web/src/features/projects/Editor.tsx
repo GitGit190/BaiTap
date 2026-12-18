@@ -1,4 +1,5 @@
 import { useForm, Controller } from "react-hook-form";
+import type { ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
@@ -24,12 +25,16 @@ export function Editor({
   request,
   close,
   note,
+  children,
+  saveLabel,
 }: {
   title: string;
   fields: Field[];
   request: RequestOptions;
   close: () => void;
   note?: string;
+  children?: ReactNode;
+  saveLabel?: string;
 }) {
   const c = useTranslations("common"),
     t = useTranslations("projects");
@@ -95,8 +100,9 @@ export function Editor({
         {Object.keys(errors).length > 0 && (
           <span role="alert">{t("retry")}</span>
         )}
+        {children}
         <button disabled={isLoading} className="primary">
-          {c(fields.length ? "save" : "confirm")}
+          {saveLabel ?? c(fields.length ? "save" : "confirm")}
         </button>
       </form>
     </Modal>

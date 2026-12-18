@@ -20,6 +20,7 @@ import {
 } from "@radix-ui/react-icons";
 import type { Scope } from "@/layouts/Workspace";
 import { Editor } from "./Editor";
+import { EditProjectTeams } from "./EditProjectTeams";
 import { projectsApi } from "@/services/projectsApi";
 import { useWrite } from "@/hooks/useWrite";
 import { Choice } from "@/components/ui/Controls";
@@ -29,7 +30,7 @@ import { AdminProjectTaskOverview, ProjectTaskOverview } from "./ProjectTaskOver
 import { ProjectTeamBadges } from "./ProjectTeamBadges";
 import styles from "./projects.module.css";
 
-type Edit = Omit<ComponentProps<typeof Editor>, "close">;
+type Edit = Omit<ComponentProps<typeof Editor>, "close"> & { projectId?: string };
 export function Projects({ profile, admin }: Scope) {
   const t = useTranslations("projects"),
     c = useTranslations("common"),
@@ -50,8 +51,10 @@ export function Projects({ profile, admin }: Scope) {
     return groups;
   }, [myTasks.currentData]);
   const [edit, set] = useState<Edit>();
+  const editedProject = profile.projects.find((project) => project.id === edit?.projectId);
   function form(p?: Scope["project"]) {
     set({
+      projectId: p?.id,
       title: p ? c("edit") : t("newProject"),
       request: {
         method: p ? "PATCH" : "POST",
@@ -138,7 +141,15 @@ export function Projects({ profile, admin }: Scope) {
         })}
       </div>
       {!visible.length && <p className="empty">{a("noAccess")}</p>}
-      {edit && <Editor {...edit} close={() => set(undefined)} />}
+      {edit && (
+        <Editor
+          {...edit}
+          close={() => set(undefined)}
+          saveLabel={editedProject ? t("saveProjectDetails") : undefined}
+        >
+          {admin && editedProject && <EditProjectTeams project={editedProject} />}
+        </Editor>
+      )}
     </>
   );
 }
