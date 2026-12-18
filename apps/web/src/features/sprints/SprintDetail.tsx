@@ -3,6 +3,10 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { QueryState } from "@/components/ui/QueryState";
+import { Check } from "@/components/ui/Controls";
+import { Modal } from "@/components/ui/Modal";
+import { PlusIcon } from "@radix-ui/react-icons";
+import { useWrite } from "@/hooks/useWrite";
 import { Priority } from "@/features/tasks/Priority";
 import { ListAssignee } from "@/features/tasks/ListAssignee";
 import { useDrawer } from "@/features/tasks/TaskDrawer";
@@ -17,8 +21,22 @@ export function SprintDetail(
   const p = useTranslations("projects");
   const c = useTranslations("common");
   const [page, setPage] = useState(1);
+  const [adding, setAdding] = useState(false);
+  const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const [search, setSearch] = useState("");
   const url = scope.projectTeamApiPath + "/sprints/" + scope.sprintId;
   const query = tasksApi.useSprintTasksQuery({ url, page });
+  const board = tasksApi.useBoardQuery(scope.projectTeamApiPath);
+  const { write, isLoading } = useWrite();
+  const candidates = (board.currentData?.tasks ?? []).filter(
+    (task) => !task.sprintId,
+  );
+  const term = search.trim().toLowerCase();
+  const visibleCandidates = candidates.filter(
+    (task) =>
+      task.code.toLowerCase().includes(term) ||
+      task.title.toLowerCase().includes(term),
+  );
   const { open, drawer } = useDrawer(scope);
   const base = "/projects/" + scope.project.key;
   const back = scope.admin
@@ -38,19 +56,72 @@ export function SprintDetail(
         (() => {
           const { sprint, items, meta } = query.currentData;
           const historical = sprint.state === "COMPLETED";
+          const editable =
+            sprint.state === "PLANNED" &&
+            scope.project.permissions.includes("MANAGE_SPRINT_TASKS") &&
+            !scope.project.archivedAt;
           return (
             <>
               <div className="row">
-                {!scope.embedded && <h2>{sprint.name}</h2>}
+                <SprintField
+                  label={s("name")}
+                  value={sprint.name}
+                  type="text"
+                  disabled={!editable}
+                  onSave={(value) =>
+                    write({
+                      url: scope.projectTeamApiPath + "/sprints/" + sprint.id,
+                      method: "PATCH",
+                      version: sprint.version,
+                      data: { name: value },
+                    })
+                  }
+                />
                 <span className="rounded-full bg-(--surface-hover) px-3 py-1">
                   {scope.pair?.name}
                 </span>
-                <span className="subtle">
-                  {t(sprint.state)} · {sprint.plannedStart} →{" "}
-                  {sprint.plannedEnd}
-                </span>
+                <span className="subtle">{t(sprint.state)}</span>
+                <SprintField
+                  label={s("startDate")}
+                  value={sprint.plannedStart}
+                  type="date"
+                  disabled={!editable}
+                  onSave={(value) =>
+                    write({
+                      url: scope.projectTeamApiPath + "/sprints/" + sprint.id,
+                      method: "PATCH",
+                      version: sprint.version,
+                      data: { plannedStart: value },
+                    })
+                  }
+                />
+                <span aria-hidden>→</span>
+                <SprintField
+                  label={s("endDate")}
+                  value={sprint.plannedEnd}
+                  type="date"
+                  disabled={!editable}
+                  onSave={(value) =>
+                    write({
+                      url: scope.projectTeamApiPath + "/sprints/" + sprint.id,
+                      method: "PATCH",
+                      version: sprint.version,
+                      data: { plannedEnd: value },
+                    })
+                  }
+                />
               </div>
               {historical && <p className="subtle">{s("snapshotTasks")}</p>}
+              {editable && (
+                <button
+                  type="button"
+                  className="primary self-start"
+                  onClick={() => setAdding(true)}
+                >
+                  <PlusIcon aria-hidden />
+                  {s("addTasks")}
+                </button>
+              )}
               {items.length ? (
                 <div className="panel table-wrap">
                   <table className="task-table">
@@ -152,6 +223,110 @@ export function SprintDetail(
         })()
       )}
       {drawer}
+      {adding && (
+        <Modal title={s("addTasks")} close={() => setAdding(false)}>
+          <form
+            className="stack"
+            onSubmit={async (event) => {
+              event.preventDefault();
+              for (const task of candidates.filter((item) =>
+                selected.has(item.id),
+              )) {
+                const saved = await write({
+                  url: "/tasks/" + task.id + "/sprint",
+                  method: "PATCH",
+                  version: task.version,
+                  data: { sprintId: scope.sprintId },
+                });
+                if (!saved) return;
+              }
+              setAdding(false);
+              setSelected(new Set());
+            }}
+          >
+            <input
+              type="search"
+              aria-label={t("search")}
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            {!board.currentData ? (
+              <QueryState query={board} />
+            ) : visibleCandidates.length ? (
+              <ul className="max-h-[40dvh] overflow-y-auto">
+                {visibleCandidates.map((task) => (
+                  <li key={task.id}>
+                    <Check
+                      label={task.code + " · " + task.title}
+                      checked={selected.has(task.id)}
+                      disabled={isLoading}
+                      onChange={(checked) =>
+                        setSelected((current) => {
+                          const next = new Set(current);
+                          if (checked) next.add(task.id);
+                          else next.delete(task.id);
+                          return next;
+                        })
+                      }
+                    />
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="empty">{s("noTasksToAdd")}</p>
+            )}
+            <div className="row justify-end">
+              <button
+                type="submit"
+                className="primary"
+                disabled={!selected.size || isLoading}
+              >
+                {s("addSelectedTasks", { count: selected.size })}
+              </button>
+            </div>
+          </form>
+        </Modal>
+      )}
     </div>
+  );
+}
+
+function SprintField({
+  label,
+  value,
+  type,
+  disabled,
+  onSave,
+}: {
+  label: string;
+  value: string;
+  type: "date" | "text";
+  disabled: boolean;
+  onSave: (value: string) => Promise<boolean>;
+}) {
+  const [editing, setEditing] = useState(false);
+  return editing ? (
+    <input
+      autoFocus
+      aria-label={label}
+      type={type}
+      defaultValue={value}
+      onBlur={async (event) => {
+        if (await onSave(event.currentTarget.value)) setEditing(false);
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") event.currentTarget.blur();
+      }}
+    />
+  ) : (
+    <button
+      type="button"
+      className="task-link"
+      disabled={disabled}
+      aria-label={label + " " + value}
+      onClick={() => setEditing(true)}
+    >
+      {value}
+    </button>
   );
 }

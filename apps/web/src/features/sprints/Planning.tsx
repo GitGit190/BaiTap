@@ -222,18 +222,11 @@ function Sprints({
                   s.name
                 )}
               </h2>
-              <span
-                className={
-                  "status " +
-                  (s.state === "ACTIVE"
-                    ? "IN_PROGRESS"
-                    : s.state === "COMPLETED"
-                      ? "DONE"
-                      : "TODO")
-                }
-              >
-                {a(s.state)}
-              </span>
+              {scope.pair && (
+                <span className="rounded-full bg-(--surface-hover) px-3 py-1 text-(--text-secondary)">
+                  {scope.pair.name}
+                </span>
+              )}
               {s.state === "ACTIVE" && s.plannedEnd < today && (
                 <span className="late">
                   <ExclamationTriangleIcon aria-hidden width={16} height={16} />
@@ -243,11 +236,18 @@ function Sprints({
               <span className="subtle">
                 {s.plannedStart} → {s.plannedEnd}
               </span>
-              {scope.pair && (
-                <span className="ml-auto rounded-full bg-(--surface-hover) px-3 py-1 text-(--text-secondary)">
-                  {scope.pair.name}
-                </span>
-              )}
+              <span
+                className={
+                  "status ms-auto " +
+                  (s.state === "ACTIVE"
+                    ? "IN_PROGRESS"
+                    : s.state === "COMPLETED"
+                      ? "DONE"
+                      : "TODO")
+                }
+              >
+                {a(s.state)}
+              </span>
             </div>
             {s.startedAt && project.permissions.includes("VIEW_REPORT") && (
               <Progress scope={scope} sprint={s} />
@@ -269,9 +269,6 @@ function Sprints({
                   onClick={() => reorder(index + 1)}
                 >
                   <ArrowDownIcon />
-                </button>
-                <button className="secondary" onClick={() => form(s)}>
-                  {c("edit")}
                 </button>
                 <StartSprintButton
                   activeName={active?.name}
