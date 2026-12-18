@@ -32,6 +32,8 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `GET /auth/me` | Hồ sơ, role và dự án được phép, gồm cả dự án đã lưu trữ để tra cứu ở chế độ chỉ đọc | Đã đăng nhập |
 | `POST /auth/logout` | Thu hồi phiên, xóa cookie, 204 | Chủ phiên |
 | `GET /users`, `POST /users` | Danh sách hoặc tạo tài khoản với email, displayName, password, role | Admin |
+| `GET /users/:userId` | Hồ sơ công khai, nhóm và chức danh, dự án và preset, lịch sử task phân trang bằng `page` và `pageSize` | Admin |
+| `GET /users/:userId/completion-report` | `period=year\|month\|week`, mặc định `year`; `date` tùy chọn theo `YYYY-MM-DD`. Trả điểm theo tháng hoặc theo ngày | Admin |
 | `PATCH /users/:userId` | displayName, trạng thái tài khoản. Vô hiệu hóa thu hồi các phiên | Admin |
 | `GET /projects`, `GET P` | Danh sách hoặc chi tiết, key, quyền hiệu lực và các cặp được xem | Theo phạm vi |
 | `POST /projects`, `PATCH P` | key, name, description. Khóa key sau khi đã cấp mã | Admin |
@@ -54,6 +56,10 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 Phiên dùng token ngẫu nhiên, cookie HttpOnly, SameSite=Lax, Path=/, bật Secure trên HTTPS. TTL tuyệt đối 7 ngày. Kiểm tra Origin theo WEB_ORIGIN với request thay đổi dữ liệu, kể cả login. Chỉ nhận JSON cho thao tác có body. Giới hạn thử đăng nhập, trả lỗi chung cho email hoặc password sai. Lưu mật khẩu bằng Argon2id với salt riêng. Không gửi passwordHash hay tokenHash cho client.
 
 ## Task và List
+
+Chi tiết tài khoản chỉ trả thông tin hồ sơ công khai. Lịch sử có một dòng cho mỗi task liên quan qua việc được giao, tạo task hoặc tham gia sự kiện đã ghi. Các mốc được sắp từ mới đến cũ. Task đã xóa mềm vẫn có thể xuất hiện trong lịch sử.
+
+Báo cáo hoàn thành tính lần chuyển sang Done đầu tiên của mỗi task, cho assignee tại thời điểm đó. Sự kiện mới lưu assignee trực tiếp. Sự kiện cũ chỉ được tính khi audit trước đó xác minh được assignee. Việc mở lại và chuyển Done lần nữa không tạo thêm lượt. Mốc dùng múi giờ `Asia/Ho_Chi_Minh`, tuần bắt đầu thứ Hai, ngày kết thúc kỳ không thuộc kỳ. Nếu không truyền `date`, báo cáo dùng ngày hiện tại tại Việt Nam.
 
 | Method và route | Đầu vào hoặc phản hồi | Quyền Member |
 | --- | --- | --- |

@@ -93,11 +93,13 @@ function Frame({
       ? "myTasks"
       : routeRoot === "my-teams"
         ? "myTeams"
-        : routeRoot === "admin" && activeSection === "teams"
-          ? "roster"
-          : t.has(activeSection)
-            ? activeSection
-            : "projects";
+        : routeRoot === "admin" && projectKey === "users" && projectSubroute
+          ? "userDetail"
+          : routeRoot === "admin" && activeSection === "teams"
+            ? "roster"
+            : t.has(activeSection)
+              ? activeSection
+              : "projects";
   const chooseTeam = project && projectSubroute === "teams";
   const renderLinks = (items: (typeof navigationGroups)[number]["items"]) =>
     items.map(({ labelKey, href, icon: Icon }) => {

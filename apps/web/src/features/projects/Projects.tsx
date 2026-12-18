@@ -429,7 +429,12 @@ export function Directory({ activeSection, profile }: Scope) {
                 {"email" in row ? (
                   <div key={row.id} className="row user-directory-row">
                     <div>
-                      <strong>{row.displayName}</strong>
+                      <Link
+                        className="font-semibold text-(--accent-strong) hover:underline"
+                        href={`/admin/users/${row.id}`}
+                      >
+                        {row.displayName}
+                      </Link>
                       <div className="subtle">{row.email}</div>
                     </div>
                     <span className="user-role-pill" data-role={row.role}>

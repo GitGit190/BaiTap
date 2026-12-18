@@ -82,6 +82,7 @@ export function record(
     ctx.db.taskEvents.push({
       taskId: task.id,
       actorId: ctx.user.id,
+      assigneeId: task.assigneeId,
       at: ctx.now,
       kind: action,
       revision: ctx.db.revision,

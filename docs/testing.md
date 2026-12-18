@@ -138,3 +138,5 @@ Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas
 Ở trang Dự án của Minh, đối chiếu số theo từng trạng thái và bảng đang làm trên từng thẻ với `GET /me/tasks`. Chỉ tính cặp thuộc dự án đang xem, kiểm tra nhãn phạm vi cá nhân, biểu đồ và bảng trên desktop và điện thoại.
 
 Đối chiếu badge nhóm trên thẻ dự án với các nhóm API trả về trong phiên. Dùng Admin kiểm tra tên đầy đủ khi rê chuột và dùng bàn phím. Ở viewport 375 px, chạm vào từng badge và mở danh sách từ badge số lượng.
+
+Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công khai, kỳ năm/tháng/tuần theo giờ Việt Nam và việc chỉ tính lần Done đầu tiên cho assignee. Ca Playwright mở hồ sơ Minh từ danh sách, chuyển sang tuần và chọn tuần trước.

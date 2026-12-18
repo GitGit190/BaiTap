@@ -1,0 +1,26 @@
+@reference "../../app/globals.css";
+
+.facts,
+.memberships {
+  @apply grid gap-4 sm:grid-cols-2;
+}
+.facts dt {
+  @apply text-sm text-(--text-muted);
+}
+.facts dd,
+.entries li {
+  @apply wrap-anywhere;
+}
+.entries > li + li {
+  @apply mt-2 pt-2;
+  border-top: 1px solid var(--border-subtle);
+}
+.historyRow {
+  @apply flex flex-wrap items-center gap-2;
+}
+.historyRow > div {
+  @apply basis-full sm:basis-52 sm:grow;
+}
+.historyRow time {
+  @apply ml-auto;
+}

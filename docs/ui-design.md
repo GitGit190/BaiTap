@@ -249,6 +249,7 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 | Sprint | Admin sửa thứ tự sprint dự kiến, chọn bắt đầu hoặc đóng. Trước khi đóng hiển thị số Done, số trả về Backlog. Đã quá hạn có cảnh báo. |
 | Báo cáo | Chọn sprint, thanh tiến độ, biểu đồ đường ECharts theo ngày. Tooltip có ngày và số Done. Nhãn tạm tính cho ngày hiện tại. Không thêm đoạn phân tích tự động. |
 | Cài đặt | Admin quản lý dự án, loại team, chức danh, thành viên từng cặp và tài khoản. Editor quyền hiển thị preset, checkbox theo nhóm, giải thích trường bị khóa. Nhật ký lọc theo người và hành động. |
+| Chi tiết tài khoản | Admin mở từ tên trong danh sách người dùng. Hồ sơ, nhóm, dự án và lịch sử task hiển thị cùng biểu đồ hoàn thành, mặc định theo năm. Chuyển Năm, Tháng, Tuần và kỳ trước hoặc sau theo lịch Việt Nam. |
 
 ### Ví dụ báo cáo sprint đã đóng
 

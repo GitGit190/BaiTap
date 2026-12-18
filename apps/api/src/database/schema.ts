@@ -62,6 +62,7 @@ const database = z.strictObject({
     z.strictObject({
       taskId: id,
       actorId: id,
+      assigneeId: id.nullable().optional(),
       kind: text,
       at: timestamp,
       revision: count,
@@ -201,7 +202,10 @@ export function validate(input: unknown): Db {
   unique(db.taskEvents.map((e) => e.revision + ":" + e.seq));
   for (const e of db.taskEvents) {
     check(
-      tasks.has(e.taskId) && users.has(e.actorId) && e.revision <= db.revision,
+      tasks.has(e.taskId) &&
+        users.has(e.actorId) &&
+        (!e.assigneeId || users.has(e.assigneeId)) &&
+        e.revision <= db.revision,
     );
     for (const v of [e.before, e.after])
       if (v)
