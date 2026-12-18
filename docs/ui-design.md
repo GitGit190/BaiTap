@@ -272,3 +272,5 @@ Dùng trục Y số nguyên bắt đầu từ 0, một điểm cho mỗi ngày �
 - Kéo từ thân thẻ. Trên màn hình cảm ứng, nhấn giữ để kéo hoặc dùng menu trạng thái. Nút quan trọng có vùng chạm khoảng 44 px. Dialog trả focus về nút mở khi đóng, Escape hoạt động, trạng thái chờ có thông báo cho trình đọc màn hình.
 - Loading dùng skeleton. Phân biệt chưa có task với không khớp bộ lọc. Cung cấp nút tạo hoặc xóa lọc phù hợp. Lỗi mạng cho phép thử lại. Lỗi phiên đưa về login. Mất quyền phải dọn dữ liệu cũ khỏi màn hình.
 - Đổi VI/EN giữ nguyên project, team, query và dữ liệu nhập. Kiểm tra cả chuỗi dài, ngày tháng, thông báo lỗi và tooltip trên mobile.
+
+Tài khoản ở cuối sidebar hiển thị tên và email trong một pill. Nút ba chấm dọc bên phải mở menu Radix chứa thao tác đăng xuất.

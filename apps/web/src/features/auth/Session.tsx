@@ -1,4 +1,6 @@
 "use client";
+import { DropdownMenu } from "radix-ui";
+import { DotsVerticalIcon, ExitIcon } from "@radix-ui/react-icons";
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter } from "next/navigation";
@@ -38,33 +40,57 @@ export function Session({
         </button>
       </div>
     );
-  if (!data || path === "/login" || path === "/")
-    return <RouteSkeleton />;
+  if (!data || path === "/login" || path === "/") return <RouteSkeleton />;
   return children(data);
 }
-export function SignOut() {
+export function AccountMenu() {
   const dispatch = useAppDispatch(),
     t = useTranslations("auth"),
     c = useTranslations("common");
   const [logout, result] = authApi.useLogoutMutation();
   return (
-    <button
-      className="secondary"
-      disabled={result.isLoading}
-      onClick={async () => {
-        const response = await logout();
-        if (
-          !response.error ||
-          ("status" in response.error && response.error.status === 401)
-        ) {
-          for (const req of dispatch(baseApi.util.getRunningQueriesThunk()))
-            req.abort();
-          dispatch(baseApi.util.resetApiState());
-          // Session owns the redirect once the refreshed profile returns 401.
-        }
-      }}
-    >
-      {result.isError ? c("retry") : t("signOut")}
-    </button>
+    <DropdownMenu.Root>
+      <DropdownMenu.Trigger asChild>
+        <button
+          type="button"
+          className="icon-button account-more"
+          aria-label={t("accountMenu")}
+        >
+          <DotsVerticalIcon width={18} height={18} />
+        </button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          className="menu account-menu"
+          side="top"
+          align="end"
+          sideOffset={6}
+          collisionPadding={8}
+        >
+          <DropdownMenu.Item
+            className="option"
+            disabled={result.isLoading}
+            onSelect={async (event) => {
+              event.preventDefault();
+              const response = await logout();
+              if (
+                !response.error ||
+                ("status" in response.error && response.error.status === 401)
+              ) {
+                for (const req of dispatch(
+                  baseApi.util.getRunningQueriesThunk(),
+                ))
+                  req.abort();
+                dispatch(baseApi.util.resetApiState());
+                // Session owns the redirect once the refreshed profile returns 401.
+              }
+            }}
+          >
+            <ExitIcon aria-hidden />
+            {result.isError ? c("retry") : t("signOut")}
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
   );
 }

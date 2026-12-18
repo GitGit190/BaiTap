@@ -65,11 +65,33 @@
   box-shadow: inset 3px 0 var(--accent-strong);
 }
 .account {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  margin: 8px;
+  padding: 4px 4px 4px 12px;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-hover);
+  border-radius: 999px;
+}
+.account-identity {
   display: grid;
-  gap: var(--gap-inline);
-  padding: 16px;
-  border-top: 1px solid var(--border-subtle);
-  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.account-identity > * {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.account .account-more {
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+.account-menu .option {
+  width: 100%;
+  justify-content: flex-start;
+  cursor: pointer;
 }
 .account span,
 .subtle {
@@ -77,9 +99,7 @@
   font: var(--type-caption-weight)
     var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
 }
-.account button {
-  margin-top: 8px;
-}
+
 .nav-shade {
   display: none;
 }

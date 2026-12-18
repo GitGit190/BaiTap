@@ -28,6 +28,7 @@ test("T02 signs in, restores membership and logs out", async ({ page }) => {
   });
   await page.reload();
   await expect(page.getByText("Minh Nguyen").first()).toBeVisible();
-  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  await page.getByRole("button", { name: "Tùy chọn tài khoản" }).click();
+  await page.getByRole("menuitem", { name: "Đăng xuất" }).click();
   await expect(page.getByRole("button", { name: "Đăng nhập" })).toBeVisible();
 });

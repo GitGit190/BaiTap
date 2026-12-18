@@ -19,7 +19,7 @@ import {
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
 import { Brand } from "@/components/shared/Brand";
-import { Session, SignOut } from "@/features/auth/Session";
+import { Session, AccountMenu } from "@/features/auth/Session";
 import type { SessionProfile, Project, ProjectTeam } from "@colen/shared";
 
 export type Scope = {
@@ -155,9 +155,13 @@ function Frame({
           <Preferences />
         </div>
         <div className="account">
-          <strong>{profile.user.displayName}</strong>
-          <span>{profile.user.email}</span>
-          <SignOut />
+          <div className="account-identity">
+            <strong title={profile.user.displayName}>
+              {profile.user.displayName}
+            </strong>
+            <span title={profile.user.email}>{profile.user.email}</span>
+          </div>
+          <AccountMenu />
         </div>
       </aside>
       <main className="workspace-main">

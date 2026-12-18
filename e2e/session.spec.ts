@@ -51,7 +51,8 @@ test("T03 T24 clears private views after permission revocation and account switc
   } finally {
     await setPermissions(prior.version + 1, prior.permissions);
   }
-  await page.getByRole("button", { name: "Đăng xuất" }).click();
+  await page.getByRole("button", { name: "Tùy chọn tài khoản" }).click();
+  await page.getByRole("menuitem", { name: "Đăng xuất" }).click();
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole("button", { name: "Đăng nhập" })).toBeVisible();
   await signIn(page, "viewer");
