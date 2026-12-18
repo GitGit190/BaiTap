@@ -81,7 +81,7 @@ Trước khi kết thúc một thay đổi, chạy lint, typecheck và test có 
 
 Mỗi select cần nhãn hiển thị phía trên và tên truy cập tương ứng. Dùng `Choice` để hiện nhãn chung, hoặc `externalLabel` khi form đã có nhãn phía trên. Placeholder hoặc giá trị lọc “Tất cả” có nội dung riêng.
 
-`Choice` và `ToggleSwitch` nhận prop tùy chọn `className` để thêm utility Tailwind trực tiếp lên nút của từng control, chẳng hạn `className="w-24"`.
+`Choice` và `ToggleSwitch` nhận prop tùy chọn `className` để thêm utility Tailwind trực tiếp lên nút của từng control. Giữ CSS mặc định của các nút này trong `@layer components` để utility như `className="p-10"` có thể ghi đè padding của riêng nút đó.
 
 Trên toolbar List, nhãn bộ lọc dùng định vị tuyệt đối và toolbar chừa khoảng trống phía trên. Các ô tìm kiếm, select và nút thao tác cùng thẳng hàng. Bộ lọc trong dialog mobile giữ nhãn theo luồng form.
 

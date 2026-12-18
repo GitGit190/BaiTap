@@ -7,10 +7,12 @@
   font: var(--type-badge-weight)
     var(--type-badge-size)/var(--type-badge-leading) var(--font-interface);
 }
-.status .choice {
-  border: 0;
-  background: transparent;
-  @apply min-h-7 p-1;
+@layer components {
+  .status .choice {
+    border: 0;
+    background: transparent;
+    @apply min-h-7 p-1;
+  }
 }
 .TODO {
   --badge: var(--status-todo-surface);
@@ -107,8 +109,10 @@
 .filters {
   @apply flex items-center gap-2 flex-wrap;
 }
-.filters .choice {
-  @apply max-w-50;
+@layer components {
+  .filters .choice {
+    @apply max-w-50;
+  }
 }
 @media (min-width: 768px) {
   .task-list-toolbar {
@@ -126,8 +130,13 @@
     @apply absolute start-0 whitespace-nowrap;
     bottom: calc(100% + 4px);
   }
-  .task-list-toolbar :is(.search input, .choice, .primary) {
+  .task-list-toolbar :is(.search input, .primary) {
     min-height: max(40px, var(--size-field));
+  }
+  @layer components {
+    .task-list-toolbar .choice {
+      min-height: max(40px, var(--size-field));
+    }
   }
 }
 .secondary.filter-toggle {
@@ -234,8 +243,12 @@
 }
 @media (pointer: coarse) {
   .workspace .icon-button,
-  .modal .icon-button,
-  .status .choice {
+  .modal .icon-button {
     @apply min-h-11 min-w-11;
+  }
+  @layer components {
+    .status .choice {
+      @apply min-h-11 min-w-11;
+    }
   }
 }

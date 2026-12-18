@@ -20,8 +20,10 @@
 .rail-preferences > div {
   @apply flex-wrap;
 }
-.rail-preferences .choice {
-  @apply px-1 max-w-full;
+@layer components {
+  .rail-preferences .choice {
+    @apply px-1 max-w-full;
+  }
 }
 .rail nav {
   @apply py-4 px-3 grid gap-(--gap-inline);
@@ -336,8 +338,10 @@ pre {
   .edit-form-grid > label {
     @apply min-w-0;
   }
-  .edit-form-grid .choice {
-    @apply min-w-0 wrap-anywhere;
+  @layer components {
+    .edit-form-grid .choice {
+      @apply min-w-0 wrap-anywhere;
+    }
   }
 }
 

@@ -275,7 +275,6 @@ button,
   box-shadow: 0 0 0 2px var(--surface-raised);
 }
 .brand,
-.choice,
 .option,
 .check {
   @apply inline-flex items-center gap-2;
@@ -285,18 +284,10 @@ button,
   @apply font-semibold;
   letter-spacing: -0.04em;
 }
-.choice,
 .option {
   @apply justify-between;
   padding: 6px 12px;
   @apply min-h-(--size-field) rounded-(--radius-control) font-medium;
-}
-.choice {
-  border: 1px solid var(--border-control);
-  @apply bg-(--surface-raised) max-w-full;
-}
-.choice > span:first-child {
-  @apply whitespace-nowrap overflow-hidden text-ellipsis;
 }
 .menu {
   @apply bg-(--surface-raised) p-1 rounded-(--radius-floating);
@@ -311,12 +302,7 @@ button,
   outline: 2px solid var(--focus-ring);
   outline-offset: -2px;
 }
-.choice[data-state="open"] {
-  border-color: var(--focus-ring);
-  box-shadow: 0 0 0 1px var(--focus-ring);
-}
-.option[data-highlighted],
-.choice:hover {
+.option[data-highlighted] {
   @apply bg-(--surface-hover);
 }
 .option[data-state="checked"] {
@@ -331,7 +317,6 @@ button,
   @apply bg-(--action-primary) text-(--on-primary);
 }
 @media (pointer: coarse) {
-  .choice,
   .option,
   .check {
     @apply min-h-(--size-touch);
@@ -370,22 +355,44 @@ button,
     var(--type-caption-size)/var(--type-caption-leading) var(--font-interface);
 }
 
-.toggle-switch {
-  @apply grid min-h-(--size-field) min-w-11 cursor-pointer place-items-center justify-self-start rounded-full;
-}
-.toggle-switch-track {
-  @apply flex h-6 w-11 items-center rounded-full border border-(--border-control) bg-(--surface-hover) px-0.5;
-}
-.toggle-switch-thumb {
-  @apply grid size-[18px] place-items-center rounded-full bg-(--text-primary) text-(--surface-raised);
-  transition: translate var(--duration-toggle) ease-out;
-}
-.toggle-switch-thumb > svg {
-  @apply size-3;
-}
-.toggle-switch[data-state="checked"] .toggle-switch-track {
-  @apply border-(--action-primary) bg-(--action-primary);
-}
-.toggle-switch-thumb[data-state="checked"] {
-  @apply translate-x-5 bg-(--on-primary) text-(--action-primary);
+@layer components {
+  .choice {
+    @apply inline-flex items-center justify-between gap-2 min-h-(--size-field) max-w-full rounded-(--radius-control) bg-(--surface-raised) font-medium;
+    padding: 6px 12px;
+    border: 1px solid var(--border-control);
+  }
+  .choice > span:first-child {
+    @apply whitespace-nowrap overflow-hidden text-ellipsis;
+  }
+  .choice[data-state="open"] {
+    border-color: var(--focus-ring);
+    box-shadow: 0 0 0 1px var(--focus-ring);
+  }
+  .choice:hover {
+    @apply bg-(--surface-hover);
+  }
+  @media (pointer: coarse) {
+    .choice {
+      @apply min-h-(--size-touch);
+    }
+  }
+  .toggle-switch {
+    @apply grid min-h-(--size-field) min-w-11 cursor-pointer place-items-center justify-self-start rounded-full;
+  }
+  .toggle-switch-track {
+    @apply flex h-6 w-11 items-center rounded-full border border-(--border-control) bg-(--surface-hover) px-0.5;
+  }
+  .toggle-switch-thumb {
+    @apply grid size-[18px] place-items-center rounded-full bg-(--text-primary) text-(--surface-raised);
+    transition: translate var(--duration-toggle) ease-out;
+  }
+  .toggle-switch-thumb > svg {
+    @apply size-3;
+  }
+  .toggle-switch[data-state="checked"] .toggle-switch-track {
+    @apply border-(--action-primary) bg-(--action-primary);
+  }
+  .toggle-switch-thumb[data-state="checked"] {
+    @apply translate-x-5 bg-(--on-primary) text-(--action-primary);
+  }
 }

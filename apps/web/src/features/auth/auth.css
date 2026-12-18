@@ -50,8 +50,10 @@ textarea {
   padding: 20px clamp(8px, 3vw, 64px);
   @apply gap-2 flex-wrap;
 }
-.entry header .choice {
-  border: 0;
+@layer components {
+  .entry header .choice {
+    border: 0;
+  }
 }
 .sign {
   @apply self-center justify-self-center;
