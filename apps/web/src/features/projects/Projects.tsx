@@ -22,6 +22,9 @@ import { Editor } from "./Editor";
 import { projectsApi } from "@/services/projectsApi";
 import { useWrite } from "@/hooks/useWrite";
 import { Choice } from "@/components/ui/Controls";
+import { tasksApi } from "@/services/tasksApi";
+import type { Project } from "@colen/shared";
+import styles from "./projects.module.css";
 
 type Edit = Omit<ComponentProps<typeof Editor>, "close">;
 export function Projects({ profile, admin }: Scope) {
@@ -83,74 +86,128 @@ export function Projects({ profile, admin }: Scope) {
         {visible.map((p) => {
           const href = "/projects/" + p.key;
           return (
-            <article key={p.id} className="panel project-card">
-              <div className="flex items-center justify-between">
-                <span className="project-code">{p.key}</span>
-                {admin && !p.archivedAt && (
-                  <div>
-                    <button
-                      className="icon-button"
-                      aria-label={c("edit")}
-                      onClick={() => form(p)}
-                    >
-                      <Pencil1Icon />
-                    </button>
-                    <button
-                      className="icon-button"
-                      aria-label={t("archive")}
-                      onClick={() =>
-                        set({
-                          fields: [],
-                          title: t("archive"),
-                          note: t("archiveHint"),
-                          request: {
-                            url: "/projects/" + p.id + "/archive",
-                            method: "POST",
-                          },
-                        })
-                      }
-                    >
-                      <ArchiveIcon />
-                    </button>
-                  </div>
-                )}
-              </div>
-              <h2>
-                <Link href={href + "/list"}>{p.name}</Link>
-              </h2>
-              {p.description && <p className="subtle">{p.description}</p>}
-              {admin && (
-                <div className="project-links">
-                  <span className="subtle">
-                    {a("teamCount", { count: p.teams.length })}
-                  </span>
-                  {p.teams.map((team) => (
-                    <Link
-                      key={team.id}
-                      className="team-pill"
-                      href={href + "/teams/" + team.teamId + "/board"}
-                    >
-                      {team.name}
-                    </Link>
-                  ))}
-                  {admin && !p.archivedAt && (
-                    <Link
-                      className="ml-auto gap-1"
-                      href={href + "/settings/teams"}
-                    >
-                      <GearIcon aria-hidden="true" />
-                      {t("manage")}
-                    </Link>
-                  )}
-                </div>
-              )}
-            </article>
+            <ProjectCard
+              key={p.id}
+              project={p}
+              href={href}
+              admin={admin}
+              onEdit={() => form(p)}
+              onArchive={() =>
+                set({
+                  fields: [],
+                  title: t("archive"),
+                  note: t("archiveHint"),
+                  request: {
+                    url: "/projects/" + p.id + "/archive",
+                    method: "POST",
+                  },
+                })
+              }
+            />
           );
         })}
       </div>
       {!visible.length && <p className="empty">{a("noAccess")}</p>}
       {edit && <Editor {...edit} close={() => set(undefined)} />}
     </>
+  );
+}
+
+function ProjectCard({
+  project,
+  href,
+  admin,
+  onEdit,
+  onArchive,
+}: {
+  project: Project;
+  href: string;
+  admin: boolean;
+  onEdit: () => void;
+  onArchive: () => void;
+}) {
+  const t = useTranslations("projects"),
+    c = useTranslations("common"),
+    a = useTranslations("auth");
+  const canViewTasks = project.permissions.includes("VIEW_TASK");
+  const done = tasksApi.useListInfiniteQuery(
+    {
+      url: "/projects/" + project.id + "/tasks",
+      params: { status: "DONE" },
+    },
+    { skip: !canViewTasks },
+  );
+  const inProgress = tasksApi.useListInfiniteQuery(
+    {
+      url: "/projects/" + project.id + "/tasks",
+      params: { status: "IN_PROGRESS" },
+    },
+    { skip: !canViewTasks },
+  );
+  const doneCount = done.currentData?.pages[0]?.meta.total;
+  const inProgressCount = inProgress.currentData?.pages[0]?.meta.total;
+  const countLabel = (count: number | undefined, loading: boolean) =>
+    !canViewTasks ? "—" : count ?? (loading ? "…" : "—");
+  return (
+    <article className="panel project-card">
+      <div className={styles.projectCardTopline}>
+        <h2>
+          <Link href={href + "/list"}>{project.name}</Link>
+        </h2>
+        <span className="project-code">{project.key}</span>
+        {admin && !project.archivedAt && (
+          <div className={styles.projectCardActions}>
+            <button
+              className="icon-button"
+              aria-label={c("edit")}
+              onClick={onEdit}
+            >
+              <Pencil1Icon />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={t("archive")}
+              onClick={onArchive}
+            >
+              <ArchiveIcon />
+            </button>
+          </div>
+        )}
+      </div>
+      {project.description && <p className="subtle">{project.description}</p>}
+      <div className={styles.projectTaskStats} aria-label={t("taskProgress")}>
+        <div className={styles.projectTaskStat} data-status="in-progress">
+          <span>{t("inProgressCount")}</span>
+          <strong>{countLabel(inProgressCount, inProgress.isFetching)}</strong>
+        </div>
+        <div className={styles.projectTaskStat} data-status="done">
+          <span>{t("doneCount")}</span>
+          <strong>{countLabel(doneCount, done.isFetching)}</strong>
+        </div>
+      </div>
+      {admin && (
+        <div className="project-links">
+          <span className="subtle">
+            {a("teamCount", { count: project.teams.length })}
+          </span>
+          {project.teams.map((team) => (
+            <Link
+              key={team.id}
+              className="team-pill"
+              href={href + "/teams/" + team.teamId + "/board"}
+            >
+              {team.name}
+            </Link>
+          ))}
+          {!project.archivedAt && (
+            <Link className="ml-auto gap-1" href={href + "/settings/teams"}>
+              <GearIcon aria-hidden="true" />
+              {t("manage")}
+            </Link>
+          )}
+        </div>
+      )}
+    </article>
   );
 }
 export function Directory({ activeSection, profile }: Scope) {

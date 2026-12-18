@@ -1,0 +1,40 @@
+@reference "../../app/globals.css";
+
+.projectCardTopline {
+  @apply flex items-center gap-2;
+}
+.projectCardTopline h2 {
+  @apply min-w-0;
+}
+.projectCardTopline h2 a {
+  @apply text-(--text-primary);
+}
+.projectCardTopline h2 a:hover {
+  @apply text-(--accent-strong);
+}
+.projectCardActions {
+  @apply ml-auto flex shrink-0;
+}
+.projectTaskStats {
+  @apply grid grid-cols-2 gap-(--gap-related);
+}
+.projectTaskStat {
+  @apply flex items-center justify-between gap-2 rounded-(--radius-control) px-3 py-2;
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-hover);
+}
+.projectTaskStat span {
+  @apply text-(--text-secondary);
+  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
+    var(--font-interface);
+}
+.projectTaskStat strong {
+  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
+    var(--font-interface);
+}
+.projectTaskStat[data-status="in-progress"] strong {
+  @apply text-(--status-in-progress-text);
+}
+.projectTaskStat[data-status="done"] strong {
+  @apply text-(--status-done-text);
+}
