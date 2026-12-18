@@ -9,6 +9,7 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table";
 import {
+  Cross2Icon,
   MagnifyingGlassIcon,
   MixerHorizontalIcon,
 } from "@radix-ui/react-icons";
@@ -72,11 +73,13 @@ export function TaskList(scope: ProjectScope) {
     router = useRouter(),
     params = useSearchParams();
   const [sheet, setSheet] = useState(false);
+  const [searchText, setSearchText] = useState(params.get("q") ?? "");
   const { create, open, drawer } = useDrawer(scope);
   const showSprints = project.permissions.includes("VIEW_SPRINT");
   const query = Object.fromEntries(
     keys.filter((k) => params.get(k)).map((k) => [k, params.get(k)!]),
   );
+  useEffect(() => setSearchText(query.q ?? ""), [query.q]);
   function update(key: string, value: string) {
     const next = new URLSearchParams(query);
     if (value && value !== "all") next.set(key, value);
@@ -255,10 +258,22 @@ export function TaskList(scope: ProjectScope) {
             aria-label={t("find")}
             name="q"
             placeholder={t("find")}
-            defaultValue={query.q}
-            type="search"
+            value={searchText}
+            onChange={(event) => setSearchText(event.target.value)}
+            type="text"
+            className={searchText ? "pr-16 pl-4" : "pr-9 pl-4"}
           />
-          <button className="icon-button" aria-label={c("search")}>
+          {searchText && (
+            <button
+              type="button"
+              className="icon-button search-clear"
+              aria-label={c("clearSearch")}
+              onClick={() => setSearchText("")}
+            >
+              <Cross2Icon />
+            </button>
+          )}
+          <button type="submit" className="icon-button" aria-label={c("search")}>
             <MagnifyingGlassIcon />
           </button>
         </form>

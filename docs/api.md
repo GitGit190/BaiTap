@@ -41,6 +41,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục nhóm với `name`, `type` và `description` tùy chọn | Admin |
 | `DELETE /teams/:teamId` | Xóa nhóm cùng danh sách thành viên chung. Trả 409 nếu nhóm đã gắn với bất kỳ dự án nào | Admin |
 | `GET /teams/:teamId/members` | Danh sách userId, teamId và jobTitle trong danh mục nhóm | Admin |
+| `POST /teams/:teamId/members` | `action` nhận `add` hoặc `remove`, kèm mảng `userIds`. Mọi thay đổi và audit được lưu trong cùng một lần ghi. Gỡ người còn tham gia dự án qua nhóm này trả 409 và hủy cả lượt | Admin |
 | `PUT /teams/:teamId/members/:userId`, `DELETE /teams/:teamId/members/:userId` | Gán jobTitle hoặc gỡ thành viên. Nếu còn tham gia cặp thì trả 409 để xử lý từng cặp trước | Admin |
 | `GET P/teams` | Các nhóm được phép trong dự án | Theo phạm vi |
 | `POST P/teams` | teamId → projectTeam | Admin |

@@ -30,19 +30,12 @@ export function Preferences() {
     systemUsesDarkMode,
     getServerColorScheme,
   );
+
   const darkMode =
     prefs.theme === "dark" || (prefs.theme === "system" && systemDark);
+
   return (
-    <div className="flex gap-2">
-      <Choice
-        label={t("language")}
-        value={prefs.locale}
-        onChange={(v) => update({ locale: resolveLocale(v) })}
-        options={[
-          { value: "vi", label: "VI" },
-          { value: "en", label: "EN" },
-        ]}
-      />
+    <div className="flex gap-2 items-center">
       <ToggleSwitch
         label={t("darkMode")}
         hideLabel
@@ -51,6 +44,17 @@ export function Preferences() {
       >
         {darkMode ? <MoonIcon /> : <SunIcon />}
       </ToggleSwitch>
+      
+      <Choice
+        label={t("language")}
+        value={prefs.locale}
+        className="rounded-md text-[12px] min-h-0 md:min-w-18"
+        onChange={(v) => update({ locale: resolveLocale(v) })}
+        options={[
+          { value: "vi", label: "VI" },
+          { value: "en", label: "EN" },
+        ]}
+      />
     </div>
   );
 }

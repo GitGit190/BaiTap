@@ -1,18 +1,15 @@
-import {
-  useEffect,
-  useId,
-  useRef,
-  useState,
-  type ComponentProps,
-  type ReactElement,
-} from "react";
+import { useId, useRef, useState, type ComponentProps } from "react";
 import { Tooltip } from "radix-ui";
 import { useTranslations } from "next-intl";
-import { TrashIcon } from "@radix-ui/react-icons";
+import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
-import { projectsApi, type DirectoryTeam } from "@/services/projectsApi";
-import type { Team, User } from "@colen/shared";
+import type { DirectoryTeam } from "@/services/projectsApi";
+import type { Team } from "@colen/shared";
+import {
+  TeamMembershipDialog,
+  type MembershipAction,
+} from "./TeamMembershipDialog";
 import type { Editor } from "./Editor";
 import styles from "./team-directory.module.css";
 
@@ -20,42 +17,12 @@ export function TeamDirectoryFilters({
   teams,
   teamId,
   selectTeam,
-  member,
-  selectMember,
 }: {
   teams: Team[];
   teamId: string;
   selectTeam: (id: string) => void;
-  member?: User;
-  selectMember: (user?: User) => void;
 }) {
-  const t = useTranslations("projects"),
-    c = useTranslations("common");
-  const [search, setSearch] = useState("");
-  const [query, setQuery] = useState("");
-  const normalized = search.trim().toLowerCase();
-  useEffect(() => {
-    const timer = window.setTimeout(() => setQuery(normalized), 300);
-    return () => window.clearTimeout(timer);
-  }, [normalized]);
-
-  const searching = !!normalized && query === normalized;
-  const users = projectsApi.useDirectoryUsersInfiniteQuery(
-    { q: query },
-    { skip: !searching },
-  );
-  const results = searching
-    ? (users.currentData?.pages.flatMap((page) => page.items) ?? [])
-    : [];
-  const status =
-    !searching || users.isFetching
-      ? c("loading")
-      : users.isError
-        ? c("offline")
-        : !results.length
-          ? t("noUsersFound")
-          : "";
-
+  const t = useTranslations("projects");
   return (
     <div className={styles.filters}>
       <Choice
@@ -67,75 +34,18 @@ export function TeamDirectoryFilters({
           ...teams.map(({ id, name }) => ({ value: id, label: name })),
         ]}
       />
-      <input
-        type="search"
-        value={search}
-        maxLength={254}
-        aria-label={t("searchUsers")}
-        placeholder={t("searchUsers")}
-        onChange={(event) => {
-          setSearch(event.target.value);
-          selectMember(undefined);
-        }}
-      />
-      {normalized && (
-        <div className={styles.results}>
-          {results.length > 0 && (
-            <Choice
-              label={t("user")}
-              externalLabel
-              placeholder={t("selectUserResult")}
-              value={member?.id ?? ""}
-              onChange={(id) =>
-                selectMember(results.find((user) => user.id === id))
-              }
-              options={results.map((user) => ({
-                value: user.id,
-                label: `${user.displayName} · ${user.email}`,
-              }))}
-            />
-          )}
-          {searching && users.isError ? (
-            <button
-              className="secondary"
-              onClick={() =>
-                users.isFetchNextPageError
-                  ? users.fetchNextPage()
-                  : users.refetch()
-              }
-            >
-              {c("retry")}
-            </button>
-          ) : searching && users.hasNextPage ? (
-            <button
-              className="secondary"
-              disabled={users.isFetching}
-              onClick={() => void users.fetchNextPage()}
-            >
-              {t("moreUserResults")}
-            </button>
-          ) : null}
-          {status && (
-            <span className="subtle" role="status">
-              {status}
-            </span>
-          )}
-        </div>
-      )}
     </div>
   );
 }
 
 export function TeamDirectoryCard({
   team,
-  member,
   expanded,
   toggle,
   editTeam,
   openEditor,
 }: {
   team: DirectoryTeam;
-  member?: User;
   expanded: boolean;
   toggle: () => void;
   editTeam: () => void;
@@ -146,19 +56,7 @@ export function TeamDirectoryCard({
     rosterId = useId();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const teamUrl = "/teams/" + team.id;
-  const memberUrl = teamUrl + "/members/" + member?.id;
-  const membership = team.members.find(({ userId }) => userId === member?.id);
-  const memberAction = membership ? "editJob" : "addMember";
-  const addDisabledReason = !member
-    ? t("selectMemberForAction")
-    : member.disabledAt
-      ? t("inactiveMemberForAction")
-      : undefined;
-  const removeDisabledReason = !member
-    ? t("selectMemberForAction")
-    : !membership
-      ? t("notOnTeamForAction")
-      : undefined;
+  const [action, setAction] = useState<MembershipAction>();
 
   return (
     <article className={styles.card} aria-labelledby={heading}>
@@ -208,6 +106,31 @@ export function TeamDirectoryCard({
                   </span>
                 )}
               </span>
+              <button
+                type="button"
+                className={"icon-button " + styles.editJob}
+                aria-label={t("editMemberJob", { name: displayName })}
+                onClick={() =>
+                  openEditor({
+                    title: t("editJob"),
+                    note: team.name + " · " + displayName,
+                    fields: [
+                      {
+                        name: "jobTitle",
+                        label: t("job"),
+                        optional: true,
+                        value: jobTitle ?? undefined,
+                      },
+                    ],
+                    request: {
+                      url: teamUrl + "/members/" + userId,
+                      method: "PUT",
+                    },
+                  })
+                }
+              >
+                <Pencil1Icon aria-hidden />
+              </button>
             </li>
           ))}
         </ul>
@@ -226,81 +149,48 @@ export function TeamDirectoryCard({
           {t(expanded ? "collapseRoster" : "showAllMembers")}
         </button>
       )}
-      <Tooltip.Provider>
-        <div className={styles.memberActions}>
-          <MemberActionTooltip reason={addDisabledReason}>
-            <button
-              className="secondary"
-              disabled={!!addDisabledReason}
-              onClick={() =>
-                openEditor({
-                  title: t(memberAction),
-                  note: team.name + " · " + member?.email,
-                  fields: [
-                    {
-                      name: "jobTitle",
-                      label: t("job"),
-                      optional: true,
-                      value: membership?.jobTitle ?? undefined,
-                    },
-                  ],
-                  request: { url: memberUrl, method: "PUT" },
-                })
-              }
-            >
-              {t(memberAction)}
-            </button>
-          </MemberActionTooltip>
-          <MemberActionTooltip reason={removeDisabledReason}>
-            <button
-              className="secondary"
-              disabled={!!removeDisabledReason}
-              onClick={() =>
-                openEditor({
-                  title: t("removeTeamMember"),
-                  fields: [],
-                  note: team.name + " · " + member?.email,
-                  request: { url: memberUrl, method: "DELETE" },
-                })
-              }
-            >
-              {t("removeTeamMember")}
-            </button>
-          </MemberActionTooltip>
-        </div>
-      </Tooltip.Provider>
+      <div className={styles.memberActions}>
+        <button
+          type="button"
+          className="secondary text-[14px]"
+          onClick={() => setAction("add")}
+        >
+          {t("addMember")}
+        </button>
+        <Tooltip.Provider>
+          <Tooltip.Root>
+            <Tooltip.Trigger asChild>
+              <button
+                type="button"
+                className="secondary text-[14px]"
+                aria-disabled={!team.members.length}
+                onClick={() => {
+                  if (team.members.length) setAction("remove");
+                }}
+              >
+                {t("removeTeamMember")}
+              </button>
+            </Tooltip.Trigger>
+            {!team.members.length && (
+              <Tooltip.Portal>
+                <Tooltip.Content
+                  sideOffset={6}
+                  className="menu px-3 py-2 text-sm"
+                >
+                  {t("noTeamMembers")}
+                </Tooltip.Content>
+              </Tooltip.Portal>
+            )}
+          </Tooltip.Root>
+        </Tooltip.Provider>
+      </div>
+      {action && (
+        <TeamMembershipDialog
+          team={team}
+          action={action}
+          close={() => setAction(undefined)}
+        />
+      )}
     </article>
-  );
-}
-
-function MemberActionTooltip({
-  reason,
-  children,
-}: {
-  reason?: string;
-  children: ReactElement;
-}) {
-  if (!reason) return children;
-
-  return (
-    <Tooltip.Root>
-      <Tooltip.Trigger asChild>
-        <span
-          tabIndex={0}
-          className="inline-flex cursor-not-allowed [&>button]:pointer-events-none"
-        >
-          {children}
-        </span>
-      </Tooltip.Trigger>
-      <Tooltip.Portal>
-        <Tooltip.Content
-          sideOffset={6}
-          collisionPadding={12}
-          className="menu max-w-[min(20rem,calc(100vw-24px))] px-3 py-2 text-sm wrap-anywhere"
-        >
-          {reason}
-        </Tooltip.Content>
-      </Tooltip.Portal>
-    </Tooltip.Root>
   );
 }

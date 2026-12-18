@@ -13,6 +13,10 @@ test("administrator opens a user profile and navigates completion periods", asyn
   await page.getByRole("searchbox").fill("minh@colen.test");
   await page.getByRole("link", { name: /Minh/ }).click();
   await expect(page).toHaveURL(/\/admin\/users\/[a-f0-9-]+$/);
+  const dialog = page.getByRole("dialog");
+  await expect(dialog).toBeVisible();
+  await expect(dialog).toHaveClass(/user-detail-overlay/);
+  await expect(page.locator(".user-detail-scrim")).toBeVisible();
   await expect(
     page.getByRole("heading", { name: "Chi tiết người dùng" }),
   ).toBeVisible();
@@ -45,4 +49,9 @@ test("administrator opens a user profile and navigates completion periods", asyn
     .first()
     .click();
   expect((await (await previous).json()).start).toBe(report.previous);
+  await page.reload();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(
+    page.getByText("minh@colen.test", { exact: true }),
+  ).toBeVisible();
 });

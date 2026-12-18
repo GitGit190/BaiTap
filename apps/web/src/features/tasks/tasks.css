@@ -159,13 +159,19 @@
 .search {
   @apply flex relative max-w-full;
 }
-.search input[type="search"] {
-  @apply pr-9 w-64;
+.search input {
+  @apply pl-4 pr-9 w-64;
 }
 .search .icon-button {
   @apply absolute;
   right: 2px;
   top: 3px;
+}
+.search input.pr-16 {
+  padding-right: 4rem;
+}
+.search .search-clear {
+  right: 32px;
 }
 .table-wrap {
   @apply overflow-auto;

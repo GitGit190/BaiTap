@@ -2,6 +2,9 @@
   "create": "Tạo sprint",
   "taskCode": "Mã công việc",
   "snapshotTasks": "Danh sách và trạng thái công việc tại thời điểm kết thúc sprint.",
+  "addTasks": "Thêm công việc",
+  "addSelectedTasks": "Thêm {count} công việc đã chọn",
+  "noTasksToAdd": "Không có công việc nào thuộc dự án và nhóm này để thêm.",
   "taskPage": "Trang {page}/{pages} · {total} công việc",
   "previousPage": "Trang trước",
   "nextPage": "Trang sau",
@@ -21,5 +24,7 @@
   "date": "Ngày",
   "empty": "Chưa có sprint bắt đầu",
   "add": "Đưa vào sprint",
-  "remove": "Trả về Backlog"
+  "remove": "Trả về Backlog",
+  "addBacklogToSprint": "Thêm vào sprint"
+
 }

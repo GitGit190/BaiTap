@@ -31,10 +31,14 @@ export function Backlog(scope: ProjectScope) {
     show &&
     project.permissions.includes("MANAGE_SPRINT_TASKS") &&
     !project.archivedAt;
+
+  const backlogList = plans.find(
+  (plan) => plan?.name == null
+  )
   return (
     <div className="stack">
       <div className="self-end">{create}</div>
-      {[...plans, null].map((plan) => {
+      {[backlogList?? null].map((plan) => {
         const rows = plan
           ? board.currentData!.tasks.filter((r) => r.sprintId === plan.id)
           : backlog.currentData!;
@@ -44,6 +48,7 @@ export function Backlog(scope: ProjectScope) {
               <h2>{plan?.name ?? t("backlog")}</h2>
               {plan && <span className="subtle">{t(plan.state)}</span>}
               <span className="subtle">{t("count", { n: rows.length })}</span>
+              <h3 className="ms-auto">{s("addBacklogToSprint")}</h3>
             </div>
             {!rows.length && <p className="empty">{c("empty")}</p>}
             {rows.map((task) => (
@@ -60,7 +65,7 @@ export function Backlog(scope: ProjectScope) {
                   <Choice
                     value=""
                     disabled={isLoading}
-                    label={s("add") + " · " + task.code}
+                    label=""
                     options={[
                       ...(plan ? [{ value: "none", label: s("remove") }] : []),
                       ...plans

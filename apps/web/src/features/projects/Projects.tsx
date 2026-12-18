@@ -28,7 +28,6 @@ import {
   TEAM_DESCRIPTION_MAX_LENGTH,
   type Project,
   type TaskCard,
-  type User,
 } from "@colen/shared";
 import { AdminProjectTaskOverview, ProjectTaskOverview } from "./ProjectTaskOverview";
 import { ProjectTeamBadges } from "./ProjectTeamBadges";
@@ -210,19 +209,6 @@ function ProjectCard({
       </div>
       {project.description && <p className="subtle">{project.description}</p>}
       {overview}
-      {admin && (
-        <div className="project-links">
-          <span className="subtle">
-            {a("teamCount", { count: project.teams.length })}
-          </span>
-          {!project.archivedAt && (
-            <Link className="ml-auto gap-1" href={href + "/settings/teams"}>
-              <GearIcon aria-hidden="true" />
-              {t("manage")}
-            </Link>
-          )}
-        </div>
-      )}
     </article>
   );
 }
@@ -231,7 +217,6 @@ export function Directory({ activeSection, profile }: Scope) {
     a = useTranslations("auth"),
     c = useTranslations("common");
   const [edit, set] = useState<Edit>();
-  const [member, selectMember] = useState<User>();
   const [expandedTeams, setExpandedTeams] = useState<ReadonlySet<string>>(
     () => new Set(),
   );
@@ -420,16 +405,19 @@ export function Directory({ activeSection, profile }: Scope) {
               placeholder={t("searchUsers")}
               onChange={(event) => setSearch(event.target.value)}
             />
-            <Choice
-              label={t("role")}
-              value={role ?? "all"}
-              onChange={selectRole}
-              options={[
-                { value: "all", label: t("allRoles") },
-                { value: "ADMIN", label: a("admin") },
-                { value: "MEMBER", label: a("member") },
-              ]}
-            />
+            <div className="flex gap-4 items-center">
+              <p>Role</p>
+              <Choice
+                label=""
+                value={role ?? "all"}
+                onChange={selectRole}
+                options={[
+                  { value: "all", label: t("allRoles") },
+                  { value: "ADMIN", label: a("admin") },
+                  { value: "MEMBER", label: a("member") },
+                ]}
+                />
+            </div>
           </div>
         )}
         <button className="primary" onClick={() => open()}>
@@ -441,8 +429,6 @@ export function Directory({ activeSection, profile }: Scope) {
             teams={teams.data ?? []}
             teamId={teamId}
             selectTeam={selectTeam}
-            member={member}
-            selectMember={selectMember}
           />
         )}
       </div>
@@ -506,7 +492,6 @@ export function Directory({ activeSection, profile }: Scope) {
                 ) : (
                   <TeamDirectoryCard
                     team={row}
-                    member={member}
                     expanded={expandedTeams.has(row.id)}
                     toggle={() => toggleTeam(row.id)}
                     editTeam={() => open(row.id)}

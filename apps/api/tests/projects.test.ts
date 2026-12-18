@@ -1,6 +1,46 @@
 import { it, expect } from "vitest";
 import { fixture } from "./fixture";
 
+it("updates team membership in bulk and rolls back blocked removals", async () => {
+  const login = await fixture();
+  const { call, pair, profile } = await login("admin");
+  const member = await login("an");
+  const roster = "/teams/" + pair.split("/").at(-1) + "/members";
+  const adminId = profile.user.id;
+  const memberId = member.profile.user.id;
+  const inactiveId = "11111111-1111-4111-8111-111111111111";
+  const original = (await call("GET", roster)).json();
+  const add = { action: "add", userIds: [adminId, memberId, adminId] };
+  expect((await member.call("POST", roster, add)).statusCode).toBe(403);
+  expect(
+    (
+      await call("POST", roster, {
+        action: "add",
+        userIds: [adminId, inactiveId],
+      })
+    ).statusCode,
+  ).toBe(404);
+  expect((await call("GET", roster)).json()).toEqual(original);
+  expect((await call("POST", roster, add)).statusCode).toBe(204);
+  const updated = (await call("GET", roster)).json();
+  expect(updated).toEqual([
+    ...original,
+    expect.objectContaining({ userId: adminId, jobTitle: null }),
+  ]);
+  const blocked = await call("POST", roster, {
+    action: "remove",
+    userIds: [adminId, memberId],
+  });
+  expect(blocked.statusCode).toBe(409);
+  expect(blocked.json().error.code).toBe("MEMBER_IN_PROJECT");
+  expect((await call("GET", roster)).json()).toEqual(updated);
+  expect(
+    (await call("POST", roster, { action: "remove", userIds: [adminId] }))
+      .statusCode,
+  ).toBe(204);
+  expect((await call("GET", roster)).json()).toEqual(original);
+}, 30000);
+
 it("lets only admins delete teams that are not linked to projects", async () => {
   const login = await fixture();
   const { call, pair, profile } = await login("admin");

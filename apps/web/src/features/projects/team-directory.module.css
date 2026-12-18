@@ -1,5 +1,4 @@
 .filters,
-.results,
 .memberActions {
   display: flex;
   flex-wrap: wrap;
@@ -12,14 +11,35 @@
   flex: 1 1 30rem;
 }
 
-.results {
-  flex-basis: 100%;
-}
-
-.filters :global(.choice-field),
-.results :global(.choice) {
+.filters :global(.choice-field) {
   max-width: 100%;
   min-width: 0;
+}
+
+.memberChoices {
+  max-height: 40dvh;
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding: 4px;
+}
+
+.memberChoices :global(.check) {
+  display: flex;
+  padding-block: 4px;
+}
+
+.memberChoices :global(.check) button {
+  flex-shrink: 0;
+}
+
+.editJob {
+  margin-inline-start: auto;
+  flex-shrink: 0;
+}
+
+.memberActions button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.55;
 }
 
 .filters :global(.choice-field) {

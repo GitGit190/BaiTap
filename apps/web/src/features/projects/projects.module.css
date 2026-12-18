@@ -27,10 +27,10 @@
   @apply ml-auto flex max-w-full flex-wrap items-center justify-end gap-2;
 }
 .teamBadges {
-  @apply flex min-h-11 shrink-0 cursor-pointer items-center rounded-full;
+  @apply flex min-h-2 shrink-0 cursor-pointer items-center rounded-full;
 }
 .teamBadge {
-  @apply grid size-10 shrink-0 place-items-center rounded-full bg-(--surface-raised) text-xs font-medium text-(--text-primary);
+  @apply grid size-8 text-xs shrink-0 place-items-center rounded-full bg-(--surface-raised) font-medium text-(--action-primary);
   border: 1px solid var(--action-primary);
 }
 .teamBadge + .teamBadge {

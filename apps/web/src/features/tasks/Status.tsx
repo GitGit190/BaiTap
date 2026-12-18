@@ -37,15 +37,18 @@ export function Status({
   const pending = useAppSelector((s) => s.changes);
   const value = visibleStatus(task, pending);
   return (
-    <span className={"status " + value}>
+    <span className={ value}>
       {editable ? (
-        <Choice
-          label={t("status") + " " + task.code}
-          disabled={!!pending[task.id]}
-          value={value}
-          options={status.options.map((v) => ({ label: t(v), value: v }))}
-          onChange={(v) => change(task, v)}
-        />
+        <div className="flex gap-4 items-center">
+          <h3>{t("status")}</h3>
+          <Choice
+            label=""
+            disabled={!!pending[task.id]}
+            value={value}
+            options={status.options.map((v) => ({ label: t(v), value: v }))}
+            onChange={(v) => change(task, v)}
+          />
+        </div>
       ) : (
         t(value)
       )}

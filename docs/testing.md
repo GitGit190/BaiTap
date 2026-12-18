@@ -133,14 +133,14 @@ Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xá
 
 Kiểm tra sidebar Admin và Member trên desktop và menu Điều hướng dưới logo trên tablet và điện thoại. Kiểm tra menu tài khoản cùng hàng với logo, đổi ngôn ngữ, bật chế độ tối, đăng xuất và chuyển qua lại mốc 1024 px khi menu đang mở. Kiểm tra nhóm điều hướng thu gọn riêng trên desktop, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.
 
-Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.
-
 [Kiểm thử sidebar dự án](../e2e/sidebar-project.spec.ts) mở hai dự án qua thẻ và URL trực tiếp, chọn nhóm, chuyển sang trang cá nhân và quản trị, tải lại trên desktop và điện thoại mô phỏng, rồi đổi tài khoản. Hồ sơ mô phỏng kiểm tra dự án lưu trữ, quyền bị thu hồi và nhóm không còn được phép. Khi trình duyệt chặn storage, sidebar tiếp tục hoạt động trong lần mở ứng dụng hiện tại.
+
+Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.
 
 Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas, task của mình và task của đồng đội, báo cáo có hoàn thành và mở lại, task ở sprint kế hoạch và Backlog.
 
 Ở trang Dự án của Minh, đối chiếu số theo từng trạng thái và bảng đang làm trên từng thẻ với `GET /me/tasks`. Chỉ tính cặp thuộc dự án đang xem, kiểm tra nhãn phạm vi cá nhân, biểu đồ và bảng trên desktop và điện thoại. Ở trang My Tasks, kiểm tra từng thẻ hiển thị avatar cùng tên lấy từ hồ sơ assignee của API.
 
-Đối chiếu badge nhóm trên thẻ dự án với các nhóm API trả về trong phiên. Dùng Admin kiểm tra tên đầy đủ khi rê chuột và dùng bàn phím. Ở viewport 375 px, chạm vào từng badge và mở danh sách từ badge số lượng.
+Đối chiếu danh sách nhóm trong popup trên thẻ dự án với các nhóm API trả về trong phiên. Kiểm tra popup giữ mở khi rê từ cụm badge sang danh sách, mở bằng bàn phím, đóng bằng Escape và mở hoặc đóng bằng thao tác chạm ở viewport 375 px.
 
-Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công khai, kỳ năm/tháng/tuần theo giờ Việt Nam và việc chỉ tính lần Done đầu tiên cho assignee. Ca Playwright mở hồ sơ Minh từ danh sách, chuyển sang tuần và chọn tuần trước.
+Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công khai, kỳ năm/tháng/tuần theo giờ Việt Nam và việc chỉ tính lần Done đầu tiên cho assignee. Ca Playwright mở hồ sơ Minh từ danh sách, xác minh drawer bên phải và scrim, chuyển sang tuần, chọn tuần trước, rồi reload để xác minh URL trực tiếp vẫn hiển thị trang hồ sơ độc lập.

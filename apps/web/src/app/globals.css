@@ -247,6 +247,41 @@ button,
   outline-offset: 2px;
   box-shadow: 0 0 0 2px var(--surface-raised);
 }
+
+.user-detail-overlay {
+  @apply fixed inset-y-0 right-0 z-(--layer-overlay) flex w-full flex-col bg-(--surface-page) shadow-(--shadow-overlay);
+  width: min(720px, 100vw);
+  animation: user-detail-enter 180ms ease-out;
+}
+
+.user-detail-scrim {
+  z-index: calc(var(--layer-overlay) - 1);
+}
+
+.user-detail-overlay-header {
+  @apply flex min-h-16 shrink-0 items-center justify-end border-b border-(--border-subtle) px-4;
+}
+
+.user-detail-overlay-content {
+  @apply min-h-0 flex-1 overflow-y-auto p-4 sm:p-6;
+}
+
+@keyframes user-detail-enter {
+  from {
+    transform: translateX(24px);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-detail-overlay {
+    animation: none;
+  }
+}
 .brand,
 .option,
 .check {
@@ -320,10 +355,10 @@ button,
 }
 
 .choice-field {
-  @apply inline-grid gap-1 min-w-0 max-w-full;
+  @apply inline-grid gap-1 min-w-0 max-w-full relative;
 }
 .choice-field-label {
-  @apply text-(--text-muted);
+  @apply text-(--text-muted) absolute -top-4 whitespace-nowrap;
   font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
     var(--font-interface);
 }
@@ -331,7 +366,7 @@ button,
 @layer components {
   .choice {
     @apply inline-flex items-center justify-between gap-2 min-h-(--size-field) max-w-full rounded-(--radius-control) bg-(--surface-raised) font-medium;
-    padding: 6px 12px;
+    padding: 2px 8px;
     border: 1px solid var(--border-control);
   }
   .choice > span:first-child {

@@ -125,12 +125,6 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         role: "ADMIN",
         requiresActiveProject: true,
       },
-      {
-        labelKey: "activity",
-        href: ({ projectPagePath }) => `${projectPagePath}/settings/activity`,
-        icon: ActivityLogIcon,
-        permissions: ["VIEW_AUDIT"],
-      },
     ],
   },
 ];

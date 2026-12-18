@@ -1,0 +1,5282 @@
+{
+  "schemaVersion": 1,
+  "revision": 147,
+  "users": [
+    {
+      "id": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "email": "admin@colen.test",
+      "displayName": "Alex Morgan",
+      "role": "ADMIN",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$lVumrX59ZzLgzaaCGeqm+Q$OCfiTFp7eyH5FZ1nU6XgUTjhCcBr58HpILHpYjT/Ik4"
+    },
+    {
+      "id": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "email": "minh@colen.test",
+      "displayName": "Minh Nguyen",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$7EKXArP4wc2PCkxRG4oojA$bFnUWGw3O0LhcgF8LBOz389+2/RQx1JpWKkLYYL7IRw"
+    },
+    {
+      "id": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "email": "an@colen.test",
+      "displayName": "An Tran",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$jFy8aWN4aVN3VfHKdIZj2w$zdrAkIBaeD9wk9XNuX7oB6t77VaupFJSR1/Ak7B7wIs"
+    },
+    {
+      "id": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "email": "linh@colen.test",
+      "displayName": "Linh Le",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$1pQQkLZfHkZLy3Oep4vDwQ$by1HM+Vv3J9yBNrrRrsUoS8GcAhLh/ZhFUAVv4WsY1g"
+    },
+    {
+      "id": "5b7eea75-32f1-4038-bf5c-131e384fa0b7",
+      "email": "viewer@colen.test",
+      "displayName": "Sam Lee",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$8NrzHx/s3tFVARRrCltH+A$gRvWzSuvvJKcjfNuzx+UCCLVEFFRs61FqIM62fddAhU"
+    },
+    {
+      "id": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "email": "mai.pham@colen.test",
+      "displayName": "Mai Pham",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$T2pfjXTB/GjVWWuK1yU67A$lEiErUA12AoFCB67GAstohG6cEcF3b/WK8eLa1pb9FQ"
+    },
+    {
+      "id": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "email": "nina.lam@colen.test",
+      "displayName": "Nina Lam",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$NE6Pj3weOIByKafn2p0qpw$gA1TJ4+pF2VmobAl6ESjTQoGd7zVXlBS9Ng4UWbMAXk"
+    },
+    {
+      "id": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "email": "bao.ngo@colen.test",
+      "displayName": "Bao Ngo",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$ncFq2SSjJ6ApXRqv8fOVdQ$stmJcmVR1fgnqxC//MBYyKS4Wj8GlR/MZMZWeQZ0alw"
+    },
+    {
+      "id": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "email": "khoa.tran@colen.test",
+      "displayName": "Khoa Tran",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$VKB92M++qWMXQLFk+Zbmrg$h27z73xq26cMz6Q4uwEOmhC4bU5391mCcYNtWpdrnVg"
+    },
+    {
+      "id": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "email": "noah.park@colen.test",
+      "displayName": "Noah Park",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$WGBGB/leyWrPQybXXjWmWQ$pHyq0iW71uWrrFcfNk66WoPAW/t11gAKBjAx6ZDub8I"
+    },
+    {
+      "id": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "email": "hana.vu@colen.test",
+      "displayName": "Hana Vu",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$SgLz/rQJMn4//cXGNCYvUQ$u6/Wg6mEgSUYRa7cB2n2LZ/RQTXaVxp/yctgfSxtCFA"
+    },
+    {
+      "id": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "email": "vy.dang@colen.test",
+      "displayName": "Vy Dang",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$bmGJ5ongtdAOKng66aZjlw$wIHV59iOY0E3oHkyuo33jCUVTJfe+Dpfi89/4QHTXUg"
+    },
+    {
+      "id": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "email": "theo.kim@colen.test",
+      "displayName": "Theo Kim",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$wOFWcJkHaJJuJchUYUotAw$fmc7Sa64iCw7KjHcLbQSdia4y+CnmnrIRixa9Hu5BPY"
+    },
+    {
+      "id": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "email": "anh.ho@colen.test",
+      "displayName": "Anh Ho",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$qtFuwGBTqrwIzwJSLi84dg$MxlGEtbQ5SazeD0OA8oYeqjIwySLbX2lMd/y1C3acVI"
+    },
+    {
+      "id": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "email": "eva.vo@colen.test",
+      "displayName": "Eva Vo",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$be02xLsf4EK22pFieYSYjw$qMcmKeQS0VCi+EJ7DeP9v3z0f6DC/8lijJWwALESKvA"
+    },
+    {
+      "id": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "email": "nam.ly@colen.test",
+      "displayName": "Nam Ly",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$u8aRj/hDxFzuTrPopjzEGw$ToNZlaQq8s8WyhUxJSN77PqivM88QadBL590HgqUHms"
+    },
+    {
+      "id": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "email": "mia.do@colen.test",
+      "displayName": "Mia Do",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$/7d+HFEi/hPsXG9FylzdNg$/CrDEUqe3MznvB9R9YvMxgLcNqSsjyee7k3AQv++U6A"
+    },
+    {
+      "id": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "email": "tuan.dao@colen.test",
+      "displayName": "Tuan Dao",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$Kc5Uv2+gfBYnW39ynY0yoA$r3jeS/PA9QFedf17Ed4io9HTRJ7+T+wxyRXRQxgXcdc"
+    },
+    {
+      "id": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "email": "ruby.ha@colen.test",
+      "displayName": "Ruby Ha",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$t4T7SWELzGHxwZ1Yz7mCXA$S5t14vvdSPoA6k3n/OVsiHiNMR5z0WtSac03RaAZLRY"
+    },
+    {
+      "id": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "email": "duy.la@colen.test",
+      "displayName": "Duy La",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$8HDOohm26jQtWCnITn20Sg$LEcWe10svfk2JXaf+a9ES+WrfYDtKUUfGczQG+PA4tw"
+    },
+    {
+      "id": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "email": "lena.phan@colen.test",
+      "displayName": "Lena Phan",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$oBPhF3cHW0eR/dRpZ56b7w$WDWr0bvRxjTSY4hBaHvN7U/M6+RLfCDBh89xB4n9JK0"
+    },
+    {
+      "id": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "email": "kai.bui@colen.test",
+      "displayName": "Kai Bui",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$C6blX2N83UwgTmDRWydbhw$BDKMt1Vb4FUEhqqB3MwUMIpqCvDVbKbT6bqERFKHWIc"
+    },
+    {
+      "id": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "email": "gia.le@colen.test",
+      "displayName": "Gia Le",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$d2N+UdzxJ/bevaxKEFrAnw$3gVI0T9pGQ8e+jMODK6w+9jAgQq+sI0JxoQ80GayZt8"
+    },
+    {
+      "id": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "email": "son.ta@colen.test",
+      "displayName": "Son Ta",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$EQ2vA78KTEYI4yw2IWzhOA$3fQy4zXtqbOf1wiL8QbA6HA8UuHnMbnRlRZDDFZRu1U"
+    },
+    {
+      "id": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "email": "ella.truong@colen.test",
+      "displayName": "Ella Truong",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$XC2Au/dn2jU5L5NZorlDKg$SBlb5Og+sSdmfLDqbLwkKr9cjlQMmVBDkhIUw9cQpXo"
+    },
+    {
+      "id": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "email": "luca.mai@colen.test",
+      "displayName": "Luca Mai",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$rcgDqTClXhq8ji7eVGv5TA$TprxR4K29+0TuvELf2VdjD2keuAoKQvc4mgaDv7eL8M"
+    },
+    {
+      "id": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "email": "kim.van@colen.test",
+      "displayName": "Kim Van",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$sp617FOWrYLZO8jM3f271g$zylujkknmktyFlcynYJ0u6F5WrkBfAS3g1Vz4itveGQ"
+    },
+    {
+      "id": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "email": "finn.cao@colen.test",
+      "displayName": "Finn Cao",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$bDIWxhaCXGkGAa1V0azLRg$7tlV2NruyEkJ9XqMNHM3i00gsYu1MLNNFzxi4M36E+A"
+    },
+    {
+      "id": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "email": "lan.thai@colen.test",
+      "displayName": "Lan Thai",
+      "role": "MEMBER",
+      "disabledAt": null,
+      "passwordHash": "$argon2id$v=19$m=65536,t=3,p=4$25NWWKNgxHLBwi4jkNU95Q$J8kSCcbtz9TtMCTvT/TzLPdCRndEkcaHS5DDlcIIiYI"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "62c33761-eb80-451b-906a-0781cc3468fc",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "tokenHash": "074e5ee8e5b3162e9baf5663b3e922ee5f29a7c5b4ab840082a64fbe99ba7723",
+      "expiresAt": "2026-12-23T10:08:55.543Z",
+      "revokedAt": null
+    },
+    {
+      "id": "78ca9b86-8b5a-4f0c-a4a7-a7e84f2b66db",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "tokenHash": "9904c81fdf81ee145838319eb08ee1afa5cd85cf46cb4be3b314f517eb387dd6",
+      "expiresAt": "2026-12-23T10:09:52.555Z",
+      "revokedAt": null
+    },
+    {
+      "id": "6f0defcf-ec88-4fb7-9dec-2138a0bf0a3a",
+      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "tokenHash": "3361214d143720b3be8b38144c1e8d4c1489db31abe8f4855f1112133eb7aa7c",
+      "expiresAt": "2026-12-25T01:22:22.247Z",
+      "revokedAt": null
+    }
+  ],
+  "projects": [
+    {
+      "id": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "key": "COL",
+      "name": "Colen Workspace",
+      "description": null,
+      "archivedAt": null,
+      "nextTaskNumber": 29
+    },
+    {
+      "id": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "key": "PAY",
+      "name": "Payments",
+      "description": null,
+      "archivedAt": null,
+      "nextTaskNumber": 4
+    }
+  ],
+  "teams": [
+    {
+      "id": "3bb32966-55da-49d4-908b-81e0aac24f3e",
+      "name": "Web",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "a1f2a79c-92f9-4ef1-9571-ed62f483655d",
+      "name": "Checkout",
+      "type": "CROSS_FUNCTIONAL"
+    },
+    {
+      "id": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "name": "Mobile",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "name": "Platform",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "name": "Analytics",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "name": "Design Systems",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "name": "Quality",
+      "type": "FUNCTIONAL"
+    },
+    {
+      "id": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "name": "Growth",
+      "type": "CROSS_FUNCTIONAL"
+    },
+    {
+      "id": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "name": "Billing",
+      "type": "CROSS_FUNCTIONAL"
+    },
+    {
+      "id": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "name": "Integrations",
+      "type": "CROSS_FUNCTIONAL"
+    }
+  ],
+  "teamMembers": [
+    {
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e",
+      "userId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e",
+      "userId": "5b7eea75-32f1-4038-bf5c-131e384fa0b7",
+      "jobTitle": "Reviewer"
+    },
+    {
+      "teamId": "a1f2a79c-92f9-4ef1-9571-ed62f483655d",
+      "userId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "jobTitle": "iOS Engineer"
+    },
+    {
+      "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "jobTitle": "iOS Engineer"
+    },
+    {
+      "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "jobTitle": "iOS Engineer"
+    },
+    {
+      "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "jobTitle": "Platform Engineer"
+    },
+    {
+      "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "jobTitle": "Platform Engineer"
+    },
+    {
+      "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "jobTitle": "Platform Engineer"
+    },
+    {
+      "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "jobTitle": "Data Analyst"
+    },
+    {
+      "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "jobTitle": "Data Analyst"
+    },
+    {
+      "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "jobTitle": "Data Analyst"
+    },
+    {
+      "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "jobTitle": "Designer"
+    },
+    {
+      "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "userId": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "jobTitle": "Designer"
+    },
+    {
+      "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "jobTitle": "Designer"
+    },
+    {
+      "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "jobTitle": "QA Engineer"
+    },
+    {
+      "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "jobTitle": "QA Engineer"
+    },
+    {
+      "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "jobTitle": "QA Engineer"
+    },
+    {
+      "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "userId": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "jobTitle": "Product Designer"
+    },
+    {
+      "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "userId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "jobTitle": "QA Engineer"
+    },
+    {
+      "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "jobTitle": "Product Designer"
+    },
+    {
+      "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "jobTitle": "QA Engineer"
+    },
+    {
+      "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "jobTitle": "Product Designer"
+    },
+    {
+      "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "jobTitle": "Developer"
+    },
+    {
+      "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "jobTitle": "QA Engineer"
+    }
+  ],
+  "projectMembers": [
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "5b7eea75-32f1-4038-bf5c-131e384fa0b7",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "VIEW_SPRINT",
+        "ADD_COMMENT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "preset": "MANAGER",
+      "permissions": [
+        "MANAGE_PERMISSIONS",
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "MOVE_TASK",
+        "DELETE_TASK",
+        "RESTORE_TASK",
+        "ADD_COMMENT",
+        "DELETE_OTHER_COMMENT",
+        "VIEW_SPRINT",
+        "MANAGE_SPRINT_TASKS",
+        "VIEW_REPORT",
+        "VIEW_AUDIT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    },
+    {
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "preset": "BASE_MEMBER",
+      "permissions": [
+        "VIEW_TASK",
+        "CREATE_TASK",
+        "EDIT_TASK",
+        "CHANGE_STATUS",
+        "ASSIGN_TASK",
+        "ADD_COMMENT",
+        "VIEW_SPRINT",
+        "VIEW_REPORT"
+      ],
+      "version": 1
+    }
+  ],
+  "projectTeams": [
+    {
+      "id": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e"
+    },
+    {
+      "id": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "a1f2a79c-92f9-4ef1-9571-ed62f483655d"
+    },
+    {
+      "id": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e"
+    },
+    {
+      "id": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3"
+    },
+    {
+      "id": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89"
+    },
+    {
+      "id": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e"
+    },
+    {
+      "id": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54"
+    },
+    {
+      "id": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e"
+    },
+    {
+      "id": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24"
+    },
+    {
+      "id": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379"
+    },
+    {
+      "id": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5"
+    }
+  ],
+  "projectTeamMembers": [
+    {
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451"
+    },
+    {
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "userId": "8171461a-65b5-488c-a55e-420fc22dd211"
+    },
+    {
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "userId": "5b7eea75-32f1-4038-bf5c-131e384fa0b7"
+    },
+    {
+      "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "userId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9"
+    },
+    {
+      "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "userId": "a78cc427-b900-4efa-bcfb-c62464355451"
+    },
+    {
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527"
+    },
+    {
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed"
+    },
+    {
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c"
+    },
+    {
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68"
+    },
+    {
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd"
+    },
+    {
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1"
+    },
+    {
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9"
+    },
+    {
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44"
+    },
+    {
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65"
+    },
+    {
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b"
+    },
+    {
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "userId": "613610b8-cad6-4273-b963-546fb3f39e14"
+    },
+    {
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597"
+    },
+    {
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe"
+    },
+    {
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729"
+    },
+    {
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30"
+    },
+    {
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "userId": "01e58d23-0241-4766-9fc6-36784dde7379"
+    },
+    {
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "userId": "10be9612-213b-477c-8c69-51f7a0dabb61"
+    },
+    {
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b"
+    },
+    {
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6"
+    },
+    {
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355"
+    },
+    {
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e"
+    },
+    {
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd"
+    },
+    {
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d"
+    },
+    {
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e"
+    }
+  ],
+  "tasks": [
+    {
+      "title": "Design the project overview",
+      "description": null,
+      "dueDate": "2026-12-14",
+      "priority": "MEDIUM",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "9f5a8216-db60-4207-bbe6-88058d4abf90",
+      "code": "COL-1",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "DONE",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-12T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 2
+    },
+    {
+      "title": "Refine the sign-in form",
+      "description": null,
+      "dueDate": "2026-12-15",
+      "priority": "LOWEST",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "6c83d77d-d74a-4cdd-91d0-bc817941dad9",
+      "code": "COL-2",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "DONE",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-13T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 2
+    },
+    {
+      "title": "Add board keyboard shortcuts",
+      "description": null,
+      "dueDate": "2026-12-16",
+      "priority": "HIGH",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "e4e664bc-dac5-44da-af6e-21b3ce8c13e5",
+      "code": "COL-3",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "DONE",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-14T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 2
+    },
+    {
+      "title": "Review spacing on tablet",
+      "description": null,
+      "dueDate": "2026-12-17",
+      "priority": "LOW",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "29501077-7e8e-4126-b658-79c4652e5de6",
+      "code": "COL-4",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "DONE",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-15T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 2
+    },
+    {
+      "title": "Sync list filters with the URL",
+      "description": null,
+      "dueDate": "2026-12-18",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "17a80325-5764-4851-b779-e34ba9f0438d",
+      "code": "COL-5",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "DONE",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-16T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 2
+    },
+    {
+      "title": "Create team avatars",
+      "description": null,
+      "dueDate": "2026-12-19",
+      "priority": "MEDIUM",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "code": "COL-6",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "IN_REVIEW",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-18T01:19:46.503Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 11
+    },
+    {
+      "title": "Build the sprint progress chart",
+      "description": null,
+      "dueDate": "2026-12-20",
+      "priority": "LOWEST",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "code": "COL-7",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "IN_PROGRESS",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-18T01:19:49.300Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 6
+    },
+    {
+      "title": "Handle empty search results",
+      "description": null,
+      "dueDate": "2026-12-21",
+      "priority": "HIGH",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "405b7b32-4130-444a-a9a0-8b30b88a7c24",
+      "code": "COL-8",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "IN_REVIEW",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-18T01:19:21.607Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 3
+    },
+    {
+      "title": "Polish the project switcher",
+      "description": null,
+      "dueDate": "2026-12-22",
+      "priority": "LOW",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "53afee68-81c9-47da-a037-8025da77c8d4",
+      "code": "COL-9",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "IN_PROGRESS",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-18T01:19:23.052Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 3
+    },
+    {
+      "title": "Test keyboard navigation",
+      "description": null,
+      "dueDate": "2026-12-23",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "ffa87560-26e6-46cc-9376-81d5c5ee6ade",
+      "code": "COL-10",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "IN_PROGRESS",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-18T01:19:25.711Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 3
+    },
+    {
+      "title": "Update settings navigation",
+      "description": null,
+      "dueDate": "2026-12-24",
+      "priority": "MEDIUM",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "4df68e15-8d11-4e94-aaed-95d69d1fb437",
+      "code": "COL-11",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Add a due date picker",
+      "description": null,
+      "dueDate": "2026-12-25",
+      "priority": "LOWEST",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "id": "53834dad-bbe9-427b-ac30-bdc1d488c1d7",
+      "code": "COL-12",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Review Vietnamese translations",
+      "description": null,
+      "dueDate": "2026-12-26",
+      "priority": "HIGH",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+      "id": "fc38efdb-7bfe-47d2-88a6-4f46b2fe5593",
+      "code": "COL-13",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Display task activity",
+      "description": null,
+      "dueDate": "2026-12-27",
+      "priority": "LOW",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+      "id": "86243c4a-abf0-4b55-a2d6-8e662e8ca39c",
+      "code": "COL-14",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Create a reusable status badge",
+      "description": null,
+      "dueDate": "2026-12-14",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+      "id": "3a3c6c08-4ed2-4997-802b-1b0a69d9ade5",
+      "code": "COL-15",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Introduce mobile sheet navigation",
+      "description": null,
+      "dueDate": "2026-12-15",
+      "priority": "MEDIUM",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+      "id": "bd98d0f5-34eb-4434-ae6f-743499f227dc",
+      "code": "COL-16",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Test session expiry",
+      "description": null,
+      "dueDate": "2026-12-16",
+      "priority": "LOWEST",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "2e21f536-0589-4511-964f-154783291582",
+      "id": "f60792c1-3383-414b-8bf6-da9597ce1753",
+      "code": "COL-17",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Audit color contrast",
+      "description": null,
+      "dueDate": "2026-12-17",
+      "priority": "HIGH",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": "2e21f536-0589-4511-964f-154783291582",
+      "id": "225d12ea-cd9c-4a79-b02e-1e67f8f8bf1d",
+      "code": "COL-18",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Update loading skeletons",
+      "description": null,
+      "dueDate": "2026-12-18",
+      "priority": "LOW",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "2e21f536-0589-4511-964f-154783291582",
+      "id": "279d86ff-3d59-457f-a634-c8298ef78ae7",
+      "code": "COL-19",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Document the API",
+      "description": null,
+      "dueDate": "2026-12-19",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": null,
+      "id": "bd3fa6cf-a88b-40fa-baae-30ac7b57440a",
+      "code": "COL-20",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Add task history filters",
+      "description": null,
+      "dueDate": "2026-12-20",
+      "priority": "MEDIUM",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": null,
+      "id": "3c297f04-8e2b-411f-9dda-358909febf00",
+      "code": "COL-21",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Check sorting after edits",
+      "description": null,
+      "dueDate": "2026-12-21",
+      "priority": "LOWEST",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": null,
+      "id": "11ce0a46-2358-4fde-bc74-7f04c932f418",
+      "code": "COL-22",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Prepare demo data",
+      "description": null,
+      "dueDate": "2026-12-22",
+      "priority": "HIGH",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": null,
+      "id": "ddcf6b50-a2c8-4bdd-8a38-be44525be673",
+      "code": "COL-23",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Refactor the sidebar",
+      "description": null,
+      "dueDate": "2026-12-23",
+      "priority": "LOW",
+      "assigneeId": "8171461a-65b5-488c-a55e-420fc22dd211",
+      "sprintId": null,
+      "id": "27ca2e4c-aeb0-40c2-bc03-dabdd048277d",
+      "code": "COL-24",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Adjust tooltip placement",
+      "description": null,
+      "dueDate": "2026-12-24",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": null,
+      "id": "52de6e3b-993d-4af0-934c-fc52362f3c5f",
+      "code": "COL-25",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Add payment confirmation",
+      "description": null,
+      "dueDate": "2026-12-25",
+      "priority": "MEDIUM",
+      "assigneeId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+      "id": "168e34d2-3ed7-44ef-8a38-bc54f25ff332",
+      "code": "COL-26",
+      "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Review checkout address fields",
+      "description": null,
+      "dueDate": "2026-12-26",
+      "priority": "LOWEST",
+      "assigneeId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+      "id": "0130a5c6-395e-4140-9e53-108583dbba85",
+      "code": "COL-27",
+      "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Test refund summary",
+      "description": null,
+      "dueDate": "2026-12-27",
+      "priority": "HIGH",
+      "assigneeId": "f5427066-5d16-41c5-bd2e-ea09a5f187d9",
+      "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+      "id": "0b501a75-f7eb-412d-a3a8-69700c6b9f84",
+      "code": "COL-28",
+      "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Support additional currencies",
+      "description": null,
+      "dueDate": "2026-12-14",
+      "priority": "LOW",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+      "id": "c3f7ecb0-5c6e-486d-92e5-2a982d034edc",
+      "code": "PAY-1",
+      "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Improve receipt formatting",
+      "description": null,
+      "dueDate": "2026-12-15",
+      "priority": "HIGHEST",
+      "assigneeId": null,
+      "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+      "id": "763237b5-8e55-4ab0-95cb-9d9cb702070a",
+      "code": "PAY-2",
+      "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    },
+    {
+      "title": "Show payment history",
+      "description": null,
+      "dueDate": "2026-12-16",
+      "priority": "MEDIUM",
+      "assigneeId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+      "id": "add32ce2-8d73-4c41-a886-11e9f83bf09a",
+      "code": "PAY-3",
+      "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "status": "TODO",
+      "reporterId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "createdAt": "2026-12-11T09:01:30.649Z",
+      "updatedAt": "2026-12-11T09:01:30.649Z",
+      "deletedAt": null,
+      "deletedBy": null,
+      "version": 1
+    }
+  ],
+  "comments": [],
+  "sprints": [
+    {
+      "id": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "name": "Sprint 01",
+      "state": "ACTIVE",
+      "plannedStart": "2026-12-11",
+      "plannedEnd": "2026-12-24",
+      "startedAt": "2026-12-11T09:01:30.649Z",
+      "completedAt": null,
+      "position": 0,
+      "version": 1
+    },
+    {
+      "id": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "name": "Sprint 02",
+      "state": "PLANNED",
+      "plannedStart": "2026-12-25",
+      "plannedEnd": "2027-01-07",
+      "startedAt": null,
+      "completedAt": null,
+      "position": 1,
+      "version": 1
+    },
+    {
+      "id": "2e21f536-0589-4511-964f-154783291582",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "name": "Sprint 03",
+      "state": "PLANNED",
+      "plannedStart": "2027-01-08",
+      "plannedEnd": "2027-01-21",
+      "startedAt": null,
+      "completedAt": null,
+      "position": 2,
+      "version": 1
+    },
+    {
+      "id": "8c6fed46-48e0-4913-9170-186da45d6b08",
+      "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+      "name": "Sprint 01",
+      "state": "ACTIVE",
+      "plannedStart": "2026-12-11",
+      "plannedEnd": "2026-12-24",
+      "startedAt": "2026-12-11T09:01:30.649Z",
+      "completedAt": null,
+      "position": 0,
+      "version": 1
+    },
+    {
+      "id": "5921b005-4879-46ae-b269-8cb4ba427326",
+      "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+      "name": "Sprint 01",
+      "state": "ACTIVE",
+      "plannedStart": "2026-12-11",
+      "plannedEnd": "2026-12-24",
+      "startedAt": "2026-12-11T09:01:30.649Z",
+      "completedAt": null,
+      "position": 0,
+      "version": 1
+    }
+  ],
+  "taskEvents": [
+    {
+      "taskId": "9f5a8216-db60-4207-bbe6-88058d4abf90",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 0,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "9f5a8216-db60-4207-bbe6-88058d4abf90",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-12T09:01:30.649Z",
+      "revision": 0,
+      "seq": 1,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "DONE",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "6c83d77d-d74a-4cdd-91d0-bc817941dad9",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 2,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "6c83d77d-d74a-4cdd-91d0-bc817941dad9",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-13T09:01:30.649Z",
+      "revision": 0,
+      "seq": 3,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "DONE",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "e4e664bc-dac5-44da-af6e-21b3ce8c13e5",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 4,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "e4e664bc-dac5-44da-af6e-21b3ce8c13e5",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-14T09:01:30.649Z",
+      "revision": 0,
+      "seq": 5,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "DONE",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "29501077-7e8e-4126-b658-79c4652e5de6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 6,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "29501077-7e8e-4126-b658-79c4652e5de6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-15T09:01:30.649Z",
+      "revision": 0,
+      "seq": 7,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "DONE",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "17a80325-5764-4851-b779-e34ba9f0438d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 8,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "17a80325-5764-4851-b779-e34ba9f0438d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-16T09:01:30.649Z",
+      "revision": 0,
+      "seq": 9,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "DONE",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 10,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-12T09:01:30.649Z",
+      "revision": 0,
+      "seq": 11,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 12,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-13T09:01:30.649Z",
+      "revision": 0,
+      "seq": 13,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "405b7b32-4130-444a-a9a0-8b30b88a7c24",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 14,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "405b7b32-4130-444a-a9a0-8b30b88a7c24",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-14T09:01:30.649Z",
+      "revision": 0,
+      "seq": 15,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "53afee68-81c9-47da-a037-8025da77c8d4",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 16,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "53afee68-81c9-47da-a037-8025da77c8d4",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-15T09:01:30.649Z",
+      "revision": 0,
+      "seq": 17,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "ffa87560-26e6-46cc-9376-81d5c5ee6ade",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 18,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "ffa87560-26e6-46cc-9376-81d5c5ee6ade",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "STATUS_CHANGED",
+      "at": "2026-12-16T09:01:30.649Z",
+      "revision": 0,
+      "seq": 19,
+      "before": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "4df68e15-8d11-4e94-aaed-95d69d1fb437",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 20,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "53834dad-bbe9-427b-ac30-bdc1d488c1d7",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 21,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "fc38efdb-7bfe-47d2-88a6-4f46b2fe5593",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 22,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86243c4a-abf0-4b55-a2d6-8e662e8ca39c",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 23,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3a3c6c08-4ed2-4997-802b-1b0a69d9ade5",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 24,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "bd98d0f5-34eb-4434-ae6f-743499f227dc",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 25,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "907c39e8-1583-4b3a-8802-d5f4971b3d2e",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "f60792c1-3383-414b-8bf6-da9597ce1753",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 26,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "2e21f536-0589-4511-964f-154783291582",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "225d12ea-cd9c-4a79-b02e-1e67f8f8bf1d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 27,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "2e21f536-0589-4511-964f-154783291582",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "279d86ff-3d59-457f-a634-c8298ef78ae7",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 28,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "2e21f536-0589-4511-964f-154783291582",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "bd3fa6cf-a88b-40fa-baae-30ac7b57440a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 29,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3c297f04-8e2b-411f-9dda-358909febf00",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 30,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "11ce0a46-2358-4fde-bc74-7f04c932f418",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 31,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "ddcf6b50-a2c8-4bdd-8a38-be44525be673",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 32,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "27ca2e4c-aeb0-40c2-bc03-dabdd048277d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 33,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "52de6e3b-993d-4af0-934c-fc52362f3c5f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 34,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": null,
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "168e34d2-3ed7-44ef-8a38-bc54f25ff332",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 35,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+        "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "0130a5c6-395e-4140-9e53-108583dbba85",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 36,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+        "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "0b501a75-f7eb-412d-a3a8-69700c6b9f84",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 37,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "8c6fed46-48e0-4913-9170-186da45d6b08",
+        "projectTeamId": "99523995-472e-4af6-b6f5-8dcdefa4af34",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "c3f7ecb0-5c6e-486d-92e5-2a982d034edc",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 38,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+        "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "763237b5-8e55-4ab0-95cb-9d9cb702070a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 39,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+        "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "add32ce2-8d73-4c41-a886-11e9f83bf09a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "kind": "CREATED",
+      "at": "2026-12-11T09:01:30.649Z",
+      "revision": 0,
+      "seq": 40,
+      "before": null,
+      "after": {
+        "status": "TODO",
+        "sprintId": "5921b005-4879-46ae-b269-8cb4ba427326",
+        "projectTeamId": "2ba7b402-0654-4d7e-8f85-9a6b45e220a2",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "405b7b32-4130-444a-a9a0-8b30b88a7c24",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:21.607Z",
+      "revision": 130,
+      "seq": 41,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "53afee68-81c9-47da-a037-8025da77c8d4",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:23.052Z",
+      "revision": 131,
+      "seq": 42,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:24.460Z",
+      "revision": 132,
+      "seq": 43,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "ffa87560-26e6-46cc-9376-81d5c5ee6ade",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:25.711Z",
+      "revision": 133,
+      "seq": 44,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:27.916Z",
+      "revision": 134,
+      "seq": 45,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:31.807Z",
+      "revision": 135,
+      "seq": 46,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:34.316Z",
+      "revision": 136,
+      "seq": 47,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:35.852Z",
+      "revision": 137,
+      "seq": 48,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:38.216Z",
+      "revision": 138,
+      "seq": 49,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:39.454Z",
+      "revision": 139,
+      "seq": 50,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:40.632Z",
+      "revision": 140,
+      "seq": 51,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:41.472Z",
+      "revision": 141,
+      "seq": 52,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:44.487Z",
+      "revision": 142,
+      "seq": 53,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:46.503Z",
+      "revision": 143,
+      "seq": 54,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:47.513Z",
+      "revision": 144,
+      "seq": 55,
+      "before": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    },
+    {
+      "taskId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "kind": "statusChanged",
+      "at": "2026-12-18T01:19:49.300Z",
+      "revision": 145,
+      "seq": 56,
+      "before": {
+        "status": "IN_REVIEW",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      },
+      "after": {
+        "status": "IN_PROGRESS",
+        "sprintId": "52b33b6b-d991-4659-878f-2f2a0b3fc5d0",
+        "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+        "deleted": false
+      }
+    }
+  ],
+  "sprintSnapshots": [],
+  "auditLogs": [
+    {
+      "id": "4e05014e-b4f1-435b-ab2a-43e05d0e52e1",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "before": null,
+      "after": {
+        "name": "Mobile",
+        "type": "FUNCTIONAL",
+        "id": "ac7ba530-2996-42b1-82d0-850f4797afb3"
+      },
+      "at": "2026-12-16T10:08:15.621Z",
+      "requestId": "req-5"
+    },
+    {
+      "id": "a328e8b8-1b0a-4c26-ac79-4ce484d8f023",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "before": null,
+      "after": {
+        "id": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3"
+      },
+      "at": "2026-12-16T10:08:15.647Z",
+      "requestId": "req-6"
+    },
+    {
+      "id": "73660c1e-c9e5-4eb7-bfc8-701f9c8900e1",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "before": null,
+      "after": {
+        "id": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+        "email": "mai.pham@colen.test",
+        "displayName": "Mai Pham",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:15.675Z",
+      "requestId": "req-8"
+    },
+    {
+      "id": "efba2378-2f1a-4586-9523-ec262d7e92d8",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "before": null,
+      "after": {
+        "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+        "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+        "jobTitle": "iOS Engineer"
+      },
+      "at": "2026-12-16T10:08:15.843Z",
+      "requestId": "req-9"
+    },
+    {
+      "id": "a7bbb957-3c72-47b0-8725-31922d0c97e8",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:15.868Z",
+      "requestId": "req-a"
+    },
+    {
+      "id": "d3cd6442-9f8a-4f8d-b696-f16eb10be353",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527",
+      "before": null,
+      "after": {
+        "userId": "2f0e4c4e-931e-4d7c-a2ce-53d25f4c0527"
+      },
+      "at": "2026-12-16T10:08:15.891Z",
+      "requestId": "req-b"
+    },
+    {
+      "id": "d411f06b-cb81-4a3d-8372-7dfb5b0037bd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "before": null,
+      "after": {
+        "id": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+        "email": "nina.lam@colen.test",
+        "displayName": "Nina Lam",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:15.914Z",
+      "requestId": "req-c"
+    },
+    {
+      "id": "97ded61d-af43-4ba5-9b04-c289e46639be",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "before": null,
+      "after": {
+        "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+        "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+        "jobTitle": "iOS Engineer"
+      },
+      "at": "2026-12-16T10:08:16.064Z",
+      "requestId": "req-d"
+    },
+    {
+      "id": "a7d2af74-88d3-4fff-a272-bfb1b8e7849d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:16.085Z",
+      "requestId": "req-e"
+    },
+    {
+      "id": "1aeb1c8e-89b5-49ac-b312-a3adeea974b6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "c9c450e8-c230-4c71-b194-afacd81cc6ed",
+      "before": null,
+      "after": {
+        "userId": "c9c450e8-c230-4c71-b194-afacd81cc6ed"
+      },
+      "at": "2026-12-16T10:08:16.103Z",
+      "requestId": "req-f"
+    },
+    {
+      "id": "1ce181f2-eb0d-410e-b377-42f8375d7910",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "before": null,
+      "after": {
+        "id": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+        "email": "bao.ngo@colen.test",
+        "displayName": "Bao Ngo",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:16.118Z",
+      "requestId": "req-g"
+    },
+    {
+      "id": "5a6ce200-4688-4874-bc1a-c0ba96f12e32",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+      "before": null,
+      "after": {
+        "teamId": "ac7ba530-2996-42b1-82d0-850f4797afb3",
+        "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+        "jobTitle": "iOS Engineer"
+      },
+      "at": "2026-12-16T10:08:16.260Z",
+      "requestId": "req-h"
+    },
+    {
+      "id": "e9f0dbb7-f411-4d6c-807c-817c6f4a5055",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:16.277Z",
+      "requestId": "req-i"
+    },
+    {
+      "id": "b1f0cc82-9977-432c-abf4-a9ccd933097a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "4ccf4a47-4ae2-49e5-818f-b9e9dd163da1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c",
+      "before": null,
+      "after": {
+        "userId": "cb56f701-04dd-4f5b-a23c-92b068f10e3c"
+      },
+      "at": "2026-12-16T10:08:16.293Z",
+      "requestId": "req-j"
+    },
+    {
+      "id": "5a3ea0d3-6983-46d0-b540-cc9eeb1fe52f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "before": null,
+      "after": {
+        "name": "Platform",
+        "type": "FUNCTIONAL",
+        "id": "1a5966cb-eeb7-4068-98a6-63fadc50cc89"
+      },
+      "at": "2026-12-16T10:08:16.310Z",
+      "requestId": "req-k"
+    },
+    {
+      "id": "5800792a-caaf-4541-886d-c9758256e44d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "before": null,
+      "after": {
+        "id": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89"
+      },
+      "at": "2026-12-16T10:08:16.330Z",
+      "requestId": "req-l"
+    },
+    {
+      "id": "c8561745-54d3-4583-a6ba-d60f904433e8",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "before": null,
+      "after": {
+        "id": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+        "email": "khoa.tran@colen.test",
+        "displayName": "Khoa Tran",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:16.376Z",
+      "requestId": "req-n"
+    },
+    {
+      "id": "1c0ce934-fc33-4665-acca-b6d57e392f92",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "before": null,
+      "after": {
+        "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+        "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+        "jobTitle": "Platform Engineer"
+      },
+      "at": "2026-12-16T10:08:16.530Z",
+      "requestId": "req-o"
+    },
+    {
+      "id": "b54916d2-8f10-49af-80b2-8729a5e3c054",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:16.546Z",
+      "requestId": "req-p"
+    },
+    {
+      "id": "b257d9cd-d453-4db3-b2c4-70aa6d9152cd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "0781b35e-3230-49ae-af2e-f76679c0ef68",
+      "before": null,
+      "after": {
+        "userId": "0781b35e-3230-49ae-af2e-f76679c0ef68"
+      },
+      "at": "2026-12-16T10:08:16.564Z",
+      "requestId": "req-q"
+    },
+    {
+      "id": "9c83a250-de45-46f9-98c4-4238c0bd7815",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "before": null,
+      "after": {
+        "id": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+        "email": "noah.park@colen.test",
+        "displayName": "Noah Park",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:16.586Z",
+      "requestId": "req-r"
+    },
+    {
+      "id": "5be60e59-9958-4a33-8110-cd2197c6deed",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "before": null,
+      "after": {
+        "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+        "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+        "jobTitle": "Platform Engineer"
+      },
+      "at": "2026-12-16T10:08:16.718Z",
+      "requestId": "req-s"
+    },
+    {
+      "id": "b393c2c2-6240-4e0a-8ae3-157d0faeff58",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:16.735Z",
+      "requestId": "req-t"
+    },
+    {
+      "id": "ef4fc997-f9c8-467e-a04c-7453d6175368",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "2553cb16-cf3b-4829-9c81-e343b5341edd",
+      "before": null,
+      "after": {
+        "userId": "2553cb16-cf3b-4829-9c81-e343b5341edd"
+      },
+      "at": "2026-12-16T10:08:16.750Z",
+      "requestId": "req-u"
+    },
+    {
+      "id": "c1e4bd3d-b4df-43d4-8116-5b7e947eff0c",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "before": null,
+      "after": {
+        "id": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+        "email": "hana.vu@colen.test",
+        "displayName": "Hana Vu",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:16.768Z",
+      "requestId": "req-v"
+    },
+    {
+      "id": "5185b509-d7bf-449a-b4b0-3e130620223e",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+      "before": null,
+      "after": {
+        "teamId": "1a5966cb-eeb7-4068-98a6-63fadc50cc89",
+        "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+        "jobTitle": "Platform Engineer"
+      },
+      "at": "2026-12-16T10:08:16.906Z",
+      "requestId": "req-w"
+    },
+    {
+      "id": "61f22c83-105f-4a90-8b49-a31fa3dea53f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:16.922Z",
+      "requestId": "req-x"
+    },
+    {
+      "id": "cdfc29f7-c85e-4dcf-a6b4-58984d1334ff",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "bf436b62-15ce-48ac-bc41-9e4092af2809",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1",
+      "before": null,
+      "after": {
+        "userId": "6b25fdd7-aec5-4815-8209-2d48d8687bb1"
+      },
+      "at": "2026-12-16T10:08:16.939Z",
+      "requestId": "req-y"
+    },
+    {
+      "id": "19b45e2c-ff8c-4e5f-8155-4e079dd3d6a0",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "before": null,
+      "after": {
+        "name": "Analytics",
+        "type": "FUNCTIONAL",
+        "id": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e"
+      },
+      "at": "2026-12-16T10:08:16.954Z",
+      "requestId": "req-z"
+    },
+    {
+      "id": "4b61caec-9d57-401a-a005-3d78e77826fb",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "before": null,
+      "after": {
+        "id": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e"
+      },
+      "at": "2026-12-16T10:08:16.969Z",
+      "requestId": "req-10"
+    },
+    {
+      "id": "fb054db0-1c86-4c6f-8ea5-3a1a0f4a2d11",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "before": null,
+      "after": {
+        "id": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+        "email": "vy.dang@colen.test",
+        "displayName": "Vy Dang",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:16.993Z",
+      "requestId": "req-12"
+    },
+    {
+      "id": "7fd652c0-f848-4b0e-a6a9-7240dd87a0ee",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "before": null,
+      "after": {
+        "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+        "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+        "jobTitle": "Data Analyst"
+      },
+      "at": "2026-12-16T10:08:17.115Z",
+      "requestId": "req-13"
+    },
+    {
+      "id": "d5578033-950b-418b-b372-9f8db9431afc",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:17.132Z",
+      "requestId": "req-14"
+    },
+    {
+      "id": "6c2cbf0e-11ac-461b-adec-d24b653ef59d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "47315520-16a7-48f0-94b2-3f5464fd80d9",
+      "before": null,
+      "after": {
+        "userId": "47315520-16a7-48f0-94b2-3f5464fd80d9"
+      },
+      "at": "2026-12-16T10:08:17.147Z",
+      "requestId": "req-15"
+    },
+    {
+      "id": "f5a62c26-1385-48d7-ad18-75f7bdcb7742",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "before": null,
+      "after": {
+        "id": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+        "email": "theo.kim@colen.test",
+        "displayName": "Theo Kim",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:17.163Z",
+      "requestId": "req-16"
+    },
+    {
+      "id": "6552621b-a055-479c-a2e7-94d17a149ece",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "before": null,
+      "after": {
+        "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+        "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+        "jobTitle": "Data Analyst"
+      },
+      "at": "2026-12-16T10:08:17.286Z",
+      "requestId": "req-17"
+    },
+    {
+      "id": "e6a9f537-c3e9-4c90-a3a4-ae2d1c8dc337",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:17.304Z",
+      "requestId": "req-18"
+    },
+    {
+      "id": "f8190805-2444-48c8-9e83-8c8da20d636c",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "f18aa919-b257-4b27-b32a-d8caecaa2f44",
+      "before": null,
+      "after": {
+        "userId": "f18aa919-b257-4b27-b32a-d8caecaa2f44"
+      },
+      "at": "2026-12-16T10:08:17.320Z",
+      "requestId": "req-19"
+    },
+    {
+      "id": "34d039eb-141d-4342-b57e-5ca01c9a209a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "before": null,
+      "after": {
+        "id": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+        "email": "anh.ho@colen.test",
+        "displayName": "Anh Ho",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:17.336Z",
+      "requestId": "req-1a"
+    },
+    {
+      "id": "06cf7994-bd81-47c7-8103-19658c59e790",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+      "before": null,
+      "after": {
+        "teamId": "9bdeaa63-f5c0-4b57-9c09-e1ed7205742e",
+        "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+        "jobTitle": "Data Analyst"
+      },
+      "at": "2026-12-16T10:08:17.462Z",
+      "requestId": "req-1b"
+    },
+    {
+      "id": "db665296-c67e-4188-9566-59c089609451",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:17.479Z",
+      "requestId": "req-1c"
+    },
+    {
+      "id": "cc413cd6-e13f-4425-929a-bda34b297caa",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "bcf2481d-c10e-4ced-bfcd-0083dfad89b1",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65",
+      "before": null,
+      "after": {
+        "userId": "ab3ca2bc-51b9-4f5f-81a1-eabcf7c5fb65"
+      },
+      "at": "2026-12-16T10:08:17.494Z",
+      "requestId": "req-1d"
+    },
+    {
+      "id": "936f0c77-e171-4b6b-b6de-dc4673fe9d47",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "before": null,
+      "after": {
+        "name": "Design Systems",
+        "type": "FUNCTIONAL",
+        "id": "b8a8f644-a74f-475b-b744-69c97deeeb54"
+      },
+      "at": "2026-12-16T10:08:17.509Z",
+      "requestId": "req-1e"
+    },
+    {
+      "id": "63468bd6-372b-4e02-bdb9-2783632d934f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "before": null,
+      "after": {
+        "id": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54"
+      },
+      "at": "2026-12-16T10:08:17.526Z",
+      "requestId": "req-1f"
+    },
+    {
+      "id": "2a2b9084-a0f7-4700-b9fa-deefcf69fdb8",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "before": null,
+      "after": {
+        "id": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+        "email": "eva.vo@colen.test",
+        "displayName": "Eva Vo",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:17.545Z",
+      "requestId": "req-1h"
+    },
+    {
+      "id": "5c67b2f7-c535-4f9d-85e1-12565c39a76f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "before": null,
+      "after": {
+        "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+        "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+        "jobTitle": "Designer"
+      },
+      "at": "2026-12-16T10:08:17.671Z",
+      "requestId": "req-1i"
+    },
+    {
+      "id": "b965aee0-42e2-4f87-a460-31e449dda376",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:17.685Z",
+      "requestId": "req-1j"
+    },
+    {
+      "id": "91389b65-14ee-475e-8947-f2846dba0141",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "860f5e81-e2cb-4b4c-b362-28a50164698b",
+      "before": null,
+      "after": {
+        "userId": "860f5e81-e2cb-4b4c-b362-28a50164698b"
+      },
+      "at": "2026-12-16T10:08:17.703Z",
+      "requestId": "req-1k"
+    },
+    {
+      "id": "3eae0cf6-fbe0-4bd8-939f-7ae3c878fe09",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "before": null,
+      "after": {
+        "id": "613610b8-cad6-4273-b963-546fb3f39e14",
+        "email": "nam.ly@colen.test",
+        "displayName": "Nam Ly",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:17.718Z",
+      "requestId": "req-1l"
+    },
+    {
+      "id": "509b1adc-3fe0-4480-8c46-1004841bc321",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "before": null,
+      "after": {
+        "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+        "userId": "613610b8-cad6-4273-b963-546fb3f39e14",
+        "jobTitle": "Designer"
+      },
+      "at": "2026-12-16T10:08:17.837Z",
+      "requestId": "req-1m"
+    },
+    {
+      "id": "71eb2402-d202-4411-8ce2-34b6328b15bc",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "613610b8-cad6-4273-b963-546fb3f39e14",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:17.854Z",
+      "requestId": "req-1n"
+    },
+    {
+      "id": "5b5b5446-e835-47a5-81fd-2857c7b5149c",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "613610b8-cad6-4273-b963-546fb3f39e14",
+      "before": null,
+      "after": {
+        "userId": "613610b8-cad6-4273-b963-546fb3f39e14"
+      },
+      "at": "2026-12-16T10:08:17.871Z",
+      "requestId": "req-1o"
+    },
+    {
+      "id": "b41c969e-8a2f-4e64-9121-d28e8c8215fd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "before": null,
+      "after": {
+        "id": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+        "email": "mia.do@colen.test",
+        "displayName": "Mia Do",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:17.888Z",
+      "requestId": "req-1p"
+    },
+    {
+      "id": "377cebb8-0fcf-45d0-bf9d-26d6a6f3e1dd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+      "before": null,
+      "after": {
+        "teamId": "b8a8f644-a74f-475b-b744-69c97deeeb54",
+        "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+        "jobTitle": "Designer"
+      },
+      "at": "2026-12-16T10:08:18.007Z",
+      "requestId": "req-1q"
+    },
+    {
+      "id": "1885a312-136f-4755-9a29-d88214a5e6ad",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.023Z",
+      "requestId": "req-1r"
+    },
+    {
+      "id": "8c930d11-efd4-4686-a736-0c5329a1e637",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "dc3961e3-5b0c-4570-9858-258cd152a1fe",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "f46d4d23-a0cf-431a-ba47-2927ae85f597",
+      "before": null,
+      "after": {
+        "userId": "f46d4d23-a0cf-431a-ba47-2927ae85f597"
+      },
+      "at": "2026-12-16T10:08:18.038Z",
+      "requestId": "req-1s"
+    },
+    {
+      "id": "dfd29b01-2528-44ba-80df-95089055204b",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "before": null,
+      "after": {
+        "name": "Quality",
+        "type": "FUNCTIONAL",
+        "id": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e"
+      },
+      "at": "2026-12-16T10:08:18.055Z",
+      "requestId": "req-1t"
+    },
+    {
+      "id": "bcc30237-7239-4fa4-8309-c5cb12be1142",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "before": null,
+      "after": {
+        "id": "07f0d402-33db-465e-8917-0a1081df0bac",
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e"
+      },
+      "at": "2026-12-16T10:08:18.070Z",
+      "requestId": "req-1u"
+    },
+    {
+      "id": "bb46727f-b45b-42fe-9006-15f24006b495",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "before": null,
+      "after": {
+        "id": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+        "email": "tuan.dao@colen.test",
+        "displayName": "Tuan Dao",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.094Z",
+      "requestId": "req-1w"
+    },
+    {
+      "id": "2946c698-e784-4fad-afe2-290eb882fdb7",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "before": null,
+      "after": {
+        "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+        "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:18.205Z",
+      "requestId": "req-1x"
+    },
+    {
+      "id": "b8dbac2d-8f3d-4b6a-a2f4-e1108036849d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.219Z",
+      "requestId": "req-1y"
+    },
+    {
+      "id": "c696ee8e-eea5-4870-ab14-39e52e6309d4",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe",
+      "before": null,
+      "after": {
+        "userId": "dc8305f8-f60b-41cf-8073-7c06679a5cfe"
+      },
+      "at": "2026-12-16T10:08:18.233Z",
+      "requestId": "req-1z"
+    },
+    {
+      "id": "751937f5-a7bd-4521-a640-693fdd190360",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "before": null,
+      "after": {
+        "id": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+        "email": "ruby.ha@colen.test",
+        "displayName": "Ruby Ha",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.246Z",
+      "requestId": "req-20"
+    },
+    {
+      "id": "12dbc8dd-746e-4234-81f4-a59f683ed9bb",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "before": null,
+      "after": {
+        "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+        "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:18.358Z",
+      "requestId": "req-21"
+    },
+    {
+      "id": "49ef6129-a133-4076-b3ce-7be674b284be",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.375Z",
+      "requestId": "req-22"
+    },
+    {
+      "id": "1ac71296-85fe-43ac-909c-2c76e9343755",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729",
+      "before": null,
+      "after": {
+        "userId": "fbc83a99-c0c6-4bbe-85d6-0ece7f203729"
+      },
+      "at": "2026-12-16T10:08:18.391Z",
+      "requestId": "req-23"
+    },
+    {
+      "id": "b0c7e3fa-956c-4482-a327-d0896219b5af",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "before": null,
+      "after": {
+        "id": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+        "email": "duy.la@colen.test",
+        "displayName": "Duy La",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.405Z",
+      "requestId": "req-24"
+    },
+    {
+      "id": "03685446-f0f5-4702-933f-c21c42c2f1dd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+      "before": null,
+      "after": {
+        "teamId": "ebb70aa4-dd3e-4380-b085-2c73ad17dc4e",
+        "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:18.542Z",
+      "requestId": "req-25"
+    },
+    {
+      "id": "36358bb0-b15a-40fc-9c3a-814240d4e9a6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.559Z",
+      "requestId": "req-26"
+    },
+    {
+      "id": "bde6234b-cc2d-4e99-bfba-4ec2e866ec8e",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "07f0d402-33db-465e-8917-0a1081df0bac",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "56544890-0bcb-417b-ae4b-d0615f4d2e30",
+      "before": null,
+      "after": {
+        "userId": "56544890-0bcb-417b-ae4b-d0615f4d2e30"
+      },
+      "at": "2026-12-16T10:08:18.576Z",
+      "requestId": "req-27"
+    },
+    {
+      "id": "2d9f756a-6bbd-4077-b348-011f3d1558fa",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "before": null,
+      "after": {
+        "name": "Growth",
+        "type": "CROSS_FUNCTIONAL",
+        "id": "50ea9c7d-6489-4584-a36b-83e5c13f5b24"
+      },
+      "at": "2026-12-16T10:08:18.594Z",
+      "requestId": "req-28"
+    },
+    {
+      "id": "8719102a-0724-4de1-8723-f4eaf2e86204",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "before": null,
+      "after": {
+        "id": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24"
+      },
+      "at": "2026-12-16T10:08:18.613Z",
+      "requestId": "req-29"
+    },
+    {
+      "id": "f6442a54-54ad-45f4-930c-f7439d36672d",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "before": null,
+      "after": {
+        "id": "01e58d23-0241-4766-9fc6-36784dde7379",
+        "email": "lena.phan@colen.test",
+        "displayName": "Lena Phan",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.641Z",
+      "requestId": "req-2b"
+    },
+    {
+      "id": "cc51f522-a414-45a2-a6d9-83020ba90bf8",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "before": null,
+      "after": {
+        "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+        "userId": "01e58d23-0241-4766-9fc6-36784dde7379",
+        "jobTitle": "Product Designer"
+      },
+      "at": "2026-12-16T10:08:18.758Z",
+      "requestId": "req-2c"
+    },
+    {
+      "id": "c9cfaf44-9498-4020-b608-72c14f20a308",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "01e58d23-0241-4766-9fc6-36784dde7379",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.775Z",
+      "requestId": "req-2d"
+    },
+    {
+      "id": "09d9a6e9-5c08-4002-a777-4cd3f0e2e455",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "01e58d23-0241-4766-9fc6-36784dde7379",
+      "before": null,
+      "after": {
+        "userId": "01e58d23-0241-4766-9fc6-36784dde7379"
+      },
+      "at": "2026-12-16T10:08:18.798Z",
+      "requestId": "req-2e"
+    },
+    {
+      "id": "ee13a2d7-c19b-4a8d-a5c1-5ebdca643668",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "before": null,
+      "after": {
+        "id": "10be9612-213b-477c-8c69-51f7a0dabb61",
+        "email": "kai.bui@colen.test",
+        "displayName": "Kai Bui",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.817Z",
+      "requestId": "req-2f"
+    },
+    {
+      "id": "629c0fa8-6d5c-4207-81af-eb50d5b2db80",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "before": null,
+      "after": {
+        "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+        "userId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+        "jobTitle": "Developer"
+      },
+      "at": "2026-12-16T10:08:18.938Z",
+      "requestId": "req-2g"
+    },
+    {
+      "id": "958ceff4-ecc2-4bfc-b505-24f5882972ac",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:18.955Z",
+      "requestId": "req-2h"
+    },
+    {
+      "id": "0010d949-bc76-462b-aa2c-a06021e7e6f2",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "10be9612-213b-477c-8c69-51f7a0dabb61",
+      "before": null,
+      "after": {
+        "userId": "10be9612-213b-477c-8c69-51f7a0dabb61"
+      },
+      "at": "2026-12-16T10:08:18.970Z",
+      "requestId": "req-2i"
+    },
+    {
+      "id": "48315e23-7094-49e6-9f21-9eb603f075c9",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "before": null,
+      "after": {
+        "id": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+        "email": "gia.le@colen.test",
+        "displayName": "Gia Le",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:18.986Z",
+      "requestId": "req-2j"
+    },
+    {
+      "id": "ed32bbb7-b2f8-4db6-9adb-2739fbc83999",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+      "before": null,
+      "after": {
+        "teamId": "50ea9c7d-6489-4584-a36b-83e5c13f5b24",
+        "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:19.105Z",
+      "requestId": "req-2k"
+    },
+    {
+      "id": "d3845024-8fb1-4f8b-bf9e-1107e28fd5a1",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:19.121Z",
+      "requestId": "req-2l"
+    },
+    {
+      "id": "20e76d21-effd-4b84-8d5c-d094fc396d97",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "ad2b0e5a-146a-4b49-9cce-5aacc843c61c",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "143dcf4f-81fb-4f53-b13c-70b671f9057b",
+      "before": null,
+      "after": {
+        "userId": "143dcf4f-81fb-4f53-b13c-70b671f9057b"
+      },
+      "at": "2026-12-16T10:08:19.137Z",
+      "requestId": "req-2m"
+    },
+    {
+      "id": "b39cec42-38ec-4923-9fcb-93480f11d801",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "before": null,
+      "after": {
+        "name": "Billing",
+        "type": "CROSS_FUNCTIONAL",
+        "id": "1d35013f-9195-405d-8ca5-f8af0157c379"
+      },
+      "at": "2026-12-16T10:08:19.152Z",
+      "requestId": "req-2n"
+    },
+    {
+      "id": "a47363dd-81fd-49ba-9d1c-4bcc2f721faf",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "before": null,
+      "after": {
+        "id": "0acafabc-9e03-422d-aa3c-4da01610e441",
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379"
+      },
+      "at": "2026-12-16T10:08:19.169Z",
+      "requestId": "req-2o"
+    },
+    {
+      "id": "eac2898a-77db-4637-a0ac-1473d3ab85ad",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "before": null,
+      "after": {
+        "id": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+        "email": "son.ta@colen.test",
+        "displayName": "Son Ta",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:19.191Z",
+      "requestId": "req-2q"
+    },
+    {
+      "id": "9b1f0c5a-6a02-488c-9868-83af1ffdc7e6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "before": null,
+      "after": {
+        "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+        "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+        "jobTitle": "Product Designer"
+      },
+      "at": "2026-12-16T10:08:19.309Z",
+      "requestId": "req-2r"
+    },
+    {
+      "id": "b0189e86-cfcc-456f-b61f-a8a203cd8e53",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:19.327Z",
+      "requestId": "req-2s"
+    },
+    {
+      "id": "13cf6341-ebf5-419f-802d-6cd2e5ffbea4",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "7af343f4-d5eb-422c-a23c-60c4964911c6",
+      "before": null,
+      "after": {
+        "userId": "7af343f4-d5eb-422c-a23c-60c4964911c6"
+      },
+      "at": "2026-12-16T10:08:19.343Z",
+      "requestId": "req-2t"
+    },
+    {
+      "id": "c68df9f1-a9ab-485c-95f3-8a480abe5614",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "before": null,
+      "after": {
+        "id": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+        "email": "ella.truong@colen.test",
+        "displayName": "Ella Truong",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:19.361Z",
+      "requestId": "req-2u"
+    },
+    {
+      "id": "3ca5b3c7-21c1-459a-8d81-88060dfdba7f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "before": null,
+      "after": {
+        "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+        "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+        "jobTitle": "Developer"
+      },
+      "at": "2026-12-16T10:08:19.489Z",
+      "requestId": "req-2v"
+    },
+    {
+      "id": "ddc7c24b-dc4b-4866-b1fa-1293c180911f",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:19.508Z",
+      "requestId": "req-2w"
+    },
+    {
+      "id": "41025553-5af4-442c-afd6-420f731b1c08",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355",
+      "before": null,
+      "after": {
+        "userId": "c9aacd5d-3f82-4a8c-a353-6b2d274f3355"
+      },
+      "at": "2026-12-16T10:08:19.527Z",
+      "requestId": "req-2x"
+    },
+    {
+      "id": "99004bb2-0baf-4304-8c53-3261fc113959",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "before": null,
+      "after": {
+        "id": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+        "email": "luca.mai@colen.test",
+        "displayName": "Luca Mai",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:19.546Z",
+      "requestId": "req-2y"
+    },
+    {
+      "id": "fd9ad56b-3ccb-4875-b0fc-b252b57fc185",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+      "before": null,
+      "after": {
+        "teamId": "1d35013f-9195-405d-8ca5-f8af0157c379",
+        "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:19.679Z",
+      "requestId": "req-2z"
+    },
+    {
+      "id": "5265cd91-4cd5-4954-8a8e-92b18ac42351",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "before": null,
+      "after": {
+        "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+        "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:19.697Z",
+      "requestId": "req-30"
+    },
+    {
+      "id": "47fab579-e635-4f2a-b9dc-a2f719535727",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "0acafabc-9e03-422d-aa3c-4da01610e441",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e",
+      "before": null,
+      "after": {
+        "userId": "3ecb2968-ba74-4fb2-9e26-19aeb460b47e"
+      },
+      "at": "2026-12-16T10:08:19.713Z",
+      "requestId": "req-31"
+    },
+    {
+      "id": "a65cc371-bf6d-42c0-a3a8-d4defc7c38e6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.created",
+      "entityType": "team",
+      "entityId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "before": null,
+      "after": {
+        "name": "Integrations",
+        "type": "CROSS_FUNCTIONAL",
+        "id": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5"
+      },
+      "at": "2026-12-16T10:08:19.729Z",
+      "requestId": "req-32"
+    },
+    {
+      "id": "76ba70dc-f26d-4cac-a99a-234585975b83",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "before": null,
+      "after": {
+        "id": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5"
+      },
+      "at": "2026-12-16T10:08:19.748Z",
+      "requestId": "req-33"
+    },
+    {
+      "id": "46fca5cf-faa2-47ec-895d-a14c0aea1e73",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "before": null,
+      "after": {
+        "id": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+        "email": "kim.van@colen.test",
+        "displayName": "Kim Van",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:19.773Z",
+      "requestId": "req-35"
+    },
+    {
+      "id": "c0facdfd-bb95-4556-a9d7-5019d3798487",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "before": null,
+      "after": {
+        "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+        "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+        "jobTitle": "Product Designer"
+      },
+      "at": "2026-12-16T10:08:19.891Z",
+      "requestId": "req-36"
+    },
+    {
+      "id": "8a0d1900-873f-4b94-904b-2d5fc2ab8c3a",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+        "preset": "MANAGER",
+        "permissions": [
+          "MANAGE_PERMISSIONS",
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "MOVE_TASK",
+          "DELETE_TASK",
+          "RESTORE_TASK",
+          "ADD_COMMENT",
+          "DELETE_OTHER_COMMENT",
+          "VIEW_SPRINT",
+          "MANAGE_SPRINT_TASKS",
+          "VIEW_REPORT",
+          "VIEW_AUDIT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:19.909Z",
+      "requestId": "req-37"
+    },
+    {
+      "id": "610da5da-d642-461d-a68a-d39b317c74cc",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd",
+      "before": null,
+      "after": {
+        "userId": "75b9307c-a3e1-4e7f-bb33-80f0aa2026dd"
+      },
+      "at": "2026-12-16T10:08:19.927Z",
+      "requestId": "req-38"
+    },
+    {
+      "id": "86e6d4ac-fa62-475d-a1af-76976b07afe0",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "before": null,
+      "after": {
+        "id": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+        "email": "finn.cao@colen.test",
+        "displayName": "Finn Cao",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:19.943Z",
+      "requestId": "req-39"
+    },
+    {
+      "id": "f4a604fa-c2fe-484c-8e1c-3af57854c83e",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "before": null,
+      "after": {
+        "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+        "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+        "jobTitle": "Developer"
+      },
+      "at": "2026-12-16T10:08:20.068Z",
+      "requestId": "req-3a"
+    },
+    {
+      "id": "25713f48-8088-41c0-8ea8-1681e138abd3",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:20.084Z",
+      "requestId": "req-3b"
+    },
+    {
+      "id": "c25f216f-a5cc-4146-9650-1c70f06cc851",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d",
+      "before": null,
+      "after": {
+        "userId": "cf9f00e4-fb22-4ea9-86b0-63811fc1234d"
+      },
+      "at": "2026-12-16T10:08:20.102Z",
+      "requestId": "req-3c"
+    },
+    {
+      "id": "f1c4457a-cae4-4e2d-9b44-6e37170e43b6",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "user.created",
+      "entityType": "user",
+      "entityId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "before": null,
+      "after": {
+        "id": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+        "email": "lan.thai@colen.test",
+        "displayName": "Lan Thai",
+        "role": "MEMBER",
+        "disabledAt": null
+      },
+      "at": "2026-12-16T10:08:20.123Z",
+      "requestId": "req-3d"
+    },
+    {
+      "id": "d57d1c91-9751-434a-8298-dd82944032b9",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": null,
+      "projectTeamId": null,
+      "action": "team.memberSet",
+      "entityType": "team",
+      "entityId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+      "before": null,
+      "after": {
+        "teamId": "0ee0c040-1570-4f0a-ac6d-6e1ce16b57b5",
+        "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+        "jobTitle": "QA Engineer"
+      },
+      "at": "2026-12-16T10:08:20.255Z",
+      "requestId": "req-3e"
+    },
+    {
+      "id": "c09986d3-f843-4205-acd5-958ffeeae9ef",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": null,
+      "action": "project.memberAdded",
+      "entityType": "project",
+      "entityId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "before": null,
+      "after": {
+        "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+        "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+        "preset": "BASE_MEMBER",
+        "permissions": [
+          "VIEW_TASK",
+          "CREATE_TASK",
+          "EDIT_TASK",
+          "CHANGE_STATUS",
+          "ASSIGN_TASK",
+          "ADD_COMMENT",
+          "VIEW_SPRINT",
+          "VIEW_REPORT"
+        ],
+        "version": 1
+      },
+      "at": "2026-12-16T10:08:20.273Z",
+      "requestId": "req-3f"
+    },
+    {
+      "id": "38837858-cf8f-4b09-b088-baf8684912fd",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "cd81daab-0e99-47d3-bb49-893323ded7a4",
+      "projectTeamId": "3f3ef8e1-d752-4883-accb-b2ec5c99e94b",
+      "action": "team.memberAdded",
+      "entityType": "team",
+      "entityId": "12abeabe-5f4d-4274-a44c-93c16c19a31e",
+      "before": null,
+      "after": {
+        "userId": "12abeabe-5f4d-4274-a44c-93c16c19a31e"
+      },
+      "at": "2026-12-16T10:08:20.288Z",
+      "requestId": "req-3g"
+    },
+    {
+      "id": "ffbd5f30-a13f-4695-a19c-f75ac6419b1f",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "405b7b32-4130-444a-a9a0-8b30b88a7c24",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:21.607Z",
+      "requestId": "req-j"
+    },
+    {
+      "id": "54cb718a-7e45-4f77-8d6d-ec78583547a4",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "53afee68-81c9-47da-a037-8025da77c8d4",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:23.052Z",
+      "requestId": "req-n"
+    },
+    {
+      "id": "a6491f4b-e40b-441c-b525-0af2da7aab22",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:24.460Z",
+      "requestId": "req-r"
+    },
+    {
+      "id": "66cd8d16-d433-4e58-bb3e-af0410a02106",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "ffa87560-26e6-46cc-9376-81d5c5ee6ade",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:25.711Z",
+      "requestId": "req-v"
+    },
+    {
+      "id": "f08f7647-8b28-47f7-87ca-e86896fa0b0e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:27.916Z",
+      "requestId": "req-z"
+    },
+    {
+      "id": "2e702720-dcf1-4c06-b527-0a7b1420f43e",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:31.807Z",
+      "requestId": "req-13"
+    },
+    {
+      "id": "a63145c8-cdc2-444e-ab4f-144621f49172",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:34.316Z",
+      "requestId": "req-17"
+    },
+    {
+      "id": "259ef94d-0e8d-40fd-8b6c-7814ec7df4a3",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:35.852Z",
+      "requestId": "req-1b"
+    },
+    {
+      "id": "44bb3ddb-6456-462e-b5f0-c99c329c4106",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:38.216Z",
+      "requestId": "req-1f"
+    },
+    {
+      "id": "727e427e-f939-4c68-8d09-ea408626904f",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:39.454Z",
+      "requestId": "req-1j"
+    },
+    {
+      "id": "933ab131-42eb-4c8d-aa4d-a0b07bb2f621",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:40.632Z",
+      "requestId": "req-1n"
+    },
+    {
+      "id": "89b349f5-9181-4b5f-b6b8-8bfebd51bd24",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:41.472Z",
+      "requestId": "req-1r"
+    },
+    {
+      "id": "823f30c5-adb2-46c7-8d0b-b0bdc4092b40",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:44.487Z",
+      "requestId": "req-1v"
+    },
+    {
+      "id": "b6642bdb-47e2-406f-81d3-6b752a8fe6c7",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "3f7a279b-cf87-4688-b222-037bd2d8bb0e",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:46.503Z",
+      "requestId": "req-1z"
+    },
+    {
+      "id": "8f7b8cc5-907d-4531-98a1-3b36b76d55a2",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "before": {
+        "status": "IN_PROGRESS"
+      },
+      "after": {
+        "status": "IN_REVIEW"
+      },
+      "at": "2026-12-18T01:19:47.513Z",
+      "requestId": "req-23"
+    },
+    {
+      "id": "f9e0aa02-e12c-4c8b-bb8b-f08cfee6ae57",
+      "actorId": "a78cc427-b900-4efa-bcfb-c62464355451",
+      "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
+      "projectTeamId": "89c1e5a1-251b-40f8-9ad0-04d84ab08b67",
+      "action": "task.statusChanged",
+      "entityType": "task",
+      "entityId": "86ca488e-5d23-4fd4-b9af-0807791e55cb",
+      "before": {
+        "status": "IN_REVIEW"
+      },
+      "after": {
+        "status": "IN_PROGRESS"
+      },
+      "at": "2026-12-18T01:19:49.300Z",
+      "requestId": "req-27"
+    }
+  ]
+}

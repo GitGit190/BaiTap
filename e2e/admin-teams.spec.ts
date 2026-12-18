@@ -14,7 +14,7 @@ async function openTeams(page: Page) {
   await page.goto("/admin/teams");
 }
 
-test("admin manages a late-page team and finds members across result pages", async ({
+test("admin manages a late-page team and changes several memberships together", async ({
   page,
 }) => {
   await openTeams(page);
@@ -34,15 +34,13 @@ test("admin manages a late-page team and finds members across result pages", asy
   await expect(page.getByRole("article")).toHaveCount(1);
   await expect(card.getByText(/Support process/)).toBeVisible();
   await expect(card.getByRole("button", { name: "Xem tất cả" })).toHaveCount(0);
-  for (const name of ["Thêm thành viên", "Gỡ thành viên"]) {
-    const action = card.getByRole("button", { name, exact: true });
-    await expect(action).toBeDisabled();
-    await action.locator("..").focus();
-    await expect(page.getByRole("tooltip")).toHaveText(
-      "Tìm và chọn người dùng trước.",
-    );
-    await page.keyboard.press("Escape");
-  }
+  const remove = card.getByRole("button", { name: "Gỡ thành viên" });
+  await expect(remove).toBeDisabled();
+  await remove.focus();
+  await expect(page.getByRole("tooltip")).toHaveText(
+    "Nhóm chưa có thành viên để gỡ.",
+  );
+  await page.keyboard.press("Escape");
 
   await card.getByRole("button", { name: "Sửa nhóm" }).click();
   await expect(dialog.getByLabel("Mô tả")).toHaveValue(description);
@@ -53,43 +51,51 @@ test("admin manages a late-page team and finds members across result pages", asy
   await expect(filter).toHaveText(teamName);
   await expect(card.getByText("Updated handover")).toBeVisible();
 
-  const search = page.getByRole("searchbox", {
+  const users: User[] = await (await page.request.get("/api/v1/users")).json();
+  const emails = ["member.041@colen.test", "member.042@colen.test"];
+  const people = emails.map((email) =>
+    users.find((person) => person.email === email)!,
+  );
+  const add = card.getByRole("button", { name: "Thêm thành viên" });
+  const search = dialog.getByRole("searchbox", {
     name: "Tìm theo tên hoặc email",
   });
-  await search.fill("MEMBER.");
-  await page.getByRole("button", { name: "Tải thêm người dùng" }).click();
-  const accounts = page.getByRole("combobox", { name: "Tài khoản" });
-  const userOption = page.getByRole("option", {
-    name: /member\.041@colen\.test/,
-  });
-  await expect(
-    page.getByRole("button", { name: "Tải thêm người dùng" }),
-  ).toBeEnabled();
-  await accounts.click();
-  const userName = (await userOption.innerText()).split(" · ")[0];
-  await userOption.click();
-  await card.getByRole("button", { name: "Thêm thành viên" }).click();
-  await dialog.getByLabel("Chức danh").fill("Operations");
-  await dialog.getByRole("button", { name: "Lưu" }).click();
-  await expect(card.getByText(userName, { exact: true })).toBeVisible();
-  await expect(card.getByText("Operations", { exact: true })).toBeVisible();
+  await add.click();
+  for (const { email } of people) {
+    await search.fill(email.toUpperCase());
+    await dialog
+      .getByRole("checkbox", { name: new RegExp(email, "i") })
+      .check();
+  }
+  await expect(dialog.getByRole("status")).toHaveText("Đã chọn 2 người");
+  await dialog.getByRole("button", { name: "Thêm thành viên" }).click();
+  await expect(dialog).toBeHidden();
+  await expect(card.getByRole("listitem")).toHaveCount(2);
 
-  await search.fill(userName);
-  await expect(
-    card.getByRole("button", { name: "Gỡ thành viên" }),
-  ).toBeDisabled();
-  await accounts.click();
-  await userOption.click();
-  await card.getByRole("button", { name: "Sửa chức danh" }).click();
+  await add.click();
+  await search.fill(emails[0]);
+  await expect(dialog.getByRole("checkbox")).toHaveCount(0);
+  await dialog.getByRole("button", { name: "Hủy" }).click();
+  await card
+    .getByRole("button", { name: "Sửa chức danh của " + people[0].displayName })
+    .click();
   await dialog.getByLabel("Chức danh").fill("Product Operations");
   await dialog.getByRole("button", { name: "Lưu" }).click();
   await expect(
     card.getByText("Product Operations", { exact: true }),
   ).toBeVisible();
-  await card.getByRole("button", { name: "Gỡ thành viên" }).click();
-  await expect(dialog.getByText(/member\.041@colen\.test/)).toBeVisible();
-  await dialog.getByRole("button", { name: "Xác nhận" }).click();
-  await expect(card.getByText(userName, { exact: true })).toHaveCount(0);
+
+  await remove.click();
+  await expect(dialog.getByRole("checkbox")).toHaveCount(2);
+  for (const { email } of people) {
+    await search.fill(email);
+    await dialog
+      .getByRole("checkbox", { name: new RegExp(email, "i") })
+      .check();
+  }
+  await expect(dialog.getByRole("status")).toHaveText("Đã chọn 2 người");
+  await dialog.getByRole("button", { name: "Gỡ thành viên" }).click();
+  await expect(card.getByRole("listitem")).toHaveCount(0);
   await card.getByRole("button", { name: "Xóa nhóm" }).click();
   await dialog.getByRole("button", { name: "Xác nhận" }).click();
   await expect(card).toHaveCount(0);

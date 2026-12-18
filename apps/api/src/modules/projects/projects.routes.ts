@@ -48,6 +48,24 @@ const projectBody = projectSchema
   .pick({ key: true, name: true, description: true })
   .partial({ description: true });
 const teamBody = teamSchema.pick({ name: true, type: true, description: true });
+
+function removeTeamMember(ctx: Context, member: Db["teamMembers"][number]) {
+  const { teamId, userId } = member;
+  ensure(
+    !ctx.db.projectTeamMembers.some(
+      (m) =>
+        m.userId === userId &&
+        ctx.allowed.some(
+          (p) => p.id === m.projectTeamId && p.teamId === teamId,
+        ),
+    ),
+    409,
+    "MEMBER_IN_PROJECT",
+  );
+  ctx.db.teamMembers = ctx.db.teamMembers.filter((m) => m !== member);
+  ctx.audit("team.memberRemoved", teamId, member, null);
+}
+
 export function projectRoutes(route: Endpoint) {
   route("GET", "/me/teams", (ctx) => {
     const teamIds = new Set(
@@ -297,6 +315,40 @@ export function projectRoutes(route: Endpoint) {
     const team = find(ctx.db.teams.find((g) => g.id === ctx.params.teamId));
     return ctx.db.teamMembers.filter((m) => m.teamId === team.id);
   });
+  route(
+    "POST",
+    "/teams/:teamId/members",
+    (ctx) => {
+      ctx.admin();
+      const { teamId } = ctx.params;
+      find(ctx.db.teams.find((team) => team.id === teamId));
+      const { action, userIds } = z
+        .strictObject({
+          action: z.enum(["add", "remove"]),
+          userIds: z.array(id).min(1),
+        })
+        .parse(ctx.req.body);
+      const current = new Map(
+        ctx.db.teamMembers
+          .filter((member) => member.teamId === teamId)
+          .map((member) => [member.userId, member]),
+      );
+      for (const userId of new Set(userIds)) {
+        const member = current.get(userId);
+        if (action === "remove") {
+          if (member) removeTeamMember(ctx, member);
+        } else if (!member) {
+          find(
+            ctx.db.users.find((user) => user.id === userId && !user.disabledAt),
+          );
+          const data = { teamId, userId, jobTitle: null };
+          ctx.db.teamMembers.push(data);
+          ctx.audit("team.memberSet", teamId, null, data);
+        }
+      }
+    },
+    204,
+  );
   const roster = "/teams/:teamId/members/:userId";
   route("PUT", roster, (ctx) => {
     ctx.admin();
@@ -327,19 +379,7 @@ export function projectRoutes(route: Endpoint) {
           (m) => m.teamId === teamId && m.userId === userId,
         ),
       );
-      ensure(
-        !ctx.db.projectTeamMembers.some(
-          (m) =>
-            m.userId === userId &&
-            ctx.allowed.some(
-              (p) => p.id === m.projectTeamId && p.teamId === teamId,
-            ),
-        ),
-        409,
-        "MEMBER_IN_PROJECT",
-      );
-      ctx.db.teamMembers = ctx.db.teamMembers.filter((m) => m !== old);
-      ctx.audit("team.memberRemoved", teamId, old, null);
+      removeTeamMember(ctx, old);
     },
     204,
   );

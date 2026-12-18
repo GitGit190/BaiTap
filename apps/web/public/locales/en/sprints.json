@@ -3,6 +3,9 @@
   "name": "Sprint name",
   "taskCode": "Task code",
   "snapshotTasks": "Tasks and their statuses when the sprint was completed.",
+  "addTasks": "Add tasks",
+  "addSelectedTasks": "Add {count} selected",
+  "noTasksToAdd": "No tasks from this project and team are available to add.",
   "taskPage": "Page {page}/{pages} · {total} tasks",
   "previousPage": "Previous page",
   "nextPage": "Next page",
@@ -21,5 +24,6 @@
   "date": "Date",
   "empty": "No sprints have started",
   "add": "Add to sprint",
-  "remove": "Return to backlog"
+  "remove": "Return to backlog",
+  "addBacklogToSprint": "Add to sprint"
 }

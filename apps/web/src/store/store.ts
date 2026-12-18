@@ -34,6 +34,7 @@ export const makeStore = () => {
       }
     },
   });
+  
   return configureStore({
     reducer: {
       [baseApi.reducerPath]: baseApi.reducer,

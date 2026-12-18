@@ -11,7 +11,7 @@ import {
   DragOverlay,
   pointerWithin,
 } from "@dnd-kit/core";
-import { DragHandleDots2Icon, CalendarIcon } from "@radix-ui/react-icons";
+import { CalendarIcon } from "@radix-ui/react-icons";
 import { status, type TaskCard, type Sprint, type Person } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
@@ -21,7 +21,7 @@ import { projectsApi } from "@/services/projectsApi";
 import { useAppSelector } from "@/store/hooks";
 import { distance, visibleStatus } from "./changes";
 import { Priority } from "./Priority";
-import { Status, useStatusChange } from "./Status";
+import { useStatusChange } from "./Status";
 import { useDrawer } from "./TaskDrawer";
 import { Progress } from "../sprints/Reports";
 import "./board.css";
@@ -195,15 +195,6 @@ function Ticket({
       <div className="ticket-head">
         <code>{task.code}</code>
         <Priority value={task.priority} />
-        {movable && (
-          <button
-            disabled={saving}
-            aria-label={t("drag", { code: task.code })}
-            className="handle icon-button"
-          >
-            <DragHandleDots2Icon />
-          </button>
-        )}
       </div>
       <button className="task-link" onClick={() => open(task.id)}>
         {task.title}
@@ -220,18 +211,12 @@ function Ticket({
         </div>
       )}
       {task.dueDate && (
-        <span className="ticket-head subtle">
+        <span className="flex w-full gap-[8px] subtle justify-start">
           <CalendarIcon />
           {task.dueDate}
         </span>
       )}
       <div className={assignment ? "flex min-w-0 items-center justify-between gap-2" : "ticket-head"}>
-        <span
-          onMouseDown={(e) => e.stopPropagation()}
-          onTouchStart={(e) => e.stopPropagation()}
-        >
-          <Status task={task} editable={movable} />
-        </span>
         <div className="flex min-w-0 items-center gap-4">
           <span
             title={assigneeName}
@@ -247,9 +232,7 @@ function Ticket({
                   .join("")
               : "—"}
           </span>
-          {assignment && (
-            <span className="subtle wrap-anywhere">{assigneeName}</span>
-          )}
+          <span className="subtle wrap-anywhere">{assigneeName}</span>
         </div>
         {assignment?.teamName && (
           <span className="subtle max-w-[45%] shrink-0 text-right wrap-anywhere">

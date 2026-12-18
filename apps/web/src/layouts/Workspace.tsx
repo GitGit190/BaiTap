@@ -41,21 +41,29 @@ export type Scope = {
 export type ProjectScope = Scope & { project: Project };
 export function Workspace({
   children,
+  overlay = false,
 }: {
   children: (scope: Scope) => React.ReactNode;
+  overlay?: boolean;
 }) {
   return (
     <Session>
-      {(profile) => <Frame profile={profile}>{children}</Frame>}
+      {(profile) => (
+        <Frame profile={profile} overlay={overlay}>
+          {children}
+        </Frame>
+      )}
     </Session>
   );
 }
 function Frame({
   children,
   profile,
+  overlay,
 }: {
   children: (scope: Scope) => React.ReactNode;
   profile: SessionProfile;
+  overlay: boolean;
 }) {
   const path = usePathname(),
     router = useRouter(),
@@ -128,11 +136,11 @@ function Frame({
           ? "userDetail"
           : routeRoot === "admin" && activeSection === "teams"
             ? "roster"
-              : projectSubroute === "sprints"
-                ? "sprints"
-                : t.has(activeSection)
-              ? activeSection
-              : "projects";
+            : projectSubroute === "sprints"
+              ? "sprints"
+              : t.has(activeSection)
+                ? activeSection
+                : "projects";
   const chooseTeam = project && projectSubroute === "teams";
   const renderLinks = (items: (typeof navigationGroups)[number]["items"]) =>
     items.map(({ labelKey, href, icon: Icon }) => {
@@ -154,6 +162,27 @@ function Frame({
         link
       );
     });
+  const content =
+    (routeRoot === "projects" && projectKey && !project) ||
+    (routeRoot === "admin" && !admin) ? (
+      <p>{t("noAccess")}</p>
+    ) : chooseTeam && !pair ? (
+      <div className="empty">
+        {t(project.teams.length ? "choose" : "empty")}
+      </div>
+    ) : (
+      children({
+        profile,
+        admin,
+        project,
+        pair,
+        path,
+        activeSection,
+        projectApiPath,
+        projectTeamApiPath,
+      })
+    );
+  if (overlay) return content;
   return (
     <div className="workspace">
       <aside className="rail">
@@ -242,25 +271,7 @@ function Frame({
               />
             )}
           </div>
-          {(routeRoot === "projects" && projectKey && !project) ||
-          (routeRoot === "admin" && !admin) ? (
-            <p>{t("noAccess")}</p>
-          ) : chooseTeam && !pair ? (
-            <div className="empty">
-              {t(project.teams.length ? "choose" : "empty")}
-            </div>
-          ) : (
-            children({
-              profile,
-              admin,
-              project,
-              pair,
-              path,
-              activeSection,
-              projectApiPath,
-              projectTeamApiPath,
-            })
-          )}
+          {content}
         </div>
       </main>
     </div>

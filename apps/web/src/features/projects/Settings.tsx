@@ -1,9 +1,14 @@
 import { useState } from "react";
 import { Accordion } from "radix-ui";
-import { ChevronDownIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
+import {
+  ChevronDownIcon,
+  Cross2Icon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
+import { toast } from "sonner";
 import { permission, presets, type Permission } from "@colen/shared";
 import { Choice, Check } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
@@ -50,19 +55,14 @@ export function Members(scope: ProjectScope) {
   return (
     <>
       <div className="toolbar">
-        <label className="search">
-          <input
-            type="search"
-            aria-label={t("searchProjectMembers")}
-            placeholder={t("searchProjectMembers")}
-            value={search}
-            onChange={(event) => {
-              setSearch(event.target.value);
-              setCollapsed([]);
-            }}
-          />
-          <MagnifyingGlassIcon aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
-        </label>
+        <SearchBox
+          label={t("searchProjectMembers")}
+          value={search}
+          onChange={(value) => {
+            setSearch(value);
+            setCollapsed([]);
+          }}
+        />
         {admin && (
           <button className="primary" onClick={() => set(null)}>
             {t("addMember")}
@@ -103,9 +103,28 @@ export function Members(scope: ProjectScope) {
             <Accordion.Content className="rows">
               {group.members.map((m) => (
                 <div className="row" key={m.user.id}>
-                  <InitialsAvatar name={m.user.displayName} />
+                  {admin ? (
+                    <Link
+                      href={`/admin/users/${m.user.id}`}
+                      aria-label={m.user.displayName}
+                      className="shrink-0 rounded-full focus-visible:outline"
+                    >
+                      <InitialsAvatar name={m.user.displayName} />
+                    </Link>
+                  ) : (
+                    <InitialsAvatar name={m.user.displayName} />
+                  )}
                   <div className="min-w-0 grow wrap-anywhere">
-                    <strong>{m.user.displayName}</strong>
+                    {admin ? (
+                      <Link
+                        href={`/admin/users/${m.user.id}`}
+                        className="font-semibold hover:underline focus-visible:underline"
+                      >
+                        {m.user.displayName}
+                      </Link>
+                    ) : (
+                      <strong>{m.user.displayName}</strong>
+                    )}
                     <p className="subtle">
                       {t(m.preset === "MANAGER" ? "manager" : "base")}
                     </p>
@@ -241,162 +260,176 @@ function PermissionForm({
 export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
   const t = useTranslations("projects"),
     c = useTranslations("common");
-  const [team, setTeam] = useState(""),
-    [user, setUser] = useState(""),
-    [remove, setRemove] = useState(""),
-    [replacement, replace] = useState("none");
-  const [link, setLink] = useState("");
-  const { write, isLoading } = useWrite();
-  const groups = projectsApi.useTeamsQuery(),
-    members = projectsApi.useMembersQuery(projectApiPath);
-  const teamId = team || project.teams[0]?.teamId || "";
-  const roster = projectsApi.useRosterQuery(teamId, { skip: !teamId });
-  const path = projectApiPath + "/teams/" + teamId;
-  const { currentData: people = [] } = projectsApi.useAssigneesQuery(path, {
-    skip: !teamId,
+  const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
+  const [selected, setSelected] = useState<string[]>([]);
+  const groups = projectsApi.useTeamsQuery(undefined, {
+    skip: !!project.archivedAt,
   });
-  const removal = path + "/members/" + remove;
-  const impact = projectsApi.useImpactQuery(removal, { skip: !remove });
+  const [manage, { isLoading }] = projectsApi.useManageMutation();
+  const linked = new Set(project.teams.map(({ teamId }) => teamId));
+  const normalize = (value: string) =>
+    value
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("đ", "d");
+  const term = normalize(search.trim());
+  const available = (groups.currentData ?? []).filter(
+    (group) => !linked.has(group.id) && normalize(group.name).includes(term),
+  );
+  const hasAvailableTeams = (groups.currentData ?? []).some(
+    (group) => !linked.has(group.id),
+  );
+  const [failed, setFailed] = useState<string[]>([]);
+
+  function close() {
+    setOpen(false);
+    setSearch("");
+    setSelected([]);
+    setFailed([]);
+  }
+
+  async function attachSelected() {
+    if (isLoading || project.archivedAt || !selected.length) return;
+    const failures: string[] = [];
+    for (const teamId of selected) {
+      const result = await manage({
+        method: "POST",
+        url: projectApiPath + "/teams",
+        data: { teamId },
+      });
+      if (result.error) failures.push(teamId);
+    }
+    setFailed(failures);
+    setSelected(failures);
+    if (failures.length) {
+      toast.error(t("attachTeamsFailed", { count: failures.length }));
+    } else {
+      toast.success(t("teamsAttached"));
+      close();
+    }
+  }
+
   return (
     <div className="stack">
-      <div className="toolbar">
-        <Link className="secondary" href="/admin/teams">
-          {t("manageTeams")}
-        </Link>
-        <Choice
-          label={t("attach")}
-          value={link}
-          options={(groups.data ?? [])
-            .filter((g) => !project.teams.some((x) => x.teamId === g.id))
-            .map((g) => ({ value: g.id, label: g.name }))}
-          onChange={setLink}
-        />
-        <button
-          className="primary"
-          disabled={!link || isLoading}
-          onClick={() =>
-            write(
-              {
-                method: "POST",
-                url: projectApiPath + "/teams",
-                data: { teamId: link },
-              },
-              () => setLink(""),
-            )
-          }
-        >
-          {t("attach")}
-        </button>
+      <div className="section-heading">
+        <h2>{t("attachedTeams")}</h2>
+        {!project.archivedAt && (
+          <button
+            type="button"
+            className="primary"
+            disabled={groups.isError || !hasAvailableTeams}
+            onClick={() => setOpen(true)}
+          >
+            {t("attach")}
+          </button>
+        )}
       </div>
-      {teamId && (
-        <>
-          <h2>{t("membership")}</h2>
-          <p className="subtle">{t("rosterHint")}</p>
-          <div className="toolbar">
-            <Choice
-              label={t("team")}
-              value={teamId}
-              options={project.teams.map((g) => ({
-                value: g.teamId,
-                label: g.name,
-              }))}
-              onChange={(v) => {
-                setTeam(v);
-                setUser("");
-              }}
-            />
-            <Choice
-              label={t("user")}
-              value={user}
-              options={(members.currentData ?? [])
-                .filter(
-                  (m) =>
-                    roster.currentData?.some((r) => r.userId === m.user.id) &&
-                    !people.some((u) => u.id === m.user.id),
-                )
-                .map((m) => ({ value: m.user.id, label: m.user.displayName }))}
-              onChange={setUser}
-            />
-            <button
-              className="secondary"
-              disabled={!user || isLoading}
-              onClick={() =>
-                write({ method: "PUT", url: path + "/members/" + user }, () =>
-                  setUser(""),
-                )
-              }
-            >
-              {t("assign")}
-            </button>
-          </div>
-          <div className="panel rows">
-            {people.map((u) => (
-              <div className="row" key={u.id}>
-                <strong className="grow">
-                  {u.displayName}{" "}
-                  <small className="subtle">
-                    {
-                      roster.currentData?.find((m) => m.userId === u.id)
-                        ?.jobTitle
-                    }
-                  </small>
-                </strong>
-                <button
-                  className="secondary"
-                  onClick={() => {
-                    setRemove(u.id);
-                    replace("none");
-                  }}
-                >
-                  {c("remove")}
-                </button>
-              </div>
-            ))}
-          </div>
-        </>
+      {project.teams.length ? (
+        <ul className="panel rows" aria-label={t("attachedTeams")}>
+          {project.teams.map(({ teamId, name }) => (
+            <li className="row" key={teamId}>
+              <strong>{name}</strong>
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p className="empty">{t("noAttachedTeams")}</p>
       )}
-      {remove && (
-        <Modal title={c("remove")} close={() => setRemove("")}>
+      {project.archivedAt && <p className="subtle">{t("archiveHint")}</p>}
+      {groups.isError && <QueryState query={groups} />}
+      {open && (
+        <Modal title={t("attach")} close={close}>
           <div className="stack">
-            {impact.error || !impact.currentData ? (
-              <QueryState query={impact} />
+            <SearchBox
+              label={t("searchAvailableTeams")}
+              value={search}
+              onChange={setSearch}
+            />
+            {!groups.currentData ? (
+              <QueryState query={groups} />
+            ) : available.length ? (
+              <div className="panel rows max-h-[min(50vh,24rem)] overflow-y-auto">
+                {available.map((group) => (
+                  <div className="row" key={group.id}>
+                    <Check
+                      label={group.name}
+                      checked={selected.includes(group.id)}
+                      onChange={(checked) => {
+                        setFailed((ids) => ids.filter((id) => id !== group.id));
+                        setSelected((ids) =>
+                          checked
+                            ? [...ids, group.id]
+                            : ids.filter((id) => id !== group.id),
+                        );
+                      }}
+                    />
+                    {failed.includes(group.id) && (
+                      <span className="subtle">{t("retry")}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
             ) : (
-              <p>
-                {t("removeHint", { count: impact.currentData.assignedCount })}
+              <p className="empty">
+                {term ? t("noMatchingTeams") : t("noAvailableTeams")}
               </p>
             )}
-            <Choice
-              label={t("replacement")}
-              value={replacement}
-              onChange={replace}
-              options={[
-                { label: t("unassigned"), value: "none" },
-                ...people
-                  .filter((u) => u.id !== remove)
-                  .map((u) => ({ value: u.id, label: u.displayName })),
-              ]}
-            />
-            <button
-              className="primary"
-              disabled={!!impact.error || !impact.currentData || isLoading}
-              onClick={() =>
-                write(
-                  {
-                    url: removal + "/remove",
-                    method: "POST",
-                    data: {
-                      replacementId:
-                        replacement === "none" ? null : replacement,
-                    },
-                  },
-                  () => setRemove(""),
-                )
-              }
-            >
-              {c("confirm")}
-            </button>
+            <div className="row justify-end">
+              <button type="button" className="secondary" onClick={close}>
+                {c("cancel")}
+              </button>
+              <button
+                type="button"
+                className="primary"
+                disabled={!selected.length || isLoading}
+                onClick={attachSelected}
+              >
+                {t("attachSelectedTeams", { count: selected.length })}
+              </button>
+            </div>
           </div>
         </Modal>
+      )}
+    </div>
+  );
+}
+
+function SearchBox({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+}) {
+  const c = useTranslations("common");
+  return (
+    <div className="relative flex min-w-0 max-w-full flex-1">
+      <MagnifyingGlassIcon
+        aria-hidden
+        className={`pointer-events-none absolute top-1/2 -translate-y-1/2 ${value ? "right-10" : "right-3"}`}
+      />
+      <input
+        type="text"
+        role="searchbox"
+        aria-label={label}
+        placeholder={label}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        className={`w-full min-w-0 pl-4 ${value ? "pr-16" : "pr-9"}`}
+      />
+      {value && (
+        <button
+          type="button"
+          aria-label={c("clearSearch")}
+          className="icon-button absolute right-1 top-1/2 -translate-y-1/2"
+          onClick={() => onChange("")}
+        >
+          <Cross2Icon aria-hidden />
+        </button>
       )}
     </div>
   );

@@ -293,4 +293,6 @@ Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 
 
 Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng cỡ 12/16, độ đậm 400 và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.
 
-Trong Quản lý nhóm, nút Xem tất cả và Thu gọn nằm ngay dưới danh sách thành viên. Khi thao tác thêm hoặc gỡ thành viên bị vô hiệu hóa, rê chuột hoặc dùng Tab để xem lý do.
+Trong Quản lý nhóm, nút Xem tất cả và Thu gọn nằm ngay dưới danh sách thành viên. Nút Thêm mở hộp thoại liệt kê tài khoản đang hoạt động ngoài nhóm. Nút Gỡ mở hộp thoại liệt kê thành viên hiện tại. Cả hai hỗ trợ tìm theo tên hoặc email và giữ các ô đã chọn khi đổi từ khóa. Khi nhóm trống, rê chuột hoặc dùng Tab tại nút Gỡ để xem lý do.
+
+Khi mở hồ sơ người dùng từ một liên kết trong ứng dụng, giữ trang hiện tại phía sau và hiển thị hồ sơ trong drawer neo bên phải với scrim tối. Drawer cuộn nội dung độc lập và chiếm toàn màn hình trên viewport hẹp. Mở URL hồ sơ trực tiếp hoặc tải lại sẽ hiển thị trang hồ sơ độc lập.

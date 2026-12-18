@@ -4,7 +4,7 @@
   grid-template-columns: repeat(4, minmax(var(--width-lane), 1fr));
   @apply items-stretch gap-3 overflow-auto;
   scroll-snap-type: x proximity;
-  max-height: calc(100dvh - 216px);
+  max-height: calc(85dvh);
   @apply pb-2;
 }
 .lane {
@@ -22,8 +22,8 @@
   @apply bg-(--surface-selected);
 }
 .canvas .lane h2 {
-  font: var(--type-weight-semibold) var(--type-size-14)/var(--type-leading-20)
-    var(--font-interface);
+  font: var(--type-weight-semibold)
+    var(--type-size-14)/var(--type-leading-20) var(--font-interface);
   @apply flex items-center gap-(--gap-related) sticky top-0;
   z-index: 1;
   background: inherit;
@@ -44,8 +44,7 @@
 }
 .ticket-head,
 .progress {
-  @apply flex items-center gap-(--gap-related) flex-wrap;
-  font-size: 0.8125rem;
+  @apply flex items-center gap-(--gap-related) flex-wrap font-[0.8125rem] justify-between;
 }
 .ticket-head > code,
 .ticket-head > .status {
