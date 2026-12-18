@@ -1363,7 +1363,7 @@
         ],
         "summary": "List project members and their permissions",
         "operationId": "listProjectMembers",
-        "description": "Members need MANAGE_PERMISSIONS.",
+        "description": "Members need MANAGE_PERMISSIONS. Each row includes teamIds for visible project-team memberships.",
         "responses": {
           "200": {
             "description": "Success.",
@@ -4517,6 +4517,11 @@
         "properties": {
           "user": {
             "$ref": "#/components/schemas/UserSummary"
+          },
+          "teamIds": {
+            "type": "array",
+            "description": "Visible team IDs returned when listing project members.",
+            "items": { "type": "string", "format": "uuid" }
           },
           "preset": {
             "type": "string",

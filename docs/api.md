@@ -44,7 +44,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `PUT /teams/:teamId/members/:userId`, `DELETE /teams/:teamId/members/:userId` | Gán jobTitle hoặc gỡ thành viên. Nếu còn tham gia cặp thì trả 409 để xử lý từng cặp trước | Admin |
 | `GET P/teams` | Các nhóm được phép trong dự án | Theo phạm vi |
 | `POST P/teams` | teamId → projectTeam | Admin |
-| `GET P/members` | User hiển thị, preset, permissions, version | Admin hoặc MANAGE_PERMISSIONS |
+| `GET P/members` | User hiển thị, preset, permissions, version và `teamIds` thuộc các cặp project–team mà người gọi được xem | Admin hoặc MANAGE_PERMISSIONS |
 | `POST P/members` | userId, preset, permissions tùy chỉnh | Admin |
 | `PUT P/members/:userId/permissions` | preset, permissions và If-Match | Theo giới hạn ủy quyền |
 | `GET C/members` | id và displayName của ứng viên có thể gán task | Thành viên có VIEW_TASK hoặc Admin |

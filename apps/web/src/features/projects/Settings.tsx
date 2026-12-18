@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { Accordion } from "radix-ui";
+import { ChevronDownIcon, MagnifyingGlassIcon } from "@radix-ui/react-icons";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { permission, presets, type Permission } from "@colen/shared";
@@ -10,48 +13,121 @@ import { useWrite } from "@/hooks/useWrite";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export function Members(scope: ProjectScope) {
-  const { projectApiPath, admin, profile } = scope;
+  const { projectApiPath, admin, profile, project } = scope;
   const t = useTranslations("projects"),
     c = useTranslations("common");
   const [edit, set] = useState<Member | null>();
+  const [search, setSearch] = useState("");
+  const [collapsed, setCollapsed] = useState<string[]>([]);
   const members = projectsApi.useMembersQuery(projectApiPath);
   const list = members.currentData;
   const users = projectsApi.useUsersQuery(undefined, { skip: !admin });
   if (members.error || !list) return <QueryState query={members} />;
+  const normalize = (value: string) =>
+    value
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("đ", "d");
+  const term = normalize(search.trim());
+  const matching = list.filter(({ user }) =>
+    normalize(user.displayName).includes(term),
+  );
+  const groups = [
+    ...project.teams.map((team) => ({
+      id: team.teamId,
+      name: team.name,
+      members: matching.filter((member) =>
+        member.teamIds.includes(team.teamId),
+      ),
+    })),
+    {
+      id: "other",
+      name: t("membersWithoutVisibleTeam"),
+      members: matching.filter((member) => !member.teamIds.length),
+    },
+  ].filter((group) => group.members.length);
   return (
     <>
-      {admin && (
-        <div className="toolbar">
+      <div className="toolbar">
+        <label className="search">
+          <input
+            type="search"
+            aria-label={t("searchProjectMembers")}
+            placeholder={t("searchProjectMembers")}
+            value={search}
+            onChange={(event) => {
+              setSearch(event.target.value);
+              setCollapsed([]);
+            }}
+          />
+          <MagnifyingGlassIcon aria-hidden className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2" />
+        </label>
+        {admin && (
           <button className="primary" onClick={() => set(null)}>
             {t("addMember")}
           </button>
-        </div>
-      )}
-      <div className="panel rows">
-        {list?.map((m) => (
-          <div className="row" key={m.user.id}>
-            <div className="grow">
-              <strong>{m.user.displayName}</strong>
-              <p className="subtle">
-                {t(m.preset === "MANAGER" ? "manager" : "base")}
-              </p>
-            </div>
-            <button
-              className="secondary"
-              disabled={
-                !admin &&
-                (m.user.id === profile.user.id ||
-                  m.preset === "MANAGER" ||
-                  m.permissions.includes("MANAGE_PERMISSIONS"))
-              }
-              onClick={() => set(m)}
-            >
-              {t("permissions")}
-            </button>
-          </div>
-        ))}
-        {!list?.length && <p className="empty">{c("empty")}</p>}
+        )}
       </div>
+      {!groups.length && (
+        <p className="empty">{term ? t("noMatchingMembers") : c("empty")}</p>
+      )}
+      <Accordion.Root
+        type="multiple"
+        className="stack"
+        value={groups
+          .filter((group) => !collapsed.includes(group.id))
+          .map((group) => group.id)}
+        onValueChange={(open) =>
+          setCollapsed(
+            groups
+              .filter((group) => !open.includes(group.id))
+              .map((group) => group.id),
+          )
+        }
+      >
+        {groups.map((group) => (
+          <Accordion.Item className="panel" key={group.id} value={group.id}>
+            <Accordion.Header asChild>
+              <h2>
+                <Accordion.Trigger className="group flex w-full items-center gap-2 px-3 py-3 text-start">
+                  <ChevronDownIcon
+                    aria-hidden
+                    className="shrink-0 group-data-[state=closed]:-rotate-90"
+                  />
+                  <span className="grow wrap-anywhere">{group.name}</span>
+                  <span className="subtle">{group.members.length}</span>
+                </Accordion.Trigger>
+              </h2>
+            </Accordion.Header>
+            <Accordion.Content className="rows">
+              {group.members.map((m) => (
+                <div className="row" key={m.user.id}>
+                  <InitialsAvatar name={m.user.displayName} />
+                  <div className="min-w-0 grow wrap-anywhere">
+                    <strong>{m.user.displayName}</strong>
+                    <p className="subtle">
+                      {t(m.preset === "MANAGER" ? "manager" : "base")}
+                    </p>
+                  </div>
+                  <button
+                    className="secondary"
+                    disabled={
+                      !admin &&
+                      (m.user.id === profile.user.id ||
+                        m.preset === "MANAGER" ||
+                        m.permissions.includes("MANAGE_PERMISSIONS"))
+                    }
+                    onClick={() => set(m)}
+                  >
+                    {t("permissions")}
+                  </button>
+                </div>
+              ))}
+            </Accordion.Content>
+          </Accordion.Item>
+        ))}
+      </Accordion.Root>
       {edit !== undefined && (
         <PermissionForm
           scope={scope}

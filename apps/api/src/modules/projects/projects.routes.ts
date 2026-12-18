@@ -375,9 +375,25 @@ export function projectRoutes(route: Endpoint) {
   );
   route("GET", P + "/members", (ctx) => {
     const p = ctx.project(ctx.params.projectId, "MANAGE_PERMISSIONS");
+    const visibleTeams = new Map(
+      ctx.allowed
+        .filter((pair) => pair.projectId === p.id)
+        .map((pair) => [pair.id, pair.teamId]),
+    );
+    const teamsByUser = new Map<string, string[]>();
+    for (const membership of ctx.db.projectTeamMembers) {
+      const teamId = visibleTeams.get(membership.projectTeamId);
+      if (!teamId) continue;
+      const teams = teamsByUser.get(membership.userId) ?? [];
+      teams.push(teamId);
+      teamsByUser.set(membership.userId, teams);
+    }
     return ctx.db.projectMembers
       .filter((m) => m.projectId === p.id)
-      .map((m) => asMember(ctx.db, m));
+      .map((m) => ({
+        ...asMember(ctx.db, m),
+        teamIds: teamsByUser.get(m.userId) ?? [],
+      }));
   });
   route(
     "POST",
