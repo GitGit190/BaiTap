@@ -7,15 +7,15 @@ import { useWrite } from "@/hooks/useWrite";
 import { useDrawer } from "./TaskDrawer";
 import { Status } from "./Status";
 export function Backlog(scope: ProjectScope) {
-  const { project, teamBase } = scope;
+  const { project, projectTeamApiPath } = scope;
   const t = useTranslations("tasks"),
     s = useTranslations("sprints"),
     c = useTranslations("common");
   const show = project.permissions.includes("VIEW_SPRINT");
   const { create, drawer, open } = useDrawer(scope);
   const { write, isLoading } = useWrite();
-  const backlog = tasksApi.useBacklogQuery(teamBase);
-  const board = tasksApi.useBoardQuery(teamBase, { skip: !show });
+  const backlog = tasksApi.useBacklogQuery(projectTeamApiPath);
+  const board = tasksApi.useBoardQuery(projectTeamApiPath, { skip: !show });
   if (backlog.error || !backlog.currentData)
     return <QueryState query={backlog} />;
   if (show && (board.error || !board.currentData))

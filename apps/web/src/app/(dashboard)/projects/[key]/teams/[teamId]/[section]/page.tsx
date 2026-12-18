@@ -9,17 +9,20 @@ export default function Page() {
   return (
     <Workspace>
       {(s) => {
-        const { area, project, pair } = s;
+        const { activeSection, project, pair } = s;
         if (!project || !pair) return null;
         const props = { ...s, project };
         if (project.permissions.includes("VIEW_TASK")) {
-          if (area === "board") return <Board {...props} key={pair.id} />;
-          if (area === "backlog") return <Backlog {...props} key={pair.id} />;
+          if (activeSection === "board")
+            return <Board {...props} key={pair.id} />;
+          if (activeSection === "backlog")
+            return <Backlog {...props} key={pair.id} />;
         }
         if (
           project.permissions.includes("VIEW_SPRINT") &&
-          (area === "sprints" ||
-            (area === "reports" && project.permissions.includes("VIEW_REPORT")))
+          (activeSection === "sprints" ||
+            (activeSection === "reports" &&
+              project.permissions.includes("VIEW_REPORT")))
         )
           return <Planning {...props} key={pair.id} />;
         return t("noAccess");

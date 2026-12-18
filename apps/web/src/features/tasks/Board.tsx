@@ -26,14 +26,14 @@ import { useDrawer } from "./TaskDrawer";
 import { Progress } from "../sprints/Reports";
 import "./board.css";
 export function Board(scope: ProjectScope) {
-  const { teamBase, project } = scope,
+  const { projectTeamApiPath, project } = scope,
     t = useTranslations("tasks");
   const { create, drawer, open } = useDrawer(scope);
   const [filter, setFilter] = useState("all");
-  const result = tasksApi.useBoardQuery(teamBase, {
+  const result = tasksApi.useBoardQuery(projectTeamApiPath, {
     refetchOnMountOrArgChange: true,
   });
-  const members = projectsApi.useAssigneesQuery(teamBase);
+  const members = projectsApi.useAssigneesQuery(projectTeamApiPath);
   if (result.error || !result.currentData)
     return <QueryState query={result} view="board" />;
   const { tasks, sprints } = result.currentData;

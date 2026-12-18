@@ -82,7 +82,7 @@ function Content({
   const [editing, edit] = useState<Task>();
   const { write, isLoading } = useWrite();
   const { id, version, teamId, sprintId } = task;
-  const team = scope.base + "/teams/" + teamId,
+  const team = scope.projectApiPath + "/teams/" + teamId,
     url = "/tasks/" + id;
   const can = (key: Permission) =>
     !scope.project.archivedAt && scope.project.permissions.includes(key);

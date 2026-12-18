@@ -56,7 +56,7 @@ function TaskTitle({
   );
 }
 export function TaskList(scope: ProjectScope) {
-  const { base, path, project } = scope;
+  const { projectApiPath, path, project } = scope;
   const t = useTranslations("tasks"),
     c = useTranslations("common"),
     router = useRouter(),
@@ -81,12 +81,12 @@ export function TaskList(scope: ProjectScope) {
     (p) => !query.teamId || query.teamId === p.teamId,
   );
   const directory = tasksApi.useDirectoryQuery({
-    teams: groups.map((x) => base + "/teams/" + x.teamId),
+    teams: groups.map((x) => projectApiPath + "/teams/" + x.teamId),
     showSprints,
   });
   const { people = [], sprints = [] } = directory.currentData ?? {};
   const result = tasksApi.useListInfiniteQuery(
-    { url: base + "/tasks", params: query },
+    { url: projectApiPath + "/tasks", params: query },
     { refetchOnMountOrArgChange: true },
   );
   const pages = result.currentData?.pages;

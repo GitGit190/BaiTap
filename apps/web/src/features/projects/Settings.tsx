@@ -9,11 +9,11 @@ import { useWrite } from "@/hooks/useWrite";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export function Members(scope: ProjectScope) {
-  const { base, admin, profile } = scope;
+  const { projectApiPath, admin, profile } = scope;
   const t = useTranslations("projects"),
     c = useTranslations("common");
   const [edit, set] = useState<Member | null>();
-  const members = projectsApi.useMembersQuery(base);
+  const members = projectsApi.useMembersQuery(projectApiPath);
   const list = members.currentData;
   const users = projectsApi.useUsersQuery(undefined, { skip: !admin });
   if (members.error || !list) return <QueryState query={members} />;
@@ -139,7 +139,7 @@ function PermissionForm({
             write(
               {
                 url:
-                  scope.base +
+                  scope.projectApiPath +
                   "/members" +
                   (member ? "/" + uid + "/permissions" : ""),
                 method: member ? "PUT" : "POST",
@@ -161,7 +161,7 @@ function PermissionForm({
   );
 }
 
-export function ProjectTeams({ base, project }: ProjectScope) {
+export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
   const t = useTranslations("projects"),
     c = useTranslations("common");
   const [team, setTeam] = useState(""),
@@ -171,10 +171,10 @@ export function ProjectTeams({ base, project }: ProjectScope) {
   const [link, setLink] = useState("");
   const { write, isLoading } = useWrite();
   const groups = projectsApi.useTeamsQuery(),
-    members = projectsApi.useMembersQuery(base);
+    members = projectsApi.useMembersQuery(projectApiPath);
   const teamId = team || project.teams[0]?.teamId || "";
   const roster = projectsApi.useRosterQuery(teamId, { skip: !teamId });
-  const path = base + "/teams/" + teamId;
+  const path = projectApiPath + "/teams/" + teamId;
   const { currentData: people = [] } = projectsApi.useAssigneesQuery(path, {
     skip: !teamId,
   });
@@ -196,7 +196,11 @@ export function ProjectTeams({ base, project }: ProjectScope) {
           disabled={!link || isLoading}
           onClick={() =>
             write(
-              { method: "POST", url: base + "/teams", data: { teamId: link } },
+              {
+                method: "POST",
+                url: projectApiPath + "/teams",
+                data: { teamId: link },
+              },
               () => setLink(""),
             )
           }
@@ -318,14 +322,14 @@ export function ProjectTeams({ base, project }: ProjectScope) {
   );
 }
 
-export function Activity({ base }: ProjectScope) {
+export function Activity({ projectApiPath }: ProjectScope) {
   const t = useTranslations("projects"),
     locale = useLocale();
   const [action, setAction] = useState(""),
     [actor, setActor] = useState(""),
     [page, setPage] = useState(1);
   const logsQuery = projectsApi.useAuditQuery({
-    url: base + "/audit-logs",
+    url: projectApiPath + "/audit-logs",
     params: { action: action || undefined, actorId: actor || undefined, page },
   });
   const logs = logsQuery.currentData;

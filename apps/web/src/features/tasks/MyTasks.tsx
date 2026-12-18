@@ -44,9 +44,9 @@ export function MyTasks(scope: Scope) {
             ...scope,
             project,
             pair,
-            base: "/projects/" + project.id,
-            teamBase: "/projects/" + project.id + "/teams/" + pair.teamId,
-            page: "/projects/" + project.key,
+            projectApiPath: "/projects/" + project.id,
+            projectTeamApiPath:
+              "/projects/" + project.id + "/teams/" + pair.teamId,
           }}
         />
       )}

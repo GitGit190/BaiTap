@@ -19,17 +19,17 @@ export function TaskForm({
 }) {
   const t = useTranslations("tasks"),
     c = useTranslations("common");
-  const { base, pair, project } = scope;
+  const { projectApiPath, pair, project } = scope;
   const [team, setTeam] = useState(
     task?.teamId ?? pair?.teamId ?? project.teams[0]?.teamId,
   );
-  const url = base + "/teams/" + team;
+  const url = projectApiPath + "/teams/" + team;
   const assign = !task && project.permissions.includes("ASSIGN_TASK");
   const plan =
     !task &&
     project.permissions.includes("VIEW_SPRINT") &&
     project.permissions.includes("MANAGE_SPRINT_TASKS") &&
-    scope.area !== "backlog";
+    scope.activeSection !== "backlog";
   const members = projectsApi.useAssigneesQuery(url, { skip: !assign });
   const sprints = tasksApi.useSprintsQuery(url, { skip: !plan });
   const { write, isLoading } = useWrite();
@@ -68,7 +68,9 @@ export function TaskForm({
         <Choice
           label={t("team")}
           value={team}
-          disabled={!!scope.teamBase && scope.area !== "list"}
+          disabled={
+            !!scope.projectTeamApiPath && scope.activeSection !== "list"
+          }
           options={project.teams.map((p) => ({
             label: p.name,
             value: p.teamId,

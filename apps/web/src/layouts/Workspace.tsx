@@ -28,10 +28,9 @@ export type Scope = {
   project?: Project;
   pair?: ProjectTeam;
   path: string;
-  area: string;
-  base: string;
-  teamBase: string;
-  page: string;
+  activeSection: string;
+  projectApiPath: string;
+  projectTeamApiPath: string;
 };
 export type ProjectScope = Scope & { project: Project };
 export function Workspace({
@@ -55,40 +54,54 @@ function Frame({
   const path = usePathname(),
     router = useRouter(),
     t = useTranslations("projects");
-  const [, root, key, group, teamId] = path.split("/");
-  const project = profile.projects.find((p) => p.key === key);
+  const pathSegments = path.split("/").filter(Boolean);
+  const [routeRoot, projectKey, projectSubroute, routeTeamId] = pathSegments;
+  const activeSection = pathSegments.at(-1) ?? "projects";
+  const project =
+    routeRoot === "projects"
+      ? profile.projects.find((candidate) => candidate.key === projectKey)
+      : undefined;
   const pair =
-    project?.teams.find((x) => x.teamId === teamId) ??
-    (group !== "teams" && project?.teams.length === 1
+    project?.teams.find((team) => team.teamId === routeTeamId) ??
+    (projectSubroute !== "teams" && project?.teams.length === 1
       ? project.teams[0]
       : undefined);
   const admin = profile.user.role === "ADMIN";
-  const area = path.split("/").at(-1)!,
-    base = project ? "/projects/" + project.id : "",
-    teamBase = pair ? base + "/teams/" + pair.teamId : "",
-    page = project ? "/projects/" + project.key : "";
+  const projectApiPath = project ? `/projects/${project.id}` : "";
+  const projectTeamApiPath =
+    project && pair ? `${projectApiPath}/teams/${pair.teamId}` : "";
+  const projectPagePath = project ? `/projects/${project.key}` : "";
   const links: NavLink[] = [];
   if (project) {
-    const teamPage = page + "/teams/" + (pair?.teamId ?? "choose");
+    const projectTeamPagePath =
+      projectPagePath + "/teams/" + (pair?.teamId ?? "choose");
     if (project.permissions.includes("VIEW_TASK"))
       links.push(
-        ["list", page + "/list", ReaderIcon],
-        ["board", teamPage + "/board", ColumnsIcon],
-        ["backlog", teamPage + "/backlog", LayersIcon],
+        ["list", projectPagePath + "/list", ReaderIcon],
+        ["board", projectTeamPagePath + "/board", ColumnsIcon],
+        ["backlog", projectTeamPagePath + "/backlog", LayersIcon],
       );
     if (project.permissions.includes("VIEW_SPRINT"))
-      links.push(["sprints", teamPage + "/sprints", TimerIcon]);
+      links.push(["sprints", projectTeamPagePath + "/sprints", TimerIcon]);
     if (project.permissions.includes("VIEW_REPORT"))
-      links.push(["reports", teamPage + "/reports", BarChartIcon]);
+      links.push(["reports", projectTeamPagePath + "/reports", BarChartIcon]);
     if (
       !project.archivedAt &&
       project.permissions.includes("MANAGE_PERMISSIONS")
     )
-      links.push(["members", page + "/settings/members", PersonIcon]);
+      links.push([
+        "members",
+        projectPagePath + "/settings/members",
+        PersonIcon,
+      ]);
     if (admin && !project.archivedAt)
-      links.push(["teams", page + "/settings/teams", GearIcon]);
+      links.push(["teams", projectPagePath + "/settings/teams", GearIcon]);
     if (project.permissions.includes("VIEW_AUDIT"))
-      links.push(["activity", page + "/settings/activity", ActivityLogIcon]);
+      links.push([
+        "activity",
+        projectPagePath + "/settings/activity",
+        ActivityLogIcon,
+      ]);
   }
   const globalLinks: NavLink[] = [["projects", "/projects", DashboardIcon]];
   if (admin)
@@ -102,16 +115,16 @@ function Frame({
       ["myTeams", "/my-teams", MixerHorizontalIcon],
     );
   const title =
-    root === "my-tasks"
+    routeRoot === "my-tasks"
       ? "myTasks"
-      : root === "my-teams"
+      : routeRoot === "my-teams"
         ? "myTeams"
-        : root === "admin" && area === "teams"
+        : routeRoot === "admin" && activeSection === "teams"
           ? "roster"
-          : t.has(area)
-            ? area
+          : t.has(activeSection)
+            ? activeSection
             : "projects";
-  const chooseTeam = project && group === "teams";
+  const chooseTeam = project && projectSubroute === "teams";
   const renderLinks = (items: NavLink[]) =>
     items.map(([label, href, Icon]) => (
       <Link
@@ -159,7 +172,9 @@ function Frame({
       <main className="workspace-main">
         <div className="canvas">
           <div className="section-heading">
-            <h1>{project && area === "board" ? project.name : t(title)}</h1>
+            <h1>
+              {project && activeSection === "board" ? project.name : t(title)}
+            </h1>
             {chooseTeam && project.teams.length > 0 && (
               <Choice
                 label={t("team")}
@@ -169,12 +184,16 @@ function Frame({
                   value: p.teamId,
                   label: p.name,
                 }))}
-                onChange={(v) => router.push(page + "/teams/" + v + "/" + area)}
+                onChange={(selectedTeamId) =>
+                  router.push(
+                    `${projectPagePath}/teams/${selectedTeamId}/${activeSection}`,
+                  )
+                }
               />
             )}
           </div>
-          {(root === "projects" && key && !project) ||
-          (root === "admin" && !admin) ? (
+          {(routeRoot === "projects" && projectKey && !project) ||
+          (routeRoot === "admin" && !admin) ? (
             <p>{t("noAccess")}</p>
           ) : chooseTeam && !pair ? (
             <div className="empty">
@@ -187,10 +206,9 @@ function Frame({
               project,
               pair,
               path,
-              area,
-              base,
-              teamBase,
-              page,
+              activeSection,
+              projectApiPath,
+              projectTeamApiPath,
             })
           )}
         </div>

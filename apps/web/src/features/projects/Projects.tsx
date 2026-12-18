@@ -153,14 +153,14 @@ export function Projects({ profile, admin }: Scope) {
     </>
   );
 }
-export function Directory({ area, profile }: Scope) {
+export function Directory({ activeSection, profile }: Scope) {
   const t = useTranslations("projects"),
     a = useTranslations("auth"),
     c = useTranslations("common");
   const [edit, set] = useState<Edit>(),
     [member, choose] = useState("");
   const { write } = useWrite();
-  const accounts = area === "users";
+  const accounts = activeSection === "users";
   const params = useSearchParams();
   const urlSearch = accounts ? (params.get("q") ?? "") : "";
   const urlRole = accounts ? params.get("role") : null;
@@ -254,7 +254,7 @@ export function Directory({ area, profile }: Scope) {
     set({
       title: id ? c("edit") : label,
       request: {
-        url: "/" + area + (id ? "/" + id : ""),
+        url: "/" + activeSection + (id ? "/" + id : ""),
         method: id ? "PATCH" : "POST",
       },
       fields: accounts

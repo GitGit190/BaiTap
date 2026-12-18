@@ -14,17 +14,17 @@ import {
 } from "@radix-ui/react-icons";
 import { Progress, Reports } from "./Reports";
 export function Planning(scope: ProjectScope) {
-  const query = tasksApi.useSprintsQuery(scope.teamBase, {
+  const query = tasksApi.useSprintsQuery(scope.projectTeamApiPath, {
     refetchOnMountOrArgChange: true,
   });
   if (query.error || !query.currentData)
     return (
       <QueryState
         query={query}
-        view={scope.area === "reports" ? "reports" : "rows"}
+        view={scope.activeSection === "reports" ? "reports" : "rows"}
       />
     );
-  if (scope.area === "reports")
+  if (scope.activeSection === "reports")
     return <Reports scope={scope} sprints={query.currentData} />;
   return <Sprints scope={scope} sprints={query.currentData} />;
 }
@@ -35,11 +35,11 @@ function Sprints({
   scope: ProjectScope;
   sprints: Sprint[];
 }) {
-  const { admin, teamBase, project } = scope;
+  const { admin, projectTeamApiPath, project } = scope;
   const t = useTranslations("sprints"),
     a = useTranslations("tasks"),
     c = useTranslations("common");
-  const url = teamBase + "/sprints";
+  const url = projectTeamApiPath + "/sprints";
   const [edit, setEdit] =
     useState<Omit<ComponentProps<typeof Editor>, "close">>();
   const { write, isLoading } = useWrite();

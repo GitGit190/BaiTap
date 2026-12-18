@@ -55,7 +55,7 @@ export function Progress({
   chart?: boolean;
 }) {
   const query = tasksApi.useReportQuery(
-    scope.teamBase + "/sprints/" + sprint.id,
+    scope.projectTeamApiPath + "/sprints/" + sprint.id,
     { refetchOnMountOrArgChange: true },
   );
   const t = useTranslations("sprints");
