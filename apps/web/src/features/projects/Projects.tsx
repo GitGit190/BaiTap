@@ -39,8 +39,13 @@ export function Projects({ profile, admin }: Scope) {
         url: "/projects" + (p ? "/" + p.id : ""),
       },
       fields: [
-        { name: "name", value: p?.name, label: t("projectName") },
-        { name: "key", label: t("key"), value: p?.key },
+        {
+          name: "name",
+          value: p?.name,
+          label: t("projectName"),
+          width: "wide",
+        },
+        { name: "key", label: t("key"), value: p?.key, width: "compact" },
         {
           name: "description",
           label: t("description"),
@@ -146,7 +151,7 @@ export function Projects({ profile, admin }: Scope) {
     </>
   );
 }
-export function Directory({ area }: Scope) {
+export function Directory({ area, profile }: Scope) {
   const t = useTranslations("projects"),
     a = useTranslations("auth"),
     c = useTranslations("common");
@@ -252,29 +257,58 @@ export function Directory({ area }: Scope) {
       },
       fields: accounts
         ? [
-            { name: "displayName", label: t("name"), value: u?.displayName },
-            ...(!id
+            {
+              name: "displayName",
+              label: t("name"),
+              value: u?.displayName,
+              width: "wide",
+            },
+            {
+              name: "role",
+              label: t("role"),
+              value: u?.role ?? "MEMBER",
+              width: "compact",
+              options: [
+                { label: a("member"), value: "MEMBER" },
+                { label: a("admin"), value: "ADMIN" },
+              ],
+            },
+            {
+              name: "email",
+              label: a("email"),
+              type: "email",
+              value: u?.email,
+              width: id ? "wide" : undefined,
+            },
+            ...(id
               ? [
-                  { name: "email", label: a("email"), type: "email" },
-                  { name: "password", label: a("password"), type: "password" },
                   {
-                    name: "role",
-                    label: t("role"),
-                    value: "MEMBER",
+                    name: "disabled",
+                    label: t("accountStatus"),
+                    value: u?.disabledAt ? "true" : "false",
+                    width: "compact" as const,
+                    locked: id === profile.user.id,
+                    parse: (value: string) => value === "true",
                     options: [
-                      { label: a("member"), value: "MEMBER" },
-                      { label: a("admin"), value: "ADMIN" },
+                      { value: "false", label: t("accountActive") },
+                      { value: "true", label: t("accountDisabled") },
                     ],
                   },
                 ]
-              : []),
+              : [{ name: "password", label: a("password"), type: "password" }]),
           ]
         : [
-            { name: "name", label: t("name"), value: team?.name },
+            {
+              name: "name",
+              label: t("name"),
+              value: team?.name,
+              width: "wide",
+            },
             {
               name: "type",
               label: t("type"),
               value: team?.type ?? "FUNCTIONAL",
+              width: "compact",
               options: typeOptions,
             },
           ],

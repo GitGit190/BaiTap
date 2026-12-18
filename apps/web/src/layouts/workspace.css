@@ -429,3 +429,27 @@ pre {
 .user-directory-filters input {
   width: min(100%, 18rem);
 }
+
+@media (min-width: 600px) {
+  .edit-form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+    align-items: start;
+  }
+  .edit-form-grid > * {
+    grid-column: 1 / -1;
+  }
+  .edit-form-grid > [data-field-width="wide"] {
+    grid-column: 1;
+  }
+  .edit-form-grid > [data-field-width="compact"] {
+    grid-column: 2;
+  }
+  .edit-form-grid > label {
+    min-width: 0;
+  }
+  .edit-form-grid .choice {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

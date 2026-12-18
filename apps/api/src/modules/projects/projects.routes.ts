@@ -125,14 +125,36 @@ export function projectRoutes(route: Endpoint) {
   route("PATCH", "/users/:userId", (ctx) => {
     ctx.admin();
     const input = userSchema
-      .pick({ displayName: true })
-      .extend({ disabled: z.boolean() })
+      .pick({ displayName: true, role: true })
+      .extend({ email: loginSchema.shape.email, disabled: z.boolean() })
       .partial()
       .refine((v) => Object.keys(v).length > 0)
       .parse(ctx.req.body);
     const user = find(ctx.db.users.find((u) => u.id === ctx.params.userId));
     const before = publicUser(user);
-    if (input.disabled !== undefined) {
+    if (input.email !== undefined) {
+      ensure(
+        !ctx.db.users.some(
+          (other) =>
+            other.id !== user.id && other.email.toLowerCase() === input.email,
+        ),
+        409,
+        "EMAIL_IN_USE",
+      );
+      user.email = input.email;
+    }
+    if (input.role !== undefined) {
+      const isLastActiveAdmin =
+        user.role === "ADMIN" &&
+        !user.disabledAt &&
+        !ctx.db.users.some(
+          (other) =>
+            other.id !== user.id && other.role === "ADMIN" && !other.disabledAt,
+        );
+      ensure(input.role !== "MEMBER" || !isLastActiveAdmin, 409, "LAST_ADMIN");
+      user.role = input.role;
+    }
+    if (input.disabled !== undefined && input.disabled !== !!user.disabledAt) {
       ensure(!input.disabled || user.id !== ctx.user.id, 409, "SELF_DISABLE");
       user.disabledAt = input.disabled ? ctx.now : null;
       if (input.disabled)

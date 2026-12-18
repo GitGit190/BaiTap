@@ -278,3 +278,5 @@ Tài khoản ở cuối sidebar hiển thị tên và email trong một pill. N�
 Danh bạ Users hiển thị vai trò trong cột riêng. Admin dùng pill đỏ nhạt, Member dùng pill xám. Trên điện thoại, thao tác của hàng nằm bên dưới tên, email và vai trò.
 
 Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò cùng nhóm bên trái. Nút tạo người dùng nằm ở mép phải.
+
+Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 khi đủ chỗ, ví dụ tên và vai trò, email và trạng thái, tên task và ưu tiên. Màn hình hẹp xếp các trường theo chiều dọc.

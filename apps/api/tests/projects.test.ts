@@ -27,6 +27,39 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
     await call("GET", "/directory/users?role=MEMBER&q=alex")
   ).json();
   expect(noMatch.meta.total).toBe(0);
+  const created = (
+    await call("POST", "/users", {
+      displayName: "Edit Example",
+      email: "edit-example@colen.test",
+      password: "OnlyForTest123!",
+      role: "MEMBER",
+    })
+  ).json();
+  const userPath = "/users/" + created.id;
+  expect(
+    (await member.call("PATCH", userPath, { role: "ADMIN" })).statusCode,
+  ).toBe(403);
+  expect(
+    (await call("PATCH", "/users/" + profile.user.id, { role: "MEMBER" }))
+      .statusCode,
+  ).toBe(409);
+  expect(
+    (await call("PATCH", userPath, { email: "ADMIN@COLEN.TEST" })).statusCode,
+  ).toBe(409);
+  const update = await call("PATCH", userPath, {
+    displayName: "Updated Example",
+    email: "UPDATED@COLEN.TEST",
+    role: "ADMIN",
+    disabled: true,
+  });
+  expect(update.statusCode).toBe(200);
+  expect(update.json()).toMatchObject({
+    displayName: "Updated Example",
+    email: "updated@colen.test",
+    role: "ADMIN",
+    disabledAt: expect.any(String),
+  });
+  expect(update.json()).not.toHaveProperty("passwordHash");
   const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
   expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
   expect((await member.call("GET", project + "/members")).statusCode).toBe(403);

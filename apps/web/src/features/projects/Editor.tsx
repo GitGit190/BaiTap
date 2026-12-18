@@ -15,6 +15,8 @@ type Field = {
   type?: string;
   options?: { value: string; label: string }[];
   locked?: boolean;
+  width?: "wide" | "compact";
+  parse?: (value: string) => string | boolean;
 };
 export function Editor({
   title,
@@ -49,19 +51,21 @@ export function Editor({
   return (
     <Modal title={title} close={close}>
       <form
-        className="stack"
+        className="stack edit-form-grid"
         onSubmit={handleSubmit((values) => {
-          const data: Record<string, string | null> = {};
+          const data: Record<string, string | boolean | null> = {};
           for (const f of fields)
             if (!f.locked)
               data[f.name] =
-                f.optional && !values[f.name] ? null : values[f.name];
+                f.optional && !values[f.name]
+                  ? null
+                  : (f.parse?.(values[f.name]) ?? values[f.name]);
           void write({ ...request, ...(fields.length ? { data } : {}) }, close);
         })}
       >
         {note && <p>{note}</p>}
         {fields.map((f) => (
-          <label key={f.name}>
+          <label key={f.name} data-field-width={f.width}>
             {f.label}
             {f.options ? (
               <Controller
@@ -72,6 +76,7 @@ export function Editor({
                     label={f.label}
                     options={f.options!}
                     value={field.value}
+                    disabled={f.locked}
                     onChange={field.onChange}
                   />
                 )}

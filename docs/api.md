@@ -140,3 +140,5 @@ Các nguồn cho thiết kế xác thực gồm [OWASP Session Management](https
 Hai endpoint dành cho Admin, `GET /directory/users` và `GET /directory/teams`, nhận `page` và `pageSize`, trả `items` và `meta`. Trang team chứa luôn thành viên và chức danh. Giao diện tải thêm 40 dòng mỗi lượt cuộn.
 
 Danh bạ người dùng nhận thêm `q` để tìm trong tên hoặc email, không phân biệt hoa thường, và `role` để lọc `ADMIN` hoặc `MEMBER`. API áp dụng cả hai trước khi phân trang.
+
+Admin có thể sửa `displayName`, `email`, `role` và trạng thái `disabled` qua `PATCH /users/{userId}`. Email được chuẩn hóa chữ thường và kiểm tra trùng. API từ chối hạ vai trò của Admin đang hoạt động cuối cùng và từ chối tự vô hiệu hóa.

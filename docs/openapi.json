@@ -3632,6 +3632,17 @@
           },
           "disabled": {
             "type": "boolean"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "ADMIN",
+              "MEMBER"
+            ]
           }
         },
         "minProperties": 1

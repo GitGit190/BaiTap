@@ -51,7 +51,7 @@ export function TaskForm({
   const values = useWatch({ control });
   return (
     <form
-      className="stack"
+      className="stack edit-form-grid"
       onSubmit={handleSubmit(async (data) => {
         await write(
           {
@@ -80,16 +80,11 @@ export function TaskForm({
           }}
         />
       )}
-      <label>
+      <label data-field-width="wide">
         {t("title")}
         <input autoFocus maxLength={255} {...register("title")} />
       </label>
-      {errors.title && <p role="alert">{t("invalid")}</p>}
-      <label>
-        {t("description")}
-        <textarea rows={5} {...register("description")} />
-      </label>
-      <label>
+      <label data-field-width="compact">
         {t("priority")}
         <Choice
           label={t("priority")}
@@ -100,6 +95,11 @@ export function TaskForm({
           value={values.priority!}
           onChange={(v) => setValue("priority", priority.parse(v))}
         />
+      </label>
+      {errors.title && <p role="alert">{t("invalid")}</p>}
+      <label>
+        {t("description")}
+        <textarea rows={5} {...register("description")} />
       </label>
       <label>
         {t("dueDate")}

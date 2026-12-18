@@ -120,3 +120,5 @@ Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. 
 Danh bạ demo có 500 người dùng và 100 nhóm. Kiểm tra bằng tài khoản Admin, cuộn tới bản ghi cuối ở từng danh bạ và đối chiếu tổng API với số hàng đang nằm trong DOM.
 
 Với danh bạ Users, thử tìm theo tên và email viết hoa, kết hợp vai trò, rồi đối chiếu tổng kết quả API trước khi cuộn tải thêm.
+
+Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xác minh email trùng bị từ chối, không thể hạ quyền Admin hoạt động cuối cùng và Member không gọi được API sửa user.

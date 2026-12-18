@@ -11,13 +11,15 @@ export function useWrite() {
       const status = "status" in r.error ? r.error.status : 0;
       toast.error(
         t(
-          status === 412
-            ? "conflict"
-            : status === 409
-              ? "exists"
-              : [403, 404].includes(status)
-                ? "noAccess"
-                : "retry",
+          "code" in r.error && r.error.code === "LAST_ADMIN"
+            ? "lastAdmin"
+            : status === 412
+              ? "conflict"
+              : status === 409
+                ? "exists"
+                : [403, 404].includes(status)
+                  ? "noAccess"
+                  : "retry",
         ),
       );
       return false;
