@@ -4,6 +4,8 @@
 
 Giao diện Colen tham khảo cách tổ chức của Jira. Ưu tiên nhận biết dự án và nhóm đang xem, chuyển nhanh giữa List, Board, Backlog và Reports, mở chi tiết tại chỗ. Dùng tên và nhận diện Colen, Tailwind CSS, Radix UI và Radix Icons. Có thể dùng thành phần shadcn/ui dựa trên Radix, thống nhất icon bằng `@radix-ui/react-icons`. Dùng Sonner cho thông báo ngắn, giữ lỗi cần xử lý cạnh trường nhập hoặc thẻ liên quan.
 
+Bấm tên sprint để mở danh sách công việc của sprint trong drawer bên phải. Đóng drawer để trở về danh sách sprint với bộ lọc nhóm đang chọn.
+
 ## Design token
 
 Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích sử dụng và trỏ thẳng đến giá trị. Ví dụ, nút chính và checkbox đã chọn cùng dùng `--action-primary`. Không tạo thêm bảng màu đánh số hay biến riêng cho từng component.

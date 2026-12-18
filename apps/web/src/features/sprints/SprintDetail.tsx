@@ -8,7 +8,9 @@ import { useDrawer } from "@/features/tasks/TaskDrawer";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { tasksApi } from "@/services/tasksApi";
 
-export function SprintDetail(scope: ProjectScope & { sprintId: string }) {
+export function SprintDetail(
+  scope: ProjectScope & { sprintId: string; embedded?: boolean },
+) {
   const t = useTranslations("tasks");
   const s = useTranslations("sprints");
   const p = useTranslations("projects");
@@ -23,10 +25,12 @@ export function SprintDetail(scope: ProjectScope & { sprintId: string }) {
     : base + "/teams/" + scope.pair?.teamId + "/sprints";
   return (
     <div className="stack">
-      <Link className="secondary self-start" href={back}>
-        <ChevronLeftIcon />
-        {p("sprints")}
-      </Link>
+      {!scope.embedded && (
+        <Link className="secondary self-start" href={back}>
+          <ChevronLeftIcon />
+          {p("sprints")}
+        </Link>
+      )}
       {query.error || !query.currentData ? (
         <QueryState query={query} />
       ) : (
@@ -36,7 +40,7 @@ export function SprintDetail(scope: ProjectScope & { sprintId: string }) {
           return (
             <>
               <div className="row">
-                <h2>{sprint.name}</h2>
+                {!scope.embedded && <h2>{sprint.name}</h2>}
                 <span className="rounded-full bg-(--surface-hover) px-3 py-1">
                   {scope.pair?.name}
                 </span>

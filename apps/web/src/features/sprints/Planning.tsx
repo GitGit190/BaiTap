@@ -1,5 +1,5 @@
 import { useState, type ComponentProps } from "react";
-import Link from "next/link";
+import { SprintDetail } from "./SprintDetail";
 import { Choice } from "@/components/ui/Controls";
 import { Modal } from "@/components/ui/Modal";
 import { useTranslations } from "next-intl";
@@ -167,6 +167,10 @@ function Sprints({
   const url = projectTeamApiPath + "/sprints";
   const [edit, setEdit] =
     useState<Omit<ComponentProps<typeof Editor>, "close">>();
+  const [selectedSprintId, selectSprint] = useState<string>();
+  const selectedSprint = sprints.find(
+    (sprint) => sprint.id === selectedSprintId,
+  );
   const { write, isLoading } = useWrite();
   const planned = sprints.filter((s) => s.state === "PLANNED");
   const active = sprints.find((s) => s.state === "ACTIVE");
@@ -207,12 +211,13 @@ function Sprints({
             <div className="row">
               <h2>
                 {project.permissions.includes("VIEW_TASK") && scope.pair ? (
-                  <Link
+                  <button
+                    type="button"
                     className="task-link"
-                    href={`/projects/${project.key}/sprints/${scope.pair.teamId}/${s.id}`}
+                    onClick={() => selectSprint(s.id)}
                   >
                     {s.name}
-                  </Link>
+                  </button>
                 ) : (
                   s.name
                 )}
@@ -309,6 +314,15 @@ function Sprints({
         );
       })}
       {edit && <Editor {...edit} close={() => setEdit(undefined)} />}
+      {selectedSprint && (
+        <Modal
+          drawer
+          title={selectedSprint.name}
+          close={() => selectSprint(undefined)}
+        >
+          <SprintDetail {...scope} sprintId={selectedSprint.id} embedded />
+        </Modal>
+      )}
     </div>
   );
 }
