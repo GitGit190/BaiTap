@@ -51,10 +51,22 @@ const teamBody = teamSchema.pick({ name: true, type: true });
 export function projectRoutes(route: Endpoint) {
   route("GET", "/directory/users", (ctx) => {
     ctx.admin();
-    const page = paginate(
-      ctx.db.users,
-      z.object(pageFields).parse(ctx.req.query),
+    const filters = z
+      .object({
+        ...pageFields,
+        q: z.string().trim().max(254).optional(),
+        role: role.optional(),
+      })
+      .parse(ctx.req.query);
+    const search = filters.q?.toLowerCase();
+    const matches = ctx.db.users.filter(
+      (user) =>
+        (!filters.role || user.role === filters.role) &&
+        (!search ||
+          user.displayName.toLowerCase().includes(search) ||
+          user.email.toLowerCase().includes(search)),
     );
+    const page = paginate(matches, filters);
     return { ...page, items: page.items.map(publicUser) };
   });
   route("GET", "/directory/teams", (ctx) => {

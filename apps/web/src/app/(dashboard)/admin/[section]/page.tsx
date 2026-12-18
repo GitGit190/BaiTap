@@ -1,9 +1,19 @@
 "use client";
+import { Suspense } from "react";
+import { ContentSkeleton } from "@/components/ui/Skeleton";
 import { Workspace } from "@/layouts/Workspace";
 import { Directory } from "@/features/projects/Projects";
 import { notFound, useParams } from "next/navigation";
 export default function Page() {
   const { section } = useParams();
   if (section !== "users" && section !== "teams") notFound();
-  return <Workspace>{(scope) => <Directory {...scope} />}</Workspace>;
+  return (
+    <Workspace>
+      {(scope) => (
+        <Suspense fallback={<ContentSkeleton />}>
+          <Directory {...scope} />
+        </Suspense>
+      )}
+    </Workspace>
+  );
 }

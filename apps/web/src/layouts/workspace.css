@@ -412,3 +412,20 @@ pre {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+.user-directory-toolbar {
+  justify-content: space-between;
+}
+.user-directory-toolbar > .primary {
+  margin-inline-start: auto;
+}
+.user-directory-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-related);
+  max-width: 100%;
+}
+.user-directory-filters input {
+  width: min(100%, 18rem);
+}

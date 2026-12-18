@@ -37,11 +37,21 @@ export const projectsApi = baseApi.injectEndpoints({
       query: () => ({ url: "/projects" }),
       providesTags: ["Project"],
     }),
-    directoryUsers: build.infiniteQuery<Page<User>, void, number>({
+    directoryUsers: build.infiniteQuery<
+      Page<User>,
+      { q: string; role?: User["role"] },
+      number
+    >({
       infiniteQueryOptions: directoryPages,
-      query: ({ pageParam }) => ({
+      keepUnusedDataFor: 30,
+      query: ({ pageParam, queryArg }) => ({
         url: "/directory/users",
-        params: { page: pageParam, pageSize: 40 },
+        params: {
+          ...queryArg,
+          q: queryArg.q || undefined,
+          page: pageParam,
+          pageSize: 40,
+        },
       }),
       providesTags: ["Member"],
     }),

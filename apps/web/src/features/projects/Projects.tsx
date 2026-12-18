@@ -9,6 +9,7 @@ import {
   type ComponentProps,
 } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   PlusIcon,
@@ -153,10 +154,40 @@ export function Directory({ area }: Scope) {
     [member, choose] = useState("");
   const { write } = useWrite();
   const accounts = area === "users";
+  const params = useSearchParams();
+  const urlSearch = accounts ? (params.get("q") ?? "") : "";
+  const urlRole = accounts ? params.get("role") : null;
+  const role =
+    urlRole === "ADMIN" || urlRole === "MEMBER" ? urlRole : undefined;
+  const [search, setSearch] = useState(urlSearch);
+  const [previousSearch, setPreviousSearch] = useState(urlSearch);
+  if (urlSearch !== previousSearch) {
+    setPreviousSearch(urlSearch);
+    setSearch(urlSearch);
+  }
+  useEffect(() => {
+    if (!accounts || search === urlSearch) return;
+    const timer = window.setTimeout(() => {
+      const url = new URL(window.location.href);
+      if (search.trim()) url.searchParams.set("q", search);
+      else url.searchParams.delete("q");
+      window.history.replaceState(null, "", url);
+    }, 300);
+    return () => window.clearTimeout(timer);
+  }, [accounts, search, urlSearch]);
+  function selectRole(value: string) {
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("role");
+    else url.searchParams.set("role", value);
+    window.history.pushState(null, "", url);
+  }
   const users = projectsApi.useUsersQuery(undefined, { skip: accounts });
-  const userQuery = projectsApi.useDirectoryUsersInfiniteQuery(undefined, {
-    skip: !accounts,
-  });
+  const userQuery = projectsApi.useDirectoryUsersInfiniteQuery(
+    { q: urlSearch.trim().toLowerCase(), role },
+    {
+      skip: !accounts,
+    },
+  );
   const teamQuery = projectsApi.useDirectoryTeamsInfiniteQuery(undefined, {
     skip: accounts,
   });
@@ -186,6 +217,9 @@ export function Directory({ area }: Scope) {
     [t, users.data, member],
   );
   const viewport = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (viewport.current) viewport.current.scrollTop = 0;
+  }, [urlSearch, role]);
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtual = useVirtualizer({
     count: rows.length,
@@ -248,7 +282,29 @@ export function Directory({ area }: Scope) {
   }
   return (
     <>
-      <div className="toolbar">
+      <div className={accounts ? "toolbar user-directory-toolbar" : "toolbar"}>
+        {accounts && (
+          <div className="user-directory-filters">
+            <input
+              type="search"
+              value={search}
+              maxLength={254}
+              aria-label={t("searchUsers")}
+              placeholder={t("searchUsers")}
+              onChange={(event) => setSearch(event.target.value)}
+            />
+            <Choice
+              label={t("role")}
+              value={role ?? "all"}
+              onChange={selectRole}
+              options={[
+                { value: "all", label: t("allRoles") },
+                { value: "ADMIN", label: a("admin") },
+                { value: "MEMBER", label: a("member") },
+              ]}
+            />
+          </div>
+        )}
         <button className="primary" onClick={() => open()}>
           <PlusIcon />
           {label}
@@ -368,6 +424,11 @@ export function Directory({ area }: Scope) {
             );
           })}
         </div>
+        {accounts &&
+          query.currentData &&
+          !rows.length &&
+          !query.isFetching &&
+          !query.isError && <p className="empty">{t("noUsersFound")}</p>}
         {(query.isFetching || query.isError) && (
           <QueryState
             query={{

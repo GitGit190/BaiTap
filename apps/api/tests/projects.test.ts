@@ -16,6 +16,17 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
     expect(result.items).toHaveLength(total % 40 || 40);
     expect((await member.call("GET", path)).statusCode).toBe(403);
   }
+  for (const search of [" ALEX ", "ADMIN%40COLEN.TEST"]) {
+    const result = (
+      await call("GET", "/directory/users?role=ADMIN&q=" + search)
+    ).json();
+    expect(result.meta.total).toBe(1);
+    expect(result.items[0].email).toBe("admin@colen.test");
+  }
+  const noMatch = (
+    await call("GET", "/directory/users?role=MEMBER&q=alex")
+  ).json();
+  expect(noMatch.meta.total).toBe(0);
   const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
   expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
   expect((await member.call("GET", project + "/members")).statusCode).toBe(403);

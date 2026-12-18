@@ -276,3 +276,5 @@ Dùng trục Y số nguyên bắt đầu từ 0, một điểm cho mỗi ngày �
 Tài khoản ở cuối sidebar hiển thị tên và email trong một pill. Nút ba chấm dọc bên phải mở menu Radix chứa thao tác đăng xuất.
 
 Danh bạ Users hiển thị vai trò trong cột riêng. Admin dùng pill đỏ nhạt, Member dùng pill xám. Trên điện thoại, thao tác của hàng nằm bên dưới tên, email và vai trò.
+
+Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò cùng nhóm bên trái. Nút tạo người dùng nằm ở mép phải.
