@@ -110,6 +110,26 @@
 .filters .choice {
   @apply max-w-50;
 }
+@media (min-width: 768px) {
+  .task-list-toolbar {
+    --filter-label-space: calc(var(--type-caption-leading) + 8px);
+    padding-block-start: var(--filter-label-space);
+    row-gap: var(--filter-label-space);
+  }
+  .task-list-toolbar .filters {
+    row-gap: var(--filter-label-space);
+  }
+  .task-list-toolbar .choice-field {
+    @apply relative min-w-24;
+  }
+  .task-list-toolbar .choice-field-label {
+    @apply absolute start-0 whitespace-nowrap;
+    bottom: calc(100% + 4px);
+  }
+  .task-list-toolbar :is(.search input, .choice, .primary) {
+    min-height: max(40px, var(--size-field));
+  }
+}
 .secondary.filter-toggle {
   @apply hidden;
 }

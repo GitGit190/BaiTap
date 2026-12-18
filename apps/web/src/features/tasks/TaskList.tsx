@@ -226,7 +226,7 @@ export function TaskList(scope: ProjectScope) {
   );
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar task-list-toolbar">
         <form
           className="search"
           key={query.q ?? ""}
