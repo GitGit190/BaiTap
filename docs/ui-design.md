@@ -241,7 +241,7 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 | --- | --- |
 | Login | Nhãn email và mật khẩu rõ ràng, lỗi cạnh trường, nút gửi có trạng thái chờ. Reload xác minh phiên trước khi vẽ dữ liệu cá nhân. |
 | Dự án | Đặt mã cạnh tên và cụm tối đa ba badge nhóm hình tròn ở mép phải. Mỗi badge hiển thị tối đa bốn ký tự đầu. Rê chuột, lấy focus hoặc chạm vào cụm để mở một popup chứa tên đầy đủ của tất cả nhóm trong phạm vi tài khoản. Mỗi thẻ hiển thị biểu đồ trạng thái của công việc được giao cho tài khoản hiện tại và bảng công việc đang làm có ưu tiên, hạn chót. Khi thẻ hẹp, biểu đồ xuống dưới bảng. |
-| List | Thanh tìm kiếm theo mã hoặc tiêu đề, lọc nhóm, status, assignee, sprint, xóa lọc. List tải thêm khi cuộn, TanStack Virtual chỉ render các hàng gần vùng nhìn thấy. Mỗi hàng mở cùng drawer với Board. |
+| List | Thanh tìm kiếm theo mã hoặc tiêu đề, lọc nhóm, status, assignee, sprint, xóa lọc. Trạng thái dùng pill với màu theo trạng thái. Người phụ trách có avatar chữ cái cạnh tên, mục Chưa giao dùng tông xám. List tải thêm khi cuộn, TanStack Virtual chỉ render các hàng gần vùng nhìn thấy. Mỗi hàng mở cùng drawer với Board. |
 | Chi tiết | Mã, tiêu đề, Markdown, trạng thái, reporter, assignee, priority, due date, sprint, bình luận, lịch sử. Hành động chuyển nhóm nêu rõ ảnh hưởng tới sprint và assignee. Hộp thoại xác nhận xóa mềm. |
 | Backlog | Nhóm theo các sprint dự kiến, sprint đang chạy và Backlog. Có hành động đưa vào hoặc gỡ khỏi sprint khi đủ quyền. Khóa thao tác sai cặp. |
 | Sprint | Admin sửa thứ tự sprint dự kiến, chọn bắt đầu hoặc đóng. Trước khi đóng hiển thị số Done, số trả về Backlog. Đã quá hạn có cảnh báo. |

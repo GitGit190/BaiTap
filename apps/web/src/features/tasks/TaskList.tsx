@@ -20,9 +20,46 @@ import { QueryState } from "@/components/ui/QueryState";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { useWrite } from "@/hooks/useWrite";
 import { Priority } from "./Priority";
-import { Status } from "./Status";
+import { useAppSelector } from "@/store/hooks";
+import { visibleStatus } from "./changes";
 import { useDrawer } from "./TaskDrawer";
 const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted"];
+
+function ListStatusPill({ task }: { task: TaskCard }) {
+  const t = useTranslations("tasks");
+  const value = useAppSelector((state) => visibleStatus(task, state.changes));
+  return <span className={`status rounded-full! ${value}`}>{t(value)}</span>;
+}
+
+function ListAssignee({ name }: { name?: string }) {
+  const t = useTranslations("tasks");
+  const initials = name
+    ?.trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => Array.from(word)[0])
+    .join("")
+    .toLocaleUpperCase();
+
+  return (
+    <span className="inline-flex min-w-0 items-center gap-2" title={name}>
+      <span
+        aria-hidden="true"
+        className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
+          name
+            ? "bg-(--surface-selected) text-(--accent-strong)"
+            : "bg-(--status-todo-surface) text-(--status-todo-text)"
+        }`}
+      >
+        {initials || "—"}
+      </span>
+      <span className={name ? "wrap-anywhere" : "text-(--text-muted)"}>
+        {name ?? t("unassigned")}
+      </span>
+    </span>
+  );
+}
+
 function TaskTitle({
   task: r,
   open,
@@ -132,14 +169,19 @@ export function TaskList(scope: ProjectScope) {
     {
       id: "status",
       header: t("status"),
-      cell: ({ row }) => <Status task={row.original} />,
+      cell: ({ row }) => <ListStatusPill task={row.original} />,
     },
     {
       id: "assignee",
       header: t("assignee"),
-      accessorFn: (r) =>
-        people.find((p) => p.id === r.assigneeId)?.displayName ??
-        t("unassigned"),
+      cell: ({ row }) => (
+        <ListAssignee
+          name={
+            people.find((person) => person.id === row.original.assigneeId)
+              ?.displayName
+          }
+        />
+      ),
     },
     {
       id: "priority",
