@@ -1,5 +1,35 @@
 import { it, expect } from "vitest";
 import { fixture } from "./fixture";
+
+it("lets only admins delete teams that are not linked to projects", async () => {
+  const login = await fixture();
+  const { call, pair, profile } = await login("admin");
+  const member = await login("an");
+  const created = await call("POST", "/teams", {
+    name: "Temporary team",
+    type: "FUNCTIONAL",
+  });
+  expect(created.statusCode).toBe(201);
+  const path = "/teams/" + created.json().id;
+  expect((await call("PATCH", path, { name: "Updated team" })).statusCode).toBe(
+    200,
+  );
+  expect(
+    (
+      await call("PUT", path + "/members/" + profile.user.id, {
+        jobTitle: null,
+      })
+    ).statusCode,
+  ).toBe(200);
+  expect((await member.call("DELETE", path)).statusCode).toBe(403);
+  const linked = await call("DELETE", "/teams/" + pair.split("/").at(-1));
+  expect(linked.statusCode).toBe(409);
+  expect(linked.json().error.code).toBe("TEAM_IN_PROJECT");
+  expect((await call("DELETE", path)).statusCode).toBe(204);
+  expect((await call("GET", path + "/members")).statusCode).toBe(404);
+  expect((await call("GET", pair + "/members")).statusCode).toBe(200);
+}, 30000);
+
 it("T05-T08 isolates memberships, permissions and archived resources", async () => {
   const login = await fixture();
   const { call, project, pair, profile } = await login("admin");

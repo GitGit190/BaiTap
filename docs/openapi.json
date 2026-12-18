@@ -757,6 +757,37 @@
             "$ref": "#/components/responses/Unavailable"
           }
         }
+      },
+      "delete": {
+        "tags": [
+          "Teams"
+        ],
+        "summary": "Delete a team",
+        "operationId": "deleteTeam",
+        "description": "Administrators only. Deletes the team and its roster if it is not linked to any project.",
+        "responses": {
+          "204": {
+            "description": "Team deleted."
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "403": {
+            "$ref": "#/components/responses/Forbidden"
+          },
+          "404": {
+            "$ref": "#/components/responses/NotFound"
+          },
+          "409": {
+            "$ref": "#/components/responses/Conflict"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Unavailable"
+          }
+        }
       }
     },
     "/teams/{teamId}/members/{userId}": {

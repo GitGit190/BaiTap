@@ -51,7 +51,11 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
     items: [
       projectsItem,
       { labelKey: "users", href: "/admin/users", icon: PersonIcon },
-      { labelKey: "roster", href: "/admin/teams", icon: MixerHorizontalIcon },
+      {
+        labelKey: "manageTeams",
+        href: "/admin/teams",
+        icon: MixerHorizontalIcon,
+      },
     ],
   },
   {

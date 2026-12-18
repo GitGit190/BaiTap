@@ -13,13 +13,15 @@ export function useWrite() {
         t(
           "code" in r.error && r.error.code === "LAST_ADMIN"
             ? "lastAdmin"
-            : status === 412
-              ? "conflict"
-              : status === 409
-                ? "exists"
-                : [403, 404].includes(status)
-                  ? "noAccess"
-                  : "retry",
+            : "code" in r.error && r.error.code === "TEAM_IN_PROJECT"
+              ? "teamInProject"
+              : status === 412
+                ? "conflict"
+                : status === 409
+                  ? "exists"
+                  : [403, 404].includes(status)
+                    ? "noAccess"
+                    : "retry",
         ),
       );
       return false;

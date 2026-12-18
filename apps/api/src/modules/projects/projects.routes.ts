@@ -268,6 +268,25 @@ export function projectRoutes(route: Endpoint) {
     Object.assign(t, data);
     return t;
   });
+  route(
+    "DELETE",
+    "/teams/:teamId",
+    (ctx) => {
+      ctx.admin();
+      const team = find(ctx.db.teams.find((t) => t.id === ctx.params.teamId));
+      ensure(
+        !ctx.db.projectTeams.some((pair) => pair.teamId === team.id),
+        409,
+        "TEAM_IN_PROJECT",
+      );
+      ctx.db.teamMembers = ctx.db.teamMembers.filter(
+        (m) => m.teamId !== team.id,
+      );
+      ctx.db.teams = ctx.db.teams.filter((t) => t.id !== team.id);
+      ctx.audit("team.deleted", team.id, team, null);
+    },
+    204,
+  );
   route("GET", "/teams/:teamId/members", (ctx) => {
     ctx.admin();
     const team = find(ctx.db.teams.find((g) => g.id === ctx.params.teamId));

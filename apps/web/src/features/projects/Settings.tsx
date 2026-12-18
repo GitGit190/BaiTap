@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { permission, presets, type Permission } from "@colen/shared";
 import { Choice, Check } from "@/components/ui/Controls";
@@ -183,6 +184,9 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
   return (
     <div className="stack">
       <div className="toolbar">
+        <Link className="secondary" href="/admin/teams">
+          {t("manageTeams")}
+        </Link>
         <Choice
           label={t("attach")}
           value={link}

@@ -16,6 +16,7 @@ import {
   Pencil1Icon,
   ArchiveIcon,
   GearIcon,
+  TrashIcon,
 } from "@radix-ui/react-icons";
 import type { Scope } from "@/layouts/Workspace";
 import { Editor } from "./Editor";
@@ -306,7 +307,7 @@ export function Directory({ activeSection, profile }: Scope) {
     const u = record && "email" in record ? record : undefined;
     const team = record && "type" in record ? record : undefined;
     set({
-      title: id ? c("edit") : label,
+      title: id ? (accounts ? c("edit") : t("editTeam")) : label,
       request: {
         url: "/" + activeSection + (id ? "/" + id : ""),
         method: id ? "PATCH" : "POST",
@@ -470,7 +471,24 @@ export function Directory({ activeSection, profile }: Scope) {
                       </p>
                     </div>
                     <button className="secondary" onClick={() => open(row.id)}>
-                      {c("edit")}
+                      {t("editTeam")}
+                    </button>
+                    <button
+                      className="secondary destructive"
+                      onClick={() =>
+                        set({
+                          title: t("deleteTeam"),
+                          fields: [],
+                          note: t("confirmDeleteTeam", { name: row.name }),
+                          request: {
+                            url: "/teams/" + row.id,
+                            method: "DELETE",
+                          },
+                        })
+                      }
+                    >
+                      <TrashIcon />
+                      {t("deleteTeam")}
                     </button>
                     <button
                       className="secondary"
