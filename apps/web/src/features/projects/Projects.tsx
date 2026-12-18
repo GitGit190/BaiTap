@@ -23,7 +23,8 @@ import { projectsApi } from "@/services/projectsApi";
 import { useWrite } from "@/hooks/useWrite";
 import { Choice } from "@/components/ui/Controls";
 import { tasksApi } from "@/services/tasksApi";
-import type { Project } from "@colen/shared";
+import type { Project, TaskCard } from "@colen/shared";
+import { ProjectTaskOverview } from "./ProjectTaskOverview";
 import styles from "./projects.module.css";
 
 type Edit = Omit<ComponentProps<typeof Editor>, "close">;
@@ -33,6 +34,19 @@ export function Projects({ profile, admin }: Scope) {
     a = useTranslations("auth");
   const [archived, setArchived] = useState(false);
   const visible = profile.projects.filter((p) => !!p.archivedAt === archived);
+  const myTasks = tasksApi.useMyTasksQuery(undefined, {
+    skip: !visible.some((project) => project.permissions.includes("VIEW_TASK")),
+    refetchOnMountOrArgChange: true,
+  });
+  const tasksByPair = useMemo(() => {
+    const groups = new Map<string, TaskCard[]>();
+    for (const task of myTasks.currentData ?? []) {
+      const group = groups.get(task.projectTeamId);
+      if (group) group.push(task);
+      else groups.set(task.projectTeamId, [task]);
+    }
+    return groups;
+  }, [myTasks.currentData]);
   const [edit, set] = useState<Edit>();
   function form(p?: Scope["project"]) {
     set({
@@ -82,7 +96,7 @@ export function Projects({ profile, admin }: Scope) {
           </button>
         )}
       </div>
-      <div className="project-grid">
+      <div className={`project-grid ${styles.projectGrid}`}>
         {visible.map((p) => {
           const href = "/projects/" + p.key;
           return (
@@ -91,6 +105,18 @@ export function Projects({ profile, admin }: Scope) {
               project={p}
               href={href}
               admin={admin}
+              overview={
+                p.permissions.includes("VIEW_TASK") &&
+                (myTasks.isError || !myTasks.currentData ? (
+                  <QueryState query={myTasks} />
+                ) : (
+                  <ProjectTaskOverview
+                    tasks={p.teams.flatMap(
+                      (team) => tasksByPair.get(team.id) ?? [],
+                    )}
+                  />
+                ))
+              }
               onEdit={() => form(p)}
               onArchive={() =>
                 set({
@@ -117,37 +143,20 @@ function ProjectCard({
   project,
   href,
   admin,
+  overview,
   onEdit,
   onArchive,
 }: {
   project: Project;
   href: string;
   admin: boolean;
+  overview: React.ReactNode;
   onEdit: () => void;
   onArchive: () => void;
 }) {
   const t = useTranslations("projects"),
     c = useTranslations("common"),
     a = useTranslations("auth");
-  const canViewTasks = project.permissions.includes("VIEW_TASK");
-  const done = tasksApi.useListInfiniteQuery(
-    {
-      url: "/projects/" + project.id + "/tasks",
-      params: { status: "DONE" },
-    },
-    { skip: !canViewTasks },
-  );
-  const inProgress = tasksApi.useListInfiniteQuery(
-    {
-      url: "/projects/" + project.id + "/tasks",
-      params: { status: "IN_PROGRESS" },
-    },
-    { skip: !canViewTasks },
-  );
-  const doneCount = done.currentData?.pages[0]?.meta.total;
-  const inProgressCount = inProgress.currentData?.pages[0]?.meta.total;
-  const countLabel = (count: number | undefined, loading: boolean) =>
-    !canViewTasks ? "—" : count ?? (loading ? "…" : "—");
   return (
     <article className="panel project-card">
       <div className={styles.projectCardTopline}>
@@ -175,16 +184,7 @@ function ProjectCard({
         )}
       </div>
       {project.description && <p className="subtle">{project.description}</p>}
-      <div className={styles.projectTaskStats} aria-label={t("taskProgress")}>
-        <div className={styles.projectTaskStat} data-status="in-progress">
-          <span>{t("inProgressCount")}</span>
-          <strong>{countLabel(inProgressCount, inProgress.isFetching)}</strong>
-        </div>
-        <div className={styles.projectTaskStat} data-status="done">
-          <span>{t("doneCount")}</span>
-          <strong>{countLabel(doneCount, done.isFetching)}</strong>
-        </div>
-      </div>
+      {overview}
       {admin && (
         <div className="project-links">
           <span className="subtle">

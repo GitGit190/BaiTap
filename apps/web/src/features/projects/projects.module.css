@@ -1,5 +1,8 @@
 @reference "../../app/globals.css";
 
+.projectGrid:global(.project-grid) {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
+}
 .projectCardTopline {
   @apply flex items-center gap-2;
 }
@@ -15,26 +18,72 @@
 .projectCardActions {
   @apply ml-auto flex shrink-0;
 }
-.projectTaskStats {
-  @apply grid grid-cols-2 gap-(--gap-related);
+.overview {
+  @apply grid gap-(--gap-related);
+  container-type: inline-size;
 }
-.projectTaskStat {
-  @apply flex items-center justify-between gap-2 rounded-(--radius-control) px-3 py-2;
+.overviewContent {
+  @apply grid items-start gap-4;
+}
+@container (min-width: 440px) {
+  .overviewContent {
+    grid-template-columns: minmax(0, 1fr) 136px;
+  }
+}
+.inProgressPanel {
+  @apply grid min-w-0 gap-2;
+}
+.inProgressHeading {
+  @apply flex items-center gap-2 text-sm font-semibold;
+}
+.countBadge {
+  @apply rounded-full bg-(--status-in-progress-surface) px-2 text-xs leading-5 text-(--status-in-progress-text) tabular-nums;
+}
+.taskViewport {
+  @apply max-h-52 overflow-auto rounded-(--radius-control);
   border: 1px solid var(--border-subtle);
-  background: var(--surface-hover);
 }
-.projectTaskStat span {
-  @apply text-(--text-secondary);
-  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
-    var(--font-interface);
+.taskPreview {
+  @apply w-full border-collapse text-left text-xs;
 }
-.projectTaskStat strong {
-  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
-    var(--font-interface);
+.taskPreview th,
+.taskPreview td {
+  @apply px-2 py-1.5 align-top;
 }
-.projectTaskStat[data-status="in-progress"] strong {
-  @apply text-(--status-in-progress-text);
+.taskPreview th {
+  @apply sticky top-0 bg-(--surface-hover) font-medium text-(--text-secondary);
 }
-.projectTaskStat[data-status="done"] strong {
-  @apply text-(--status-done-text);
+.taskPreview td:first-child {
+  @apply wrap-anywhere;
+}
+.taskPreview td:last-child {
+  @apply whitespace-nowrap tabular-nums;
+}
+.taskPreview tbody tr {
+  border-top: 1px solid var(--border-subtle);
+}
+.statusSummary {
+  @apply grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2;
+}
+@container (min-width: 440px) {
+  .statusSummary {
+    @apply grid-cols-1;
+  }
+}
+.statusChart {
+  @apply mx-auto h-24 w-24;
+}
+.statusLegend {
+  @apply col-start-2 grid gap-1 text-xs;
+}
+@container (min-width: 440px) {
+  .statusLegend {
+    @apply col-start-1;
+  }
+}
+.statusLegend li {
+  @apply grid grid-cols-[auto_1fr_auto] items-center gap-1.5;
+}
+.statusDot {
+  @apply size-2 rounded-full;
 }

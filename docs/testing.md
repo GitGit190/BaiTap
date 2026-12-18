@@ -128,3 +128,5 @@ Kiểm tra sidebar Admin và Member trên desktop và menu Điều hướng dư�
 Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.
 
 Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas, task của mình và task của đồng đội, báo cáo có hoàn thành và mở lại, task ở sprint kế hoạch và Backlog.
+
+Ở trang Dự án của Minh, đối chiếu số theo từng trạng thái và bảng đang làm trên từng thẻ với `GET /me/tasks`. Chỉ tính cặp thuộc dự án đang xem, kiểm tra nhãn phạm vi cá nhân, biểu đồ và bảng trên desktop và điện thoại.
