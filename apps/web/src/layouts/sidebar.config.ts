@@ -13,16 +13,20 @@ import {
 import type { Permission, Project, SessionProfile } from "@colen/shared";
 
 type Role = SessionProfile["user"]["role"];
-type SidebarContext = {
+type SidebarScope = {
   role: Role;
   project?: Project;
+  teamId?: string;
+};
+type SidebarContext = SidebarScope & {
   projectPagePath: string;
   projectTeamPagePath: string;
 };
 type Visibility = {
   role?: Role;
-  permission?: Permission;
+  permissions?: readonly Permission[];
   requiresActiveProject?: boolean;
+  requiresTeam?: boolean;
 };
 type SidebarItem = Visibility & {
   labelKey: string;
@@ -76,37 +80,41 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         labelKey: "list",
         href: ({ projectPagePath }) => `${projectPagePath}/list`,
         icon: ReaderIcon,
-        permission: "VIEW_TASK",
+        permissions: ["VIEW_TASK"],
       },
       {
         labelKey: "board",
         href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/board`,
         icon: ColumnsIcon,
-        permission: "VIEW_TASK",
+        permissions: ["VIEW_TASK"],
+        requiresTeam: true,
       },
       {
         labelKey: "backlog",
         href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/backlog`,
         icon: LayersIcon,
-        permission: "VIEW_TASK",
+        permissions: ["VIEW_TASK"],
+        requiresTeam: true,
       },
       {
         labelKey: "sprints",
         href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/sprints`,
         icon: TimerIcon,
-        permission: "VIEW_SPRINT",
+        permissions: ["VIEW_SPRINT"],
+        requiresTeam: true,
       },
       {
         labelKey: "reports",
         href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/reports`,
         icon: BarChartIcon,
-        permission: "VIEW_REPORT",
+        permissions: ["VIEW_SPRINT", "VIEW_REPORT"],
+        requiresTeam: true,
       },
       {
         labelKey: "members",
         href: ({ projectPagePath }) => `${projectPagePath}/settings/members`,
         icon: PersonIcon,
-        permission: "MANAGE_PERMISSIONS",
+        permissions: ["MANAGE_PERMISSIONS"],
         requiresActiveProject: true,
       },
       {
@@ -120,7 +128,7 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         labelKey: "activity",
         href: ({ projectPagePath }) => `${projectPagePath}/settings/activity`,
         icon: ActivityLogIcon,
-        permission: "VIEW_AUDIT",
+        permissions: ["VIEW_AUDIT"],
       },
     ],
   },
@@ -129,12 +137,22 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
 function canDisplay(rule: Visibility, { role, project }: SidebarContext) {
   return (
     (!rule.role || rule.role === role) &&
-    (!rule.permission || project?.permissions.includes(rule.permission)) &&
+    (!rule.permissions ||
+      rule.permissions.every((permission) =>
+        project?.permissions.includes(permission),
+      )) &&
+    (!rule.requiresTeam || Boolean(project?.teams.length)) &&
     (!rule.requiresActiveProject || (project && !project.archivedAt))
   );
 }
 
-export function resolveSidebarGroups(context: SidebarContext) {
+export function resolveSidebarGroups(scope: SidebarScope) {
+  const projectPagePath = scope.project ? `/projects/${scope.project.key}` : "";
+  const context = {
+    ...scope,
+    projectPagePath,
+    projectTeamPagePath: `${projectPagePath}/teams/${scope.teamId ?? "choose"}`,
+  };
   return sidebarGroups.flatMap((group) => {
     if (
       (group.scope === "project" && !context.project) ||

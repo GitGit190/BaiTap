@@ -213,6 +213,8 @@ Khai báo giá trị semantic trong `:root` và ghi đè theo theme ở `globals
 
 Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu chỉ có một team hợp lệ, chọn sẵn. Nếu có nhiều team, hiển thị bộ chọn. Nếu chưa được gán nhóm, giải thích cách liên hệ Admin. Giữ team trong URL để có thể chia sẻ đúng Board. Chọn một task mở drawer, giữ URL bộ lọc để đóng drawer quay lại đúng trang.
 
+Sidebar và menu Điều hướng trên điện thoại ưu tiên dự án trong URL. Ở các trang ngoài dự án, hiển thị các liên kết được phép của dự án đang hoạt động mà tài khoản vừa mở gần nhất. Trình duyệt ghi nhớ theo tài khoản và ưu tiên nhóm gần nhất còn hợp lệ của từng dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
+
 ## Board trên desktop
 
 ```text

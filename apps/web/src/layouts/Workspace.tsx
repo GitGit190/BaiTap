@@ -1,11 +1,15 @@
 "use client";
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { DropdownMenu } from "radix-ui";
 import { ChevronDownIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { resolveSidebarGroups } from "./sidebar.config";
+import {
+  saveSidebarPreference,
+  useSidebarPreference,
+} from "./sidebar-preferences";
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
 import { Brand } from "@/components/shared/Brand";
@@ -65,12 +69,13 @@ function Frame({
   const pathSegments = path.split("/").filter(Boolean);
   const [routeRoot, projectKey, projectSubroute, routeTeamId] = pathSegments;
   const activeSection = pathSegments.at(-1) ?? "projects";
-  const project =
-    routeRoot === "projects"
-      ? profile.projects.find((candidate) => candidate.key === projectKey)
-      : undefined;
+  const hasProjectRoute = routeRoot === "projects" && Boolean(projectKey);
+  const project = hasProjectRoute
+    ? profile.projects.find((candidate) => candidate.key === projectKey)
+    : undefined;
+  const routePair = project?.teams.find((team) => team.teamId === routeTeamId);
   const pair =
-    project?.teams.find((team) => team.teamId === routeTeamId) ??
+    routePair ??
     (projectSubroute !== "teams" && project?.teams.length === 1
       ? project.teams[0]
       : undefined);
@@ -79,12 +84,38 @@ function Frame({
   const projectTeamApiPath =
     project && pair ? `${projectApiPath}/teams/${pair.teamId}` : "";
   const projectPagePath = project ? `/projects/${project.key}` : "";
+  const preferencePrefix = `colen:sidebar:${profile.user.id}`;
+  const projectPreference = `${preferencePrefix}:project`;
+  const recentProjectId = useSidebarPreference(projectPreference);
+  const sidebarProject = hasProjectRoute
+    ? project
+    : profile.projects.find(
+        (candidate) =>
+          candidate.id === recentProjectId && !candidate.archivedAt,
+      );
+  const teamPreference =
+    sidebarProject && `${preferencePrefix}:team:${sidebarProject.id}`;
+  const recentTeamId = useSidebarPreference(teamPreference);
+  const sidebarPair =
+    routePair ??
+    sidebarProject?.teams.find((team) => team.teamId === recentTeamId) ??
+    (sidebarProject?.teams.length === 1 ? sidebarProject.teams[0] : undefined);
+
+  const visitedProjectId =
+    project && !project.archivedAt ? project.id : undefined;
+  const visitedTeamId = routePair?.teamId;
+  useEffect(() => {
+    if (visitedProjectId)
+      saveSidebarPreference(projectPreference, visitedProjectId);
+    if (visitedProjectId && teamPreference && visitedTeamId) {
+      saveSidebarPreference(teamPreference, visitedTeamId);
+    }
+  }, [projectPreference, teamPreference, visitedProjectId, visitedTeamId]);
+
   const navigationGroups = resolveSidebarGroups({
     role: profile.user.role,
-    project,
-    projectPagePath,
-    projectTeamPagePath:
-      projectPagePath + "/teams/" + (pair?.teamId ?? "choose"),
+    project: sidebarProject,
+    teamId: sidebarPair?.teamId,
   });
   const groupLabel = (group: (typeof navigationGroups)[number]) =>
     group.labelKey ? t(group.labelKey) : group.label;
