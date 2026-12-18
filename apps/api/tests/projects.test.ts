@@ -7,7 +7,7 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
   const member = await login("an");
   for (const [resource, total] of [
     ["users", 500],
-    ["teams", 1000],
+    ["teams", 100],
   ] as const) {
     const path =
       "/directory/" + resource + "?pageSize=40&page=" + Math.ceil(total / 40);

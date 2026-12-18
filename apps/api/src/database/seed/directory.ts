@@ -20,7 +20,7 @@ export function expandDirectory(db: Db, passwordHash: string) {
   const members = db.users.filter(
     (user) => user.role === "MEMBER" && !user.disabledAt,
   );
-  for (let number = 1; db.teams.length < 1000; number++) {
+  for (let number = 1; db.teams.length < 100; number++) {
     const name =
       ["Product", "Platform", "Design", "Delivery"][(number - 1) % 4] +
       " Team " +

@@ -117,4 +117,4 @@ Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. 
 4. Admin đóng sprint, đối chiếu Backlog và báo cáo 8/12. Đăng nhập tài khoản giới hạn, minh họa quyền UI và kết quả API.
 5. Khởi động lại với cùng thư mục dữ liệu JSON và mở lại báo cáo. Đối chiếu kết quả với snapshot.
 
-Danh bạ demo có 500 người dùng và 1.000 nhóm. Kiểm tra bằng tài khoản Admin, cuộn tới bản ghi cuối ở từng danh bạ và đối chiếu tổng API với số hàng đang nằm trong DOM.
+Danh bạ demo có 500 người dùng và 100 nhóm. Kiểm tra bằng tài khoản Admin, cuộn tới bản ghi cuối ở từng danh bạ và đối chiếu tổng API với số hàng đang nằm trong DOM.
