@@ -1,8 +1,13 @@
 import { randomUUID } from "node:crypto";
 import type { Db } from "../schema";
+import { demoDisplayNames, demoJobTitle } from "./people";
 
 export function expandDirectory(db: Db, passwordHash: string) {
   const emails = new Set(db.users.map((user) => user.email));
+  const namesInUse = new Set(db.users.map((user) => user.displayName));
+  const availableNames = [...demoDisplayNames()].filter(
+    (name) => !namesInUse.has(name),
+  );
   for (let number = 1; db.users.length < 500; number++) {
     const suffix = String(number).padStart(3, "0");
     const email = "member." + suffix + "@colen.test";
@@ -10,7 +15,7 @@ export function expandDirectory(db: Db, passwordHash: string) {
     db.users.push({
       id: randomUUID(),
       email,
-      displayName: "Demo Member " + suffix,
+      displayName: availableNames.pop()!,
       role: "MEMBER",
       disabledAt: null,
       passwordHash,
@@ -36,7 +41,7 @@ export function expandDirectory(db: Db, passwordHash: string) {
       db.teamMembers.push({
         teamId: id,
         userId: members[(number * 3 + offset) % members.length].id,
-        jobTitle: ["Developer", "Reviewer", "Team Lead"][offset],
+        jobTitle: demoJobTitle(name, offset),
       });
     }
   }

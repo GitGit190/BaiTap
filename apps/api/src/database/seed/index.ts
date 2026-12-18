@@ -71,7 +71,14 @@ export async function seed(now = Date.now()): Promise<Db> {
         db.teamMembers.push({
           userId,
           teamId: pair.teamId,
-          jobTitle: user === viewer ? "Reviewer" : "Developer",
+          jobTitle:
+            user === viewer
+              ? "Support Specialist"
+              : user === an
+                ? "QA Engineer"
+                : user === linh
+                  ? "Payments Engineer"
+                  : "Frontend Developer",
         });
       db.projectMembers.push({
         projectId: pair.projectId,

@@ -3,6 +3,7 @@ import { presets, priority, status } from "@colen/shared";
 import { newTask } from "../../modules/tasks/tasks.service";
 import type { Db } from "../schema";
 import { enrichMinhWorkspace } from "./minh-workspace";
+import { demoJobTitle } from "./people";
 
 const projects = [
   {
@@ -114,7 +115,7 @@ export function enrichWorkspace(db: Db, now = Date.now()) {
       db.teamMembers.push({
         teamId: team.id,
         userId: user.id,
-        jobTitle: "Contributor",
+        jobTitle: demoJobTitle(team.name, rosterSize.get(team.id)!),
       });
       teams.add(team.id);
       rosterSize.set(team.id, rosterSize.get(team.id)! + 1);

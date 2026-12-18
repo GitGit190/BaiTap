@@ -68,12 +68,12 @@
         {
           "displayName": "Nina Lam",
           "email": "nina.lam@colen.test",
-          "jobTitle": "iOS Engineer"
+          "jobTitle": "Android Engineer"
         },
         {
           "displayName": "Bao Ngo",
           "email": "bao.ngo@colen.test",
-          "jobTitle": "iOS Engineer"
+          "jobTitle": "Mobile QA Engineer"
         }
       ]
     },
@@ -89,12 +89,12 @@
         {
           "displayName": "Noah Park",
           "email": "noah.park@colen.test",
-          "jobTitle": "Platform Engineer"
+          "jobTitle": "Site Reliability Engineer"
         },
         {
           "displayName": "Hana Vu",
           "email": "hana.vu@colen.test",
-          "jobTitle": "Platform Engineer"
+          "jobTitle": "Infrastructure Engineer"
         }
       ]
     },
@@ -110,12 +110,12 @@
         {
           "displayName": "Theo Kim",
           "email": "theo.kim@colen.test",
-          "jobTitle": "Data Analyst"
+          "jobTitle": "Analytics Engineer"
         },
         {
           "displayName": "Anh Ho",
           "email": "anh.ho@colen.test",
-          "jobTitle": "Data Analyst"
+          "jobTitle": "Data Scientist"
         }
       ]
     },
@@ -126,17 +126,17 @@
         {
           "displayName": "Eva Vo",
           "email": "eva.vo@colen.test",
-          "jobTitle": "Designer"
+          "jobTitle": "Design Systems Designer"
         },
         {
           "displayName": "Nam Ly",
           "email": "nam.ly@colen.test",
-          "jobTitle": "Designer"
+          "jobTitle": "Design Systems Engineer"
         },
         {
           "displayName": "Mia Do",
           "email": "mia.do@colen.test",
-          "jobTitle": "Designer"
+          "jobTitle": "Accessibility Specialist"
         }
       ]
     },
@@ -168,12 +168,12 @@
         {
           "displayName": "Lena Phan",
           "email": "lena.phan@colen.test",
-          "jobTitle": "Product Designer"
+          "jobTitle": "Growth Product Manager"
         },
         {
           "displayName": "Kai Bui",
           "email": "kai.bui@colen.test",
-          "jobTitle": "Developer"
+          "jobTitle": "Frontend Developer"
         },
         {
           "displayName": "Gia Le",
@@ -194,7 +194,7 @@
         {
           "displayName": "Ella Truong",
           "email": "ella.truong@colen.test",
-          "jobTitle": "Developer"
+          "jobTitle": "Payments Engineer"
         },
         {
           "displayName": "Luca Mai",
@@ -215,7 +215,7 @@
         {
           "displayName": "Finn Cao",
           "email": "finn.cao@colen.test",
-          "jobTitle": "Developer"
+          "jobTitle": "Integration Engineer"
         },
         {
           "displayName": "Lan Thai",

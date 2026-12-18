@@ -70,6 +70,37 @@ it("seeds five projects, at least five tasks per project team and two teams per 
   const { dir } = await (await fixture())("admin");
   const store = await JsonStore.load(dir);
   store.read((db) => {
+    expect(db.users).toHaveLength(500);
+    expect(new Set(db.users.map((user) => user.displayName)).size).toBe(500);
+    const generated = db.users.filter((user) =>
+      user.email.startsWith("member."),
+    );
+    expect(generated.length).toBeGreaterThan(450);
+    expect(
+      generated.every((user) => /^\p{L}+(?: \p{L}+)+$/u.test(user.displayName)),
+    ).toBe(true);
+    const jobTitles = new Set(db.teamMembers.map((member) => member.jobTitle));
+    for (const title of [
+      "Frontend Developer",
+      "QA Engineer",
+      "Product Designer",
+      "Product Manager",
+      "Support Specialist",
+    ]) {
+      expect(jobTitles.has(title)).toBe(true);
+    }
+    for (const placeholder of [
+      "Contributor",
+      "Developer",
+      "Reviewer",
+      "Team Lead",
+      "MEMBER",
+      "ADMIN",
+      "MANAGER",
+      "BASE_MEMBER",
+    ]) {
+      expect(jobTitles.has(placeholder)).toBe(false);
+    }
     expect(db.projects.map((project) => project.key)).toEqual([
       "COL",
       "PAY",
