@@ -1,0 +1,124 @@
+.filters,
+.results,
+.memberActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--gap-related);
+  min-width: 0;
+}
+
+.filters {
+  flex: 1 1 30rem;
+}
+
+.results {
+  flex-basis: 100%;
+}
+
+.filters :global(.choice-field),
+.results :global(.choice) {
+  max-width: 100%;
+  min-width: 0;
+}
+
+.filters :global(.choice-field) {
+  display: flex;
+  align-items: center;
+  gap: var(--gap-related);
+}
+
+.filters :global(.choice-field-label) {
+  position: static;
+}
+
+.filters :global(.choice) {
+  min-width: 0;
+}
+
+.filters :global(.choice) > span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.card {
+  display: grid;
+  gap: var(--gap-related);
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: var(--type-size-16);
+  line-height: var(--type-leading-24);
+}
+
+.header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--gap-related);
+}
+
+.header h3 {
+  font-size: var(--type-size-18);
+  line-height: var(--type-leading-24);
+}
+
+.header button {
+  white-space: nowrap;
+}
+
+.description {
+  white-space: pre-wrap;
+}
+
+.detail {
+  color: var(--text-muted);
+  font-size: var(--type-size-14);
+  line-height: var(--type-leading-20);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-related);
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: var(--gap-related);
+}
+
+.memberText {
+  display: grid;
+  min-width: 0;
+}
+
+.roster[data-expanded="false"] .memberText > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.roster[data-expanded="false"] .member:nth-child(n + 7),
+.card .toggle[data-narrow-only="true"] {
+  display: none;
+}
+
+.toggle {
+  justify-self: start;
+}
+
+@media (max-width: 767px) {
+  .roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .roster[data-expanded="false"] .member:nth-child(n + 4) {
+    display: none;
+  }
+
+  .card .toggle[data-narrow-only="true"] {
+    display: inline-flex;
+  }
+}

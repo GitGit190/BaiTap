@@ -47,7 +47,7 @@ function detail(ctx: Context, projectId: string) {
 const projectBody = projectSchema
   .pick({ key: true, name: true, description: true })
   .partial({ description: true });
-const teamBody = teamSchema.pick({ name: true, type: true });
+const teamBody = teamSchema.pick({ name: true, type: true, description: true });
 export function projectRoutes(route: Endpoint) {
   route("GET", "/me/teams", (ctx) => {
     const teamIds = new Set(
@@ -79,9 +79,14 @@ export function projectRoutes(route: Endpoint) {
   });
   route("GET", "/directory/teams", (ctx) => {
     ctx.admin();
+    const filters = z
+      .object({ ...pageFields, teamId: id.optional() })
+      .parse(ctx.req.query);
     const page = paginate(
-      ctx.db.teams,
-      z.object(pageFields).parse(ctx.req.query),
+      ctx.db.teams.filter(
+        (team) => !filters.teamId || team.id === filters.teamId,
+      ),
+      filters,
     );
     const people = new Map(
       ctx.db.users.map((user) => [user.id, user.displayName]),

@@ -38,7 +38,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `GET /projects`, `GET P` | Danh sách hoặc chi tiết, key, quyền hiệu lực và các cặp được xem | Theo phạm vi |
 | `POST /projects`, `PATCH P` | key, name, description. Khóa key sau khi đã cấp mã | Admin |
 | `POST P/archive` | Lưu trữ dự án | Admin |
-| `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục team, name, type | Admin |
+| `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục nhóm với `name`, `type` và `description` tùy chọn | Admin |
 | `DELETE /teams/:teamId` | Xóa nhóm cùng danh sách thành viên chung. Trả 409 nếu nhóm đã gắn với bất kỳ dự án nào | Admin |
 | `GET /teams/:teamId/members` | Danh sách userId, teamId và jobTitle trong danh mục nhóm | Admin |
 | `PUT /teams/:teamId/members/:userId`, `DELETE /teams/:teamId/members/:userId` | Gán jobTitle hoặc gỡ thành viên. Nếu còn tham gia cặp thì trả 409 để xử lý từng cặp trước | Admin |
@@ -145,6 +145,8 @@ Khi thiếu VIEW_SPRINT, bỏ thông tin sprint khỏi card, bộ lọc và dữ
 Các nguồn cho thiết kế xác thực gồm [OWASP Session Management](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html), [Password Storage](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html) và [CSRF Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html).
 
 Hai endpoint dành cho Admin, `GET /directory/users` và `GET /directory/teams`, nhận `page` và `pageSize`, trả `items` và `meta`. Trang team chứa luôn thành viên và chức danh. Giao diện tải thêm 40 dòng mỗi lượt cuộn.
+
+`GET /directory/teams` nhận `teamId` tùy chọn để lọc theo nhóm trước khi phân trang. Bộ chọn nhóm lấy danh mục từ `GET /teams`, vì vậy có thể lọc nhóm ở bất kỳ trang nào. Mô tả nhóm chấp nhận chuỗi tối đa 500 ký tự hoặc `null`. Với PATCH, bỏ qua trường để giữ mô tả hiện tại hoặc gửi `null` để xóa.
 
 Danh bạ người dùng nhận thêm `q` để tìm trong tên hoặc email, không phân biệt hoa thường, và `role` để lọc `ADMIN` hoặc `MEMBER`. API áp dụng cả hai trước khi phân trang.
 

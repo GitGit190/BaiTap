@@ -84,6 +84,8 @@ ID thực thể là UUID. Bản ghi chính có `id`, `createdAt`, `updatedAt`. K
 | `sprintSnapshots` | `sprintId` duy nhất, `closedAt`, `closedBy`, `tasks[]` gồm id, code và status khi đóng, `total`, `done`, `daily[]` gồm date và done. Bất biến. |
 | `auditLogs` | `actorId`, `projectId?`, `projectTeamId?`, `entityType`, `entityId`, `action`, `before?`, `after?`, `at`, `requestId`. Chỉ lưu các trường thay đổi được phép. |
 
+Mô tả nhóm được ghi cùng thông tin nhóm và audit. Dữ liệu thiếu trường này vẫn hợp lệ ở cùng phiên bản schema.
+
 ### Ràng buộc phải kiểm tra ngay trước khi ghi
 
 1. Mọi khóa ngoại tồn tại. Assignee của task đang hiển thị phải thuộc đúng cặp. Xóa membership cần cập nhật các task bị ảnh hưởng đồng thời. Reporter và tác giả cũ vẫn có thể tra cứu theo ID.

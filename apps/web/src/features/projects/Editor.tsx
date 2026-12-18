@@ -14,6 +14,8 @@ type Field = {
   value?: string;
   optional?: boolean;
   type?: string;
+  multiline?: boolean;
+  maxLength?: number;
   options?: { value: string; label: string }[];
   locked?: boolean;
   width?: "wide" | "compact";
@@ -86,6 +88,14 @@ export function Editor({
                     onChange={field.onChange}
                   />
                 )}
+              />
+            ) : f.multiline ? (
+              <textarea
+                {...register(f.name)}
+                maxLength={f.maxLength}
+                rows={3}
+                required={!f.optional}
+                readOnly={f.locked}
               />
             ) : (
               <input

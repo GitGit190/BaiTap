@@ -16,7 +16,6 @@ import {
   Pencil1Icon,
   ArchiveIcon,
   GearIcon,
-  TrashIcon,
 } from "@radix-ui/react-icons";
 import type { Scope } from "@/layouts/Workspace";
 import { Editor } from "./Editor";
@@ -25,9 +24,15 @@ import { projectsApi } from "@/services/projectsApi";
 import { useWrite } from "@/hooks/useWrite";
 import { Choice } from "@/components/ui/Controls";
 import { tasksApi } from "@/services/tasksApi";
-import type { Project, TaskCard } from "@colen/shared";
+import {
+  TEAM_DESCRIPTION_MAX_LENGTH,
+  type Project,
+  type TaskCard,
+  type User,
+} from "@colen/shared";
 import { AdminProjectTaskOverview, ProjectTaskOverview } from "./ProjectTaskOverview";
 import { ProjectTeamBadges } from "./ProjectTeamBadges";
+import { TeamDirectoryCard, TeamDirectoryFilters } from "./TeamDirectory";
 import styles from "./projects.module.css";
 
 type Edit = Omit<ComponentProps<typeof Editor>, "close"> & { projectId?: string };
@@ -225,13 +230,17 @@ export function Directory({ activeSection, profile }: Scope) {
   const t = useTranslations("projects"),
     a = useTranslations("auth"),
     c = useTranslations("common");
-  const [edit, set] = useState<Edit>(),
-    [member, choose] = useState("");
+  const [edit, set] = useState<Edit>();
+  const [member, selectMember] = useState<User>();
+  const [expandedTeams, setExpandedTeams] = useState<ReadonlySet<string>>(
+    () => new Set(),
+  );
   const { write } = useWrite();
   const accounts = activeSection === "users";
   const params = useSearchParams();
   const urlSearch = accounts ? (params.get("q") ?? "") : "";
   const urlRole = accounts ? params.get("role") : null;
+  const selectedTeam = accounts ? "all" : (params.get("teamId") ?? "all");
   const role =
     urlRole === "ADMIN" || urlRole === "MEMBER" ? urlRole : undefined;
   const [search, setSearch] = useState(urlSearch);
@@ -256,16 +265,27 @@ export function Directory({ activeSection, profile }: Scope) {
     else url.searchParams.set("role", value);
     window.history.pushState(null, "", url);
   }
-  const users = projectsApi.useUsersQuery(undefined, { skip: accounts });
+  function selectTeam(value: string) {
+    const url = new URL(window.location.href);
+    if (value === "all") url.searchParams.delete("teamId");
+    else url.searchParams.set("teamId", value);
+    window.history.pushState(null, "", url);
+  }
+  const teams = projectsApi.useTeamsQuery(undefined, { skip: accounts });
+  const teamId =
+    teams.data && !teams.data.some((team) => team.id === selectedTeam)
+      ? "all"
+      : selectedTeam;
   const userQuery = projectsApi.useDirectoryUsersInfiniteQuery(
     { q: urlSearch.trim().toLowerCase(), role },
     {
       skip: !accounts,
     },
   );
-  const teamQuery = projectsApi.useDirectoryTeamsInfiniteQuery(undefined, {
-    skip: accounts,
-  });
+  const teamQuery = projectsApi.useDirectoryTeamsInfiniteQuery(
+    teamId === "all" ? undefined : teamId,
+    { skip: accounts },
+  );
   const query = accounts ? userQuery : teamQuery;
   const userPages = userQuery.currentData?.pages,
     teamPages = teamQuery.currentData?.pages;
@@ -277,29 +297,15 @@ export function Directory({ activeSection, profile }: Scope) {
     [accounts, userPages, teamPages],
   );
   const itemKey = useCallback((index: number) => rows[index].id, [rows]);
-  const userPicker = useMemo(
-    () => (
-      <Choice
-        label={t("user")}
-        options={(users.data ?? []).map((u) => ({
-          label: u.email,
-          value: u.id,
-        }))}
-        value={member}
-        onChange={choose}
-      />
-    ),
-    [t, users.data, member],
-  );
   const viewport = useRef<HTMLDivElement>(null);
   useEffect(() => {
     if (viewport.current) viewport.current.scrollTop = 0;
-  }, [urlSearch, role]);
+  }, [urlSearch, role, teamId]);
   // eslint-disable-next-line react-hooks/incompatible-library
   const virtual = useVirtualizer({
     count: rows.length,
     getScrollElement: () => viewport.current,
-    estimateSize: () => (accounts ? 72 : 130),
+    estimateSize: () => (accounts ? 72 : 250),
     overscan: 4,
     getItemKey: itemKey,
   });
@@ -311,6 +317,14 @@ export function Directory({ activeSection, profile }: Scope) {
       void fetchNextPage();
   }, [lastIndex, rows.length, hasNextPage, isFetching, isError, fetchNextPage]);
   const label = accounts ? t("newUser") : t("newTeam");
+  function toggleTeam(id: string) {
+    setExpandedTeams((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
   const typeOptions = [
     { value: "FUNCTIONAL", label: t("functional") },
     { value: "CROSS_FUNCTIONAL", label: t("cross") },
@@ -381,6 +395,15 @@ export function Directory({ activeSection, profile }: Scope) {
               width: "compact",
               options: typeOptions,
             },
+            {
+              name: "description",
+              label: t("description"),
+              value: team?.description ?? undefined,
+              optional: true,
+              multiline: true,
+              maxLength: TEAM_DESCRIPTION_MAX_LENGTH,
+              width: "wide",
+            },
           ],
     });
   }
@@ -413,8 +436,17 @@ export function Directory({ activeSection, profile }: Scope) {
           <PlusIcon />
           {label}
         </button>
-        {!accounts && userPicker}
+        {!accounts && (
+          <TeamDirectoryFilters
+            teams={teams.data ?? []}
+            teamId={teamId}
+            selectTeam={selectTeam}
+            member={member}
+            selectMember={selectMember}
+          />
+        )}
       </div>
+      {!accounts && teams.isError && <QueryState query={teams} />}
       <div
         ref={viewport}
         className="panel"
@@ -423,7 +455,6 @@ export function Directory({ activeSection, profile }: Scope) {
         <div style={{ height: virtual.getTotalSize(), position: "relative" }}>
           {visible.map((item) => {
             const row = rows[item.index];
-            const url = "/teams/" + row.id + "/members/" + member;
             return (
               <div
                 key={row.id}
@@ -473,78 +504,14 @@ export function Directory({ activeSection, profile }: Scope) {
                     </div>
                   </div>
                 ) : (
-                  <div key={row.id} className="row">
-                    <div className="grow">
-                      <strong>{row.name}</strong>
-                      <ul className="subtle">
-                        {row.members.map((m) => (
-                          <li key={m.userId}>
-                            {m.displayName}
-                            {m.jobTitle && " · " + m.jobTitle}
-                          </li>
-                        ))}
-                      </ul>
-                      <p className="subtle">
-                        {t(row.type === "FUNCTIONAL" ? "functional" : "cross")}
-                      </p>
-                    </div>
-                    <button className="secondary" onClick={() => open(row.id)}>
-                      {t("editTeam")}
-                    </button>
-                    <button
-                      className="secondary destructive"
-                      onClick={() =>
-                        set({
-                          title: t("deleteTeam"),
-                          fields: [],
-                          note: t("confirmDeleteTeam", { name: row.name }),
-                          request: {
-                            url: "/teams/" + row.id,
-                            method: "DELETE",
-                          },
-                        })
-                      }
-                    >
-                      <TrashIcon />
-                      {t("deleteTeam")}
-                    </button>
-                    <button
-                      className="secondary"
-                      disabled={!member}
-                      onClick={() =>
-                        set({
-                          title: t("addMember"),
-                          fields: [
-                            {
-                              name: "jobTitle",
-                              label: t("job"),
-                              optional: true,
-                            },
-                          ],
-                          request: { url, method: "PUT" },
-                        })
-                      }
-                    >
-                      {t("addMember")}
-                    </button>
-                    <button
-                      className="secondary"
-                      disabled={!member}
-                      onClick={() =>
-                        set({
-                          title: c("remove"),
-                          fields: [],
-                          note:
-                            row.name +
-                            " · " +
-                            users.data?.find((u) => u.id === member)?.email,
-                          request: { url, method: "DELETE" },
-                        })
-                      }
-                    >
-                      {c("remove")}
-                    </button>
-                  </div>
+                  <TeamDirectoryCard
+                    team={row}
+                    member={member}
+                    expanded={expandedTeams.has(row.id)}
+                    toggle={() => toggleTeam(row.id)}
+                    editTeam={() => open(row.id)}
+                    openEditor={set}
+                  />
                 )}
               </div>
             );

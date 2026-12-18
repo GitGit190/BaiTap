@@ -30,6 +30,56 @@ it("lets only admins delete teams that are not linked to projects", async () => 
   expect((await call("GET", pair + "/members")).statusCode).toBe(200);
 }, 30000);
 
+it("stores optional team descriptions and filters the directory before paging", async () => {
+  const login = await fixture();
+  const { call, pair } = await login("admin");
+  const member = await login("an");
+  const initialDescription = "Customer support and product operations.";
+  const input = {
+    name: "Support operations",
+    type: "CROSS_FUNCTIONAL",
+    description: initialDescription,
+  };
+  expect((await member.call("POST", "/teams", input)).statusCode).toBe(403);
+  expect(
+    (await call("POST", "/teams", { ...input, description: 42 })).statusCode,
+  ).toBe(400);
+  const created = await call("POST", "/teams", input);
+  expect(created.statusCode).toBe(201);
+  const { id } = created.json();
+  const path = "/teams/" + id;
+  const directory = "/directory/teams?pageSize=1&teamId=";
+  const filtered = await call("GET", directory + id);
+  expect(filtered.statusCode).toBe(200);
+  expect(filtered.json().items).toEqual([{ id, ...input, members: [] }]);
+  expect(filtered.json().meta.total).toBe(1);
+  expect((await member.call("GET", directory + id)).statusCode).toBe(403);
+  expect((await call("GET", directory + "invalid")).statusCode).toBe(400);
+  const oldTeamId = pair.split("/").at(-1);
+  expect(
+    (await call("GET", directory + oldTeamId)).json().items[0],
+  ).not.toHaveProperty("description");
+  expect(
+    (await member.call("PATCH", path, { description: null })).statusCode,
+  ).toBe(403);
+  expect(
+    (await call("PATCH", path, { description: "a".repeat(501) })).statusCode,
+  ).toBe(400);
+  expect(
+    (await call("PATCH", path, { name: "Operations" })).json().description,
+  ).toBe(initialDescription);
+  expect(
+    (await call("PATCH", path, { description: "Updated scope" })).json()
+      .description,
+  ).toBe("Updated scope");
+  expect((await call("PATCH", path, { description: null })).statusCode).toBe(
+    200,
+  );
+  expect(
+    (await call("GET", directory + id)).json().items[0].description,
+  ).toBeNull();
+}, 30000);
+
 it("T05-T08 isolates memberships, permissions and archived resources", async () => {
   const login = await fixture();
   const { call, project, pair, profile } = await login("admin");

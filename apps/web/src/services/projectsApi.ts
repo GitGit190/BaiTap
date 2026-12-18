@@ -14,7 +14,7 @@ export type Member = {
   permissions: Permission[];
   version: number;
 };
-type DirectoryTeam = Team & {
+export type DirectoryTeam = Team & {
   members: { userId: string; displayName: string; jobTitle: string | null }[];
 };
 const directoryPages = {
@@ -55,11 +55,15 @@ export const projectsApi = baseApi.injectEndpoints({
       }),
       providesTags: ["Member"],
     }),
-    directoryTeams: build.infiniteQuery<Page<DirectoryTeam>, void, number>({
+    directoryTeams: build.infiniteQuery<
+      Page<DirectoryTeam>,
+      string | undefined,
+      number
+    >({
       infiniteQueryOptions: directoryPages,
-      query: ({ pageParam }) => ({
+      query: ({ pageParam, queryArg: teamId }) => ({
         url: "/directory/teams",
-        params: { page: pageParam, pageSize: 40 },
+        params: { teamId, page: pageParam, pageSize: 40 },
       }),
       providesTags: ["Member", "Team"],
     }),

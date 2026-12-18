@@ -3495,6 +3495,9 @@
               }
             }
           },
+          "400": {
+            "$ref": "#/components/responses/BadRequest"
+          },
           "401": {
             "$ref": "#/components/responses/Unauthorized"
           },
@@ -3514,6 +3517,15 @@
           },
           {
             "$ref": "#/components/parameters/PageSize"
+          },
+          {
+            "name": "teamId",
+            "in": "query",
+            "description": "Filter the roster directory to one team before pagination.",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
           }
         ]
       }
@@ -4244,7 +4256,6 @@
       },
       "Team": {
         "type": "object",
-        "additionalProperties": false,
         "required": [
           "id",
           "name",
@@ -4266,6 +4277,10 @@
               "FUNCTIONAL",
               "CROSS_FUNCTIONAL"
             ]
+          },
+          "description": {
+            "type": ["string", "null"],
+            "maxLength": 500
           }
         }
       },
@@ -4288,6 +4303,10 @@
               "FUNCTIONAL",
               "CROSS_FUNCTIONAL"
             ]
+          },
+          "description": {
+            "type": ["string", "null"],
+            "maxLength": 500
           }
         }
       },
@@ -4306,6 +4325,11 @@
               "FUNCTIONAL",
               "CROSS_FUNCTIONAL"
             ]
+          },
+          "description": {
+            "type": ["string", "null"],
+            "maxLength": 500,
+            "description": "Set to null to clear the description. Omit to preserve the current value."
           }
         },
         "minProperties": 1

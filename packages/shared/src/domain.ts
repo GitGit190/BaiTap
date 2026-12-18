@@ -51,7 +51,13 @@ export const userSchema = z.strictObject({
   role,
   disabledAt: timestamp.nullable(),
 });
-export const teamSchema = z.strictObject({ id, name: text, type: teamType });
+export const TEAM_DESCRIPTION_MAX_LENGTH = 500;
+export const teamSchema = z.strictObject({
+  id,
+  name: text,
+  type: teamType,
+  description: z.string().max(TEAM_DESCRIPTION_MAX_LENGTH).nullable().optional(),
+});
 export const projectSchema = z.strictObject({
   id,
   key: z.string().regex(/^[A-Z][A-Z0-9]*$/),
@@ -106,7 +112,8 @@ export const sprintSchema = z.strictObject({
 export type User = z.infer<typeof userSchema>;
 export type Person = Pick<User, "id" | "displayName">;
 export type Team = z.infer<typeof teamSchema>;
-export type ProjectTeam = z.infer<typeof projectTeamSchema> & Omit<Team, "id">;
+export type ProjectTeam = z.infer<typeof projectTeamSchema> &
+  Pick<Team, "name" | "type">;
 export type Project = z.infer<typeof projectSchema> & {
   teams: ProjectTeam[];
   permissions: Permission[];

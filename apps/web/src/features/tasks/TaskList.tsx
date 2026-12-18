@@ -15,6 +15,7 @@ import {
 import { status, type TaskCard } from "@colen/shared";
 import { tasksApi } from "@/services/tasksApi";
 import { Choice, Check } from "@/components/ui/Controls";
+import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
 import { Modal } from "@/components/ui/Modal";
 import { QueryState } from "@/components/ui/QueryState";
 import type { ProjectScope } from "@/layouts/Workspace";
@@ -34,26 +35,9 @@ function ListStatusPill({ task }: { task: TaskCard }) {
 
 function ListAssignee({ name }: { name?: string }) {
   const t = useTranslations("tasks");
-  const initials = name
-    ?.trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((word) => Array.from(word)[0])
-    .join("")
-    .toLocaleUpperCase();
-
   return (
     <span className="inline-flex min-w-0 items-center gap-2" title={name}>
-      <span
-        aria-hidden="true"
-        className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
-          name
-            ? "bg-(--surface-selected) text-(--accent-strong)"
-            : "bg-(--status-todo-surface) text-(--status-todo-text)"
-        }`}
-      >
-        {initials || "—"}
-      </span>
+      <InitialsAvatar name={name} />
       <span className={name ? "wrap-anywhere" : "text-(--text-muted)"}>
         {name ?? t("unassigned")}
       </span>
