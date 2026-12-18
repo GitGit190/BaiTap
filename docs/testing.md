@@ -18,6 +18,8 @@ Ma trận dưới đây mô tả cả các tình huống cần kiểm tra thủ 
 
 ## Dữ liệu thử
 
+Ở Công việc của tôi, đối chiếu toàn bộ thẻ với `GET /me/tasks`, rồi chọn nhóm dùng chung giữa các dự án, lọc thêm dự án và chuyển sang dự án không có nhóm đó. Nhóm hợp lệ được giữ, nhóm không hợp lệ trở về Tất cả. Các bộ lọc áp dụng trên toàn bộ phản hồi vì endpoint này không phân trang.
+
 - Dự án COL có Web và Checkout. PAY cũng có Web. Tạo Web kiểu FUNCTIONAL, Checkout kiểu CROSS_FUNCTIONAL. Có tối thiểu 25 task trong COL/Web và vài task riêng ở hai cặp còn lại.
 - Admin toàn quyền. Minh là Manager của COL và Base Member của PAY, tham gia hai nhóm Web. An chỉ tham gia COL/Web với Base Member. Linh tham gia COL/Checkout. Thêm một Member chỉ xem, bình luận và đọc báo cáo. Dùng tài khoản giả dành cho local.
 - Chuẩn bị hai sprint PLANNED và một ACTIVE trong COL/Web, một ACTIVE trong PAY/Web. Tách fixture cho các ca cần cặp chưa có sprint chạy. Dùng đồng hồ giả và thư mục dữ liệu riêng cho từng test.
