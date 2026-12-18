@@ -60,8 +60,17 @@ it("T02 T03 verifies origin, restores sessions across restart and revokes cookie
       headers: { cookie },
     });
     expect(
-      profile.json().projects.map((p: { teams: unknown[] }) => p.teams.length),
-    ).toEqual([1, 1]);
+      profile
+        .json()
+        .projects.map((p: { key: string; teams: unknown[] }) => [
+          p.key,
+          p.teams.length,
+        ]),
+    ).toEqual([
+      ["COL", 1],
+      ["PAY", 1],
+      ["ATLAS", 1],
+    ]);
     expect(
       (
         await app.inject({

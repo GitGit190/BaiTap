@@ -61,7 +61,7 @@ T01–T26 là checklist kiểm thử luồng hoàn chỉnh, tách khỏi 25 unit
 
 | ID | Yêu cầu | Thao tác | Kết quả cần quan sát |
 | --- | --- | --- | --- |
-| T01 | R11 | Mở `/projects/COL/list?page=2#filters` với phiên hợp lệ. Thử thiếu hoặc sai cookie ngôn ngữ, chuyển sang EN rồi tải lại. Gọi health qua proxy và thử thiếu key dịch | Mặc định VI. Sau khi đổi, `colen_locale=en`, giao diện và `html lang` giữ EN qua reload. URL, phiên và bộ lọc giữ nguyên. Healthcheck thành công. Phát hiện đúng key thiếu |
+| T01 | R11 | Mở `/projects/COL/list?page=2#filters` với phiên hợp lệ. Thử thiếu hoặc sai cookie ngôn ngữ, chuyển sang EN rồi tải lại. Bật chế độ tối bằng Space, tải lại, tắt bằng chuột rồi tải lại. Thử thêm với cookie theme `system` cũ. Gọi health qua proxy và thử thiếu key dịch | Mặc định VI và Light. Sau khi đổi, `colen_locale=en`, giao diện và `html lang` giữ EN qua reload. Theme giữ sau reload. Cookie `system` theo hệ điều hành đến lần gạt đầu tiên. URL, phiên và bộ lọc giữ nguyên. Healthcheck thành công. Phát hiện đúng key thiếu |
 | T02 | R01 | Thử mật khẩu đúng và sai, tải lại trang, khởi động lại API, logout rồi dùng lại cookie. Giả lập hết 7 ngày | Phiên còn hiệu lực sau khi tải lại trang và khởi động lại API. Cookie cũ trả 401 sau logout hoặc hết hạn. Không lộ hash |
 | T03 | R01 | Thử request ghi từ Origin khác, đọc API không cookie, đổi tài khoản trên cùng trình duyệt | Từ chối request không hợp lệ. Dữ liệu tài khoản cũ biến mất, Pino không có bí mật |
 | T04 | R01, R09 | Thử DB hỏng, lỗi ghi tạm, lỗi rename và restart | Không tự seed đè file. Không công bố draft lỗi. Khi hết lỗi, lượt ghi mới chạy được. Khôi phục backup hợp lệ |
@@ -124,3 +124,5 @@ Với danh bạ Users, thử tìm theo tên và email viết hoa, kết hợp va
 Kiểm tra Admin sửa tên, email, vai trò và trạng thái tài khoản. Xác minh email trùng bị từ chối, không thể hạ quyền Admin hoạt động cuối cùng và Member không gọi được API sửa user.
 
 Kiểm tra sidebar Admin và Member ở desktop và điện thoại, nhóm điều hướng thu gọn riêng, lọc đúng task cá nhân và mở Board từ trang Nhóm của tôi.
+
+Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự án–nhóm và đúng hai nhóm mỗi Member. Chạy lại hàm bổ sung trên fixture đã đủ dữ liệu để xác minh không nhân đôi bản ghi.

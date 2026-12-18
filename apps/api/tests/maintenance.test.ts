@@ -3,6 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fixture } from "./fixture";
 import { persist, JsonStore } from "../src/database/jsonStore";
+import { enrichWorkspace } from "../src/database/seed/workspace";
 import { maintain } from "../src/database/maintenance";
 it("T04 validates backups before restore, preserves damaged data and confirms resets", async () => {
   const { dir } = await (await fixture())("admin");
@@ -64,3 +65,32 @@ it("T17 failed completion never publishes a snapshot, audit or reassignment", as
     ),
   ).toHaveLength(1);
 }, 30000);
+
+it("seeds five projects, at least five tasks per project team and two teams per member", async () => {
+  const { dir } = await (await fixture())("admin");
+  const store = await JsonStore.load(dir);
+  store.read((db) => {
+    expect(db.projects.map((project) => project.key)).toEqual([
+      "COL",
+      "PAY",
+      "ATLAS",
+      "PULSE",
+      "ORBIT",
+    ]);
+    for (const pair of db.projectTeams) {
+      expect(
+        db.tasks.filter(
+          (task) => task.projectTeamId === pair.id && !task.deletedAt,
+        ).length,
+      ).toBeGreaterThanOrEqual(5);
+    }
+    for (const user of db.users.filter((user) => user.role === "MEMBER")) {
+      expect(
+        db.teamMembers.filter((member) => member.userId === user.id),
+      ).toHaveLength(2);
+    }
+    const before = structuredClone(db);
+    enrichWorkspace(db);
+    expect(db).toEqual(before);
+  });
+});

@@ -72,7 +72,8 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
     ),
   ).toBe(true);
   const ownTeams = (await manager.call("GET", "/me/teams")).json();
-  expect(ownTeams.map((team: { name: string }) => team.name)).toEqual(["Web"]);
+  expect(ownTeams).toHaveLength(2);
+  expect(ownTeams.map((team: { name: string }) => team.name)).toContain("Web");
   const other = project + "/teams/" + profile.projects[0].teams[1].teamId;
   expect((await manager.call("GET", other + "/members")).statusCode).toBe(404);
   expect((await member.call("GET", project + "/members")).statusCode).toBe(403);

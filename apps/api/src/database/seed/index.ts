@@ -3,6 +3,7 @@ import { hash } from "argon2";
 import { presets, priority, type Sprint, type TaskRecord } from "@colen/shared";
 import type { Db } from "../schema";
 import { expandDirectory } from "./directory";
+import { enrichWorkspace } from "./workspace";
 import fixture from "./seed.json";
 export async function seed(now = Date.now()): Promise<Db> {
   const day = (n: number) => new Date(now + n * 86400000).toISOString();
@@ -201,5 +202,6 @@ export async function seed(now = Date.now()): Promise<Db> {
     }
   }
   expandDirectory(db, demoPasswordHash);
+  enrichWorkspace(db, now);
   return db;
 }
