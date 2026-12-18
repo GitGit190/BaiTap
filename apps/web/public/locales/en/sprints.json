@@ -4,6 +4,7 @@
   "startDate": "Start date",
   "endDate": "End date",
   "start": "Start",
+  "startBlockedByActiveSprint": "Complete “{name}” before starting another sprint for this team.",
   "complete": "Complete sprint",
   "up": "Move up",
   "down": "Move down",

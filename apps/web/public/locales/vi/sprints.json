@@ -4,6 +4,7 @@
   "startDate": "Ngày bắt đầu",
   "endDate": "Ngày kết thúc",
   "start": "Bắt đầu",
+  "startBlockedByActiveSprint": "Hãy kết thúc sprint “{name}” trước khi bắt đầu sprint khác cho nhóm này.",
   "complete": "Kết thúc sprint",
   "up": "Đưa lên",
   "down": "Đưa xuống",

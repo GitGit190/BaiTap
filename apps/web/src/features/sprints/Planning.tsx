@@ -13,6 +13,7 @@ import {
   PlusIcon,
 } from "@radix-ui/react-icons";
 import { Progress, Reports } from "./Reports";
+import { StartSprintButton } from "./StartSprintButton";
 export function Planning(scope: ProjectScope) {
   const query = tasksApi.useSprintsQuery(scope.projectTeamApiPath, {
     refetchOnMountOrArgChange: true,
@@ -151,19 +152,17 @@ function Sprints({
                 <button className="secondary" onClick={() => form(s)}>
                   {c("edit")}
                 </button>
-                <button
-                  className="secondary"
-                  disabled={!!active || isLoading}
-                  onClick={() =>
+                <StartSprintButton
+                  activeName={active?.name}
+                  pending={isLoading}
+                  onStart={() =>
                     write({
                       url: endpoint + "/start",
                       method: "POST",
                       version: s.version,
                     })
                   }
-                >
-                  {t("start")}
-                </button>
+                />
               </div>
             )}
             {manage && s.state === "ACTIVE" && (
