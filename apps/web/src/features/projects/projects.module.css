@@ -4,10 +4,15 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 500px), 1fr));
 }
 .projectCardTopline {
-  @apply flex items-center gap-2;
+  @apply flex flex-wrap items-center gap-2;
 }
-.projectCardTopline h2 {
-  @apply min-w-0;
+.projectCardIdentity {
+  @apply flex max-w-full grow items-center gap-2;
+  flex-basis: min-content;
+  min-width: min(100%, 9rem);
+}
+.projectCardIdentity h2 {
+  @apply min-w-0 wrap-anywhere;
 }
 .projectCardTopline h2 a {
   @apply text-(--text-primary);
@@ -16,7 +21,67 @@
   @apply text-(--accent-strong);
 }
 .projectCardActions {
-  @apply ml-auto flex shrink-0;
+  @apply flex shrink-0;
+}
+.projectCardControls {
+  @apply ml-auto flex max-w-full flex-wrap items-center justify-end gap-2;
+}
+.teamBadges {
+  @apply isolate flex shrink-0 items-center;
+}
+.teamBadge,
+.teamExpandedName {
+  @apply rounded-(--radius-surface) bg-(--surface-hover) px-2 py-1 text-xs font-medium text-(--text-primary);
+  border: 1px solid var(--border-control);
+}
+.teamBadge {
+  @apply relative min-h-8 min-w-9 cursor-pointer whitespace-nowrap;
+}
+.teamBadge + .teamBadge {
+  margin-inline-start: -5px;
+}
+.teamExpandedName {
+  @apply pointer-events-none absolute end-0 top-1/2 z-10 hidden w-max -translate-y-1/2 scale-105 whitespace-normal wrap-anywhere text-left;
+  max-width: min(15rem, 42vw);
+  box-shadow: var(--shadow-floating);
+}
+.teamBadge:focus-visible {
+  z-index: 1;
+}
+.teamBadge:focus-visible .teamExpandedName {
+  @apply block;
+}
+@media (hover: hover) {
+  .teamBadge:hover {
+    z-index: 2;
+  }
+  .teamBadge:hover .teamExpandedName {
+    @apply block;
+  }
+}
+.teamBadge[data-state="open"] .teamExpandedName {
+  @apply hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .teamExpandedName {
+    @apply scale-100;
+  }
+}
+.teamPopover {
+  @apply p-2 text-sm wrap-anywhere;
+  border: 1px solid var(--border-subtle);
+  max-width: min(20rem, var(--radix-popover-content-available-width));
+  max-height: var(--radix-popover-content-available-height);
+}
+.teamPopover a {
+  @apply block rounded-(--radius-control) px-2 py-1 text-(--accent-strong);
+}
+.teamPopover a:hover,
+.teamPopover a:focus-visible {
+  @apply bg-(--surface-selected);
+}
+.hiddenTeams {
+  @apply grid gap-1;
 }
 .overview {
   @apply grid gap-(--gap-related);

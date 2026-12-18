@@ -25,6 +25,7 @@ import { Choice } from "@/components/ui/Controls";
 import { tasksApi } from "@/services/tasksApi";
 import type { Project, TaskCard } from "@colen/shared";
 import { ProjectTaskOverview } from "./ProjectTaskOverview";
+import { ProjectTeamBadges } from "./ProjectTeamBadges";
 import styles from "./projects.module.css";
 
 type Edit = Omit<ComponentProps<typeof Editor>, "close">;
@@ -160,28 +161,37 @@ function ProjectCard({
   return (
     <article className="panel project-card">
       <div className={styles.projectCardTopline}>
-        <h2>
-          <Link href={href + "/list"}>{project.name}</Link>
-        </h2>
-        <span className="project-code">{project.key}</span>
-        {admin && !project.archivedAt && (
-          <div className={styles.projectCardActions}>
-            <button
-              className="icon-button"
-              aria-label={c("edit")}
-              onClick={onEdit}
-            >
-              <Pencil1Icon />
-            </button>
-            <button
-              className="icon-button"
-              aria-label={t("archive")}
-              onClick={onArchive}
-            >
-              <ArchiveIcon />
-            </button>
-          </div>
-        )}
+        <div className={styles.projectCardIdentity}>
+          <h2>
+            <Link href={href + "/list"}>{project.name}</Link>
+          </h2>
+          <span className="project-code shrink-0">{project.key}</span>
+        </div>
+        <div className={styles.projectCardControls}>
+          {admin && !project.archivedAt && (
+            <div className={styles.projectCardActions}>
+              <button
+                className="icon-button"
+                aria-label={c("edit")}
+                onClick={onEdit}
+              >
+                <Pencil1Icon />
+              </button>
+              <button
+                className="icon-button"
+                aria-label={t("archive")}
+                onClick={onArchive}
+              >
+                <ArchiveIcon />
+              </button>
+            </div>
+          )}
+          <ProjectTeamBadges
+            teams={project.teams}
+            projectHref={href}
+            canViewBoard={project.permissions.includes("VIEW_TASK")}
+          />
+        </div>
       </div>
       {project.description && <p className="subtle">{project.description}</p>}
       {overview}
@@ -190,15 +200,6 @@ function ProjectCard({
           <span className="subtle">
             {a("teamCount", { count: project.teams.length })}
           </span>
-          {project.teams.map((team) => (
-            <Link
-              key={team.id}
-              className="team-pill"
-              href={href + "/teams/" + team.teamId + "/board"}
-            >
-              {team.name}
-            </Link>
-          ))}
           {!project.archivedAt && (
             <Link className="ml-auto gap-1" href={href + "/settings/teams"}>
               <GearIcon aria-hidden="true" />

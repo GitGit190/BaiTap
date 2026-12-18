@@ -130,3 +130,5 @@ Fixture demo kiểm tra năm dự án, tối thiểu năm task mỗi cặp dự 
 Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas, task của mình và task của đồng đội, báo cáo có hoàn thành và mở lại, task ở sprint kế hoạch và Backlog.
 
 Ở trang Dự án của Minh, đối chiếu số theo từng trạng thái và bảng đang làm trên từng thẻ với `GET /me/tasks`. Chỉ tính cặp thuộc dự án đang xem, kiểm tra nhãn phạm vi cá nhân, biểu đồ và bảng trên desktop và điện thoại.
+
+Đối chiếu badge nhóm trên thẻ dự án với các nhóm API trả về trong phiên. Dùng Admin kiểm tra tên đầy đủ khi rê chuột và dùng bàn phím. Ở viewport 375 px, chạm vào từng badge và mở danh sách từ badge số lượng.
