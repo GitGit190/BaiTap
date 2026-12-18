@@ -6,6 +6,8 @@
   "admin": "Quản trị",
   "newProject": "Tạo dự án",
   "myTaskOverview": "Công việc được giao cho tôi",
+  "projectTaskOverview": "Tất cả công việc trong dự án",
+  "noProjectTasksInProgress": "Dự án chưa có công việc đang làm.",
   "taskDue": "Hạn chót",
   "noMyTasksInProgress": "Bạn chưa có công việc đang thực hiện.",
   "manage": "Quản lý",

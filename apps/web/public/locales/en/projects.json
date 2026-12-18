@@ -6,6 +6,8 @@
   "admin": "Admin",
   "newProject": "Create project",
   "myTaskOverview": "Tasks assigned to me",
+  "projectTaskOverview": "All project tasks",
+  "noProjectTasksInProgress": "This project has no tasks in progress.",
   "taskDue": "Due",
   "noMyTasksInProgress": "You have no tasks in progress.",
   "manage": "Manage",

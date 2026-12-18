@@ -1,4 +1,5 @@
 import { baseApi } from "./baseApi";
+import { status } from "@colen/shared";
 import type {
   TaskCard,
   Task,
@@ -29,6 +30,45 @@ export const tasksApi = baseApi.injectEndpoints({
     myTasks: b.query<(TaskCard & { canChangeStatus: boolean })[], void>({
       query: () => ({ url: "/me/tasks" }),
       providesTags: ["Task", "Project", "Member", "Sprint"],
+    }),
+    projectOverview: b.query<
+      { counts: Record<TaskCard["status"], number>; inProgress: TaskCard[] },
+      string
+    >({
+      async queryFn(projectId, _, _extra, send) {
+        const url = `/projects/${projectId}/tasks`;
+        const counts = { TODO: 0, IN_PROGRESS: 0, IN_REVIEW: 0, DONE: 0 };
+        const inProgress: TaskCard[] = [];
+        const results = await Promise.all(
+          status.options.map(async (value) => {
+            const pageSize = value === "IN_PROGRESS" ? 100 : 1;
+            return {
+              value,
+              response: await send({
+                url,
+                params: { status: value, pageSize },
+              }),
+            };
+          }),
+        );
+        for (const { value, response } of results) {
+          if (response.error) return { error: response.error };
+          const { items, meta } = response.data as Page<TaskCard>;
+          counts[value] = meta.total;
+          if (value !== "IN_PROGRESS") continue;
+          inProgress.push(...items);
+          for (let page = 2; page <= meta.totalPages; page++) {
+            const next = await send({
+              url,
+              params: { status: value, pageSize: meta.pageSize, page },
+            });
+            if (next.error) return { error: next.error };
+            inProgress.push(...(next.data as Page<TaskCard>).items);
+          }
+        }
+        return { data: { counts, inProgress } };
+      },
+      providesTags: ["Task", "Project", "Member", "Team"],
     }),
     board: b.query<{ tasks: TaskCard[]; sprints?: Sprint[] }, string>({
       query: (url) => ({ url: url + "/board" }),

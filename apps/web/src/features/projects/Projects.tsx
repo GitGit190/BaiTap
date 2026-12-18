@@ -25,7 +25,7 @@ import { useWrite } from "@/hooks/useWrite";
 import { Choice } from "@/components/ui/Controls";
 import { tasksApi } from "@/services/tasksApi";
 import type { Project, TaskCard } from "@colen/shared";
-import { ProjectTaskOverview } from "./ProjectTaskOverview";
+import { AdminProjectTaskOverview, ProjectTaskOverview } from "./ProjectTaskOverview";
 import { ProjectTeamBadges } from "./ProjectTeamBadges";
 import styles from "./projects.module.css";
 
@@ -37,7 +37,7 @@ export function Projects({ profile, admin }: Scope) {
   const [archived, setArchived] = useState(false);
   const visible = profile.projects.filter((p) => !!p.archivedAt === archived);
   const myTasks = tasksApi.useMyTasksQuery(undefined, {
-    skip: !visible.some((project) => project.permissions.includes("VIEW_TASK")),
+    skip: admin || !visible.some((project) => project.permissions.includes("VIEW_TASK")),
     refetchOnMountOrArgChange: true,
   });
   const tasksByPair = useMemo(() => {
@@ -109,7 +109,9 @@ export function Projects({ profile, admin }: Scope) {
               admin={admin}
               overview={
                 p.permissions.includes("VIEW_TASK") &&
-                (myTasks.isError || !myTasks.currentData ? (
+                (admin ? (
+                  <AdminProjectTaskOverview projectId={p.id} />
+                ) : myTasks.isError || !myTasks.currentData ? (
                   <QueryState query={myTasks} />
                 ) : (
                   <ProjectTaskOverview
