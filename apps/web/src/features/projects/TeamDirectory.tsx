@@ -1,6 +1,7 @@
 import {
   useEffect,
   useId,
+  useRef,
   useState,
   type ComponentProps,
   type ReactElement,
@@ -143,6 +144,7 @@ export function TeamDirectoryCard({
   const t = useTranslations("projects");
   const heading = useId(),
     rosterId = useId();
+  const headingRef = useRef<HTMLHeadingElement>(null);
   const teamUrl = "/teams/" + team.id;
   const memberUrl = teamUrl + "/members/" + member?.id;
   const membership = team.members.find(({ userId }) => userId === member?.id);
@@ -161,7 +163,9 @@ export function TeamDirectoryCard({
   return (
     <article className={styles.card} aria-labelledby={heading}>
       <header className={styles.header}>
-        <h3 id={heading}>{team.name}</h3>
+        <h3 id={heading} ref={headingRef} tabIndex={-1}>
+          {team.name}
+        </h3>
         <button className="secondary" onClick={editTeam}>
           {t("editTeam")}
         </button>
@@ -214,7 +218,10 @@ export function TeamDirectoryCard({
           data-narrow-only={team.members.length <= 6}
           aria-expanded={expanded}
           aria-controls={rosterId}
-          onClick={toggle}
+          onClick={() => {
+            if (expanded) headingRef.current?.focus();
+            toggle();
+          }}
         >
           {t(expanded ? "collapseRoster" : "showAllMembers")}
         </button>

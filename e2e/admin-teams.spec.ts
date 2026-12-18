@@ -105,7 +105,10 @@ test("team rosters expand independently and virtual rows remeasure on desktop an
   const users: User[] = await (await page.request.get(api + "/users")).json();
   const roster = users.filter((user) => /^member\.00[1-8]@/.test(user.email));
   expect(roster).toHaveLength(8);
-  const [first, next] = teams;
+  const headings = page.getByRole("article").getByRole("heading", { level: 3 });
+  const firstName = await headings.nth(0).innerText();
+  const nextName = await headings.nth(1).innerText();
+  const first = teams.find(({ name }) => name === firstName)!;
   for (const { id } of roster) {
     const response = await page.request.put(
       `${api}/teams/${first.id}/members/${id}`,
@@ -118,11 +121,12 @@ test("team rosters expand independently and virtual rows remeasure on desktop an
   }
   await page.reload();
   const card = page.getByRole("article", { name: first.name, exact: true });
-  const nextCard = page.getByRole("article", { name: next.name, exact: true });
+  const nextCard = page.getByRole("article", { name: nextName, exact: true });
   const visibleMembers = card.getByRole("listitem");
   const expand = card.getByRole("button", { name: "Xem tất cả" });
   const collapse = card.getByRole("button", { name: "Thu gọn" });
-  const nextPosition = async () => (await nextCard.boundingBox())!.y;
+  const nextPosition = async () =>
+    (await nextCard.boundingBox())!.y - (await card.boundingBox())!.y;
 
   await expect(visibleMembers).toHaveCount(6);
   const initials = roster[0].displayName
