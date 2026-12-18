@@ -186,11 +186,7 @@ function ProjectCard({
               </button>
             </div>
           )}
-          <ProjectTeamBadges
-            teams={project.teams}
-            projectHref={href}
-            canViewBoard={project.permissions.includes("VIEW_TASK")}
-          />
+          <ProjectTeamBadges teams={project.teams} />
         </div>
       </div>
       {project.description && <p className="subtle">{project.description}</p>}

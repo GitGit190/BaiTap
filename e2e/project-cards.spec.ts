@@ -22,15 +22,10 @@ test("project cards summarize the signed-in member's tasks by project", async ({
   const card = page.getByRole("article").filter({ hasText: project.name });
   await expect(card.getByText("Công việc được giao cho tôi")).toBeVisible();
   await expect(card.getByText(project.key, { exact: true })).toBeVisible();
-  const teams = card.getByRole("group", { name: "Nhóm", exact: true });
-  await expect(teams.getByRole("button")).toHaveCount(
-    Math.min(project.teams.length, 3) + Number(project.teams.length > 3),
-  );
-  for (const team of project.teams.slice(0, 3)) {
-    await expect(
-      teams.getByRole("button", { name: team.name, exact: true }),
-    ).toBeVisible();
-  }
+  await card.getByRole("button", { name: "Nhóm", exact: true }).hover();
+  await expect(
+    page.getByRole("dialog", { name: "Nhóm" }).getByRole("listitem"),
+  ).toHaveText(project.teams.map(({ name }) => name));
 
   const legend = card.getByRole("group", { name: "Trạng thái", exact: true });
   for (const [status, label] of [
@@ -67,7 +62,7 @@ test("project cards summarize the signed-in member's tasks by project", async ({
     .toBe(375);
 });
 
-test("project team badges reveal full names and keep extra teams accessible", async ({
+test("the team badge stack opens one list on hover, focus and tap", async ({
   page,
   browser,
   baseURL,
@@ -82,23 +77,31 @@ test("project team badges reveal full names and keep extra teams accessible", as
     await page.request.get("/api/v1/auth/me")
   ).json();
   const project = profile.projects.find(({ key }) => key === "COL")!;
-  const team = project.teams.slice(0, 3).find(({ name }) => name.length > 4)!;
+  const names = project.teams.map(({ name }) => name);
+  expect(names.length).toBeGreaterThan(3);
   const card = page.getByRole("article").filter({ hasText: project.name });
-  const badge = card.getByRole("button", { name: team.name, exact: true });
-  const fullName = badge.getByText(team.name, { exact: true });
-  await expect(
-    badge.getByText(team.name.slice(0, 4), { exact: true }),
-  ).toBeVisible();
-  await expect(fullName).toBeHidden();
-  await badge.hover();
-  await expect(fullName).toBeVisible();
+  const stack = card.getByRole("button", { name: "Nhóm", exact: true });
+  const popup = page.getByRole("dialog", { name: "Nhóm", exact: true });
+  await expect(stack.locator("span")).toHaveText(
+    names.slice(0, 3).map((name) => name.slice(0, 4)),
+  );
+  await expect(popup).toBeHidden();
+  await stack.hover();
+  await expect(popup.getByRole("listitem")).toHaveText(names);
+  await expect(popup.getByRole("link")).toHaveCount(0);
+  await popup.hover();
+  await expect(popup).toBeVisible();
   await card.getByRole("link", { name: project.name }).hover();
-  await expect(fullName).toBeHidden();
-  await badge.focus();
+  await expect(popup).toBeHidden();
+  await stack.focus();
   await page.keyboard.press("Shift+Tab");
   await page.keyboard.press("Tab");
-  await expect(fullName).toBeVisible();
-  const moreTeams = `${project.teams.length - 3} nhóm khác`;
+  await expect(popup.getByRole("listitem")).toHaveText(names);
+  await page.keyboard.press("ArrowDown");
+  await expect(popup).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(popup).toBeHidden();
+  await expect(stack).toBeFocused();
 
   const touch = await browser.newContext({
     baseURL,
@@ -113,21 +116,15 @@ test("project team badges reveal full names and keep extra teams accessible", as
     const phoneCard = phone
       .getByRole("article")
       .filter({ hasText: project.name });
-    await phoneCard.getByRole("button", { name: team.name, exact: true }).tap();
-    await expect(
-      phone
-        .getByRole("dialog")
-        .getByRole("link", { name: team.name, exact: true }),
-    ).toBeVisible();
-    await phone.keyboard.press("Escape");
-    await phoneCard.getByRole("button", { name: moreTeams, exact: true }).tap();
-    for (const extra of project.teams.slice(3)) {
-      await expect(
-        phone
-          .getByRole("dialog")
-          .getByRole("link", { name: extra.name, exact: true }),
-      ).toBeVisible();
-    }
+    const phoneStack = phoneCard.getByRole("button", {
+      name: "Nhóm",
+      exact: true,
+    });
+    const phonePopup = phone.getByRole("dialog", { name: "Nhóm", exact: true });
+    await phoneStack.tap();
+    await expect(phonePopup.getByRole("listitem")).toHaveText(names);
+    await phoneStack.tap();
+    await expect(phonePopup).toBeHidden();
     await expect
       .poll(() => phone.evaluate(() => document.documentElement.scrollWidth))
       .toBe(375);

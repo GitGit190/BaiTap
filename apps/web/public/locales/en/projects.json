@@ -16,7 +16,6 @@
   "reports": "Reports",
   "members": "Members",
   "teams": "Teams",
-  "moreTeams": "{count, plural, one {# more team} other {# more teams}}",
   "activity": "Activity",
   "users": "Users",
   "settings": "Settings",

@@ -1,90 +1,112 @@
+import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
-import Link from "next/link";
 import { Popover } from "radix-ui";
 import type { ProjectTeam } from "@colen/shared";
 import styles from "./projects.module.css";
 
-const visibleBadgeLimit = 3;
+const badgeLimit = 3;
+const pointerLeaveDelay = 180;
 const graphemes = new Intl.Segmenter();
+type OpenMode = "hover" | "focus" | "pressed";
 
-export function ProjectTeamBadges({
-  teams,
-  projectHref,
-  canViewBoard,
-}: {
-  teams: ProjectTeam[];
-  projectHref: string;
-  canViewBoard: boolean;
-}) {
+export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
   const t = useTranslations("projects");
-  if (!teams.length) return null;
+  const [mode, setMode] = useState<OpenMode | null>(null);
+  const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const content = useRef<HTMLDivElement>(null);
 
-  function teamName(team: ProjectTeam) {
-    return canViewBoard ? (
-      <Link href={`${projectHref}/teams/${team.teamId}/board`}>
-        {team.name}
-      </Link>
-    ) : (
-      team.name
-    );
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+
+  function keepOpen() {
+    clearTimeout(closeTimer.current);
   }
 
-  const hiddenTeams = teams.slice(visibleBadgeLimit);
+  function closeAfterHover() {
+    keepOpen();
+    closeTimer.current = setTimeout(() => {
+      setMode((current) => (current === "hover" ? null : current));
+    }, pointerLeaveDelay);
+  }
+
+  if (!teams.length) return null;
   return (
-    <div className={styles.teamBadges} role="group" aria-label={t("teams")}>
-      {teams.slice(0, visibleBadgeLimit).map((team) => (
-        <Popover.Root key={team.id}>
-          <Popover.Trigger className={styles.teamBadge} aria-label={team.name}>
-            <span className={styles.teamAbbreviation} aria-hidden="true">
-              {Array.from(
-                graphemes.segment(team.name),
-                ({ segment }) => segment,
-              )
-                .slice(0, 4)
-                .join("")}
-            </span>
-            <span className={styles.teamExpandedName} aria-hidden="true">
-              {team.name}
-            </span>
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content
-              className={`menu ${styles.teamPopover}`}
-              aria-label={t("team")}
-              align="end"
-              sideOffset={6}
-              collisionPadding={8}
-            >
-              {teamName(team)}
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
-      ))}
-      {hiddenTeams.length > 0 && (
-        <Popover.Root>
-          <Popover.Trigger
-            className={styles.teamBadge}
-            aria-label={t("moreTeams", { count: hiddenTeams.length })}
-          >
-            +{hiddenTeams.length}
-          </Popover.Trigger>
-          <Popover.Portal>
-            <Popover.Content
-              className={`menu ${styles.teamPopover}`}
-              aria-label={t("moreTeams", { count: hiddenTeams.length })}
-              align="end"
-              sideOffset={6}
-              collisionPadding={8}
-            >
-              <ul className={styles.hiddenTeams}>
-                {hiddenTeams.map((team) => (
-                  <li key={team.id}>{teamName(team)}</li>
-                ))}
-              </ul>
-            </Popover.Content>
-          </Popover.Portal>
-        </Popover.Root>
-      )}
-    </div>
+    <Popover.Root
+      open={mode !== null}
+      onOpenChange={(open) => {
+        if (!open) setMode(null);
+      }}
+    >
+      <Popover.Trigger
+        ref={trigger}
+        className={styles.teamBadges}
+        aria-label={t("teams")}
+        onPointerEnter={(event) => {
+          if (event.pointerType !== "mouse") return;
+          keepOpen();
+          setMode((current) => current ?? "hover");
+        }}
+        onPointerLeave={closeAfterHover}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) {
+            setMode((current) => (current === "pressed" ? current : "focus"));
+          }
+        }}
+        onBlur={(event) => {
+          if (!content.current?.contains(event.relatedTarget)) {
+            setMode((current) => (current === "focus" ? null : current));
+          }
+        }}
+        onClick={(event) => {
+          event.preventDefault();
+          setMode((current) => (current === "pressed" ? null : "pressed"));
+        }}
+        onKeyDown={(event) => {
+          if (event.key === "ArrowDown" && content.current) {
+            event.preventDefault();
+            content.current.focus();
+          }
+        }}
+      >
+        {teams.slice(0, badgeLimit).map((team) => (
+          <span className={styles.teamBadge} aria-hidden="true" key={team.id}>
+            {Array.from(graphemes.segment(team.name), ({ segment }) => segment)
+              .slice(0, 4)
+              .join("")}
+          </span>
+        ))}
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          ref={content}
+          className={`menu ${styles.teamPopover}`}
+          aria-label={t("teams")}
+          align="end"
+          sideOffset={4}
+          collisionPadding={8}
+          tabIndex={-1}
+          onPointerEnter={keepOpen}
+          onPointerLeave={closeAfterHover}
+          onOpenAutoFocus={(event) => event.preventDefault()}
+          onCloseAutoFocus={(event) => event.preventDefault()}
+          onEscapeKeyDown={() => {
+            if (content.current?.contains(document.activeElement)) {
+              trigger.current?.focus();
+            }
+          }}
+          onFocusOutside={(event) => {
+            if (trigger.current?.contains(event.target as Node)) {
+              event.preventDefault();
+            }
+          }}
+        >
+          <ul className={styles.teamNames}>
+            {teams.map((team) => (
+              <li key={team.id}>{team.name}</li>
+            ))}
+          </ul>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
   );
 }

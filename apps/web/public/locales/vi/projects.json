@@ -16,7 +16,6 @@
   "reports": "Báo cáo",
   "members": "Thành viên",
   "teams": "Nhóm",
-  "moreTeams": "{count, plural, other {# nhóm khác}}",
   "activity": "Nhật ký",
   "users": "Tài khoản",
   "settings": "Cài đặt",

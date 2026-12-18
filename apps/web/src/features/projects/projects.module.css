@@ -27,60 +27,30 @@
   @apply ml-auto flex max-w-full flex-wrap items-center justify-end gap-2;
 }
 .teamBadges {
-  @apply isolate flex shrink-0 items-center;
-}
-.teamBadge,
-.teamExpandedName {
-  @apply rounded-(--radius-surface) bg-(--surface-hover) px-2 py-1 text-xs font-medium text-(--text-primary);
-  border: 1px solid var(--border-control);
+  @apply flex min-h-11 shrink-0 cursor-pointer items-center rounded-full;
 }
 .teamBadge {
-  @apply relative min-h-8 min-w-9 cursor-pointer whitespace-nowrap;
+  @apply grid size-10 shrink-0 place-items-center rounded-full bg-(--surface-raised) text-xs font-medium text-(--text-primary);
+  border: 1px solid var(--action-primary);
 }
 .teamBadge + .teamBadge {
   margin-inline-start: -5px;
 }
-.teamExpandedName {
-  @apply pointer-events-none absolute end-0 top-1/2 z-10 hidden w-max -translate-y-1/2 scale-105 whitespace-normal wrap-anywhere text-left;
-  max-width: min(15rem, 42vw);
-  box-shadow: var(--shadow-floating);
-}
-.teamBadge:focus-visible {
-  z-index: 1;
-}
-.teamBadge:focus-visible .teamExpandedName {
-  @apply block;
-}
-@media (hover: hover) {
-  .teamBadge:hover {
-    z-index: 2;
+@media (width <= 430px) {
+  .projectCardControls {
+    display: contents;
   }
-  .teamBadge:hover .teamExpandedName {
-    @apply block;
-  }
-}
-.teamBadge[data-state="open"] .teamExpandedName {
-  @apply hidden;
-}
-@media (prefers-reduced-motion: reduce) {
-  .teamExpandedName {
-    @apply scale-100;
+  .projectCardActions {
+    @apply order-last w-full justify-end;
   }
 }
 .teamPopover {
-  @apply p-2 text-sm wrap-anywhere;
+  @apply overflow-auto px-3 py-2 text-sm wrap-anywhere;
   border: 1px solid var(--border-subtle);
   max-width: min(20rem, var(--radix-popover-content-available-width));
   max-height: var(--radix-popover-content-available-height);
 }
-.teamPopover a {
-  @apply block rounded-(--radius-control) px-2 py-1 text-(--accent-strong);
-}
-.teamPopover a:hover,
-.teamPopover a:focus-visible {
-  @apply bg-(--surface-selected);
-}
-.hiddenTeams {
+.teamNames {
   @apply grid gap-1;
 }
 .overview {
