@@ -15,7 +15,7 @@ import {
 import { status, type TaskCard } from "@colen/shared";
 import { tasksApi } from "@/services/tasksApi";
 import { Choice, Check } from "@/components/ui/Controls";
-import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { ListAssignee } from "./ListAssignee";
 import { Modal } from "@/components/ui/Modal";
 import { QueryState } from "@/components/ui/QueryState";
 import type { ProjectScope } from "@/layouts/Workspace";
@@ -31,18 +31,6 @@ function ListStatusPill({ task }: { task: TaskCard }) {
   const t = useTranslations("tasks");
   const value = useAppSelector((state) => visibleStatus(task, state.changes));
   return <span className={`status rounded-full! ${value}`}>{t(value)}</span>;
-}
-
-function ListAssignee({ name }: { name?: string }) {
-  const t = useTranslations("tasks");
-  return (
-    <span className="inline-flex min-w-0 items-center gap-2" title={name}>
-      <InitialsAvatar name={name} />
-      <span className={name ? "wrap-anywhere" : "text-(--text-muted)"}>
-        {name ?? t("unassigned")}
-      </span>
-    </span>
-  );
 }
 
 function TaskTitle({
@@ -161,6 +149,7 @@ export function TaskList(scope: ProjectScope) {
       header: t("assignee"),
       cell: ({ row }) => (
         <ListAssignee
+          profileId={scope.admin ? row.original.assigneeId : undefined}
           name={
             people.find((person) => person.id === row.original.assigneeId)
               ?.displayName

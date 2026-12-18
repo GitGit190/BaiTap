@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { ChevronLeftIcon, ChevronRightIcon } from "@radix-ui/react-icons";
 import { QueryState } from "@/components/ui/QueryState";
 import { Priority } from "@/features/tasks/Priority";
+import { ListAssignee } from "@/features/tasks/ListAssignee";
 import { useDrawer } from "@/features/tasks/TaskDrawer";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { tasksApi } from "@/services/tasksApi";
@@ -96,7 +97,12 @@ export function SprintDetail(
                           {"title" in task && (
                             <>
                               <td data-label={t("assignee")}>
-                                {task.assigneeName ?? t("unassigned")}
+                                <ListAssignee
+                                  name={task.assigneeName ?? undefined}
+                                  profileId={
+                                    scope.admin ? task.assigneeId : undefined
+                                  }
+                                />
                               </td>
                               <td data-label={t("priority")}>
                                 <Priority value={task.priority} />

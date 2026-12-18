@@ -6,6 +6,8 @@ Giao diện Colen tham khảo cách tổ chức của Jira. Ưu tiên nhận bi�
 
 Bấm tên sprint để mở danh sách công việc của sprint trong drawer bên phải. Đóng drawer để trở về danh sách sprint với bộ lọc nhóm đang chọn.
 
+Trong List và danh sách công việc của sprint, Admin có thể bấm tên người phụ trách để mở trang chi tiết tài khoản.
+
 ## Design token
 
 Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích sử dụng và trỏ thẳng đến giá trị. Ví dụ, nút chính và checkbox đã chọn cùng dùng `--action-primary`. Không tạo thêm bảng màu đánh số hay biến riêng cho từng component.
