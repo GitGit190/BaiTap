@@ -85,6 +85,7 @@ export function MyTasks(scope: Scope) {
         ticketProps={(task) => ({
           open: select,
           person: scope.profile.user,
+          assignment: { teamName: teams.get(task.teamId) },
           editable: editable.has(task.id),
         })}
       />

@@ -168,6 +168,7 @@ function Ticket({
   active,
   editable,
   person,
+  assignment,
   open,
 }: {
   task: TaskCard;
@@ -175,6 +176,7 @@ function Ticket({
   active?: Sprint;
   editable: boolean;
   person?: Person;
+  assignment?: { teamName?: string };
   open: (id: string) => void;
 }) {
   const t = useTranslations("tasks"),
@@ -182,6 +184,7 @@ function Ticket({
   const sprint = sprints?.find((s) => s.id === task.sprintId);
   const movable = editable && sprint?.state !== "COMPLETED";
   const ahead = distance(sprints ?? [], task.sprintId);
+  const assigneeName = person?.displayName ?? t("unassigned");
   return (
     <DraggableTicket
       task={task}
@@ -222,26 +225,37 @@ function Ticket({
           {task.dueDate}
         </span>
       )}
-      <div className="ticket-head">
+      <div className={assignment ? "flex min-w-0 items-center justify-between gap-2" : "ticket-head"}>
         <span
           onMouseDown={(e) => e.stopPropagation()}
           onTouchStart={(e) => e.stopPropagation()}
         >
           <Status task={task} editable={movable} />
         </span>
-        <span
-          title={person?.displayName ?? t("unassigned")}
-          aria-label={person?.displayName ?? t("unassigned")}
-          className="avatar"
-        >
-          {person
-            ? person.displayName
-                .split(" ")
-                .slice(0, 2)
-                .map((w) => w[0])
-                .join("")
-            : "—"}
-        </span>
+        <div className="flex min-w-0 items-center gap-4">
+          <span
+            title={assigneeName}
+            aria-label={assignment ? undefined : assigneeName}
+            aria-hidden={assignment ? true : undefined}
+            className="avatar shrink-0"
+          >
+            {person
+              ? person.displayName
+                  .split(" ")
+                  .slice(0, 2)
+                  .map((w) => w[0])
+                  .join("")
+              : "—"}
+          </span>
+          {assignment && (
+            <span className="subtle wrap-anywhere">{assigneeName}</span>
+          )}
+        </div>
+        {assignment?.teamName && (
+          <span className="subtle max-w-[45%] shrink-0 text-right wrap-anywhere">
+            {assignment.teamName}
+          </span>
+        )}
       </div>
     </DraggableTicket>
   );
