@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { hash } from "argon2";
 import { enrichWorkspace } from "./seed/workspace";
 import { expandDirectory } from "./seed/directory";
+import { refreshDemoPeople } from "./seed/refresh-people";
 import { JsonStore, persist } from "./jsonStore";
 import { validate } from "./schema";
 import { seed } from "./seed";
@@ -11,6 +12,22 @@ const read = async (path: string) =>
   validate(JSON.parse(await readFile(path, "utf8")));
 export async function maintain(dir: string, args: string[]) {
   const [command, ...flags] = args;
+  if (command === "refresh-demo-people") {
+    const store = await JsonStore.load(dir);
+    const counts = store.read(refreshDemoPeople);
+    if (!flags.includes("--apply") || (!counts.names && !counts.titles))
+      return {
+        ...counts,
+        backup: undefined,
+        revision: store.read((db) => db.revision),
+      };
+    const backup = await store.backup();
+    return store.write((db) => ({
+      backup,
+      revision: db.revision,
+      ...refreshDemoPeople(db),
+    }));
+  }
   if (command === "enrich-demo") {
     const store = await JsonStore.load(dir);
     const backup = await store.backup();
@@ -38,7 +55,7 @@ export async function maintain(dir: string, args: string[]) {
     folder = join(dir, "backups");
   if (!["check", "backup", "restore", "reset", "migrate"].includes(command))
     throw Error(
-      "Expected check, backup, restore, reset, migrate, expand-directory or enrich-demo",
+      "Expected check, backup, restore, reset, migrate, expand-directory, enrich-demo or refresh-demo-people",
     );
   const restoring = command === "restore";
   if ((restoring || command === "reset") && !flags.includes("--confirm"))

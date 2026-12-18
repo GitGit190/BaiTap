@@ -72,7 +72,7 @@ ID thực thể là UUID. Bản ghi chính có `id`, `createdAt`, `updatedAt`. K
 | `users` | `email` chuẩn hóa duy nhất, `displayName`, `passwordHash`, `role` ADMIN hoặc MEMBER, `disabledAt?`. Không xóa tác giả khỏi lịch sử. |
 | `sessions` | `userId`, `tokenHash` duy nhất, `expiresAt`, `revokedAt?`. Cookie giữ token ngẫu nhiên, server chỉ lưu digest. |
 | `projects` | `key` chữ hoa duy nhất, `name`, `description?`, `nextTaskNumber` bắt đầu 1, `archivedAt?`. Cấp số trong cùng lần ghi task. |
-| `teams` | `name`, `type` FUNCTIONAL hoặc CROSS_FUNCTIONAL. |
+| `teams` | `name`, `type` FUNCTIONAL hoặc CROSS_FUNCTIONAL, `description` tùy chọn, tối đa 500 ký tự hoặc `null`. Bản ghi cũ có thể thiếu mô tả. |
 | `teamMembers` | Khóa `(teamId,userId)`, `jobTitle?`. Danh sách thành viên có thể chọn vào dự án. |
 | `projectMembers` | Khóa `(projectId,userId)`, `preset` MANAGER hoặc BASE_MEMBER, `permissions[]`, `version`. Lưu tập quyền hiệu lực sau tùy chỉnh. |
 | `projectTeams` | `id` ánh xạ một cặp duy nhất `(projectId,teamId)`. |
@@ -127,6 +127,8 @@ Khi đóng, lấy số liệu **trước** event trả task về Backlog. Ghi sn
 Seed tạo 500 tài khoản và 100 nhóm. Các nhóm bổ sung thuộc danh bạ chung, có thể gắn vào dự án khi cần. Để bổ sung vào database hiện có, dừng API rồi chạy `npm run db -w @colen/api -- expand-directory` từ root. Lệnh sao lưu trước khi thêm và bảo toàn các bản ghi hiện có.
 
 Danh bạ seed mới dùng tên hư cấu và chức danh theo nhóm, ví dụ Frontend Developer ở Web và Site Reliability Engineer ở Platform. Chức danh thuộc membership của nhóm. Role tài khoản và preset quyền theo dự án được lưu riêng. Tên và chức danh đã lưu trong database hiện có được giữ nguyên.
+
+Để cập nhật tên và chức danh demo cũ, xem trước số bản ghi bằng `npm run db -w @colen/api -- refresh-demo-people`. Dừng API rồi chạy lại với `--apply` để sao lưu và ghi thay đổi. Lệnh nhận diện dữ liệu demo cũ, giữ nguyên ID, email, quyền, phiên và task.
 
 Seed tạo năm dự án, gồm Atlas Customer Portal, Pulse Operations và Orbit Partner Hub. Mỗi cặp dự án–nhóm đang hoạt động có ít nhất năm task, với dữ liệu hạn chót, người phụ trách, sprint, Backlog và lịch sử trạng thái. Mỗi Member mẫu thuộc hai nhóm. Để bổ sung cho dữ liệu hiện có, dừng API và chạy `npm run db -w @colen/api -- enrich-demo` ở root. Lệnh sao lưu trước khi ghi và giữ nguyên các membership đã có.
 

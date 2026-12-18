@@ -5,6 +5,51 @@ import { fixture } from "./fixture";
 import { persist, JsonStore } from "../src/database/jsonStore";
 import { enrichWorkspace } from "../src/database/seed/workspace";
 import { maintain } from "../src/database/maintenance";
+
+it("refreshes legacy demo identities without changing their links or custom titles", async () => {
+  const { dir } = await (await fixture())("admin");
+  const store = await JsonStore.load(dir);
+  const userId = await store.write((db) => {
+    const person = db.users.find(
+      (user) => user.email === "member.001@colen.test",
+    )!;
+    const [legacy, custom] = db.teamMembers.filter(
+      (row) => row.userId === person.id,
+    );
+    person.displayName = "Demo Member 001";
+    legacy.jobTitle = "Contributor";
+    custom.jobTitle = "Customer Success Lead";
+    return person.id;
+  });
+  const before = store.read((db) => db);
+  expect(await maintain(dir, ["refresh-demo-people"])).toMatchObject({
+    names: 1,
+    titles: 1,
+  });
+  const applied = await maintain(dir, ["refresh-demo-people", "--apply"]);
+  expect(applied).toMatchObject({ names: 1, titles: 1 });
+  const after = (await JsonStore.load(dir)).read((db) => db);
+  const [legacy, custom] = after.teamMembers.filter(
+    (row) => row.userId === userId,
+  );
+  expect(legacy.jobTitle).not.toBe("Contributor");
+  expect(custom.jobTitle).toBe("Customer Success Lead");
+  expect(after.users.find((row) => row.id === userId)?.displayName).not.toBe(
+    "Demo Member 001",
+  );
+  expect({
+    ...after,
+    revision: before.revision,
+    users: before.users,
+    teamMembers: before.teamMembers,
+  }).toEqual(before);
+  expect(await maintain(dir, ["refresh-demo-people", "--apply"])).toMatchObject(
+    {
+      names: 0,
+      titles: 0,
+    },
+  );
+});
 it("T04 validates backups before restore, preserves damaged data and confirms resets", async () => {
   const { dir } = await (await fixture())("admin");
   const file = join(dir, "db.json");
