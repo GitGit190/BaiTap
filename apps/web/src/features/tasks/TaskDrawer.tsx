@@ -1,8 +1,13 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import Markdown from "react-markdown";
 import { PlusIcon, TrashIcon } from "@radix-ui/react-icons";
-import type { Task, Permission } from "@colen/shared";
+import {
+  priority,
+  taskFields,
+  type Task,
+  type Permission,
+} from "@colen/shared";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { Choice } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
@@ -51,35 +56,106 @@ export function TaskDetail({
   const query = tasksApi.useTaskQuery(id, {
     refetchOnMountOrArgChange: true,
   });
+  function closeDrawer() {
+    if (
+      document.activeElement instanceof HTMLElement &&
+      document.activeElement.hasAttribute("data-task-inline-input")
+    ) {
+      document.activeElement.blur();
+    }
+    close();
+  }
   return (
     <Modal
       title={
         query.error ? t("title") : (query.currentData?.code ?? c("loading"))
       }
       drawer
-      close={close}
+      close={closeDrawer}
     >
       {query.error || !query.currentData ? (
         <QueryState query={query} />
       ) : (
-        <Content task={query.currentData} scope={scope} close={close} />
+        <Content
+          task={query.currentData}
+          scope={scope}
+          close={closeDrawer}
+          refreshing={query.isFetching}
+        />
       )}
     </Modal>
   );
 }
+
+function InlineField({
+  label,
+  value,
+  children,
+  onSave,
+  disabled,
+  kind = "text",
+}: {
+  label: string;
+  value: string;
+  children: ReactNode;
+  onSave: (value: string) => Promise<boolean>;
+  disabled: boolean;
+  kind?: "text" | "multiline" | "date";
+}) {
+  const [editing, setEditing] = useState(false);
+  if (!editing) {
+    return (
+      <div className="task-inline-field">
+        {children}
+        <button
+          type="button"
+          aria-label={label}
+          disabled={disabled}
+          onClick={() => setEditing(true)}
+        />
+      </div>
+    );
+  }
+  const input = {
+    "aria-label": label,
+    "data-task-inline-input": true,
+    autoFocus: true,
+    defaultValue: value,
+    onBlur: async (
+      event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+    ) => {
+      if (await onSave(event.currentTarget.value)) setEditing(false);
+    },
+  };
+  return kind === "multiline" ? (
+    <textarea {...input} rows={4} />
+  ) : (
+    <input
+      {...input}
+      type={kind}
+      maxLength={kind === "text" ? 255 : undefined}
+      onKeyDown={(event) => {
+        if (event.key === "Enter") event.currentTarget.blur();
+      }}
+    />
+  );
+}
+
 function Content({
   scope,
   task,
   close,
+  refreshing,
 }: {
   scope: ProjectScope;
   task: Task;
   close: () => void;
+  refreshing: boolean;
 }) {
   const t = useTranslations("tasks"),
     c = useTranslations("common"),
     locale = useLocale();
-  const [editing, edit] = useState<Task>();
+  const [invalidTitle, setInvalidTitle] = useState(false);
   const { write, isLoading } = useWrite();
   const { id, version, teamId, sprintId } = task;
   const team = scope.projectApiPath + "/teams/" + teamId,
@@ -97,6 +173,11 @@ function Content({
   const comments = tasksApi.useCommentsQuery(id),
     history = tasksApi.useHistoryQuery(id);
   const pending = useAppSelector((s) => s.changes[id]);
+  const busy = !!pending || isLoading || refreshing;
+  const editable = can("EDIT_TASK");
+  const saveFields = (
+    data: Partial<Pick<Task, "title" | "description" | "priority" | "dueDate">>,
+  ) => write({ url, method: "PATCH", version, data });
   const date = (iso: string) =>
     new Date(iso).toLocaleString(locale, {
       timeZone: "Asia/Ho_Chi_Minh",
@@ -104,52 +185,79 @@ function Content({
       timeStyle: "short",
     });
   const targets = scope.project.teams.filter((p) => p.teamId !== teamId);
-  if (editing && can("EDIT_TASK"))
-    return (
-      <TaskForm scope={scope} task={editing} done={() => edit(undefined)} />
-    );
+  const description = task.description && (
+    <div className="markdown">
+      <Markdown skipHtml disallowedElements={["img"]}>
+        {task.description}
+      </Markdown>
+    </div>
+  );
   return (
     <div className="stack detail">
       <div className="toolbar">
         <Status
           task={task}
-          editable={can("CHANGE_STATUS") && !locked && !isLoading}
+          editable={can("CHANGE_STATUS") && !locked && !busy}
         />
         <span className="subtle">
           {pending
             ? t("saving")
             : scope.project.teams.find((p) => p.teamId === teamId)?.name}
         </span>
-        {can("EDIT_TASK") && (
-          <button
-            className="secondary"
-            disabled={!!pending}
-            onClick={() => edit(task)}
-          >
-            {c("edit")}
-          </button>
-        )}
         {can("DELETE_TASK") && (
           <button
-            aria-label={t("removeTask")}
-            className="icon-button destructive"
-            disabled={!!pending || isLoading}
+            className="secondary destructive ml-auto"
+            disabled={busy}
             onClick={() => {
               if (confirm(t("confirmDelete")))
                 void write({ url, version, method: "DELETE" }, close);
             }}
           >
             <TrashIcon />
+            {t("removeTask")}
           </button>
         )}
       </div>
-      <h2>{task.title}</h2>
-      {task.description && (
-        <div className="markdown">
-          <Markdown skipHtml disallowedElements={["img"]}>
-            {task.description}
-          </Markdown>
-        </div>
+      {editable ? (
+        <>
+          <InlineField
+            label={t("title")}
+            value={task.title}
+            disabled={busy}
+            onSave={async (value) => {
+              const parsed = taskFields.shape.title.safeParse(value);
+              setInvalidTitle(!parsed.success);
+              return (
+                parsed.success &&
+                (parsed.data === task.title ||
+                  (await saveFields({ title: parsed.data })))
+              );
+            }}
+          >
+            <h2>{task.title}</h2>
+          </InlineField>
+          {invalidTitle && <p role="alert">{t("invalid")}</p>}
+          <InlineField
+            label={t("description")}
+            value={task.description ?? ""}
+            disabled={busy}
+            kind="multiline"
+            onSave={async (value) => {
+              const description = value.trim() || null;
+              return (
+                description === task.description ||
+                (await saveFields({ description }))
+              );
+            }}
+          >
+            {description ?? <span className="subtle">{t("description")}</span>}
+          </InlineField>
+        </>
+      ) : (
+        <>
+          <h2>{task.title}</h2>
+          {description}
+        </>
       )}
       <dl className="facts">
         <dt>{t("assignee")}</dt>
@@ -157,7 +265,8 @@ function Content({
           {can("ASSIGN_TASK") ? (
             <Choice
               label={t("assignee")}
-              disabled={isLoading || !!pending}
+              externalLabel
+              disabled={busy || !members.currentData}
               value={task.assigneeId ?? "none"}
               options={[
                 { label: t("unassigned"), value: "none" },
@@ -181,10 +290,45 @@ function Content({
         </dd>
         <dt>{t("priority")}</dt>
         <dd>
-          <Priority value={task.priority} />
+          {editable ? (
+            <Choice
+              label={t("priority")}
+              externalLabel
+              value={task.priority}
+              disabled={busy}
+              options={priority.options.map((value) => ({
+                value,
+                label: t(value),
+              }))}
+              onChange={(value) =>
+                saveFields({ priority: priority.parse(value) })
+              }
+            />
+          ) : (
+            <Priority value={task.priority} />
+          )}
         </dd>
         <dt>{t("dueDate")}</dt>
-        <dd>{task.dueDate ?? "—"}</dd>
+        <dd>
+          {editable ? (
+            <InlineField
+              label={t("dueDate")}
+              value={task.dueDate ?? ""}
+              disabled={busy}
+              kind="date"
+              onSave={async (value) => {
+                const dueDate = value || null;
+                return (
+                  dueDate === task.dueDate || (await saveFields({ dueDate }))
+                );
+              }}
+            >
+              {task.dueDate ?? "—"}
+            </InlineField>
+          ) : (
+            (task.dueDate ?? "—")
+          )}
+        </dd>
         {sprintId !== undefined && (
           <>
             <dt>{t("sprint")}</dt>

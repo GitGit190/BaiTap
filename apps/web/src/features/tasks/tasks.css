@@ -76,6 +76,18 @@
 .detail .toolbar {
   @apply mb-0;
 }
+.task-inline-field {
+  @apply relative min-h-7 rounded-(--radius-tag);
+}
+.task-inline-field:has(> button:enabled:hover) {
+  @apply bg-(--surface-page);
+}
+.task-inline-field > button {
+  @apply absolute inset-0 rounded-[inherit];
+}
+.task-inline-field .markdown a {
+  @apply relative z-10;
+}
 .facts {
   @apply grid;
   grid-template-columns: minmax(100px, 32%) minmax(0, 1fr);

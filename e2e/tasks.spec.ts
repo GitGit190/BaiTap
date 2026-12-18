@@ -46,10 +46,20 @@ test("T09 T10 creates edits comments and soft deletes", async ({ page }) => {
   await page.getByRole("button", { name: "Lưu" }).click();
   await page.getByText("Regression example").click();
   const dialog = page.getByRole("dialog");
-  await dialog.getByRole("button", { name: "Sửa" }).click();
-  await dialog.getByLabel("Tiêu đề").fill("Updated example");
-  await dialog.getByRole("button", { name: "Lưu" }).click();
-  await expect(dialog.getByText("Updated example")).toBeVisible();
+  await dialog.getByRole("button", { name: "Tiêu đề", exact: true }).click();
+  await dialog
+    .getByRole("textbox", { name: "Tiêu đề" })
+    .fill("Updated example");
+  await dialog.getByRole("heading", { name: "Bình luận" }).click();
+  await expect(
+    dialog.getByRole("heading", { name: "Updated example" }),
+  ).toBeVisible();
+  const assignee = dialog.getByRole("combobox", { name: "Người phụ trách" });
+  await assignee.click();
+  const person = page.getByRole("option").nth(1);
+  const name = (await person.innerText()).trim();
+  await person.click();
+  await expect(assignee).toHaveText(name);
   await dialog.getByRole("textbox", { name: "Bình luận" }).fill("Looks good");
   await dialog.getByRole("button", { name: "Gửi bình luận" }).click();
   await expect(dialog.getByText("Looks good")).toBeVisible();

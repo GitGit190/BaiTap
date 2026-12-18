@@ -16,9 +16,9 @@ Dự án COL có nhóm Web và nhóm Checkout. Nhóm Web còn tham gia dự án 
 | --- | --- |
 | R01 · Phiên | Đăng nhập email và mật khẩu, giữ phiên khi reload, đăng xuất thu hồi phiên. Có tài khoản demo Admin và Member. API kiểm tra phiên và quyền hiện hành cho mỗi request. |
 | R02 · Dự án | Admin tạo, sửa, lưu trữ dự án, đặt key duy nhất. Một dự án có nhiều nhóm. Khóa key sau task đầu tiên. |
-| R03 · Nhóm | Admin tạo nhóm chuyên môn hoặc đa chuyên môn, quản lý danh sách thành viên và chức danh, gắn nhóm vào nhiều dự án, chọn ai thực sự tham gia từng cặp. |
+| R03 · Nhóm | Admin tạo và sửa nhóm chuyên môn hoặc đa chuyên môn, xóa nhóm chưa gắn dự án, quản lý danh sách thành viên và chức danh, gắn nhóm vào nhiều dự án, chọn ai thực sự tham gia từng cặp. |
 | R04 · Quyền | Admin tạo và quản lý tài khoản. Member nhận preset và tùy chỉnh theo từng dự án. Quyền điều chỉnh Member có giới hạn và ghi audit. |
-| R05 · Task | Tạo, đọc, sửa, xóa mềm, khôi phục, gán người, bình luận và xem lịch sử đổi trạng thái. Chuyển giữa các nhóm cùng dự án khi đủ quyền. |
+| R05 · Task | Tạo, đọc, sửa, xóa mềm, khôi phục, gán người, bình luận và xem lịch sử đổi trạng thái. Bấm vào trường có quyền sửa trong chi tiết để chỉnh trực tiếp. Lưu khi rời trường nhập hoặc khi chọn giá trị. Chuyển giữa các nhóm cùng dự án khi đủ quyền. |
 | R06 · List | Tìm theo mã hoặc tiêu đề, lọc nhóm, trạng thái, người phụ trách, sprint, phân trang tại API. URL khôi phục được bộ lọc khi reload, Back hoặc Forward. |
 | R07 · Board | Chọn cặp, xem bốn cột, kéo thả đổi trạng thái ngay. Lỗi chỉ hoàn tác thẻ liên quan. List, chi tiết và Board thống nhất sau khi API trả kết quả. |
 | R08 · Backlog | Mỗi task chưa xóa và chưa gắn sprint nằm trong Backlog của đúng cặp. Cho phép lên kế hoạch, thêm và gỡ task theo quyền. |

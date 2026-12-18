@@ -59,6 +59,10 @@ Mỗi dòng là một test Vitest độc lập, viết cùng module tương ứn
 
 ## Ma trận nghiệm thu
 
+Ở mục Quản lý nhóm, kiểm tra Admin tạo, sửa và xóa nhóm chưa gắn dự án. API từ chối Member xóa nhóm và trả 409 khi Admin thử xóa nhóm đã gắn dự án.
+
+Trong chi tiết task, bấm trực tiếp vào tiêu đề, nhập giá trị rồi bấm ra ngoài để lưu. Chọn assignee khác trong cùng nhóm và tải lại để xác minh hai giá trị được lưu. Kiểm tra nút Xóa công việc với tài khoản có quyền.
+
 T01–T26 là checklist kiểm thử luồng hoàn chỉnh, tách khỏi 25 unit test. Khi chạy nhanh, ưu tiên đăng nhập, tạo và sửa task, lọc List, kéo thả, đóng sprint và xem báo cáo (T02, T09, T10, T13, T18, T16, T21). Kiểm tra riêng các rủi ro vượt quyền và mất dữ liệu trước khi bàn giao.
 
 | ID | Yêu cầu | Thao tác | Kết quả cần quan sát |
