@@ -43,7 +43,7 @@ export function Login() {
       <section className="sign">
         <form noValidate onSubmit={handleSubmit((values) => login(values))}>
           <h1>{t("title")}</h1>
-          <p className="mb-8 text-muted">{t("subtitle")}</p>
+          <p className="mb-8 text-text-muted">{t("subtitle")}</p>
           <label>
             {t("email")}
             <input

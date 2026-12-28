@@ -49,14 +49,14 @@ export function EditProjectTeams({ project }: { project: Project }) {
   }
 
   return (
-    <section className="stack border-t border-(--border-subtle) pt-3">
+    <section className="stack border-t border-border-subtle pt-3">
       <h2>{t("attachedTeams")}</h2>
       {linked.size ? (
         <ul className="flex flex-wrap gap-2" aria-label={t("attachedTeams")}>
           {Array.from(linked, ([id, name]) => (
             <li
               key={id}
-              className="rounded-(--radius-control) bg-(--surface-hover) px-2 py-1"
+              className="rounded-control bg-surface-hover px-2 py-1"
             >
               {name}
             </li>

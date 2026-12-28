@@ -87,4 +87,6 @@ Trên toolbar List, nhãn bộ lọc dùng định vị tuyệt đối và toolb
 
 Nạp Tailwind v4 bằng `@import "tailwindcss"` trong `apps/web/src/app/globals.css`. Các stylesheet tính năng dùng `@reference` trỏ về file này để dùng chung token và viết `@apply` mà không lặp base styles. Giữ CSS thường cho biến runtime, selector của Radix và các khai báo phức hợp.
 
+Mọi design token toàn cục phải khai báo trong `@theme static` với namespace Tailwind phù hợp và dùng utility có tên, ví dụ `text-text-muted`, `bg-surface-page`, `gap-related` và `rounded-control`, thay vì cú pháp tham chiếu biến tùy ý. Chỉ dùng `var()` cho khai báo CSS phức hợp, giá trị runtime (ví dụ biến do Radix cung cấp) hoặc tích hợp chart. Override theme/responsive dùng chính token gốc; không tạo alias trùng lặp.
+
 Để thêm mục điều hướng tới một trang đã có, sửa `apps/web/src/layouts/sidebar.config.ts`. Mỗi nhóm khai báo nhãn, phạm vi hiển thị, thứ tự và các mục. Mỗi mục khai báo key i18n, icon, URL hoặc hàm dựng URL và quyền hiển thị. Cùng một cấu hình được dùng cho sidebar và menu thu gọn. Backend vẫn kiểm tra quyền của từng API.

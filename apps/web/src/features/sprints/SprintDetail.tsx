@@ -77,7 +77,7 @@ export function SprintDetail(
                     })
                   }
                 />
-                <span className="rounded-full bg-(--surface-hover) px-3 py-1">
+                <span className="rounded-full bg-surface-hover px-3 py-1">
                   {scope.pair?.name}
                 </span>
                 <span className="subtle">{t(sprint.state)}</span>

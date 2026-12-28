@@ -7,6 +7,11 @@ test("T01 keeps locale and theme on reload through the same URL", async ({
   await page.emulateMedia({ colorScheme: "dark" });
   await page.goto("/login?page=2#filters");
   await expect(page.locator("html")).toHaveAttribute("lang", "vi");
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(247, 248, 249)",
+  );
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(61, 16, 0)");
   await expect(page.getByRole("switch", { name: "Chế độ tối" })).toBeChecked({
     checked: false,
   });
@@ -19,6 +24,11 @@ test("T01 keeps locale and theme on reload through the same URL", async ({
   await darkMode.press("Space");
   await expect(darkMode).toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(24, 20, 19)",
+  );
+  await expect(page.locator("body")).toHaveCSS("color", "rgb(255, 242, 236)");
   await page.reload();
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -27,6 +37,10 @@ test("T01 keeps locale and theme on reload through the same URL", async ({
   await page.reload();
   await expect(darkMode).not.toBeChecked();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(247, 248, 249)",
+  );
   await expect(page).toHaveURL(/page=2#filters$/);
 });
 test("T01 follows a saved system theme until the switch is used", async ({
@@ -43,6 +57,10 @@ test("T01 follows a saved system theme until the switch is used", async ({
   await expect(darkMode).not.toBeChecked();
   await page.emulateMedia({ colorScheme: "dark" });
   await expect(darkMode).toBeChecked();
+  await expect(page.locator("body")).toHaveCSS(
+    "background-color",
+    "rgb(24, 20, 19)",
+  );
   await darkMode.click();
   await expect(darkMode).not.toBeChecked();
   await page.reload();

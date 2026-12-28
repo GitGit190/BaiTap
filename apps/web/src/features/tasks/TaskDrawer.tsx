@@ -133,7 +133,7 @@ function DeleteTaskDialog({
         {t("removeTask")}
       </AlertDialog.Trigger>
       <AlertDialog.Portal>
-        <AlertDialog.Overlay className="scrim z-(--layer-overlay)!" />
+        <AlertDialog.Overlay className="scrim z-layer-overlay!" />
         <AlertDialog.Content className="modal stack" aria-busy={deleting}>
           <AlertDialog.Title className="font-semibold">
             {t("removeTask")}

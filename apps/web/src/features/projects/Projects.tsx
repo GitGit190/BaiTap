@@ -458,7 +458,7 @@ export function Directory({ activeSection, profile }: Scope) {
                   <div key={row.id} className="row user-directory-row">
                     <div>
                       <Link
-                        className="font-semibold text-(--accent-strong) hover:underline"
+                        className="font-semibold text-accent-strong hover:underline"
                         href={`/admin/users/${row.id}`}
                       >
                         {row.displayName}

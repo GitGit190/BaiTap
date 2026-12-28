@@ -15,14 +15,14 @@ export function ListAssignee({
       <InitialsAvatar name={name} />
       {name && profileId ? (
         <Link
-          className="wrap-anywhere text-(--accent-strong) underline"
+          className="wrap-anywhere text-accent-strong underline"
           href={`/admin/users/${profileId}`}
           prefetch={false}
         >
           {name}
         </Link>
       ) : (
-        <span className={name ? "wrap-anywhere" : "text-(--text-muted)"}>
+        <span className={name ? "wrap-anywhere" : "text-text-muted"}>
           {name ?? t("unassigned")}
         </span>
       )}

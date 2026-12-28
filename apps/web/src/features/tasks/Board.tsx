@@ -35,7 +35,12 @@ export function Board(scope: ProjectScope) {
   });
   const members = projectsApi.useAssigneesQuery(projectTeamApiPath);
   if (result.error || !result.currentData)
-    return <QueryState query={result} view="board" />;
+    return (
+      <>
+        <div className="team-toolbar">{scope.teamSelector}</div>
+        <QueryState query={result} view="board" />
+      </>
+    );
   const { tasks, sprints } = result.currentData;
   const active = sprints?.find((s) => s.state === "ACTIVE");
   const rows = tasks.filter(
@@ -59,11 +64,13 @@ export function Board(scope: ProjectScope) {
             onChange={setFilter}
           />
         )}
+        {scope.teamSelector}
         <span className="subtle">{t("count", { n: rows.length })}</span>
+
+        {create}
         {active && project.permissions.includes("VIEW_REPORT") && (
           <Progress scope={scope} sprint={active} />
         )}
-        {create}
       </div>
       <BoardGrid
         rows={rows}
@@ -127,7 +134,7 @@ export function BoardGrid<T extends TaskCard>({
           );
         })}
       </div>
-      <DragOverlay dropAnimation={null} style={{ zIndex: "var(--layer-drag)" }}>
+      <DragOverlay dropAnimation={null} style={{ zIndex: "var(--z-index-layer-drag)" }}>
         {drag && (
           <div className="panel ticket floating">
             <code>{drag.code}</code>

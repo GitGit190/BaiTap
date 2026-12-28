@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "revision": 267,
+  "revision": 272,
   "users": [
     {
       "id": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
@@ -4005,122 +4005,10 @@
   ],
   "sessions": [
     {
-      "id": "62c33761-eb80-451b-906a-0781cc3468fc",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "074e5ee8e5b3162e9baf5663b3e922ee5f29a7c5b4ab840082a64fbe99ba7723",
-      "expiresAt": "2026-12-23T10:08:55.543Z",
-      "revokedAt": null
-    },
-    {
-      "id": "78ca9b86-8b5a-4f0c-a4a7-a7e84f2b66db",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "9904c81fdf81ee145838319eb08ee1afa5cd85cf46cb4be3b314f517eb387dd6",
-      "expiresAt": "2026-12-23T10:09:52.555Z",
-      "revokedAt": null
-    },
-    {
-      "id": "37f0683c-d077-4ec1-b7ee-5dcf1291512e",
+      "id": "74c2b450-04a3-4c90-b164-8b08b2c9cd93",
       "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "d52bac30220dcc14c2f80cd4cf94ec322857165689711206aad1d1642c5267a1",
-      "expiresAt": "2026-12-25T01:48:54.740Z",
-      "revokedAt": null
-    },
-    {
-      "id": "493d4835-664d-4a52-8f27-f8114bb1ed17",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "e8f8621fe57ba28c13244fa7418c8bd88cd1cd6adeb7c7004d2696e1936f92a0",
-      "expiresAt": "2026-12-25T01:52:07.803Z",
-      "revokedAt": null
-    },
-    {
-      "id": "84bf611b-2c5e-4f57-b6fd-0c0d34f5a74f",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "996e027227d7be0b7d6dd35269a0408d0c126c72f0b8b7cdf7ab7e9a1b80ea5f",
-      "expiresAt": "2026-12-25T03:07:21.236Z",
-      "revokedAt": null
-    },
-    {
-      "id": "85d42812-80bb-44c0-9ea2-44c3da9706ee",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "94d191c1ed42052911641cea2e2cda471569c0b2821bf51c6986e5d4446db9dd",
-      "expiresAt": "2026-12-25T03:07:45.098Z",
-      "revokedAt": null
-    },
-    {
-      "id": "af289fe6-1d80-4266-9dee-e3fadfd1819f",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "73c21e4ca9b09e66f4613e1d1dbac7b7b1862f9a47d7b7d65e2bbbd0d9063276",
-      "expiresAt": "2026-12-25T03:12:57.709Z",
-      "revokedAt": null
-    },
-    {
-      "id": "7c47327c-b612-4668-8424-89fee279ba18",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "9cd4c457a2f9a0c4629de59fa0a68b63a5b6f147b2e086c9973cdd4c89149e56",
-      "expiresAt": "2026-12-25T03:19:19.265Z",
-      "revokedAt": null
-    },
-    {
-      "id": "5624672d-58c6-409d-8096-07955826d8ab",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "d7caa6ebb0565d35491d8a546fa62def862722d3f306a7273a21007b3b75b489",
-      "expiresAt": "2026-12-25T03:37:17.848Z",
-      "revokedAt": null
-    },
-    {
-      "id": "607046d0-40dc-4ff6-8e3f-0e46aa842c47",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "151afe3d0ac1dc9604e82c69e61b4825476ecd414400e664579a066678307203",
-      "expiresAt": "2026-12-25T03:37:22.546Z",
-      "revokedAt": null
-    },
-    {
-      "id": "f8ff7371-b556-4f55-8997-d655fe6de3f3",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "3056eaa101102e42730e9a0df9cd93ae4bf8fb2067650bafcbae077dd82d3512",
-      "expiresAt": "2026-12-25T03:41:12.730Z",
-      "revokedAt": null
-    },
-    {
-      "id": "39cdb932-5eda-4844-9bed-00e77a2e9a9b",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "98e9eb62a9427abe60c5060eaeac4c71cbff7b3516aae09b4281104fd2a5496d",
-      "expiresAt": "2026-12-25T03:41:40.016Z",
-      "revokedAt": null
-    },
-    {
-      "id": "7dd256a5-5810-4ee5-accb-abd1727d4d80",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "658703415564e0b03b94658d0a89b0e0a0de3d7bbbc520c039fa82ae3f5ec6b1",
-      "expiresAt": "2026-12-25T04:00:15.733Z",
-      "revokedAt": null
-    },
-    {
-      "id": "ce724d5d-850f-48e6-9663-e39203af1b6d",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "50d5b4e79ab365b9a56148cf86affb47ce755e305423e0505aa40434b021f045",
-      "expiresAt": "2026-12-25T04:07:46.342Z",
-      "revokedAt": null
-    },
-    {
-      "id": "b96f76e7-d7fa-4695-a9f2-1bf27a11f2fb",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "dc235ca36e6d4488e8841222ab20c9c971ab178cd0e962df9b2bbb57f19343a8",
-      "expiresAt": "2026-12-25T04:39:49.233Z",
-      "revokedAt": null
-    },
-    {
-      "id": "2fd419b9-c540-4be3-99ec-7bdb81f0b184",
-      "userId": "a78cc427-b900-4efa-bcfb-c62464355451",
-      "tokenHash": "c0ba4e8ab5aa8122238d5d61e2f565d2a27f98b9f8653f286f67f078d6b82e79",
-      "expiresAt": "2026-12-25T04:39:53.560Z",
-      "revokedAt": null
-    },
-    {
-      "id": "339764b2-9e2c-4215-b570-945e64d95130",
-      "userId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
-      "tokenHash": "538bceb2e296ba736f4e8c38bdf4a5637acc3ea4e4ce172c3e803f38210d3f81",
-      "expiresAt": "2026-12-25T10:16:58.770Z",
+      "tokenHash": "0d570358b8c5120d1c3065be75528074c14dabb6672feba5e255e0837dfa5bc9",
+      "expiresAt": "2027-01-04T07:11:14.845Z",
       "revokedAt": null
     }
   ],
@@ -4164,6 +4052,14 @@
       "description": null,
       "archivedAt": null,
       "nextTaskNumber": 21
+    },
+    {
+      "id": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "key": "CPR",
+      "name": "Colen project real",
+      "description": "project ngàn đô",
+      "archivedAt": null,
+      "nextTaskNumber": 1
     }
   ],
   "teams": [
@@ -19300,6 +19196,11 @@
       "id": "dfdeb01f-bc6b-4b59-bfa7-487937b45e81",
       "projectId": "f1dbea6e-3995-47d5-9902-1edcf5a467d0",
       "teamId": "18ea1190-6d3c-4b96-a87d-890b56138b6a"
+    },
+    {
+      "id": "6340928e-7a7b-4fcd-9add-e2824d7caa7f",
+      "projectId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e"
     }
   ],
   "projectTeamMembers": [
@@ -34571,6 +34472,43 @@
       },
       "at": "2026-12-18T10:17:05.949Z",
       "requestId": "req-zt"
+    },
+    {
+      "id": "e8d62b66-6b22-4299-ae03-7cb3d59db0a1",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "projectTeamId": null,
+      "action": "project.created",
+      "entityType": "project",
+      "entityId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "before": null,
+      "after": {
+        "key": "CPR",
+        "name": "Colen project real",
+        "description": "project ngàn đô",
+        "id": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+        "archivedAt": null,
+        "nextTaskNumber": 1
+      },
+      "at": "2026-12-28T07:11:46.619Z",
+      "requestId": "req-rc"
+    },
+    {
+      "id": "7a290a29-e90d-4b8b-8735-cfb7c541bd73",
+      "actorId": "16266c46-7f43-4166-ae0b-8f5f42a1d62d",
+      "projectId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "projectTeamId": "6340928e-7a7b-4fcd-9add-e2824d7caa7f",
+      "action": "project.teamLinked",
+      "entityType": "project",
+      "entityId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+      "before": null,
+      "after": {
+        "id": "6340928e-7a7b-4fcd-9add-e2824d7caa7f",
+        "projectId": "a8f71dbb-42ab-40db-812c-f4fe78792d9a",
+        "teamId": "3bb32966-55da-49d4-908b-81e0aac24f3e"
+      },
+      "at": "2026-12-28T07:12:17.498Z",
+      "requestId": "req-sx"
     }
   ]
 }

@@ -42,9 +42,6 @@ function TaskOverview({
   );
   return (
     <section className={styles.overview}>
-      <h3 className="subtle">
-        {t(wholeProject ? "projectTaskOverview" : "myTaskOverview")}
-      </h3>
       <div className={styles.overviewContent}>
         <div className={styles.inProgressPanel}>
           <h4 className={styles.inProgressHeading}>

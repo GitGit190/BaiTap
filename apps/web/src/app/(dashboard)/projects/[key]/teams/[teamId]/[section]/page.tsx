@@ -25,7 +25,12 @@ export default function Page() {
               project.permissions.includes("VIEW_REPORT")))
         )
           return <Planning {...props} key={pair.id} />;
-        return t("noAccess");
+        return (
+          <>
+            <div className="team-toolbar">{s.teamSelector}</div>
+            {t("noAccess")}
+          </>
+        );
       }}
     </Workspace>
   );

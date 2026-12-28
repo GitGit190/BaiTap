@@ -37,6 +37,7 @@ export type Scope = {
   activeSection: string;
   projectApiPath: string;
   projectTeamApiPath: string;
+  teamSelector?: React.ReactNode;
 };
 export type ProjectScope = Scope & { project: Project };
 export function Workspace({
@@ -148,6 +149,22 @@ function Frame({
                 ? activeSection
                 : "projects";
   const chooseTeam = project && projectSubroute === "teams";
+  const teamSelector = chooseTeam && project.teams.length > 0 ? (
+    <Choice
+      label={t("team")}
+      placeholder={t("choose")}
+      value={pair?.teamId ?? ""}
+      options={project.teams.map((p) => ({
+        value: p.teamId,
+        label: p.name,
+      }))}
+      onChange={(selectedTeamId) =>
+        router.push(
+          `${projectPagePath}/teams/${selectedTeamId}/${activeSection}`,
+        )
+      }
+    />
+  ) : null;
   const renderLinks = (items: (typeof navigationGroups)[number]["items"]) =>
     items.map(({ labelKey, href, icon: Icon }) => {
       const link = (
@@ -173,9 +190,12 @@ function Frame({
     (routeRoot === "admin" && !admin) ? (
       <p>{t("noAccess")}</p>
     ) : chooseTeam && !pair ? (
-      <div className="empty">
-        {t(project.teams.length ? "choose" : "empty")}
-      </div>
+      <>
+        {teamSelector && <div className="team-toolbar">{teamSelector}</div>}
+        <div className="empty">
+          {t(project.teams.length ? "choose" : "empty")}
+        </div>
+      </>
     ) : (
       children({
         profile,
@@ -186,6 +206,7 @@ function Frame({
         activeSection,
         projectApiPath,
         projectTeamApiPath,
+        teamSelector,
       })
     );
   if (overlay) return content;
@@ -260,22 +281,6 @@ function Frame({
             <h1>
               {project && activeSection === "board" ? project.name : t(title)}
             </h1>
-            {chooseTeam && project.teams.length > 0 && (
-              <Choice
-                label={t("team")}
-                placeholder={t("choose")}
-                value={pair?.teamId ?? ""}
-                options={project.teams.map((p) => ({
-                  value: p.teamId,
-                  label: p.name,
-                }))}
-                onChange={(selectedTeamId) =>
-                  router.push(
-                    `${projectPagePath}/teams/${selectedTeamId}/${activeSection}`,
-                  )
-                }
-              />
-            )}
           </div>
           {content}
         </div>

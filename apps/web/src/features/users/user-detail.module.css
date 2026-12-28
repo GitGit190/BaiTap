@@ -5,7 +5,7 @@
   @apply grid gap-4 sm:grid-cols-2;
 }
 .facts dt {
-  @apply text-sm text-(--text-muted);
+  @apply text-sm text-text-muted;
 }
 .facts dd,
 .entries li {
@@ -13,7 +13,7 @@
 }
 .entries > li + li {
   @apply mt-2 pt-2;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 .historyRow {
   @apply flex flex-wrap items-center gap-2;

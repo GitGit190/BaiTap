@@ -3,7 +3,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--gap-related);
+  gap: var(--spacing-related);
   min-width: 0;
 }
 
@@ -45,7 +45,7 @@
 .filters :global(.choice-field) {
   display: flex;
   align-items: center;
-  gap: var(--gap-related);
+  gap: var(--spacing-related);
 }
 
 .filters :global(.choice-field-label) {
@@ -64,22 +64,22 @@
 
 .card {
   display: grid;
-  gap: var(--gap-related);
-  border-bottom: 1px solid var(--border-subtle);
-  font-size: var(--type-size-16);
-  line-height: var(--type-leading-24);
+  gap: var(--spacing-related);
+  border-bottom: 1px solid var(--color-border-subtle);
+  font-size: var(--text-size-16);
+  line-height: var(--leading-type-24);
 }
 
 .header {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto auto;
   align-items: center;
-  gap: var(--gap-related);
+  gap: var(--spacing-related);
 }
 
 .header h3 {
-  font-size: var(--type-size-18);
-  line-height: var(--type-leading-24);
+  font-size: var(--text-size-18);
+  line-height: var(--leading-type-24);
 }
 
 .header button {
@@ -91,22 +91,22 @@
 }
 
 .detail {
-  color: var(--text-muted);
-  font-size: var(--type-size-14);
-  line-height: var(--type-leading-20);
+  color: var(--color-text-muted);
+  font-size: var(--text-size-14);
+  line-height: var(--leading-type-20);
 }
 
 .roster {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--gap-related);
+  gap: var(--spacing-related);
 }
 
 .member {
   display: flex;
   align-items: center;
   min-width: 0;
-  gap: var(--gap-related);
+  gap: var(--spacing-related);
 }
 
 .memberText {
@@ -130,8 +130,8 @@
   min-height: 28px;
   padding: 2px 10px;
   border-radius: 999px;
-  font-size: var(--type-size-12);
-  line-height: var(--type-leading-16);
+  font-size: var(--text-size-12);
+  line-height: var(--leading-type-16);
 }
 
 @media (pointer: coarse) {

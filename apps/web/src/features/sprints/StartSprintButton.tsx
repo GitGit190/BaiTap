@@ -38,7 +38,7 @@ export function StartSprintButton({
           <Tooltip.Content
             sideOffset={6}
             collisionPadding={12}
-            className="menu max-w-[min(20rem,calc(100vw-24px))] px-3 py-2 text-sm wrap-anywhere text-(--danger)"
+            className="menu max-w-[min(20rem,calc(100vw-24px))] px-3 py-2 text-sm wrap-anywhere text-danger"
           >
             {t("startBlockedByActiveSprint", { name: activeName })}
           </Tooltip.Content>

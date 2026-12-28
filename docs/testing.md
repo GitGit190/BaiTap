@@ -119,6 +119,10 @@ Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. 
 
 ## Kịch bản demo ngắn
 
+Ca [T01 về theme](../e2e/preferences.spec.ts) kiểm tra thêm màu nền và màu chữ thực tế được sinh từ utility Tailwind trong Light, Dark và chế độ System; không chỉ kiểm tra thuộc tính `data-theme`.
+
+Ca [bố cục bộ chọn team](../e2e/team-toolbar.spec.ts) kiểm tra Board, Backlog, Sprint, Reports và danh sách sprint cấp dự án ở 1440 px và 375 px với VI/EN. Bộ chọn phải nằm bên trái dưới H1, cùng hàng và thẳng đáy với nút tạo nếu có; kiểm tra cả luồng chọn team trước khi vào Board.
+
 1. Admin tạo hai cặp cùng dùng một team, thiết lập quyền khác nhau cho Minh. Cho thấy hai sprint chạy độc lập.
 2. Minh đăng nhập, lọc List, reload, mở task, thêm bình luận và chuyển trạng thái trên Board. Đổi tiếng Anh rồi trở lại tiếng Việt.
 3. Dùng môi trường test trình diễn ba thao tác kéo với một request lỗi. Kiểm tra List và lịch sử.

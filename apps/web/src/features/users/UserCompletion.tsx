@@ -116,7 +116,7 @@ function CompletionLine({
     function render() {
       const tokens = getComputedStyle(element!);
       const color = (key: string) => tokens.getPropertyValue(key).trim();
-      const text = { color: color("--text-muted") };
+      const text = { color: color("--color-text-muted") };
       chart.setOption({
         animation: false,
         grid: { left: 38, right: 20, top: 20, bottom: 36 },
@@ -131,14 +131,14 @@ function CompletionLine({
           min: 0,
           minInterval: 1,
           axisLabel: text,
-          splitLine: { lineStyle: { color: color("--border-subtle") } },
+          splitLine: { lineStyle: { color: color("--color-border-subtle") } },
         },
         series: [
           {
             type: "line",
             name: label,
             data: report.points.map(({ done }) => done),
-            itemStyle: { color: color("--accent-strong") },
+            itemStyle: { color: color("--color-accent-strong") },
           },
         ],
       });

@@ -1,37 +1,37 @@
 @reference "../../app/globals.css";
 .board {
   @apply grid;
-  grid-template-columns: repeat(4, minmax(var(--width-lane), 1fr));
+  grid-template-columns: repeat(4, minmax(var(--spacing-lane), 1fr));
   @apply items-stretch gap-3 overflow-auto;
   scroll-snap-type: x proximity;
   max-height: calc(85dvh);
   @apply pb-2;
 }
 .lane {
-  @apply bg-(--surface-page);
-  border: 1px solid var(--border-subtle);
+  @apply bg-surface-page;
+  border: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-flat);
   border-radius: 8px;
   padding: 0 8px 12px;
   @apply min-h-80;
   scroll-snap-align: start;
-  @apply grid gap-(--gap-related) content-start min-w-0;
+  @apply grid gap-related content-start min-w-0;
 }
 .lane.target {
-  box-shadow: inset 0 0 0 2px var(--focus-ring);
-  @apply bg-(--surface-selected);
+  box-shadow: inset 0 0 0 2px var(--color-focus-ring);
+  @apply bg-surface-selected;
 }
 .canvas .lane h2 {
-  font: var(--type-weight-semibold)
-    var(--type-size-14)/var(--type-leading-20) var(--font-interface);
-  @apply flex items-center gap-(--gap-related) sticky top-0;
+  font: var(--font-weight-semibold)
+    var(--text-size-14)/var(--leading-type-20) var(--font-sans);
+  @apply flex items-center gap-related sticky top-0;
   z-index: 1;
   background: inherit;
   padding: 12px 8px 8px;
   letter-spacing: 0.02em;
 }
 .ticket {
-  @apply p-(--inset-compact) rounded-(--radius-surface) grid gap-(--gap-related) wrap-anywhere;
+  @apply p-inset-compact rounded-surface grid gap-related wrap-anywhere;
   transition: filter var(--duration-feedback);
 }
 .ticket.dim:not(:hover):not(:focus-within) {
@@ -44,7 +44,7 @@
 }
 .ticket-head,
 .progress {
-  @apply flex items-center gap-(--gap-related) flex-wrap font-[0.8125rem] justify-between;
+  @apply flex items-center gap-related flex-wrap font-[0.8125rem] justify-between;
 }
 .ticket-head > code,
 .ticket-head > .status {
@@ -62,7 +62,7 @@
   box-shadow: var(--shadow-dragging);
 }
 .avatar {
-  @apply rounded-(--radius-round) h-7 w-7 grid place-items-center bg-(--surface-selected) text-(--accent-strong);
+  @apply rounded-round h-7 w-7 grid place-items-center bg-surface-selected text-accent-strong;
   font-size: 0.75rem;
   @apply font-semibold;
 }
@@ -72,34 +72,34 @@
 .progress progress {
   @apply h-2 min-w-19 max-w-full flex-1 appearance-none;
   border-radius: 8px;
-  @apply overflow-hidden bg-(--surface-hover);
-  border: 1px solid var(--accent-strong);
-  accent-color: var(--action-primary);
+  @apply overflow-hidden bg-surface-hover;
+  border: 1px solid var(--color-accent-strong);
+  accent-color: var(--color-action-primary);
 }
 .progress progress::-webkit-progress-bar {
-  @apply bg-(--surface-hover);
+  @apply bg-surface-hover;
 }
 .progress progress::-webkit-progress-value {
-  @apply bg-(--action-primary);
+  @apply bg-action-primary;
 }
 .progress progress::-moz-progress-bar {
-  @apply bg-(--action-primary);
+  @apply bg-action-primary;
 }
 .daily-table {
   @apply tabular-nums w-full text-left;
 }
 .daily-table :is(th, td) {
-  @apply p-(--gap-related);
-  border-bottom: 1px solid var(--border-subtle);
+  @apply p-related;
+  border-bottom: 1px solid var(--color-border-subtle);
 }
 .daily-table :is(th, td):last-child {
   @apply text-right;
 }
 .late {
-  @apply inline-flex items-center gap-(--gap-inline);
+  @apply inline-flex items-center gap-inline;
   padding: 2px 8px;
-  background: var(--warning);
-  @apply text-(--on-primary);
+  background: var(--color-warning);
+  @apply text-on-primary;
   border-radius: 4px;
 }
 @media (max-width: 767px) {

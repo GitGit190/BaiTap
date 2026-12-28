@@ -1,11 +1,11 @@
 @reference "../../app/globals.css";
 .status {
-  @apply inline-flex whitespace-nowrap items-center rounded-(--radius-tag);
+  @apply inline-flex whitespace-nowrap items-center rounded-tag;
   background: var(--badge);
   @apply text-(--ink);
   padding: 2px 8px;
-  font: var(--type-weight-semibold) var(--type-size-12)/var(--type-leading-16)
-    var(--font-interface);
+  font: var(--font-weight-semibold) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
 }
 @layer components {
   .status .choice {
@@ -15,72 +15,72 @@
   }
 }
 .TODO {
-  --badge: var(--status-todo-surface);
-  --ink: var(--status-todo-text);
+  --badge: var(--color-status-todo-surface);
+  --ink: var(--color-status-todo-text);
 }
 .IN_PROGRESS {
-  --badge: var(--status-in-progress-surface);
-  --ink: var(--status-in-progress-text);
+  --badge: var(--color-status-in-progress-surface);
+  --ink: var(--color-status-in-progress-text);
 }
 .IN_REVIEW {
-  --badge: var(--status-in-review-surface);
-  --ink: var(--status-in-review-text);
+  --badge: var(--color-status-in-review-surface);
+  --ink: var(--color-status-in-review-text);
 }
 .DONE {
-  --badge: var(--status-done-surface);
-  --ink: var(--status-done-text);
+  --badge: var(--color-status-done-surface);
+  --ink: var(--color-status-done-text);
 }
 .priority {
-  @apply inline-flex items-center gap-(--gap-inline);
+  @apply inline-flex items-center gap-inline;
 }
 .destructive {
-  @apply text-(--danger);
+  @apply text-danger;
 }
 .destructive:hover {
-  background: var(--danger);
-  @apply text-(--on-danger);
+  background: var(--color-danger);
+  @apply text-on-danger;
 }
 .HIGHEST {
-  @apply text-(--priority-highest);
+  @apply text-priority-highest;
 }
 .HIGH {
-  @apply text-(--priority-high);
+  @apply text-priority-high;
 }
 .MEDIUM {
-  @apply text-(--priority-medium);
+  @apply text-priority-medium;
 }
 .LOW {
-  @apply text-(--priority-low);
+  @apply text-priority-low;
 }
 .LOWEST {
-  @apply text-(--priority-lowest);
+  @apply text-priority-lowest;
 }
 .detail {
   @apply wrap-anywhere;
   padding-bottom: max(24px, env(safe-area-inset-bottom));
 }
 .detail h2 {
-  font: var(--type-weight-semibold) var(--type-size-20)/var(--type-leading-28)
-    var(--font-interface);
+  font: var(--font-weight-semibold) var(--text-size-20)/var(--leading-type-28)
+    var(--font-sans);
   @media (max-width: 767px) {
-    font-size: var(--type-size-18);
-    line-height: var(--type-leading-24);
+    font-size: var(--text-size-18);
+    line-height: var(--leading-type-24);
   }
 }
 .detail > h3 {
-  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
-    var(--font-interface);
+  font: var(--font-weight-semibold) var(--text-size-16)/var(--leading-type-24)
+    var(--font-sans);
   @apply pt-4;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 .detail .toolbar {
   @apply mb-0;
 }
 .task-inline-field {
-  @apply relative min-h-7 rounded-(--radius-tag);
+  @apply relative min-h-7 rounded-tag;
 }
 .task-inline-field:has(> button:enabled:hover) {
-  @apply bg-(--surface-page);
+  @apply bg-surface-page;
 }
 .task-inline-field > button {
   @apply absolute inset-0 rounded-[inherit];
@@ -94,11 +94,11 @@
   @apply gap-3 items-center;
 }
 .facts dt {
-  @apply text-(--text-muted);
+  @apply text-text-muted;
 }
 .markdown a,
 .task-link:hover {
-  @apply text-(--accent-strong);
+  @apply text-accent-strong;
   text-decoration: underline;
 }
 .markdown ul,
@@ -108,17 +108,17 @@
 }
 .markdown pre,
 .markdown blockquote {
-  @apply bg-(--surface-page) p-3;
+  @apply bg-surface-page p-3;
 }
 .markdown {
-  @apply max-w-(--width-reading);
-  font: var(--type-weight-regular) var(--type-size-16)/var(--type-leading-24)
-    var(--font-interface);
+  @apply max-w-reading;
+  font: var(--font-weight-regular) var(--text-size-16)/var(--leading-type-24)
+    var(--font-sans);
 }
 .markdown h1,
 .markdown h2 {
-  font: var(--type-weight-semibold) var(--type-size-16)/var(--type-leading-24)
-    var(--font-interface);
+  font: var(--font-weight-semibold) var(--text-size-16)/var(--leading-type-24)
+    var(--font-sans);
 }
 .filters {
   @apply flex items-center gap-2 flex-wrap;
@@ -130,7 +130,7 @@
 }
 @media (min-width: 768px) {
   .task-list-toolbar {
-    --filter-label-space: calc(var(--type-leading-16) + 8px);
+    --filter-label-space: calc(var(--leading-type-16) + 8px);
     padding-block-start: var(--filter-label-space);
     row-gap: var(--filter-label-space);
   }
@@ -145,11 +145,11 @@
     bottom: calc(100% + 4px);
   }
   .task-list-toolbar :is(.search input, .primary) {
-    min-height: max(40px, var(--size-field));
+    @apply min-h-[30px];
   }
   @layer components {
     .task-list-toolbar .choice {
-      min-height: max(40px, var(--size-field));
+      min-height: 32px;
     }
   }
 }
@@ -160,42 +160,41 @@
   @apply flex relative max-w-full;
 }
 .search input {
-  @apply pl-4 pr-9 w-64;
+  @apply pl-4 pr-9 w-64 h-[32px];
 }
 .search .icon-button {
-  @apply absolute;
-  right: 2px;
-  top: 3px;
+  @apply absolute rounded-full end-[2px] top-[3px] w-fit h-fit p-1;
+
 }
 .search input.pr-16 {
-  padding-right: 4rem;
+  @apply pr-[4rem];
 }
 .search .search-clear {
-  right: 32px;
+  right: 28px;
 }
 .table-wrap {
   @apply overflow-auto;
 }
 .task-table {
   @apply w-full text-left;
-  font: var(--type-weight-regular) var(--type-size-14)/var(--type-leading-20)
-    var(--font-interface);
+  font: var(--font-weight-regular) var(--text-size-14)/var(--leading-type-20)
+    var(--font-sans);
 }
 .task-table th,
 .task-table td {
   @apply p-3 align-middle whitespace-nowrap;
 }
 .task-table th {
-  font: var(--type-weight-medium) var(--type-size-13)/var(--type-leading-18)
-    var(--font-interface);
-  @apply text-(--text-muted) bg-(--surface-hover);
+  font: var(--font-weight-medium) var(--text-size-13)/var(--leading-type-18)
+    var(--font-sans);
+  @apply text-text-muted bg-surface-hover;
 }
 .task-table tr + tr,
 .task-table tbody {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 .task-table tr:hover {
-  @apply bg-(--surface-hover);
+  @apply bg-surface-hover;
 }
 .task-table td:first-child {
   width: 36%;
@@ -203,15 +202,15 @@
 }
 .task-link {
   @apply text-left;
-  font: var(--type-weight-medium) var(--type-size-14)/var(--type-leading-20)
-    var(--font-interface);
+  font: var(--font-weight-medium) var(--text-size-14)/var(--leading-type-20)
+    var(--font-sans);
   @apply wrap-anywhere;
 }
 .task-link code,
 .ticket code {
-  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
-    var(--font-code);
-  @apply text-(--accent-strong) mr-3 whitespace-nowrap;
+  font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
+    var(--font-mono);
+  @apply text-accent-strong mr-3 whitespace-nowrap;
 }
 .pagination,
 .progress,
@@ -247,7 +246,7 @@
   }
   .task-table td:not(:first-child, :nth-child(3))::before {
     content: attr(data-label) " · ";
-    @apply text-(--text-muted);
+    @apply text-text-muted;
     font-size: 0.75rem;
   }
   .task-link {

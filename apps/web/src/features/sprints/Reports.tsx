@@ -88,7 +88,7 @@ function Daily({ report }: { report: Report }) {
     function draw() {
       const color = (key: string) =>
         getComputedStyle(el)
-          .getPropertyValue("--" + key)
+          .getPropertyValue("--color-" + key)
           .trim();
       const label = { color: color("text-muted") };
       chart.setOption(

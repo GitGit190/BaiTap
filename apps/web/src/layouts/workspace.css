@@ -1,13 +1,13 @@
 @reference "../app/globals.css";
 .workspace {
-  --nav: var(--size-navigation);
+  --nav: var(--spacing-navigation);
   @apply min-h-dvh grid;
   grid-template-columns: var(--nav) minmax(0, 1fr);
   grid-template-rows: 1fr;
 }
 .rail {
-  @apply sticky top-0 h-dvh bg-(--surface-raised);
-  border-right: 1px solid var(--border-subtle);
+  @apply sticky top-0 h-dvh bg-surface-raised;
+  border-right: 1px solid var(--color-border-subtle);
   @apply flex flex-col overflow-auto;
 }
 .rail-brand,
@@ -29,11 +29,11 @@
   }
 }
 .rail nav {
-  @apply py-4 px-3 grid gap-(--gap-inline);
+  @apply py-4 px-3 grid gap-inline;
 }
 .rail nav a,
 .icon-button {
-  @apply inline-flex items-center rounded-(--radius-control) text-(--text-secondary);
+  @apply inline-flex items-center rounded-control text-text-secondary;
 }
 .icon-button {
   @apply justify-center w-8 h-8;
@@ -45,17 +45,17 @@
 .rail nav a:hover,
 .icon-button:hover,
 .rows .row:hover {
-  @apply bg-(--surface-hover);
+  @apply bg-surface-hover;
 }
 .rail nav a[aria-current] {
-  @apply bg-(--surface-selected) text-(--text-primary);
-  box-shadow: inset 3px 0 var(--accent-strong);
+  @apply bg-surface-selected text-text-primary;
+  box-shadow: inset 3px 0 var(--color-accent-strong);
 }
 .account {
   @apply flex items-center justify-between gap-1 m-2 rounded-md;
   padding: 4px 4px 4px 12px;
-  border: 1px solid var(--border-subtle);
-  @apply bg-(--surface-hover);
+  border: 1px solid var(--color-border-subtle);
+  @apply bg-surface-hover;
 }
 .account-identity {
   @apply grid min-w-0;
@@ -72,17 +72,17 @@
 }
 .account span,
 .subtle {
-  @apply text-(--text-muted);
-  font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
-    var(--font-interface);
+  @apply text-text-muted;
+  font: var(--font-weight-regular) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
 }
 
 .workspace-main {
   grid-column: 2;
-  @apply min-w-0 p-(--inset-page);
+  @apply min-w-0 p-inset-page;
 }
 .canvas {
-  @apply max-w-(--width-workspace) m-auto min-w-0;
+  @apply max-w-workspace m-auto min-w-0;
 }
 .section-heading,
 .toolbar,
@@ -98,19 +98,19 @@
   grid-template-columns: minmax(0, 1fr) minmax(7rem, 0.3fr) 11rem;
 }
 .user-directory-actions {
-  @apply flex flex-wrap justify-end gap-(--gap-related);
+  @apply flex flex-wrap justify-end gap-related;
 }
 .user-role-pill {
   @apply justify-self-start py-1 px-2;
   border-radius: 999px;
-  background: var(--status-todo-surface);
-  @apply text-(--status-todo-text);
-  font: var(--type-weight-semibold) var(--type-size-12)/var(--type-leading-16)
-    var(--font-interface);
+  background: var(--color-status-todo-surface);
+  @apply text-status-todo-text;
+  font: var(--font-weight-semibold) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
 }
 .user-role-pill[data-role="ADMIN"] {
-  background: color-mix(in srgb, var(--danger) 14%, var(--surface-raised));
-  @apply text-(--danger);
+  background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface-raised));
+  @apply text-danger;
 }
 @media (max-width: 767px) {
   .user-directory-row {
@@ -125,22 +125,34 @@
 }
 .section-heading h2,
 .canvas h2 {
-  font: var(--type-weight-semibold) var(--type-size-20)/var(--type-leading-28)
-    var(--font-interface);
+  font: var(--font-weight-semibold) var(--text-size-20)/var(--leading-type-28)
+    var(--font-sans);
   @media (max-width: 767px) {
-    font-size: var(--type-size-18);
-    line-height: var(--type-leading-24);
+    font-size: var(--text-size-18);
+    line-height: var(--leading-type-24);
   }
 }
 .toolbar {
-  @apply gap-(--gap-related);
+  @apply gap-related;
+}
+.team-toolbar {
+  @apply flex flex-wrap items-end gap-related;
+}
+.canvas > .team-toolbar {
+  @apply mb-5;
+}
+.team-toolbar > .primary {
+  @apply ms-auto;
+}
+.team-toolbar > .choice-field > .choice-field-label {
+  @apply static;
 }
 .toolbar > .subtle {
   margin-right: auto;
 }
 .panel {
-  @apply bg-(--surface-raised) rounded-(--radius-floating);
-  border: 1px solid var(--border-subtle);
+  @apply bg-surface-raised rounded-floating;
+  border: 1px solid var(--color-border-subtle);
   box-shadow: var(--shadow-raised);
   @apply min-w-0;
 }
@@ -149,58 +161,58 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
 .project-card {
-  @apply p-(--inset-panel) flex flex-col gap-3 wrap-anywhere;
+  @apply p-inset-panel flex flex-col gap-3 wrap-anywhere;
 }
 .project-code {
-  @apply bg-(--surface-selected) text-(--accent-strong);
-  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
-    var(--font-code);
+  @apply bg-surface-selected text-accent-strong;
+  font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
+    var(--font-mono);
   padding: 6px 10px;
-  @apply rounded-(--radius-surface);
+  @apply rounded-surface;
 }
 .project-links {
-  @apply flex items-center flex-wrap gap-(--gap-related);
+  @apply flex items-center flex-wrap gap-related;
   margin-top: auto;
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
   @apply pt-4;
 }
 .project-links a {
-  @apply flex items-center text-(--accent-strong) font-medium py-1 px-2 rounded-(--radius-control);
+  @apply flex items-center text-accent-strong font-medium py-1 px-2 rounded-control;
 }
 .project-links .team-pill {
   @apply max-w-full px-3;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--color-border-subtle);
   border-radius: 999px;
-  @apply bg-(--surface-hover);
+  @apply bg-surface-hover;
 }
 .project-links a:hover {
-  @apply bg-(--surface-selected);
+  @apply bg-surface-selected;
 }
 .rows > * {
-  @apply py-3 px-4 min-h-(--size-touch) wrap-anywhere;
+  @apply py-3 px-4 min-h-touch wrap-anywhere;
 }
 .rows > * + * {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 summary {
   @apply cursor-pointer;
 }
 pre {
   @apply whitespace-pre-wrap;
-  font: var(--type-weight-regular) var(--type-size-13)/var(--type-leading-20)
-    var(--font-code);
+  font: var(--font-weight-regular) var(--text-size-13)/var(--leading-type-20)
+    var(--font-mono);
 }
 .empty {
-  @apply p-10 text-center text-(--text-muted);
+  @apply p-10 text-center text-text-muted;
 }
 .stack {
-  @apply flex flex-col gap-(--gap-content) min-w-0;
+  @apply flex flex-col gap-content min-w-0;
 }
 .stack label:not(.check) {
   @apply grid;
   gap: 6px;
-  font: var(--type-weight-medium) var(--type-size-13)/var(--type-leading-18)
-    var(--font-interface);
+  font: var(--font-weight-medium) var(--text-size-13)/var(--leading-type-18)
+    var(--font-sans);
 }
 .stack input,
 .stack textarea {
@@ -211,7 +223,7 @@ pre {
   min-height: 90px;
 }
 .scrim {
-  @apply fixed inset-0 z-(--layer-scrim) bg-(--surface-scrim);
+  @apply fixed inset-0 z-layer-scrim bg-surface-scrim;
 }
 .modal {
   @apply fixed;
@@ -220,7 +232,7 @@ pre {
   transform: translate(-50%, -50%);
   width: min(480px, 100vw - 32px);
   max-height: 90dvh;
-  @apply overflow-auto z-(--layer-overlay) rounded-(--radius-overlay) bg-(--surface-raised);
+  @apply overflow-auto z-layer-overlay rounded-overlay bg-surface-raised;
   box-shadow: var(--shadow-overlay);
   @apply p-6;
 }
@@ -228,7 +240,7 @@ pre {
   left: auto;
   @apply right-0 top-0;
   transform: none;
-  width: min(var(--width-detail), 100vw);
+  width: min(var(--spacing-detail), 100vw);
   @apply h-dvh;
   max-height: none;
   border-radius: 0;
@@ -248,7 +260,7 @@ pre {
 }
 @media (min-width: 1536px) {
   body:has(.modal.drawer) .workspace-main {
-    @apply me-(--width-detail);
+    @apply me-detail;
   }
 }
 @media (max-width: 1023px) {
@@ -268,8 +280,8 @@ pre {
     @apply static;
     height: auto;
     border-right: 0;
-    border-bottom: 1px solid var(--border-subtle);
-    @apply overflow-visible px-(--inset-page) pb-2;
+    border-bottom: 1px solid var(--color-border-subtle);
+    @apply overflow-visible px-inset-page pb-2;
   }
   .rail-header {
     @apply flex items-center justify-between gap-2;
@@ -280,18 +292,18 @@ pre {
   .rail-header .account {
     @apply min-w-0 m-0;
     border-radius: 9999px;
-    font-size: var(--type-size-12);
-    line-height: var(--type-leading-16);
+    font-size: var(--text-size-12);
+    line-height: var(--leading-type-16);
   }
   .rail-header .account-more {
-    @apply size-(--size-touch);
+    @apply size-touch;
   }
   .compact-navigation-trigger {
-    @apply inline-flex min-h-(--size-touch) items-center gap-2 rounded-(--radius-control) px-2;
+    @apply inline-flex min-h-touch items-center gap-2 rounded-control px-2;
   }
   .compact-navigation-trigger:hover,
   .compact-navigation-trigger[data-state="open"] {
-    @apply bg-(--surface-hover);
+    @apply bg-surface-hover;
   }
   .compact-navigation-menu {
     width: min(18rem, var(--radix-dropdown-menu-content-available-width));
@@ -299,33 +311,33 @@ pre {
   }
   .compact-navigation-menu .option,
   .compact-account-popover .option {
-    @apply w-full min-h-(--size-touch) justify-start gap-2 rounded-(--radius-control) text-start;
+    @apply w-full min-h-touch justify-start gap-2 rounded-control text-start;
   }
   .compact-navigation-menu .option svg {
     @apply shrink-0;
   }
   .compact-navigation-menu .option[aria-current="page"] {
-    @apply bg-(--surface-selected) text-(--text-primary);
-    box-shadow: inset 3px 0 var(--accent-strong);
+    @apply bg-surface-selected text-text-primary;
+    box-shadow: inset 3px 0 var(--color-accent-strong);
   }
   .compact-account-popover {
     width: min(15rem, var(--radix-popover-content-available-width));
     max-height: var(--radix-popover-content-available-height);
-    @apply overflow-auto z-(--layer-floating) rounded-(--radius-floating) bg-(--surface-raised) p-2;
+    @apply overflow-auto z-layer-floating rounded-floating bg-surface-raised p-2;
     box-shadow: var(--shadow-floating);
-    border: 1px solid var(--border-subtle);
+    border: 1px solid var(--color-border-subtle);
   }
   .compact-account-preferences {
     @apply px-3 py-3;
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--color-border-subtle);
   }
   .compact-account-email {
-    @apply px-3 pt-2 text-(--text-muted) wrap-anywhere;
-    font-size: var(--type-size-12);
-    line-height: var(--type-leading-16);
+    @apply px-3 pt-2 text-text-muted wrap-anywhere;
+    font-size: var(--text-size-12);
+    line-height: var(--leading-type-16);
   }
   .compact-account-popover .option:hover {
-    @apply bg-(--surface-hover);
+    @apply bg-surface-hover;
   }
 }
 @media (max-width: 767px) {
@@ -342,7 +354,7 @@ pre {
     grid-template-columns: 1fr;
   }
   .toolbar {
-    @apply gap-y-(--gap-related);
+    @apply gap-y-related;
   }
 }
 @media (pointer: coarse) {
@@ -351,10 +363,10 @@ pre {
   .sign .password button,
   .rail nav a,
   .icon-button {
-    @apply min-h-(--size-touch);
+    @apply min-h-touch;
   }
   .icon-button {
-    @apply min-w-(--size-touch);
+    @apply min-w-touch;
   }
 }
 
@@ -365,7 +377,7 @@ pre {
   margin-inline-start: auto;
 }
 .user-directory-filters {
-  @apply flex flex-wrap items-center gap-(--gap-related) max-w-full;
+  @apply flex flex-wrap items-center gap-related max-w-full;
 }
 .user-directory-filters input {
   width: min(100%, 18rem);
@@ -397,14 +409,14 @@ pre {
 }
 
 .navigation-links {
-  @apply grid gap-(--gap-inline);
+  @apply grid gap-inline;
 }
 .navigation-group-label {
-  @apply flex items-center justify-between gap-(--gap-inline) w-full text-start;
+  @apply flex items-center justify-between gap-inline w-full text-start;
   padding: 6px 10px;
-  @apply text-(--text-muted);
-  font: var(--type-weight-regular) var(--type-size-12)/var(--type-leading-16)
-    var(--font-interface);
+  @apply text-text-muted;
+  font: var(--font-weight-regular) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
 }
 .navigation-group-label span {
   @apply min-w-0 wrap-anywhere;

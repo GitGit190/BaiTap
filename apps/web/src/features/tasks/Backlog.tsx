@@ -17,9 +17,19 @@ export function Backlog(scope: ProjectScope) {
   const backlog = tasksApi.useBacklogQuery(projectTeamApiPath);
   const board = tasksApi.useBoardQuery(projectTeamApiPath, { skip: !show });
   if (backlog.error || !backlog.currentData)
-    return <QueryState query={backlog} />;
+    return (
+      <>
+        <div className="team-toolbar">{scope.teamSelector}</div>
+        <QueryState query={backlog} />
+      </>
+    );
   if (show && (board.error || !board.currentData))
-    return <QueryState query={board} />;
+    return (
+      <>
+        <div className="team-toolbar">{scope.teamSelector}</div>
+        <QueryState query={board} />
+      </>
+    );
   const plans = (board.currentData?.sprints ?? [])
     .filter((x) => x.state !== "COMPLETED")
     .sort(
@@ -37,7 +47,10 @@ export function Backlog(scope: ProjectScope) {
   )
   return (
     <div className="stack">
-      <div className="self-end">{create}</div>
+      <div className="team-toolbar">
+        {scope.teamSelector}
+        {create}
+      </div>
       {[backlogList?? null].map((plan) => {
         const rows = plan
           ? board.currentData!.tasks.filter((r) => r.sprintId === plan.id)

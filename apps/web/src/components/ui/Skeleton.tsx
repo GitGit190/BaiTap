@@ -8,14 +8,14 @@ export type SkeletonView = "rows" | "projects" | "board" | "reports";
 function Block({ className }: { className: string }) {
   return (
     <div
-      className={`rounded-(--radius-control) bg-(--border-subtle) ${className}`}
+      className={`rounded-control bg-border-subtle ${className}`}
     />
   );
 }
 
 function Card() {
   return (
-    <div className="grid gap-4 rounded-(--radius-surface) bg-(--surface-raised) p-4">
+    <div className="grid gap-4 rounded-surface bg-surface-raised p-4">
       <Block className="h-4 w-2/3" />
       <Block className="h-3 w-full" />
       <Block className="h-3 w-1/3" />
@@ -34,11 +34,11 @@ function Content({ view }: { view: SkeletonView }) {
     );
   if (view === "board")
     return (
-      <div className="grid grid-cols-[repeat(4,minmax(var(--width-lane),1fr))] gap-3 overflow-hidden">
+      <div className="grid grid-cols-[repeat(4,minmax(var(--spacing-lane),1fr))] gap-3 overflow-hidden">
         {[0, 1, 2, 3].map((i) => (
           <div
             key={i}
-            className="grid content-start gap-3 rounded-lg bg-(--surface-hover) p-3"
+            className="grid content-start gap-3 rounded-lg bg-surface-hover p-3"
           >
             <Block className="h-4 w-1/2" />
             <Card />
@@ -49,13 +49,13 @@ function Content({ view }: { view: SkeletonView }) {
     );
   if (view === "reports")
     return (
-      <div className="grid gap-6 rounded-lg bg-(--surface-raised) p-5">
+      <div className="grid gap-6 rounded-lg bg-surface-raised p-5">
         <Block className="h-3 w-full" />
         <Block className="h-56 w-full" />
       </div>
     );
   return (
-    <div className="grid gap-4 rounded-lg bg-(--surface-raised) p-4">
+    <div className="grid gap-4 rounded-lg bg-surface-raised p-4">
       {[0, 1, 2, 3, 4].map((i) => (
         <div key={i} className="flex items-center gap-4">
           <Block className="h-4 w-16" />
@@ -120,12 +120,12 @@ export function RouteSkeleton() {
   return (
     <LoadingStatus>
       <div className="flex">
-        <div className="hidden w-(--size-navigation) shrink-0 space-y-5 p-5 lg:block">
+        <div className="hidden w-navigation shrink-0 space-y-5 p-5 lg:block">
           <Block className="h-5 w-full" />
           <Block className="h-5 w-2/3" />
           <Block className="h-5 w-3/4" />
         </div>
-        <div className="min-w-0 flex-1 space-y-5 p-(--inset-page)">
+        <div className="min-w-0 flex-1 space-y-5 p-inset-page">
           <Block className="h-7 w-2/5 max-w-56" />
           <Content view={view} />
         </div>

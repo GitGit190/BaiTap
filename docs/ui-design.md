@@ -10,7 +10,9 @@ Trong List và danh sách công việc của sprint, Admin có thể bấm tên 
 
 ## Design token
 
-Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích sử dụng và trỏ thẳng đến giá trị. Ví dụ, nút chính và checkbox đã chọn cùng dùng `--action-primary`. Không tạo thêm bảng màu đánh số hay biến riêng cho từng component.
+Bộ chọn team theo phạm vi dự án nằm dưới tiêu đề trang, căn trái. Trên Board, Backlog và Sprint, bộ chọn nằm cùng hàng với nút tạo ở bên phải khi có quyền tạo. Trên Reports hoặc khi chưa chọn team, hiển thị bộ chọn dưới tiêu đề mà không cần nút tạo. Cho phép xuống hàng nếu chiều rộng không đủ.
+
+Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích sử dụng và trỏ thẳng đến giá trị. Ví dụ, nút chính và checkbox đã chọn cùng dùng `--color-action-primary`. Không tạo thêm bảng màu đánh số hay biến riêng cho từng component.
 
 ### Màu và theme
 
@@ -18,27 +20,27 @@ Mặc định **Light**. Công tắc Radix “Chế độ tối” bật Dark v�
 
 | Semantic token | Light | Dark | Dùng cho |
 | --- | --- | --- | --- |
-| `--surface-page` | `#F7F8F9` | `#181413` | Nền trang, khoảng trống giữa các vùng |
-| `--surface-raised` | `#FFFFFF` | `#241F1D` | Card, bảng, input, menu, drawer và dialog |
-| `--surface-hover` | `#F1F2F4` | `#332B28` | Hàng, menu item và nút phụ khi hover |
-| `--surface-selected` | `#FFE9E0` | `#512919` | Mục đang chọn, vùng thả hợp lệ |
-| `--text-primary` | `#3D1000` | `#FFF2EC` | Heading, tiêu đề task, giá trị đang nhập |
-| `--text-secondary` | `#4B1907` | `#EBD0C6` | Nhãn, nội dung phụ, mô tả |
-| `--text-muted` | `#67544D` | `#C9B1A8` | Metadata, ngày, placeholder, trục biểu đồ |
-| `--action-primary` | `#FF875C` | `#FF875C` | Nền hành động chính và dấu chọn |
-| `--action-primary-hover` | `#FF4B0A` | `#FF4B0A` | Hành động chính khi hover hoặc nhấn |
-| `--on-primary` | `#3D1000` | `#3D1000` | Chữ, icon, spinner trên cả hai nền cam |
-| `--accent-strong` | `#993100` | `#FFAE8D` | Link có gạch chân, vạch active, đường biểu đồ, viền tiến độ |
-| `--border-subtle` | `#DCDFE4` | `#493D38` | Đường phân cách trang trí |
-| `--border-control` | `#806961` | `#B5998E` | Ranh giới input và lựa chọn chưa bật |
-| `--focus-ring` | `#813000` | `#FFD2BE` | Vòng focus bàn phím trên nền trang hoặc thẻ |
-| `--surface-disabled` | `#E9E7E6` | `#38302D` | Control bị khóa, kèm chữ muted |
-| `--surface-scrim` | `rgb(20 12 8 / 40%)` | `rgb(0 0 0 / 64%)` | Lớp phủ dưới modal |
-| `--warning` | `#FFD400` | `#FFD400` | Nền cảnh báo vàng, kèm chữ `--on-primary` và icon |
-| `--danger` | `#AE2E24` | `#FF9C8F` | Lỗi, thao tác phá hủy, quá hạn |
-| `--on-danger` | `#FFFFFF` | `#3D1000` | Chữ và icon trên nền danger |
-| `--success` | `#216E4E` | `#7EE2B8` | Xác nhận thành công |
-| `--info` | `#0055CC` | `#85B8FF` | Thông tin và hướng dẫn |
+| `--color-surface-page` | `#F7F8F9` | `#181413` | Nền trang, khoảng trống giữa các vùng |
+| `--color-surface-raised` | `#FFFFFF` | `#241F1D` | Card, bảng, input, menu, drawer và dialog |
+| `--color-surface-hover` | `#F1F2F4` | `#332B28` | Hàng, menu item và nút phụ khi hover |
+| `--color-surface-selected` | `#FFE9E0` | `#512919` | Mục đang chọn, vùng thả hợp lệ |
+| `--color-text-primary` | `#3D1000` | `#FFF2EC` | Heading, tiêu đề task, giá trị đang nhập |
+| `--color-text-secondary` | `#4B1907` | `#EBD0C6` | Nhãn, nội dung phụ, mô tả |
+| `--color-text-muted` | `#67544D` | `#C9B1A8` | Metadata, ngày, placeholder, trục biểu đồ |
+| `--color-action-primary` | `#FF875C` | `#FF875C` | Nền hành động chính và dấu chọn |
+| `--color-action-primary-hover` | `#FF4B0A` | `#FF4B0A` | Hành động chính khi hover hoặc nhấn |
+| `--color-on-primary` | `#3D1000` | `#3D1000` | Chữ, icon, spinner trên cả hai nền cam |
+| `--color-accent-strong` | `#993100` | `#FFAE8D` | Link có gạch chân, vạch active, đường biểu đồ, viền tiến độ |
+| `--color-border-subtle` | `#DCDFE4` | `#493D38` | Đường phân cách trang trí |
+| `--color-border-control` | `#806961` | `#B5998E` | Ranh giới input và lựa chọn chưa bật |
+| `--color-focus-ring` | `#813000` | `#FFD2BE` | Vòng focus bàn phím trên nền trang hoặc thẻ |
+| `--color-surface-disabled` | `#E9E7E6` | `#38302D` | Control bị khóa, kèm chữ muted |
+| `--color-surface-scrim` | `rgb(20 12 8 / 40%)` | `rgb(0 0 0 / 64%)` | Lớp phủ dưới modal |
+| `--color-warning` | `#FFD400` | `#FFD400` | Nền cảnh báo vàng, kèm chữ `--color-on-primary` và icon |
+| `--color-danger` | `#AE2E24` | `#FF9C8F` | Lỗi, thao tác phá hủy, quá hạn |
+| `--color-on-danger` | `#FFFFFF` | `#3D1000` | Chữ và icon trên nền danger |
+| `--color-success` | `#216E4E` | `#7EE2B8` | Xác nhận thành công |
+| `--color-info` | `#0055CC` | `#85B8FF` | Thông tin và hướng dẫn |
 
 ### Khi nào dùng primary
 
@@ -59,10 +61,10 @@ Root layout import CSS từ `@fontsource/inter` và `@fontsource/geist-mono` đ�
 
 | Token | Font và fallback | Weight cần tải | Phạm vi |
 | --- | --- | --- | --- |
-| `--font-interface` | Inter, system-ui, sans-serif | 400 Regular, 500 Medium, 600 SemiBold | Giao diện, nội dung, nhãn, trục và tooltip |
-| `--font-code` | Geist Mono, ui-monospace, monospace | 400 Regular, 500 Medium | Mã task, ID, dữ liệu kỹ thuật |
+| `--font-sans` | Inter, system-ui, sans-serif | 400 Regular, 500 Medium, 600 SemiBold | Giao diện, nội dung, nhãn, trục và tooltip |
+| `--font-mono` | Geist Mono, ui-monospace, monospace | 400 Regular, 500 Medium | Mã task, ID, dữ liệu kỹ thuật |
 
-Dùng chung token `--type-size-*` cho cỡ chữ, `--type-leading-*` cho chiều cao dòng và `--type-weight-*` cho độ đậm. Số cuối tên token là số px quy đổi theo gốc 16 px, còn giá trị trong CSS dùng `rem`. Ví dụ chữ 14 px, dòng 20 px và độ đậm 500 dùng `--type-size-14`, `--type-leading-20` và `--type-weight-medium`. Bảng dưới đây ghi các tổ hợp theo ngữ cảnh. Khi nghiệm thu, kiểm tra font thực tế của chuỗi “Đã hoàn thành · Nguyễn Thị Ánh” ở cả ba độ đậm.
+Dùng chung token `--text-size-*` cho cỡ chữ, `--leading-type-*` cho chiều cao dòng và `--font-weight-*` cho độ đậm. Số cuối tên token là số px quy đổi theo gốc 16 px, còn giá trị trong CSS dùng `rem`. Ví dụ chữ 14 px, dòng 20 px và độ đậm 500 dùng `--text-size-14`, `--leading-type-20` và `--font-weight-medium`. Bảng dưới đây ghi các tổ hợp theo ngữ cảnh. Khi nghiệm thu, kiểm tra font thực tế của chuỗi “Đã hoàn thành · Nguyễn Thị Ánh” ở cả ba độ đậm.
 
 | Cấp | Vai trò | Desktop | Mobile | Weight | Khi dùng |
 | --- | --- | --- | --- | ---: | --- |
@@ -92,7 +94,7 @@ Khi hover, focus hoặc nhấn control trong thẻ đang giảm sáng, trả th�
 
 ### Trạng thái và mức ưu tiên
 
-Dùng badge nền nhạt, chữ đậm và icon theo cách trình bày của Jira. Với mỗi vai trò bên dưới, dùng trực tiếp `--status-<role>-surface` và `--status-<role>-text`. Icon lấy `currentColor`. Sprint PLANNED, ACTIVE và COMPLETED lần lượt dùng kiểu todo, in-progress và done.
+Dùng badge nền nhạt, chữ đậm và icon theo cách trình bày của Jira. Với mỗi vai trò bên dưới, dùng trực tiếp `--color-status-<role>-surface` và `--color-status-<role>-text`. Icon lấy `currentColor`. Sprint PLANNED, ACTIVE và COMPLETED lần lượt dùng kiểu todo, in-progress và done.
 
 | Trạng thái | Vai trò | Nền Light | Chữ Light | Nền Dark | Chữ Dark |
 | --- | --- | --- | --- | --- | --- |
@@ -103,11 +105,11 @@ Dùng badge nền nhạt, chữ đậm và icon theo cách trình bày của Jir
 
 | Token | Light | Dark | Icon ưu tiên |
 | --- | --- | --- | --- |
-| `--priority-highest` | `#AE2E24` | `#FF9C8F` | Hai mũi tên lên, đỏ |
-| `--priority-high` | `#A33D00` | `#FFAB80` | Mũi tên lên, cam đậm |
-| `--priority-medium` | `#805400` | `#FFD65C` | Hai gạch ngang, vàng hổ phách |
-| `--priority-low` | `#0055CC` | `#85B8FF` | Mũi tên xuống, xanh |
-| `--priority-lowest` | `#44546F` | `#B6C2CF` | Hai mũi tên xuống, xám |
+| `--color-priority-highest` | `#AE2E24` | `#FF9C8F` | Hai mũi tên lên, đỏ |
+| `--color-priority-high` | `#A33D00` | `#FFAB80` | Mũi tên lên, cam đậm |
+| `--color-priority-medium` | `#805400` | `#FFD65C` | Hai gạch ngang, vàng hổ phách |
+| `--color-priority-low` | `#0055CC` | `#85B8FF` | Mũi tên xuống, xanh |
+| `--color-priority-lowest` | `#44546F` | `#B6C2CF` | Hai mũi tên xuống, xám |
 
 Dùng Radix Icons cỡ 16 px, SVG qua SVGR khi thiếu hình phù hợp. Mỗi mức có nhãn dịch được. Nếu chỉ hiện icon, cung cấp tên truy cập và tooltip. Giữ màu trạng thái độc lập với màu nút chính.
 
@@ -117,19 +119,19 @@ Khoảng cách theo hệ 4 px. Nét viền, vòng focus và bo góc có kích th
 
 | Token | Giá trị | Áp dụng |
 | --- | --- | --- |
-| `--gap-inline` | 4 px | Icon cạnh nhãn nhỏ |
-| `--gap-related` | 8 px | Nhóm nút, các thẻ cùng cột |
-| `--inset-compact` | 12 px | Padding thẻ, menu |
-| `--gap-content` | 16 px | Giữa trường form, giữa cột |
-| `--inset-panel` | 20 px | Nội dung panel |
-| `--inset-page` | 16 / 20 / 24 / 32 px | Lề trang theo bốn mức chiều rộng bên dưới |
-| `--gap-section` | 32 px | Giữa các vùng nội dung |
-| `--size-action` | 32 px | Chiều cao tối thiểu của nút desktop |
-| `--size-field` | 36 px | Input và Select desktop |
-| `--size-touch` | 44 px | Vùng chạm tối thiểu trên thiết bị cảm ứng, hàng List |
-| `--size-navigation` | 190 px | Điều hướng bên, logo, ngôn ngữ và theme |
-| `--width-lane` | 280–320 px | Cột Board, cuộn ngang trong vùng Board khi thiếu chỗ |
-| `--width-detail` | Tối đa 640 px khi mở bên cạnh nội dung | Chi tiết task chiếm toàn màn hình trên điện thoại |
+| `--spacing-inline` | 4 px | Icon cạnh nhãn nhỏ |
+| `--spacing-related` | 8 px | Nhóm nút, các thẻ cùng cột |
+| `--spacing-inset-compact` | 12 px | Padding thẻ, menu |
+| `--spacing-content` | 16 px | Giữa trường form, giữa cột |
+| `--spacing-inset-panel` | 20 px | Nội dung panel |
+| `--spacing-inset-page` | 16 / 20 / 24 / 32 px | Lề trang theo bốn mức chiều rộng bên dưới |
+| `--spacing-section` | 32 px | Giữa các vùng nội dung |
+| `--spacing-action` | 32 px | Chiều cao tối thiểu của nút desktop |
+| `--spacing-field` | 36 px | Input và Select desktop |
+| `--spacing-touch` | 44 px | Vùng chạm tối thiểu trên thiết bị cảm ứng, hàng List |
+| `--spacing-navigation` | 190 px | Điều hướng bên, logo, ngôn ngữ và theme |
+| `--spacing-lane` | 280–320 px | Cột Board, cuộn ngang trong vùng Board khi thiếu chỗ |
+| `--spacing-detail` | Tối đa 640 px khi mở bên cạnh nội dung | Chi tiết task chiếm toàn màn hình trên điện thoại |
 
 ### Bố cục theo kích thước màn hình
 
@@ -151,7 +153,7 @@ Trên điện thoại và tablet, khung tài khoản bo tròn và hiển thị t
 | Bộ lọc | Sheet kèm số điều kiện đã chọn | Giữ tìm kiếm, gom lọc phụ vào Popover | Toolbar có thể xuống dòng | Toolbar một hàng khi đủ chỗ |
 | Sprint và báo cáo | Xếp dọc, giảm mật độ nhãn ngày | Thanh tiến độ trên biểu đồ | Bộ chọn và tiến độ cùng hàng nếu đủ chỗ | Biểu đồ và bảng số liệu đặt cạnh nhau khi đủ chỗ |
 
-- Dùng kiểu chữ Mobile dưới 768 px và Desktop từ 768 px. Trên màn hình lớn, giới hạn chiều rộng vùng đọc bằng `--width-reading: 72ch` và vùng làm việc bằng `--width-workspace: 1600px`, căn giữa trong phần còn lại sau sidebar. Giữ cỡ chữ và icon ổn định.
+- Dùng kiểu chữ Mobile dưới 768 px và Desktop từ 768 px. Trên màn hình lớn, giới hạn chiều rộng vùng đọc bằng `--spacing-reading: 72ch` và vùng làm việc bằng `--spacing-workspace: 1600px`, căn giữa trong phần còn lại sau sidebar. Giữ cỡ chữ và icon ổn định.
 - Tính số cột theo vùng Board sau khi trừ lề, sidebar và chi tiết. Bốn cột 280 px cùng ba khoảng 16 px cần ít nhất 1168 px. Khi hẹp hơn, cuộn ngang trong Board. Khi viewport chỉ rộng 320 px, giới hạn cột theo phần còn lại sau lề. Không để toàn trang tràn ngang.
 - Trên iPhone dùng `100dvh` cho màn hình chi tiết và chừa vùng an toàn bằng `env(safe-area-inset-*)` ở các cạnh có điều khiển cố định. Khi bàn phím mở, cho cuộn tới trường nhập và nút lưu. Khi xoay ngang vẫn có vùng chạm 44 px và menu đổi trạng thái thay cho kéo thả.
 - Áp dụng vùng chạm 44 px cho mọi thiết bị có con trỏ cảm ứng, kể cả tablet ngang dùng bố cục laptop. Không phụ thuộc hover. Đổi kích thước phải giữ task đang mở, dữ liệu form, bộ lọc và trang hiện tại. Gọi `resize()` của ECharts khi vùng biểu đồ đổi kích thước.
@@ -173,7 +175,7 @@ Trên điện thoại và tablet, khung tài khoản bo tròn và hiển thị t
 | `--shadow-overlay` | `0 12px 32px rgb(0 0 0 / 24%)` | Dialog và drawer |
 | `--shadow-dragging` | `0 8px 20px rgb(0 0 0 / 22%)` | Thẻ đang kéo |
 
-Dùng viền subtle kèm shadow trên Dark. Thứ tự z-index từ thấp lên cao gồm `--layer-base` 0, `--layer-sticky` 10, `--layer-drag` 20, `--layer-scrim` 30, `--layer-overlay` 40, `--layer-floating` 50 và `--layer-notice` 60. Menu trong dialog dùng portal thuộc đúng vùng focus. Đóng menu nền trước khi mở modal.
+Dùng viền subtle kèm shadow trên Dark. Thứ tự z-index từ thấp lên cao gồm `--z-index-layer-base` 0, `--z-index-layer-sticky` 10, `--z-index-layer-drag` 20, `--z-index-layer-scrim` 30, `--z-index-layer-overlay` 40, `--z-index-layer-floating` 50 và `--z-index-layer-notice` 60. Menu trong dialog dùng portal thuộc đúng vùng focus. Đóng menu nền trước khi mở modal.
 
 ### Áp dụng cho component và chuyển động
 
@@ -198,7 +200,7 @@ Dùng `--ease-enter` = `ease-out` khi mở và `--ease-exit` = `ease-in` khi đ�
 
 ### Tích hợp Tailwind CSS v4 và nghiệm thu
 
-Khai báo giá trị semantic trong `:root` và ghi đè theo theme ở `globals.css`. Ánh xạ sang utility bằng `@theme inline`, ví dụ `--color-action-primary: var(--action-primary)` để dùng `bg-action-primary`. Đây là ánh xạ tên cho Tailwind, không thêm tầng token thiết kế. Các wrapper Radix dùng cùng utility. ECharts đọc màu CSS đã phân giải khi khởi tạo và đổi theme.
+Khai báo trực tiếp giá trị mặc định của design token trong `@theme static` ở `globals.css`, dùng namespace Tailwind tương ứng (màu, spacing, typography, radius, shadow, z-index). Ví dụ `--color-action-primary: #ff875c` tạo utility `bg-action-primary`; `--color-text-muted` tạo `text-text-muted`. Ghi đè chính token đó trong selector Dark/System hoặc media query; không tạo thêm alias màu. Các wrapper Radix dùng cùng utility. ECharts đọc token CSS đã phân giải khi khởi tạo và đổi theme.
 
 - Kiểm tra công tắc Light/Dark trên cả bốn nhóm màn hình theo [T24](testing.md#ma-trận-viewport-cho-t24) cho cả VI/EN. Xác minh theme lưu sau reload, mặc định Light khi hệ điều hành dùng Dark và cookie `system` cũ vẫn theo hệ điều hành trước lần gạt đầu tiên.
 - Kiểm tra contrast trên nền thực tế và thẻ giảm sáng. Chữ thường đạt ít nhất 4.5:1, dấu hiệu trạng thái và ranh giới control cần thiết đạt 3:1. Kiểm tra cả hover, focus, pressed và selected.

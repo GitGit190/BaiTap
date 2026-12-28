@@ -10,10 +10,10 @@ registerCharts([PieChart, SVGRenderer]);
 
 const statuses = ["DONE", "IN_REVIEW", "IN_PROGRESS", "TODO"] as const;
 const statusToken = {
-  DONE: "--status-done-text",
-  IN_REVIEW: "--status-in-review-text",
-  IN_PROGRESS: "--status-in-progress-text",
-  TODO: "--status-todo-text",
+  DONE: "--color-status-done-text",
+  IN_REVIEW: "--color-status-in-review-text",
+  IN_PROGRESS: "--color-status-in-progress-text",
+  TODO: "--color-status-todo-text",
 } satisfies Record<TaskCard["status"], string>;
 
 export function ProjectStatusChart({
@@ -39,7 +39,7 @@ export function ProjectStatusChart({
             label: { show: false },
             showEmptyCircle: true,
             emptyCircleStyle: {
-              color: colors.getPropertyValue("--border-subtle").trim(),
+              color: colors.getPropertyValue("--color-border-subtle").trim(),
             },
             data: statuses
               .filter((status) => counts[status] > 0)

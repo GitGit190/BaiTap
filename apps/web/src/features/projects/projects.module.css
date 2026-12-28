@@ -15,10 +15,10 @@
   @apply min-w-0 wrap-anywhere;
 }
 .projectCardTopline h2 a {
-  @apply text-(--text-primary);
+  @apply text-text-primary;
 }
 .projectCardTopline h2 a:hover {
-  @apply text-(--accent-strong);
+  @apply text-accent-strong;
 }
 .projectCardActions {
   @apply flex shrink-0;
@@ -30,8 +30,8 @@
   @apply flex min-h-2 shrink-0 cursor-pointer items-center rounded-full;
 }
 .teamBadge {
-  @apply grid size-8 text-xs shrink-0 place-items-center rounded-full bg-(--surface-raised) font-medium text-(--action-primary);
-  border: 1px solid var(--action-primary);
+  @apply grid size-8 text-xs shrink-0 place-items-center rounded-full bg-surface-raised font-medium text-action-primary;
+  border: 1px solid var(--color-action-primary);
 }
 .teamBadge + .teamBadge {
   margin-inline-start: -5px;
@@ -46,7 +46,7 @@
 }
 .teamPopover {
   @apply overflow-auto px-3 py-2 text-sm wrap-anywhere;
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--color-border-subtle);
   max-width: min(20rem, var(--radix-popover-content-available-width));
   max-height: var(--radix-popover-content-available-height);
 }
@@ -54,7 +54,7 @@
   @apply grid gap-1;
 }
 .overview {
-  @apply grid gap-(--gap-related);
+  @apply grid gap-related;
   container-type: inline-size;
 }
 .overviewContent {
@@ -72,11 +72,11 @@
   @apply flex items-center gap-2 text-sm font-semibold;
 }
 .countBadge {
-  @apply rounded-full bg-(--status-in-progress-surface) px-2 text-xs leading-5 text-(--status-in-progress-text) tabular-nums;
+  @apply rounded-full bg-status-in-progress-surface px-2 text-xs leading-5 text-status-in-progress-text tabular-nums;
 }
 .taskViewport {
-  @apply max-h-52 overflow-auto rounded-(--radius-control);
-  border: 1px solid var(--border-subtle);
+  @apply max-h-52 overflow-auto rounded-control;
+  border: 1px solid var(--color-border-subtle);
 }
 .taskPreview {
   @apply w-full border-collapse text-left text-xs;
@@ -86,7 +86,7 @@
   @apply px-2 py-1.5 align-top;
 }
 .taskPreview th {
-  @apply sticky top-0 bg-(--surface-hover) font-medium text-(--text-secondary);
+  @apply sticky top-0 bg-surface-hover font-medium text-text-secondary;
 }
 .taskPreview td:first-child {
   @apply wrap-anywhere;
@@ -95,7 +95,7 @@
   @apply whitespace-nowrap tabular-nums;
 }
 .taskPreview tbody tr {
-  border-top: 1px solid var(--border-subtle);
+  border-top: 1px solid var(--color-border-subtle);
 }
 .statusSummary {
   @apply grid grid-cols-[auto_minmax(0,1fr)] items-center gap-2;

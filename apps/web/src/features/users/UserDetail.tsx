@@ -44,7 +44,7 @@ export function UserDetail({
   return (
     <div className="stack">
       <Link
-        className="self-start text-(--accent-strong) hover:underline"
+        className="self-start text-accent-strong hover:underline"
         href="/admin/users"
       >
         {t("users")}
@@ -102,7 +102,7 @@ export function UserDetail({
               {projects.map((membership) => (
                 <li key={membership.id}>
                   <Link
-                    className="font-semibold text-(--accent-strong) hover:underline"
+                    className="font-semibold text-accent-strong hover:underline"
                     href={`/projects/${membership.key}/list`}
                   >
                     {membership.name}

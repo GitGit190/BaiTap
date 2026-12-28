@@ -8,41 +8,41 @@ h1 {
 }
 .primary,
 .secondary {
-  @apply inline-flex items-center justify-center gap-2 min-h-(--size-action);
+  @apply inline-flex items-center justify-center gap-2 min-h-action;
   padding: 6px 12px;
-  @apply font-medium rounded-(--radius-control);
+  @apply font-medium rounded-control;
 }
 .primary {
-  @apply bg-(--action-primary) text-(--on-primary);
+  @apply bg-action-primary text-on-primary;
 }
 .primary:active {
-  @apply bg-(--action-primary-hover);
-  box-shadow: inset 0 0 0 2px var(--on-primary);
+  @apply bg-action-primary-hover;
+  box-shadow: inset 0 0 0 2px var(--color-on-primary);
 }
 .primary:hover {
-  @apply bg-(--action-primary-hover);
+  @apply bg-action-primary-hover;
 }
 .secondary {
-  @apply bg-(--surface-raised);
-  border: 1px solid var(--border-subtle);
+  @apply bg-surface-raised;
+  border: 1px solid var(--color-border-subtle);
 }
 .secondary:hover {
-  @apply bg-(--surface-hover);
+  @apply bg-surface-hover;
 }
 input:not([type="checkbox"]),
 textarea {
-  @apply bg-(--surface-raised);
-  border: 1px solid var(--border-control);
-  @apply min-h-(--size-field) rounded-(--radius-control) py-2 px-3 text-(--text-primary) font-normal max-w-full;
+  @apply bg-surface-raised;
+  border: 1px solid var(--color-border-control);
+  @apply min-h-field rounded-control py-2 px-3 text-text-primary font-normal max-w-full;
 }
 [role="alert"] {
-  @apply text-(--danger);
+  @apply text-danger;
   font-size: 0.8125rem;
 }
 .entry {
   @apply grid min-h-dvh;
   grid-template-columns: 1fr 1fr;
-  @apply p-4 bg-(--surface-raised);
+  @apply p-4 bg-surface-raised;
   grid-template-rows: auto 1fr;
 }
 .entry header {
@@ -86,19 +86,19 @@ textarea {
   @apply w-full h-11 mt-6;
 }
 .demo {
-  border-top: 1px solid var(--border-subtle);
-  @apply mt-8 pt-6 text-(--text-muted);
+  border-top: 1px solid var(--color-border-subtle);
+  @apply mt-8 pt-6 text-text-muted;
   font-size: 0.8125rem;
 }
 .demo > div {
-  @apply flex gap-3 mt-3 text-(--text-primary);
+  @apply flex gap-3 mt-3 text-text-primary;
 }
 .demo button {
   @apply flex-1 min-h-10;
 }
 .poster {
   grid-area: 1/2/3/3;
-  @apply bg-(--surface-brand) text-(--text-on-brand);
+  @apply bg-surface-brand text-text-on-brand;
   border-radius: 24px;
   @apply flex flex-col justify-center items-center;
   gap: clamp(40px, 7vh, 100px);
@@ -118,7 +118,7 @@ textarea {
   bottom: -46%;
   background: repeating-radial-gradient(
     circle,
-    var(--action-primary) 0 2px,
+    var(--color-action-primary) 0 2px,
     transparent 3px 24px
   );
   opacity: 0.28;
@@ -139,7 +139,7 @@ textarea {
   @apply font-semibold;
 }
 .poster-copy p {
-  @apply mt-3 text-(--text-on-brand-muted);
+  @apply mt-3 text-text-on-brand-muted;
   font-size: 1.125rem;
 }
 .preview {
@@ -147,8 +147,8 @@ textarea {
 }
 .preview-card {
   @apply flex items-center gap-4;
-  background: var(--text-on-brand);
-  @apply text-(--on-primary) py-4 px-5;
+  background: var(--color-text-on-brand);
+  @apply text-on-primary py-4 px-5;
   border-radius: 12px;
   width: 88%;
   box-shadow: var(--shadow-overlay);
@@ -158,31 +158,31 @@ textarea {
 .preview-card b {
   @apply grid place-items-center w-10 h-10;
   border-radius: 10px;
-  @apply bg-(--surface-illustration);
+  @apply bg-surface-illustration;
 }
 .preview-card b {
   margin-left: auto;
   font-size: 0.75rem;
   border-radius: 50%;
-  @apply w-8 h-8 bg-(--surface-illustration-review);
+  @apply w-8 h-8 bg-surface-illustration-review;
 }
 .preview-card small {
-  font: var(--type-weight-medium) var(--type-size-12)/var(--type-leading-16)
-    var(--font-code);
+  font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
+    var(--font-mono);
 }
 .preview-card:nth-child(2) {
   margin-left: 6%;
-  @apply bg-(--action-primary);
+  @apply bg-action-primary;
 }
 .preview-card:nth-child(2) b {
-  background: var(--text-on-brand);
+  background: var(--color-text-on-brand);
 }
 .preview-card:last-child {
   margin-left: 12%;
 }
 .preview-card:last-child span,
 .preview-card:last-child b {
-  @apply bg-(--surface-illustration-done);
+  @apply bg-surface-illustration-done;
 }
 @media (max-width: 900px) {
   .entry {
@@ -210,6 +210,6 @@ textarea {
   .primary,
   .secondary,
   .demo button {
-    @apply min-h-(--size-touch);
+    @apply min-h-touch;
   }
 }

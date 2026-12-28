@@ -14,8 +14,8 @@ export function InitialsAvatar({ name }: { name?: string }) {
       aria-hidden="true"
       className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
         name
-          ? "bg-(--surface-selected) text-(--accent-strong)"
-          : "bg-(--status-todo-surface) text-(--status-todo-text)"
+          ? "bg-surface-selected text-accent-strong"
+          : "bg-status-todo-surface text-status-todo-text"
       }`}
     >
       <Avatar.Fallback>{initials || "—"}</Avatar.Fallback>

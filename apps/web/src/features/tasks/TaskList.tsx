@@ -132,6 +132,7 @@ export function TaskList(scope: ProjectScope) {
     isError,
     fetchNextPage,
   ]);
+
   const columns: ColumnDef<TaskCard>[] = [
     {
       id: "title",
@@ -171,6 +172,7 @@ export function TaskList(scope: ProjectScope) {
       accessorFn: (r) => r.dueDate ?? "—",
     },
   ];
+
   if (showSprints)
     columns.push({
       id: "sprint",
@@ -180,6 +182,7 @@ export function TaskList(scope: ProjectScope) {
           ? sprints.find((s) => s.id === r.sprintId)?.name
           : t("backlog"),
     });
+    
   const table = useReactTable({
     autoResetPageIndex: false,
     data: items,
@@ -187,6 +190,7 @@ export function TaskList(scope: ProjectScope) {
     getRowId: (task) => task.id,
     getCoreRowModel: getCoreRowModel(),
   });
+  
   function pick(
     key: string,
     label: string,
@@ -202,6 +206,7 @@ export function TaskList(scope: ProjectScope) {
     );
   }
   const count = keys.slice(0, 6).filter((k) => query[k]).length;
+
   const filters = (
     <>
       {pick(
@@ -243,6 +248,7 @@ export function TaskList(scope: ProjectScope) {
       )}
     </>
   );
+
   return (
     <>
       <div className="toolbar task-list-toolbar">

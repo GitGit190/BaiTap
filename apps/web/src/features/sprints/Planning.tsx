@@ -70,7 +70,7 @@ export function ProjectSprints(scope: ProjectScope) {
   const pathFor = (teamId: string) => `${projectApiPath}/teams/${teamId}`;
   return (
     <div className="stack">
-      <div className="row justify-between">
+      <div className="team-toolbar">
         <Choice
           label={p("team")}
           value={selected?.teamId ?? "all"}
@@ -142,13 +142,21 @@ export function Planning(scope: ProjectScope) {
   });
   if (query.error || !query.currentData)
     return (
-      <QueryState
-        query={query}
-        view={scope.activeSection === "reports" ? "reports" : "rows"}
-      />
+      <>
+        <div className="team-toolbar">{scope.teamSelector}</div>
+        <QueryState
+          query={query}
+          view={scope.activeSection === "reports" ? "reports" : "rows"}
+        />
+      </>
     );
   if (scope.activeSection === "reports")
-    return <Reports scope={scope} sprints={query.currentData} />;
+    return (
+      <>
+        <div className="team-toolbar">{scope.teamSelector}</div>
+        <Reports scope={scope} sprints={query.currentData} />
+      </>
+    );
   return <Sprints scope={scope} sprints={query.currentData} />;
 }
 function Sprints({
@@ -185,11 +193,16 @@ function Sprints({
   const progress = summary.currentData?.progress;
   return (
     <div className="stack">
-      {manage && !projectWide && (
-        <button className="primary self-end" onClick={() => form()}>
-          <PlusIcon />
-          {t("create")}
-        </button>
+      {!projectWide && (
+        <div className="team-toolbar">
+          {scope.teamSelector}
+          {manage && (
+            <button className="primary" onClick={() => form()}>
+              <PlusIcon />
+              {t("create")}
+            </button>
+          )}
+        </div>
       )}
       {!sprints.length && <p className="empty">{c("empty")}</p>}
       {[
@@ -223,7 +236,7 @@ function Sprints({
                 )}
               </h2>
               {scope.pair && (
-                <span className="rounded-full bg-(--surface-hover) px-3 py-1 text-(--text-secondary)">
+                <span className="rounded-full bg-surface-hover px-3 py-1 text-text-secondary">
                   {scope.pair.name}
                 </span>
               )}
