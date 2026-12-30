@@ -1,5 +1,9 @@
 # Kế hoạch kiểm thử và demo
 
+## Bộ chọn trên tên dự án
+
+Hai ca trong `e2e/project-heading-selector.spec.ts` đã đạt trên Chrome với bản production và dữ liệu tạm. Các ca kiểm tra hover, giữ mở, đóng khi bấm ra ngoài và danh sách theo vai trò.
+
 [Kế hoạch](implementation-plan.md) · [Nghiệp vụ](requirements.md) · [API](api.md)
 
 ## Kết quả kiểm tra local · 16/12/2026

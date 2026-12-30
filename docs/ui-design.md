@@ -8,6 +8,8 @@ Bấm tên sprint để mở danh sách công việc của sprint trong drawer b
 
 Trong List và danh sách công việc của sprint, Admin có thể bấm tên người phụ trách để mở trang chi tiết tài khoản.
 
+Tên dự án phía trên tiêu đề trong vùng nội dung chính mở bộ chọn dự án khi rê chuột. Bấm tên để giữ danh sách mở và bấm ra ngoài để đóng. Admin tìm theo tên hoặc mã, Member thấy các dự án mình tham gia. Danh sách hiển thị avatar và chữ 12px, dùng dữ liệu phiên hiện tại và hiển thị thêm dòng khi cuộn.
+
 ## Design token
 
 Bộ chọn team theo phạm vi dự án nằm dưới tiêu đề trang, căn trái. Trên Board, Backlog và Sprint, bộ chọn nằm cùng hàng với nút tạo ở bên phải khi có quyền tạo. Trên Reports hoặc khi chưa chọn team, hiển thị bộ chọn dưới tiêu đề mà không cần nút tạo. Cho phép xuống hàng nếu chiều rộng không đủ.

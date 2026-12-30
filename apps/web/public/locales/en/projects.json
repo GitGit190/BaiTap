@@ -1,5 +1,7 @@
 {
   "administrator": "Administrator",
+  "searchProjects": "Search projects by name or key",
+  "selectProject": "Select project, current {name}",
   "myTasks": "My tasks",
   "myTeams": "My teams",
   "projects": "Projects",

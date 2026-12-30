@@ -14,6 +14,7 @@ import {
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
 import { Brand } from "@/components/shared/Brand";
+import { ProjectHeadingSelector } from "./ProjectHeadingSelector";
 import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import { Session, AccountMenu } from "@/features/auth/Session";
 import type { SessionProfile, Project, ProjectTeam } from "@colen/shared";
@@ -300,7 +301,10 @@ function Frame({
                       canEdit={admin && !project.archivedAt}
                       size={20}
                     />
-                    <span className="min-w-0 truncate">{project.name}</span>
+                    <ProjectHeadingSelector
+                      profile={profile}
+                      project={project}
+                    />
                   </div>
                 )}
                 <h1>{t(title)}</h1>
