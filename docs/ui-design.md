@@ -8,7 +8,7 @@ Bấm tên sprint để mở danh sách công việc của sprint trong drawer b
 
 Trong List và danh sách công việc của sprint, Admin có thể bấm tên người phụ trách để mở trang chi tiết tài khoản.
 
-Trong User Detail, tên nhóm và chức danh nằm trong cụm cao bằng avatar 28px, căn giữa theo chiều dọc. Tên nhóm dùng chữ 12px, chức danh bên dưới dùng chữ xám 10px. Tên dài được rút gọn khi thiếu chỗ. Đường phân cách giữa các mục có khoảng cách 12px với nội dung ở mỗi bên.
+Trong User Detail, tên nhóm và chức danh nằm trong cụm cao bằng avatar 24px, căn giữa theo chiều dọc. Tên nhóm dùng chữ 12px, chức danh bên dưới dùng chữ xám 10px. Tên dài được rút gọn khi thiếu chỗ. Đường phân cách giữa các mục có khoảng cách 12px với nội dung ở mỗi bên.
 
 Danh sách dự án trong User Detail căn giữa avatar 42px với tên và thông tin dự án. Tên dự án dùng chữ 18px. Khoảng cách từ thông tin dự án đến danh sách nhóm là 16px, giữa các nhóm là 2px. Tên dự án và nhóm dài được rút gọn khi thiếu chỗ.
 

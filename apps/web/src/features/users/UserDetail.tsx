@@ -91,7 +91,7 @@ export function UserDetail({
                       name={team.name}
                       url={`/teams/${team.id}`}
                       canEdit={scope.admin}
-                      size={28}
+                      size={24}
                     />
                     <div className={styles.teamText}>
                       <strong className={styles.teamName} title={team.name}>
@@ -143,7 +143,7 @@ export function UserDetail({
                               name={team.name}
                               url={`/teams/${team.id}`}
                               canEdit={scope.admin}
-                              size={28}
+                              size={24}
                             />
                             <div className={styles.teamText}>
                               <span

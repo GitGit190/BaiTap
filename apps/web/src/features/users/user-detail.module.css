@@ -50,17 +50,17 @@
   @apply shrink-0;
 }
 .teamText {
-  @apply flex h-7 min-w-0 flex-col justify-center;
+  @apply flex h-6 min-w-0 flex-col justify-center;
 }
 .teamName {
   @apply truncate font-medium;
   font-size: var(--text-size-12);
-  line-height: 1.1;
+  line-height: 0.75rem;
 }
 .teamRole {
   @apply truncate text-text-muted font-normal;
   font-size: 0.625rem;
-  line-height: 1.1;
+  line-height: 0.75rem;
 }
 .historyRow {
   @apply flex flex-wrap items-center gap-2;
