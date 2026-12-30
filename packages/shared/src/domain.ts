@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { avatarIdSchema } from "./avatars";
 
 export const id = z.uuid();
 export const timestamp = z.iso.datetime();
@@ -56,12 +57,18 @@ export const teamSchema = z.strictObject({
   id,
   name: text,
   type: teamType,
-  description: z.string().max(TEAM_DESCRIPTION_MAX_LENGTH).nullable().optional(),
+  avatarId: avatarIdSchema,
+  description: z
+    .string()
+    .max(TEAM_DESCRIPTION_MAX_LENGTH)
+    .nullable()
+    .optional(),
 });
 export const projectSchema = z.strictObject({
   id,
   key: z.string().regex(/^[A-Z][A-Z0-9]*$/),
   name: text,
+  avatarId: avatarIdSchema,
   description: z.string().nullable(),
   archivedAt: timestamp.nullable(),
 });
@@ -113,7 +120,7 @@ export type User = z.infer<typeof userSchema>;
 export type Person = Pick<User, "id" | "displayName">;
 export type Team = z.infer<typeof teamSchema>;
 export type ProjectTeam = z.infer<typeof projectTeamSchema> &
-  Pick<Team, "name" | "type">;
+  Pick<Team, "name" | "type" | "avatarId">;
 export type Project = z.infer<typeof projectSchema> & {
   teams: ProjectTeam[];
   permissions: Permission[];

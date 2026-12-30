@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { Check } from "@/components/ui/Controls";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
 import { Modal } from "@/components/ui/Modal";
 import { projectsApi, type DirectoryTeam } from "@/services/projectsApi";
 import styles from "./team-directory.module.css";
@@ -58,7 +59,10 @@ export function TeamMembershipDialog({
           if (!result.error) close();
         }}
       >
-        <p>{team.name}</p>
+        <p className="inline-flex items-center gap-2">
+          <SystemAvatar avatarId={team.avatarId} size={28} />
+          {team.name}
+        </p>
         <input
           type="search"
           aria-label={t("searchUsers")}

@@ -63,6 +63,7 @@ export function enrichWorkspace(db: Db, now = Date.now()) {
         id: uuid(),
         key: spec.key,
         name: spec.name,
+        avatarId: `avatar-${String((db.projects.length % 40) + 1).padStart(2, "0")}`,
         description: null,
         archivedAt: null,
         nextTaskNumber: 1,

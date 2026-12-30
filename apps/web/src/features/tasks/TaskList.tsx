@@ -182,7 +182,7 @@ export function TaskList(scope: ProjectScope) {
           ? sprints.find((s) => s.id === r.sprintId)?.name
           : t("backlog"),
     });
-    
+
   const table = useReactTable({
     autoResetPageIndex: false,
     data: items,
@@ -190,7 +190,7 @@ export function TaskList(scope: ProjectScope) {
     getRowId: (task) => task.id,
     getCoreRowModel: getCoreRowModel(),
   });
-  
+
   function pick(
     key: string,
     label: string,
@@ -212,7 +212,11 @@ export function TaskList(scope: ProjectScope) {
       {pick(
         "teamId",
         "team",
-        project.teams.map((p) => ({ label: p.name, value: p.teamId })),
+        project.teams.map((p) => ({
+          label: p.name,
+          value: p.teamId,
+          avatarId: p.avatarId,
+        })),
       )}
       {pick(
         "status",
@@ -279,7 +283,11 @@ export function TaskList(scope: ProjectScope) {
               <Cross2Icon />
             </button>
           )}
-          <button type="submit" className="icon-button" aria-label={c("search")}>
+          <button
+            type="submit"
+            className="icon-button"
+            aria-label={c("search")}
+          >
             <MagnifyingGlassIcon />
           </button>
         </form>

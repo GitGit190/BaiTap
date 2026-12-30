@@ -12,6 +12,7 @@ import { toast } from "sonner";
 import { permission, presets, type Permission } from "@colen/shared";
 import { Choice, Check } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
 import { Modal } from "@/components/ui/Modal";
 import { projectsApi, type Member } from "@/services/projectsApi";
 import type { User } from "@colen/shared";
@@ -148,8 +149,8 @@ export function Members(scope: ProjectScope) {
           </Accordion.Item>
         ))}
       </Accordion.Root>
-      {edit !== undefined && (
-        edit ? (
+      {edit !== undefined &&
+        (edit ? (
           <PermissionForm
             scope={scope}
             member={edit}
@@ -162,8 +163,7 @@ export function Members(scope: ProjectScope) {
             users={users.data ?? []}
             close={() => set(undefined)}
           />
-        )
-      )}
+        ))}
     </>
   );
 }
@@ -184,12 +184,16 @@ function AddProjectMembersDialog({
   const [teamId, setTeamId] = useState("");
   const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
-  const [preset, setPreset] = useState<"BASE_MEMBER" | "MANAGER">("BASE_MEMBER");
+  const [preset, setPreset] = useState<"BASE_MEMBER" | "MANAGER">(
+    "BASE_MEMBER",
+  );
   const [keys, setKeys] = useState<Permission[]>(presets.BASE_MEMBER);
   const [failed, setFailed] = useState<string[]>([]);
   const roster = projectsApi.useRosterQuery(teamId, { skip: !teamId });
   const [manage, { isLoading }] = projectsApi.useManageMutation();
-  const rosterIds = new Set((roster.currentData ?? []).map((row) => row.userId));
+  const rosterIds = new Set(
+    (roster.currentData ?? []).map((row) => row.userId),
+  );
   const normalize = (value: string) =>
     value
       .toLocaleLowerCase()
@@ -202,7 +206,10 @@ function AddProjectMembersDialog({
       !user.disabledAt &&
       user.role === "MEMBER" &&
       rosterIds.has(user.id) &&
-      !members.some((member) => member.user.id === user.id && member.teamIds.includes(teamId)) &&
+      !members.some(
+        (member) =>
+          member.user.id === user.id && member.teamIds.includes(teamId),
+      ) &&
       normalize(`${user.displayName} ${user.email}`).includes(term),
   );
 
@@ -250,10 +257,13 @@ function AddProjectMembersDialog({
         <Choice
           label={t("team")}
           value={teamId}
-          options={scope.project.teams.map(({ teamId: id, name }) => ({
-            value: id,
-            label: name,
-          }))}
+          options={scope.project.teams.map(
+            ({ teamId: id, name, avatarId }) => ({
+              value: id,
+              label: name,
+              avatarId,
+            }),
+          )}
           placeholder={t("chooseTeamForMembers")}
           onChange={(id) => {
             setTeamId(id);
@@ -310,7 +320,9 @@ function AddProjectMembersDialog({
                 setKeys(presets[next]);
               }}
             />
-            <small className="subtle">{t("roleOnlyForNewProjectMembers")}</small>
+            <small className="subtle">
+              {t("roleOnlyForNewProjectMembers")}
+            </small>
             <div className="check-grid">
               {permission.options.map((key) => (
                 <Check
@@ -360,9 +372,7 @@ function PermissionForm({
     c = useTranslations("common"),
     p = useTranslations("permissions");
   const [preset, setPreset] = useState(member.preset),
-    [keys, setKeys] = useState<Permission[]>(
-      member.permissions,
-    );
+    [keys, setKeys] = useState<Permission[]>(member.permissions);
   const { write, isLoading } = useWrite();
   return (
     <Modal title={member?.user.displayName ?? t("addMember")} close={close}>
@@ -405,7 +415,11 @@ function PermissionForm({
           onClick={() =>
             write(
               {
-                url: scope.projectApiPath + "/members/" + member.user.id + "/permissions",
+                url:
+                  scope.projectApiPath +
+                  "/members/" +
+                  member.user.id +
+                  "/permissions",
                 method: "PUT",
                 version: member.version,
                 data: { preset, permissions: keys },
@@ -492,9 +506,12 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
       </div>
       {project.teams.length ? (
         <ul className="panel rows" aria-label={t("attachedTeams")}>
-          {project.teams.map(({ teamId, name }) => (
+          {project.teams.map(({ teamId, name, avatarId }) => (
             <li className="row" key={teamId}>
-              <strong>{name}</strong>
+              <strong className="inline-flex items-center gap-2">
+                <SystemAvatar avatarId={avatarId} size={28} />
+                {name}
+              </strong>
             </li>
           ))}
         </ul>

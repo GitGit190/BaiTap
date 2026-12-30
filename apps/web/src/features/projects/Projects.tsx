@@ -29,12 +29,18 @@ import {
   type Project,
   type TaskCard,
 } from "@colen/shared";
-import { AdminProjectTaskOverview, ProjectTaskOverview } from "./ProjectTaskOverview";
+import {
+  AdminProjectTaskOverview,
+  ProjectTaskOverview,
+} from "./ProjectTaskOverview";
 import { ProjectTeamBadges } from "./ProjectTeamBadges";
 import { TeamDirectoryCard, TeamDirectoryFilters } from "./TeamDirectory";
+import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import styles from "./projects.module.css";
 
-type Edit = Omit<ComponentProps<typeof Editor>, "close"> & { projectId?: string };
+type Edit = Omit<ComponentProps<typeof Editor>, "close"> & {
+  projectId?: string;
+};
 export function Projects({ profile, admin }: Scope) {
   const t = useTranslations("projects"),
     c = useTranslations("common"),
@@ -42,7 +48,9 @@ export function Projects({ profile, admin }: Scope) {
   const [archived, setArchived] = useState(false);
   const visible = profile.projects.filter((p) => !!p.archivedAt === archived);
   const myTasks = tasksApi.useMyTasksQuery(undefined, {
-    skip: admin || !visible.some((project) => project.permissions.includes("VIEW_TASK")),
+    skip:
+      admin ||
+      !visible.some((project) => project.permissions.includes("VIEW_TASK")),
     refetchOnMountOrArgChange: true,
   });
   const tasksByPair = useMemo(() => {
@@ -55,7 +63,9 @@ export function Projects({ profile, admin }: Scope) {
     return groups;
   }, [myTasks.currentData]);
   const [edit, set] = useState<Edit>();
-  const editedProject = profile.projects.find((project) => project.id === edit?.projectId);
+  const editedProject = profile.projects.find(
+    (project) => project.id === edit?.projectId,
+  );
   const otherKeys = useMemo(
     () =>
       new Set(
@@ -179,7 +189,9 @@ export function Projects({ profile, admin }: Scope) {
           close={() => set(undefined)}
           saveLabel={editedProject ? t("saveProjectDetails") : undefined}
         >
-          {admin && editedProject && <EditProjectTeams project={editedProject} />}
+          {admin && editedProject && (
+            <EditProjectTeams project={editedProject} />
+          )}
         </Editor>
       )}
     </>
@@ -208,6 +220,12 @@ function ProjectCard({
     <article className="panel project-card">
       <div className={styles.projectCardTopline}>
         <div className={styles.projectCardIdentity}>
+          <EntityAvatar
+            avatarId={project.avatarId}
+            name={project.name}
+            url={`/projects/${project.id}`}
+            canEdit={admin && !project.archivedAt}
+          />
           <h2>
             <Link href={href + "/list"}>{project.name}</Link>
           </h2>
@@ -445,7 +463,7 @@ export function Directory({ activeSection, profile }: Scope) {
                   { value: "ADMIN", label: a("admin") },
                   { value: "MEMBER", label: a("member") },
                 ]}
-                />
+              />
             </div>
           </div>
         )}

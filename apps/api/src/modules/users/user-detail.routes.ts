@@ -194,15 +194,18 @@ function userDetail(
   return {
     user,
     teams: roster.map(({ teamId, jobTitle }) => {
-      const { id, name, type } = find(teamsById.get(teamId));
-      return { id, name, type, jobTitle };
+      const { id, name, type, avatarId } = find(teamsById.get(teamId));
+      return { id, name, type, avatarId, jobTitle };
     }),
     projects: Array.from(projectIds, (projectId) => {
-      const { id, key, name, archivedAt } = find(projectsById.get(projectId));
+      const { id, key, name, avatarId, archivedAt } = find(
+        projectsById.get(projectId),
+      );
       return {
         id,
         key,
         name,
+        avatarId,
         archivedAt,
         preset:
           projectMemberships.find((member) => member.projectId === id)
@@ -212,6 +215,7 @@ function userDetail(
           .map(({ teamId }) => ({
             id: teamId,
             name: find(teamsById.get(teamId)).name,
+            avatarId: find(teamsById.get(teamId)).avatarId,
             jobTitle: titles.get(teamId) ?? null,
           })),
       };

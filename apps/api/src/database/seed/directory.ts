@@ -36,6 +36,7 @@ export function expandDirectory(db: Db, passwordHash: string) {
       id,
       name,
       type: number % 2 ? "FUNCTIONAL" : "CROSS_FUNCTIONAL",
+      avatarId: `avatar-${String(((number - 1) % 40) + 1).padStart(2, "0")}`,
     });
     for (let offset = 0; offset < Math.min(3, members.length); offset++) {
       db.teamMembers.push({

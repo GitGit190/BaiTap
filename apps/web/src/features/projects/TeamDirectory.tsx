@@ -4,6 +4,7 @@ import { useTranslations } from "next-intl";
 import { Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import type { DirectoryTeam } from "@/services/projectsApi";
 import type { Team } from "@colen/shared";
 import {
@@ -31,7 +32,11 @@ export function TeamDirectoryFilters({
         onChange={selectTeam}
         options={[
           { value: "all", label: t("all") },
-          ...teams.map(({ id, name }) => ({ value: id, label: name })),
+          ...teams.map(({ id, name, avatarId }) => ({
+            value: id,
+            label: name,
+            avatarId,
+          })),
         ]}
       />
     </div>
@@ -62,6 +67,12 @@ export function TeamDirectoryCard({
     <article className={styles.card} aria-labelledby={heading}>
       <header className={styles.header}>
         <h3 id={heading} ref={headingRef} tabIndex={-1}>
+          <EntityAvatar
+            avatarId={team.avatarId}
+            name={team.name}
+            url={teamUrl}
+            canEdit
+          />
           {team.name}
         </h3>
         <button className="secondary" onClick={editTeam}>

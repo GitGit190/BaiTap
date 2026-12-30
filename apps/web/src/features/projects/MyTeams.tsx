@@ -3,6 +3,7 @@ import { useTranslations } from "next-intl";
 import { QueryState } from "@/components/ui/QueryState";
 import type { Scope } from "@/layouts/Workspace";
 import { projectsApi } from "@/services/projectsApi";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
 
 export function MyTeams({ profile }: Scope) {
   const query = projectsApi.useMyTeamsQuery();
@@ -15,7 +16,10 @@ export function MyTeams({ profile }: Scope) {
       {query.currentData.map((team) => (
         <div className="row" key={team.id}>
           <div className="grow">
-            <strong>{team.name}</strong>
+            <strong className="inline-flex items-center gap-2">
+              <SystemAvatar avatarId={team.avatarId} size={32} />
+              {team.name}
+            </strong>
             <p className="subtle">
               {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
             </p>
@@ -34,6 +38,7 @@ export function MyTeams({ profile }: Scope) {
                   "/projects/" + project.key + "/teams/" + team.id + "/board"
                 }
               >
+                <SystemAvatar avatarId={project.avatarId} size={24} />
                 {project.name}
               </Link>
             ))}

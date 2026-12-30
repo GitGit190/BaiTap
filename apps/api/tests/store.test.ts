@@ -33,3 +33,30 @@ it("T04 serializes writes, preserves the last good snapshot and refuses corrupte
     await rm(dir, { recursive: true, force: true });
   }
 }, 30000);
+
+it("assigns the default system avatar when loading older project and team records", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "colen-avatar-store-"));
+  try {
+    await JsonStore.load(dir);
+    const path = join(dir, "db.json");
+    const db = JSON.parse(await readFile(path, "utf8"));
+    db.projects.forEach(
+      (project: { avatarId?: string }) => delete project.avatarId,
+    );
+    db.teams.forEach((team: { avatarId?: string }) => delete team.avatarId);
+    await writeFile(path, JSON.stringify(db));
+    const store = await JsonStore.load(dir);
+    expect(
+      store.read((value) =>
+        value.projects.every((p) => p.avatarId === "avatar-01"),
+      ),
+    ).toBe(true);
+    expect(
+      store.read((value) =>
+        value.teams.every((team) => team.avatarId === "avatar-01"),
+      ),
+    ).toBe(true);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 30000);

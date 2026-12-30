@@ -61,6 +61,7 @@ export function ProjectSprints(scope: ProjectScope) {
   const options = project.teams.map((team) => ({
     value: team.teamId,
     label: team.name,
+    avatarId: team.avatarId,
   }));
   const selected = project.teams.find((team) => team.teamId === filter);
   const chosen = project.teams.find((team) => team.teamId === createTeam);

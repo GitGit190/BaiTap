@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";
 import { Popover } from "radix-ui";
 import type { ProjectTeam } from "@colen/shared";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
 import styles from "./projects.module.css";
 
 const badgeLimit = 3;
 const pointerLeaveDelay = 180;
-const graphemes = new Intl.Segmenter();
 type OpenMode = "hover" | "focus" | "pressed";
 
 export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
@@ -75,9 +75,7 @@ export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
             key={team.id}
             style={{ zIndex: badgeLimit - index }}
           >
-            {Array.from(graphemes.segment(team.name), ({ segment }) => segment)
-              .slice(0, 4)
-              .join("")}
+            <SystemAvatar avatarId={team.avatarId} size={30} />
           </span>
         ))}
       </Popover.Trigger>
@@ -107,7 +105,10 @@ export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
         >
           <ul className={styles.teamNames}>
             {teams.map((team) => (
-              <li key={team.id}>{team.name}</li>
+              <li key={team.id}>
+                <SystemAvatar avatarId={team.avatarId} size={24} />
+                <span>{team.name}</span>
+              </li>
             ))}
           </ul>
         </Popover.Content>

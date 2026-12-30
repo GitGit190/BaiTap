@@ -71,8 +71,8 @@ ID thực thể là UUID. Bản ghi chính có `id`, `createdAt`, `updatedAt`. K
 | --- | --- |
 | `users` | `email` chuẩn hóa duy nhất, `displayName`, `passwordHash`, `role` ADMIN hoặc MEMBER, `disabledAt?`. Không xóa tác giả khỏi lịch sử. |
 | `sessions` | `userId`, `tokenHash` duy nhất, `expiresAt`, `revokedAt?`. Cookie giữ token ngẫu nhiên, server chỉ lưu digest. |
-| `projects` | `key` chữ hoa duy nhất, `name`, `description?`, `nextTaskNumber` bắt đầu 1, `archivedAt?`. Cấp số trong cùng lần ghi task. |
-| `teams` | `name`, `type` FUNCTIONAL hoặc CROSS_FUNCTIONAL, `description` tùy chọn, tối đa 500 ký tự hoặc `null`. Bản ghi cũ có thể thiếu mô tả. |
+| `projects` | `key` chữ hoa duy nhất, `name`, `avatarId` thuộc 40 ID avatar hệ thống, `description?`, `nextTaskNumber` bắt đầu 1, `archivedAt?`. Dữ liệu cũ được gán `avatar-01` khi parse. Cấp số trong cùng lần ghi task. |
+| `teams` | `name`, `type` FUNCTIONAL hoặc CROSS_FUNCTIONAL, `avatarId` thuộc 40 ID avatar hệ thống, `description` tùy chọn, tối đa 500 ký tự hoặc `null`. Dữ liệu cũ được gán `avatar-01` khi parse; bản ghi cũ cũng có thể thiếu mô tả. |
 | `teamMembers` | Khóa `(teamId,userId)`, `jobTitle?`. Danh sách thành viên có thể chọn vào dự án. |
 | `projectMembers` | Khóa `(projectId,userId)`, `preset` MANAGER hoặc BASE_MEMBER, `permissions[]`, `version`. Lưu tập quyền hiệu lực sau tùy chỉnh. |
 | `projectTeams` | `id` ánh xạ một cặp duy nhất `(projectId,teamId)`. |

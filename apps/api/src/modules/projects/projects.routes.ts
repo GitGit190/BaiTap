@@ -6,6 +6,7 @@ import {
   loginSchema,
   projectSchema,
   teamSchema,
+  avatarIdValueSchema,
   userSchema,
   role,
   text,
@@ -44,10 +45,18 @@ function detail(ctx: Context, projectId: string) {
     visibleProjects(ctx.db, ctx.user, true).find((p) => p.id === projectId),
   );
 }
-const projectBody = projectSchema
-  .pick({ key: true, name: true, description: true })
-  .partial({ description: true });
-const teamBody = teamSchema.pick({ name: true, type: true, description: true });
+const projectBody = z.strictObject({
+  key: projectSchema.shape.key,
+  name: projectSchema.shape.name,
+  avatarId: avatarIdValueSchema.optional(),
+  description: projectSchema.shape.description.optional(),
+});
+const teamBody = z.strictObject({
+  name: teamSchema.shape.name,
+  type: teamSchema.shape.type,
+  avatarId: avatarIdValueSchema.optional(),
+  description: teamSchema.shape.description,
+});
 
 function removeTeamMember(ctx: Context, member: Db["teamMembers"][number]) {
   const { teamId, userId } = member;
@@ -212,6 +221,7 @@ export function projectRoutes(route: Endpoint) {
       const p = {
         ...input,
         id: uuid(),
+        avatarId: input.avatarId ?? "avatar-01",
         description: input.description ?? null,
         archivedAt: null,
         nextTaskNumber: 1,
@@ -242,7 +252,10 @@ export function projectRoutes(route: Endpoint) {
           .map((pair) => pair.id),
       );
       for (const task of ctx.db.tasks) {
-        if (pairIds.has(task.projectTeamId) && task.code.startsWith(oldPrefix)) {
+        if (
+          pairIds.has(task.projectTeamId) &&
+          task.code.startsWith(oldPrefix)
+        ) {
           task.code = input.key + "-" + task.code.slice(oldPrefix.length);
         }
       }
@@ -283,7 +296,12 @@ export function projectRoutes(route: Endpoint) {
     "/teams",
     (ctx) => {
       ctx.admin();
-      const t = { ...teamBody.parse(ctx.req.body), id: uuid() };
+      const input = teamBody.parse(ctx.req.body);
+      const t = {
+        ...input,
+        id: uuid(),
+        avatarId: input.avatarId ?? "avatar-01",
+      };
       ctx.db.teams.push(t);
       ctx.audit("team.created", t.id, null, t);
       return t;
@@ -401,7 +419,9 @@ export function projectRoutes(route: Endpoint) {
       ctx.admin();
       const projectId = ctx.project().id,
         { teamId } = z.strictObject({ teamId: id }).parse(ctx.req.body);
-      const { name, type } = find(ctx.db.teams.find((t) => t.id === teamId));
+      const { name, type, avatarId } = find(
+        ctx.db.teams.find((t) => t.id === teamId),
+      );
       ensure(
         !ctx.allowed.some(
           (t) => t.projectId === projectId && t.teamId === teamId,
@@ -419,7 +439,7 @@ export function projectRoutes(route: Endpoint) {
         projectId,
         pair.id,
       );
-      return { ...pair, name, type };
+      return { ...pair, name, type, avatarId };
     },
     201,
   );

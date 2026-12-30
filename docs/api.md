@@ -35,10 +35,10 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `GET /users/:userId` | Hồ sơ công khai, nhóm và chức danh, dự án và preset, lịch sử task phân trang bằng `page` và `pageSize` | Admin |
 | `GET /users/:userId/completion-report` | `period=year\|month\|week`, mặc định `year`; `date` tùy chọn theo `YYYY-MM-DD`. Trả điểm theo tháng hoặc theo ngày | Admin |
 | `PATCH /users/:userId` | displayName, trạng thái tài khoản. Vô hiệu hóa thu hồi các phiên | Admin |
-| `GET /projects`, `GET P` | Danh sách hoặc chi tiết, key, quyền hiệu lực và các cặp được xem | Theo phạm vi |
-| `POST /projects`, `PATCH P` | key, name, description. Khóa key sau khi đã cấp mã | Admin |
+| `GET /projects`, `GET P` | Danh sách hoặc chi tiết, key, `avatarId`, quyền hiệu lực và các cặp được xem | Theo phạm vi |
+| `POST /projects`, `PATCH P` | key, name, description và `avatarId` trong 40 avatar hệ thống. Khóa key sau khi đã cấp mã | Admin |
 | `POST P/archive` | Lưu trữ dự án | Admin |
-| `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục nhóm với `name`, `type` và `description` tùy chọn | Admin |
+| `GET /teams`, `POST /teams`, `PATCH /teams/:teamId` | Danh mục nhóm với `name`, `type`, `avatarId` trong 40 avatar hệ thống và `description` tùy chọn | Admin |
 | `DELETE /teams/:teamId` | Xóa nhóm cùng danh sách thành viên chung. Trả 409 nếu nhóm đã gắn với bất kỳ dự án nào | Admin |
 | `GET /teams/:teamId/members` | Danh sách userId, teamId và jobTitle trong danh mục nhóm | Admin |
 | `POST /teams/:teamId/members` | `action` nhận `add` hoặc `remove`, kèm mảng `userIds`. Mọi thay đổi và audit được lưu trong cùng một lần ghi. Gỡ người còn tham gia dự án qua nhóm này trả 409 và hủy cả lượt | Admin |

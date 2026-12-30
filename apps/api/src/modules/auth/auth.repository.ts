@@ -30,8 +30,10 @@ export function visibleProjects(
     const teams = allowed
       .filter((pt) => pt.projectId === p.id)
       .map((pt) => {
-        const { name, type } = db.teams.find((t) => t.id === pt.teamId)!;
-        return { ...pt, name, type };
+        const { name, type, avatarId } = db.teams.find(
+          (t) => t.id === pt.teamId,
+        )!;
+        return { ...pt, name, type, avatarId };
       });
     const member = db.projectMembers.find(
       (m) => m.projectId === p.id && m.userId === user.id,

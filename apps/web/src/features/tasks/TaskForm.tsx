@@ -65,6 +65,7 @@ export function TaskForm({
         options={project.teams.map((p) => ({
           label: p.name,
           value: p.teamId,
+          avatarId: p.avatarId,
         }))}
         onChange={(v) => {
           setTeam(v);

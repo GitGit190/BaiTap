@@ -8,6 +8,7 @@ const p = () => ({
   id: "p",
   key: "COL",
   name: "Colen",
+  avatarId: "avatar-01",
   description: null,
   nextTaskNumber: 1,
   archivedAt: null,

@@ -23,17 +23,24 @@ export async function seed(now = Date.now()): Promise<Db> {
     id: uuid(),
     key,
     name,
+    avatarId: key === "PAY" ? "avatar-02" : "avatar-01",
     description: null,
     archivedAt: null,
     nextTaskNumber: 1,
   });
   const col = project("COL", "Colen Workspace"),
     pay = project("PAY", "Payments");
-  const web = { id: uuid(), name: "Web", type: "FUNCTIONAL" as const },
+  const web = {
+      id: uuid(),
+      name: "Web",
+      type: "FUNCTIONAL" as const,
+      avatarId: "avatar-05",
+    },
     checkout = {
       id: uuid(),
       name: "Checkout",
       type: "CROSS_FUNCTIONAL" as const,
+      avatarId: "avatar-12",
     };
   const pairs = [
     { id: uuid(), projectId: col.id, teamId: web.id },
@@ -177,6 +184,7 @@ export async function seed(now = Date.now()): Promise<Db> {
         group.type === "FUNCTIONAL"
           ? ("FUNCTIONAL" as const)
           : ("CROSS_FUNCTIONAL" as const),
+      avatarId: `avatar-${String(((index + 12) % 40) + 1).padStart(2, "0")}`,
     };
     const projectId = index % 2 ? pay.id : col.id;
     const pair = { id: uuid(), projectId, teamId: team.id };

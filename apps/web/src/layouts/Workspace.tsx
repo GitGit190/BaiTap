@@ -14,6 +14,7 @@ import {
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
 import { Brand } from "@/components/shared/Brand";
+import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import { Session, AccountMenu } from "@/features/auth/Session";
 import type { SessionProfile, Project, ProjectTeam } from "@colen/shared";
 
@@ -156,23 +157,25 @@ function Frame({
                 ? activeSection
                 : "projects";
   const chooseTeam = project && projectSubroute === "teams";
-  const teamSelector = chooseTeam && project.teams.length > 0 ? (
-    <Choice
-      label={t("team")}
-      placeholder={t("choose")}
-      value={pair?.teamId ?? ""}
-      selectable={project.teams.length > 1}
-      options={project.teams.map((p) => ({
-        value: p.teamId,
-        label: p.name,
-      }))}
-      onChange={(selectedTeamId) =>
-        router.push(
-          `${projectPagePath}/teams/${selectedTeamId}/${activeSection}`,
-        )
-      }
-    />
-  ) : null;
+  const teamSelector =
+    chooseTeam && project.teams.length > 0 ? (
+      <Choice
+        label={t("team")}
+        placeholder={t("choose")}
+        value={pair?.teamId ?? ""}
+        selectable={project.teams.length > 1}
+        options={project.teams.map((p) => ({
+          value: p.teamId,
+          label: p.name,
+          avatarId: p.avatarId,
+        }))}
+        onChange={(selectedTeamId) =>
+          router.push(
+            `${projectPagePath}/teams/${selectedTeamId}/${activeSection}`,
+          )
+        }
+      />
+    ) : null;
   const renderLinks = (items: (typeof navigationGroups)[number]["items"]) =>
     items.map(({ labelKey, href, icon: Icon }) => {
       const link = (
@@ -287,9 +290,21 @@ function Frame({
         <div className="canvas">
           {!(routeRoot === "projects" && !projectKey) && (
             <div className="section-heading">
-              <h1>
-                {project && activeSection === "board" ? project.name : t(title)}
-              </h1>
+              <div className="page-heading">
+                {project && (
+                  <div className="page-heading-context">
+                    <EntityAvatar
+                      avatarId={project.avatarId}
+                      name={project.name}
+                      url={`/projects/${project.id}`}
+                      canEdit={admin && !project.archivedAt}
+                      size={20}
+                    />
+                    <span className="min-w-0 truncate">{project.name}</span>
+                  </div>
+                )}
+                <h1>{t(title)}</h1>
+              </div>
             </div>
           )}
           {projectNavigation && (

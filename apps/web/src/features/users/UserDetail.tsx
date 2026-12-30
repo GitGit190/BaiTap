@@ -2,6 +2,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { QueryState } from "@/components/ui/QueryState";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
+import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import type { Scope } from "@/layouts/Workspace";
 import { userDetailApi } from "@/services/userDetailApi";
 import { TaskDetail } from "@/features/tasks/TaskDrawer";
@@ -83,7 +85,16 @@ export function UserDetail({
             <ul className={styles.entries}>
               {teams.map((team) => (
                 <li key={team.id}>
-                  <strong>{team.name}</strong>
+                  <strong className="inline-flex items-center gap-2">
+                    <EntityAvatar
+                      avatarId={team.avatarId}
+                      name={team.name}
+                      url={`/teams/${team.id}`}
+                      canEdit={scope.admin}
+                      size={28}
+                    />
+                    {team.name}
+                  </strong>
                   <p className="subtle">
                     {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
                     {team.jobTitle && ` · ${team.jobTitle}`}
@@ -105,6 +116,7 @@ export function UserDetail({
                     className="font-semibold text-accent-strong hover:underline"
                     href={`/projects/${membership.key}/list`}
                   >
+                    <SystemAvatar avatarId={membership.avatarId} size={28} />
                     {membership.name}
                   </Link>
                   <p className="subtle">
@@ -117,7 +129,16 @@ export function UserDetail({
                     <ul className="mt-1 text-sm">
                       {membership.teams.map((team) => (
                         <li key={team.id}>
-                          {team.name}
+                          <span className="inline-flex items-center gap-2">
+                            <EntityAvatar
+                              avatarId={team.avatarId}
+                              name={team.name}
+                              url={`/teams/${team.id}`}
+                              canEdit={scope.admin}
+                              size={24}
+                            />
+                            {team.name}
+                          </span>
                           {team.jobTitle && ` · ${team.jobTitle}`}
                         </li>
                       ))}

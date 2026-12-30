@@ -54,10 +54,7 @@ export function EditProjectTeams({ project }: { project: Project }) {
       {linked.size ? (
         <ul className="flex flex-wrap gap-2" aria-label={t("attachedTeams")}>
           {Array.from(linked, ([id, name]) => (
-            <li
-              key={id}
-              className="rounded-control bg-surface-hover px-2 py-1"
-            >
+            <li key={id} className="rounded-control bg-surface-hover px-2 py-1">
               {name}
             </li>
           ))}
@@ -90,6 +87,7 @@ export function EditProjectTeams({ project }: { project: Project }) {
               options={available.map((team) => ({
                 value: team.id,
                 label: team.name,
+                avatarId: team.avatarId,
               }))}
               onChange={(id) => {
                 select(id);

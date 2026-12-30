@@ -223,6 +223,8 @@ Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu ch�
 
 Các liên kết dự án hiển thị thành tab cuộn ngang trong vùng nội dung chính, bên dưới tiêu đề trang; tab hiện tại có vạch accent bên dưới. Sidebar desktop và menu Điều hướng trên điện thoại giữ các liên kết toàn cục. Ở các trang ngoài dự án, sidebar hiển thị liên kết toàn cục theo vai trò. Trình duyệt ghi nhớ dự án và nhóm vừa mở gần nhất theo tài khoản để chọn phạm vi cho các liên kết dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
 
+Project và team dùng một trong 40 avatar SVG vuông có sẵn trong `apps/web/src/assets/avatars`. Avatar team đứng trước tên nhóm trong danh bạ, thẻ project và danh sách nhóm. Admin đổi avatar qua nút sửa xuất hiện khi hover hoặc focus; popup chỉ chọn asset hệ thống và không nhận upload.
+
 ## Board trên desktop
 
 ```text

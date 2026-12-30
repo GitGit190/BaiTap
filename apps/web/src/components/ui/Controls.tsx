@@ -1,9 +1,11 @@
 "use client";
 import { useTranslations } from "next-intl";
 import { useId, type ReactNode } from "react";
+import type { AvatarId } from "@colen/shared";
 import { Select, Checkbox, Switch } from "radix-ui";
 import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
-type Option = { value: string; label: string };
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
+type Option = { value: string; label: string; avatarId?: AvatarId };
 export function Choice({
   label,
   value,
@@ -30,7 +32,8 @@ export function Choice({
   const selectedOption =
     options.find((option) => option.value === value) ??
     (options.length === 1 ? options[0] : undefined);
-  const displayValue = selectedOption?.label ?? placeholder ?? t("selectOption");
+  const displayValue =
+    selectedOption?.label ?? placeholder ?? t("selectOption");
   const select = (
     <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
       <Select.Trigger
@@ -38,6 +41,9 @@ export function Choice({
         aria-label={externalLabel ? label : undefined}
         aria-labelledby={externalLabel ? undefined : labelId}
       >
+        {selectedOption?.avatarId && (
+          <SystemAvatar avatarId={selectedOption.avatarId} size={24} />
+        )}
         <Select.Value placeholder={placeholder ?? t("selectOption")} />
         <Select.Icon>
           <ChevronDownIcon />
@@ -48,6 +54,7 @@ export function Choice({
           <Select.Viewport>
             {options.map((o) => (
               <Select.Item key={o.value} value={o.value} className="option">
+                {o.avatarId && <SystemAvatar avatarId={o.avatarId} size={24} />}
                 <Select.ItemText>{o.label}</Select.ItemText>
                 <Select.ItemIndicator>
                   <CheckIcon />

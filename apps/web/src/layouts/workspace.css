@@ -92,6 +92,36 @@
 .canvas {
   @apply max-w-workspace m-auto min-w-0;
 }
+.entity-avatar-trigger {
+  @apply relative inline-grid shrink-0 place-items-center rounded-control;
+}
+.entity-avatar-trigger:hover .entity-avatar-edit-icon,
+.entity-avatar-trigger:focus-visible .entity-avatar-edit-icon {
+  @apply opacity-100;
+}
+.entity-avatar-edit-icon {
+  @apply absolute inset-0 grid place-items-center rounded-control bg-black/55 text-white opacity-0 transition-opacity;
+}
+.entity-avatar-edit-icon svg {
+  @apply size-4;
+}
+.entity-heading {
+  @apply inline-flex items-center gap-3;
+}
+.system-avatar-grid {
+  @apply grid grid-cols-4 gap-2 min-[420px]:grid-cols-5 sm:grid-cols-8;
+}
+.system-avatar-option {
+  @apply relative grid aspect-square min-w-0 place-items-center rounded-control p-1;
+  border: 2px solid transparent;
+}
+.system-avatar-option:hover,
+.system-avatar-option[aria-pressed="true"] {
+  border-color: var(--color-accent-strong);
+}
+.system-avatar-option > svg:last-child:not(:first-child) {
+  @apply absolute bottom-1 right-1 size-4 rounded-full bg-accent-strong text-white;
+}
 .project-navigator {
   @apply mb-2 min-w-0 overflow-x-auto;
   border-bottom: 1px solid var(--color-border-subtle);
@@ -146,7 +176,11 @@
     var(--font-sans);
 }
 .user-role-pill[data-role="ADMIN"] {
-  background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface-raised));
+  background: color-mix(
+    in srgb,
+    var(--color-danger) 14%,
+    var(--color-surface-raised)
+  );
   @apply text-danger;
 }
 @media (max-width: 767px) {
@@ -160,6 +194,14 @@
 .section-heading {
   @apply justify-between;
 }
+.page-heading {
+  @apply grid min-w-0 gap-1;
+}
+.page-heading-context {
+  @apply flex min-w-0 items-center gap-2 text-text-muted;
+  font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
 .section-heading h2,
 .canvas h2 {
   font: var(--font-weight-semibold) var(--text-size-20)/var(--leading-type-28)
@@ -168,6 +210,9 @@
     font-size: var(--text-size-18);
     line-height: var(--leading-type-24);
   }
+}
+.canvas .section-heading h1 {
+  @apply min-w-0;
 }
 .toolbar {
   @apply gap-related;

@@ -1,6 +1,66 @@
 import { it, expect } from "vitest";
 import { fixture } from "./fixture";
 
+it("stores only system avatar ids on projects and teams", async () => {
+  const login = await fixture();
+  const { call } = await login("admin");
+  const createdProject = await call("POST", "/projects", {
+    key: "AVATAR",
+    name: "Avatar project",
+  });
+  expect(createdProject.statusCode).toBe(201);
+  expect(createdProject.json().avatarId).toBe("avatar-01");
+  const projectPath = "/projects/" + createdProject.json().id;
+  expect(
+    (await call("PATCH", projectPath, { avatarId: "avatar-40" })).json()
+      .avatarId,
+  ).toBe("avatar-40");
+  expect(
+    (
+      await call("PATCH", projectPath, { name: "Renamed avatar project" })
+    ).json().avatarId,
+  ).toBe("avatar-40");
+  expect(
+    (await call("PATCH", projectPath, { avatarId: "custom-upload.svg" }))
+      .statusCode,
+  ).toBe(400);
+
+  const createdTeam = await call("POST", "/teams", {
+    name: "Avatar team",
+    type: "FUNCTIONAL",
+  });
+  expect(createdTeam.statusCode).toBe(201);
+  expect(createdTeam.json().avatarId).toBe("avatar-01");
+  const teamPath = "/teams/" + createdTeam.json().id;
+  expect(
+    (await call("PATCH", teamPath, { avatarId: "avatar-22" })).json().avatarId,
+  ).toBe("avatar-22");
+  expect(
+    (await call("PATCH", teamPath, { name: "Renamed avatar team" })).json()
+      .avatarId,
+  ).toBe("avatar-22");
+  expect(
+    (await call("PATCH", teamPath, { avatarId: "custom-upload.svg" }))
+      .statusCode,
+  ).toBe(400);
+  expect(
+    (await call("GET", "/teams"))
+      .json()
+      .find((team: { id: string }) => team.id === createdTeam.json().id)
+      .avatarId,
+  ).toBe("avatar-22");
+  const linked = await call("POST", projectPath + "/teams", {
+    teamId: createdTeam.json().id,
+  });
+  expect(linked.json().avatarId).toBe("avatar-22");
+  const projects = (await call("GET", "/projects")).json();
+  expect(
+    projects.find(
+      (item: { id: string }) => item.id === projectPath.split("/").at(-1),
+    ).avatarId,
+  ).toBe("avatar-40");
+});
+
 it("updates team membership in bulk and rolls back blocked removals", async () => {
   const login = await fixture();
   const { call, pair, profile } = await login("admin");
@@ -91,7 +151,9 @@ it("stores optional team descriptions and filters the directory before paging", 
   const directory = "/directory/teams?pageSize=1&teamId=";
   const filtered = await call("GET", directory + id);
   expect(filtered.statusCode).toBe(200);
-  expect(filtered.json().items).toEqual([{ id, ...input, members: [] }]);
+  expect(filtered.json().items).toEqual([
+    { id, ...input, avatarId: "avatar-01", members: [] },
+  ]);
   expect(filtered.json().meta.total).toBe(1);
   expect((await member.call("GET", directory + id)).statusCode).toBe(403);
   expect((await call("GET", directory + "invalid")).statusCode).toBe(400);
@@ -271,7 +333,9 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
 it("updates a project key even after tasks exist and rejects duplicate keys", async () => {
   const login = await fixture();
   const { call, project, pair, profile } = await login("admin");
-  const otherKey = profile.projects.find((p) => "/projects/" + p.id !== project)?.key;
+  const otherKey = profile.projects.find(
+    (p) => "/projects/" + p.id !== project,
+  )?.key;
   expect(otherKey).toBeTruthy();
 
   const duplicate = await call("PATCH", project, { key: otherKey });

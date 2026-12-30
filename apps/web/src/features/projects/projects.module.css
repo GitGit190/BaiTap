@@ -54,6 +54,9 @@
 .teamNames {
   @apply grid gap-1;
 }
+.teamNames li {
+  @apply flex items-center gap-2;
+}
 .overview {
   @apply grid gap-related;
   container-type: inline-size;

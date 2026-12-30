@@ -13,10 +13,20 @@ export type UserTaskHistoryRow = Pick<
 
 export type UserDetail = {
   user: User;
-  teams: (Pick<Team, "id" | "name" | "type"> & { jobTitle: string | null })[];
-  projects: (Pick<Project, "id" | "key" | "name" | "archivedAt"> & {
+  teams: (Pick<Team, "id" | "name" | "type" | "avatarId"> & {
+    jobTitle: string | null;
+  })[];
+  projects: (Pick<
+    Project,
+    "id" | "key" | "name" | "avatarId" | "archivedAt"
+  > & {
     preset: "MANAGER" | "BASE_MEMBER" | null;
-    teams: { id: string; name: string; jobTitle: string | null }[];
+    teams: {
+      id: string;
+      name: string;
+      avatarId: Team["avatarId"];
+      jobTitle: string | null;
+    }[];
   })[];
   history: Page<UserTaskHistoryRow>;
 };
