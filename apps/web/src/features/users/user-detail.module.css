@@ -16,18 +16,23 @@
   border-top: 1px solid var(--color-border-subtle);
 }
 .teamMembership {
-  @apply flex items-start gap-2;
+  @apply flex min-w-0 items-center gap-2;
 }
 .teamMembership > :first-child {
   @apply shrink-0;
 }
 .teamText {
-  @apply grid min-w-0;
+  @apply flex h-7 min-w-0 flex-col justify-center;
+}
+.teamName {
+  @apply truncate font-medium;
+  font-size: var(--text-size-13);
+  line-height: 1.1;
 }
 .teamRole {
-  @apply text-text-muted font-normal;
+  @apply truncate text-text-muted font-normal;
   font-size: var(--text-size-12);
-  line-height: var(--leading-type-16);
+  line-height: 1.1;
 }
 .historyRow {
   @apply flex flex-wrap items-center gap-2;

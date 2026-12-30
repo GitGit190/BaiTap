@@ -94,7 +94,9 @@ export function UserDetail({
                       size={28}
                     />
                     <div className={styles.teamText}>
-                      <strong>{team.name}</strong>
+                      <strong className={styles.teamName} title={team.name}>
+                        {team.name}
+                      </strong>
                       <p className={styles.teamRole}>
                         {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
                         {team.jobTitle && ` · ${team.jobTitle}`}
@@ -137,12 +139,22 @@ export function UserDetail({
                               name={team.name}
                               url={`/teams/${team.id}`}
                               canEdit={scope.admin}
-                              size={24}
+                              size={28}
                             />
                             <div className={styles.teamText}>
-                              <span>{team.name}</span>
+                              <span
+                                className={styles.teamName}
+                                title={team.name}
+                              >
+                                {team.name}
+                              </span>
                               {team.jobTitle && (
-                                <p className={styles.teamRole}>{team.jobTitle}</p>
+                                <p
+                                  className={styles.teamRole}
+                                  title={team.jobTitle}
+                                >
+                                  {team.jobTitle}
+                                </p>
                               )}
                             </div>
                           </div>
