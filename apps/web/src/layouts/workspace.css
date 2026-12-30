@@ -112,15 +112,18 @@
   @apply grid grid-cols-4 gap-2 min-[420px]:grid-cols-5 sm:grid-cols-8;
 }
 .system-avatar-option {
-  @apply relative grid aspect-square min-w-0 place-items-center rounded-control p-1;
+  @apply relative grid aspect-square h-auto min-h-0 min-w-0 place-items-center rounded-control p-1;
   border: 2px solid transparent;
 }
 .system-avatar-option:hover,
 .system-avatar-option[aria-pressed="true"] {
   border-color: var(--color-accent-strong);
 }
-.system-avatar-option > svg:last-child:not(:first-child) {
-  @apply absolute bottom-1 right-1 size-4 rounded-full bg-accent-strong text-white;
+.system-avatar-selected {
+  @apply absolute bottom-1 right-1 grid size-4 place-items-center rounded-full bg-accent-strong text-white;
+}
+.system-avatar-selected svg {
+  @apply size-3;
 }
 .project-navigator {
   @apply mb-2 min-w-0 overflow-x-auto;
