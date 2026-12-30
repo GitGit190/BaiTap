@@ -54,6 +54,13 @@
 
 .filters :global(.choice) {
   min-width: 0;
+  min-height: 28px;
+}
+
+@media (pointer: coarse) {
+  .filters :global(.choice) {
+    min-height: 44px;
+  }
 }
 
 .filters :global(.choice) > span:first-child {

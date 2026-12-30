@@ -1,5 +1,4 @@
 import {
-  ActivityLogIcon,
   BarChartIcon,
   ColumnsIcon,
   DashboardIcon,
@@ -39,6 +38,18 @@ type SidebarGroupConfig = Visibility & {
   labelKey?: string;
   getLabel?: (context: SidebarContext) => string | undefined;
   items: readonly SidebarItem[];
+};
+export type ResolvedSidebarItem = {
+  labelKey: string;
+  icon: typeof DashboardIcon;
+  href: string;
+};
+export type ResolvedSidebarGroup = {
+  id: string;
+  scope?: "project";
+  labelKey?: string;
+  label?: string;
+  items: ResolvedSidebarItem[];
 };
 
 const projectsItem = {
@@ -141,7 +152,7 @@ function canDisplay(rule: Visibility, { role, project }: SidebarContext) {
   );
 }
 
-export function resolveSidebarGroups(scope: SidebarScope) {
+export function resolveSidebarGroups(scope: SidebarScope): ResolvedSidebarGroup[] {
   const projectPagePath = scope.project ? `/projects/${scope.project.key}` : "";
   const context = {
     ...scope,
@@ -169,6 +180,7 @@ export function resolveSidebarGroups(scope: SidebarScope) {
           group.scope === "project"
             ? `${group.id}-${context.project?.id}`
             : group.id,
+        scope: group.scope,
         labelKey: group.labelKey,
         label: group.getLabel?.(context),
         items,

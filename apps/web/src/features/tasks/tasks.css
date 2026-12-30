@@ -123,6 +123,12 @@
 .filters {
   @apply flex items-center gap-2 flex-wrap;
 }
+.board-toolbar {
+  align-items: flex-end;
+}
+.board-toolbar > .choice-field > .choice-field-label {
+  position: static;
+}
 @layer components {
   .filters .choice {
     @apply max-w-50;
@@ -149,7 +155,7 @@
   }
   @layer components {
     .task-list-toolbar .choice {
-      min-height: 32px;
+      min-height: 28px;
     }
   }
 }
@@ -162,8 +168,12 @@
 .search input {
   @apply pl-4 pr-9 w-64 h-[32px];
 }
+.task-list-toolbar .search input {
+  height: 28px;
+  min-height: 28px;
+}
 .search .icon-button {
-  @apply absolute rounded-full end-[2px] top-[3px] w-fit h-fit p-1;
+  @apply absolute end-[2px] top-[2px] h-7 w-7 rounded-full p-1;
 
 }
 .search input.pr-16 {
@@ -263,6 +273,9 @@
   .workspace .icon-button,
   .modal .icon-button {
     @apply min-h-11 min-w-11;
+  }
+  .search .icon-button {
+    @apply min-h-7 min-w-7;
   }
   @layer components {
     .status .choice {

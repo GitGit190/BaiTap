@@ -62,7 +62,7 @@
   box-shadow: var(--shadow-dragging);
 }
 .avatar {
-  @apply rounded-round h-7 w-7 grid place-items-center bg-surface-selected text-accent-strong;
+  @apply rounded-round h-[26px] w-[26px] grid place-items-center bg-surface-selected text-accent-strong;
   font-size: 0.75rem;
   @apply font-semibold;
 }

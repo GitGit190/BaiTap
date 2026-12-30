@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { DropdownMenu } from "radix-ui";
 import { ChevronDownIcon, HamburgerMenuIcon } from "@radix-ui/react-icons";
 import { resolveSidebarGroups } from "./sidebar.config";
+import { ProjectNavigator } from "./ProjectNavigator";
 import {
   saveSidebarPreference,
   useSidebarPreference,
@@ -132,6 +133,12 @@ function Frame({
     project: sidebarProject,
     teamId: sidebarPair?.teamId,
   });
+  const projectNavigation = hasProjectRoute
+    ? navigationGroups.find((group) => group.scope === "project")
+    : undefined;
+  const sidebarNavigationGroups = navigationGroups.filter(
+    (group) => group.scope !== "project",
+  );
   const groupLabel = (group: (typeof navigationGroups)[number]) =>
     group.labelKey ? t(group.labelKey) : group.label;
   const title =
@@ -154,6 +161,7 @@ function Frame({
       label={t("team")}
       placeholder={t("choose")}
       value={pair?.teamId ?? ""}
+      selectable={project.teams.length > 1}
       options={project.teams.map((p) => ({
         value: p.teamId,
         label: p.name,
@@ -235,7 +243,7 @@ function Frame({
                   sideOffset={4}
                   collisionPadding={8}
                 >
-                  {navigationGroups.map((group) => {
+                  {sidebarNavigationGroups.map((group) => {
                     const label = groupLabel(group);
                     return (
                       <DropdownMenu.Group key={group.id}>
@@ -255,7 +263,7 @@ function Frame({
         ) : (
           <>
             <nav className="rail-navigation" aria-label={navigationLabel}>
-              {navigationGroups.map((group) => {
+              {sidebarNavigationGroups.map((group) => {
                 const label = groupLabel(group);
                 return label ? (
                   <NavigationGroup key={group.id} label={label}>
@@ -277,11 +285,20 @@ function Frame({
       </aside>
       <main className="workspace-main">
         <div className="canvas">
-          <div className="section-heading">
-            <h1>
-              {project && activeSection === "board" ? project.name : t(title)}
-            </h1>
-          </div>
+          {!(routeRoot === "projects" && !projectKey) && (
+            <div className="section-heading">
+              <h1>
+                {project && activeSection === "board" ? project.name : t(title)}
+              </h1>
+            </div>
+          )}
+          {projectNavigation && (
+            <ProjectNavigator
+              items={projectNavigation.items}
+              activePath={path}
+              label={navigationLabel}
+            />
+          )}
           {content}
         </div>
       </main>

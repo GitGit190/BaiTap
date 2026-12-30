@@ -40,7 +40,7 @@
 }
 .rail nav a {
   padding: 4px 8px;
-  @apply gap-3 font-medium;
+  @apply relative gap-3 font-normal text-text-secondary;
 }
 .rail nav a:hover,
 .icon-button:hover,
@@ -48,8 +48,16 @@
   @apply bg-surface-hover;
 }
 .rail nav a[aria-current] {
-  @apply bg-surface-selected text-text-primary;
-  box-shadow: inset 3px 0 var(--color-accent-strong);
+  @apply text-text-primary;
+}
+.rail nav a[aria-current]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 8px;
+  inset-block-end: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-accent-strong);
 }
 .account {
   @apply flex items-center justify-between gap-1 m-2 rounded-md;
@@ -79,10 +87,39 @@
 
 .workspace-main {
   grid-column: 2;
-  @apply min-w-0 p-inset-page;
+  @apply min-w-0 p-inset-page bg-surface-workspace;
 }
 .canvas {
   @apply max-w-workspace m-auto min-w-0;
+}
+.project-navigator {
+  @apply mb-2 min-w-0 overflow-x-auto;
+  border-bottom: 1px solid var(--color-border-subtle);
+  scrollbar-width: thin;
+}
+.project-navigator-items {
+  @apply flex w-max min-w-full items-center gap-1;
+}
+.project-navigator a {
+  @apply relative inline-flex min-h-10 shrink-0 items-center gap-2 rounded-control px-3 text-text-secondary;
+  font-size: var(--text-size-14);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+}
+.project-navigator a:hover {
+  @apply bg-surface-hover text-text-primary;
+}
+.project-navigator a[aria-current="page"] {
+  @apply text-text-primary;
+}
+.project-navigator a[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10px;
+  inset-block-end: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-accent-strong);
 }
 .section-heading,
 .toolbar,

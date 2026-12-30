@@ -589,7 +589,7 @@ function SearchBox({
         <button
           type="button"
           aria-label={c("clearSearch")}
-          className="icon-button absolute right-1 top-1/2 -translate-y-1/2"
+          className="icon-button search-clear absolute right-1 top-1/2 -translate-y-1/2"
           onClick={() => onChange("")}
         >
           <Cross2Icon aria-hidden />

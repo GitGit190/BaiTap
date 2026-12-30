@@ -48,7 +48,7 @@ export function Board(scope: ProjectScope) {
   );
   return (
     <>
-      <div className="toolbar">
+      <div className="toolbar board-toolbar">
         {sprints && (
           <Choice
             label={t("sprint")}

@@ -12,11 +12,13 @@ export function Choice({
   disabled,
   placeholder,
   externalLabel,
+  selectable = true,
   className,
 }: {
   label: string;
   placeholder?: string;
   externalLabel?: boolean;
+  selectable?: boolean;
   value: string;
   options: Option[];
   onChange: (value: string) => void;
@@ -25,6 +27,10 @@ export function Choice({
 }) {
   const labelId = useId();
   const t = useTranslations("common");
+  const selectedOption =
+    options.find((option) => option.value === value) ??
+    (options.length === 1 ? options[0] : undefined);
+  const displayValue = selectedOption?.label ?? placeholder ?? t("selectOption");
   const select = (
     <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
       <Select.Trigger
@@ -53,6 +59,18 @@ export function Choice({
       </Select.Portal>
     </Select.Root>
   );
+  if (!selectable) {
+    return externalLabel ? (
+      <span>{displayValue}</span>
+    ) : (
+      <span className="choice-field">
+        <span id={labelId} className="choice-field-label">
+          {label}
+        </span>
+        <span>{displayValue}</span>
+      </span>
+    );
+  }
   return externalLabel ? (
     select
   ) : (

@@ -56,10 +56,20 @@ export function Projects({ profile, admin }: Scope) {
   }, [myTasks.currentData]);
   const [edit, set] = useState<Edit>();
   const editedProject = profile.projects.find((project) => project.id === edit?.projectId);
+  const otherKeys = useMemo(
+    () =>
+      new Set(
+        profile.projects
+          .filter((candidate) => candidate.id !== edit?.projectId)
+          .map((candidate) => candidate.key),
+      ),
+    [profile.projects, edit?.projectId],
+  );
   function form(p?: Scope["project"]) {
     set({
       projectId: p?.id,
       title: p ? c("edit") : t("newProject"),
+      saveOnBlur: Boolean(p),
       request: {
         method: p ? "PATCH" : "POST",
         url: "/projects" + (p ? "/" + p.id : ""),
@@ -70,8 +80,19 @@ export function Projects({ profile, admin }: Scope) {
           value: p?.name,
           label: t("projectName"),
           width: "wide",
+          normalize: (value) => value.trim(),
         },
-        { name: "key", label: t("key"), value: p?.key, width: "compact" },
+        {
+          name: "key",
+          label: t("key"),
+          value: p?.key,
+          width: "compact",
+          normalize: (value) => value.trim().toUpperCase(),
+          validate: (value) => {
+            if (!/^[A-Z][A-Z0-9]*$/.test(value)) return t("invalidProjectKey");
+            if (otherKeys.has(value)) return t("keyInUse");
+          },
+        },
         {
           name: "description",
           label: t("description"),
@@ -81,28 +102,35 @@ export function Projects({ profile, admin }: Scope) {
       ],
     });
   }
+  const hasArchived = profile.projects.some((p) => p.archivedAt);
   return (
     <>
-      <div className="toolbar">
-        <span className="subtle">
-          {visible.length} · {profile.user.displayName}
-        </span>
-        {profile.projects.some((p) => p.archivedAt) && (
-          <Choice
-            label={t("projects")}
-            value={archived ? "archived" : "active"}
-            options={["active", "archived"].map((value) => ({
-              value,
-              label: t(value),
-            }))}
-            onChange={(v) => setArchived(v === "archived")}
-          />
-        )}
-        {admin && (
-          <button className="primary" onClick={() => form()}>
-            <PlusIcon />
-            {t("newProject")}
-          </button>
+      <div className="section-heading">
+        <div className="row">
+          <h1>{t("projects")}</h1>
+          <span className="subtle">{visible.length}</span>
+        </div>
+        {(hasArchived || admin) && (
+          <div className="row">
+            {hasArchived && (
+              <Choice
+                label={t("projects")}
+                className="filter-choice"
+                value={archived ? "archived" : "active"}
+                options={["active", "archived"].map((value) => ({
+                  value,
+                  label: t(value),
+                }))}
+                onChange={(v) => setArchived(v === "archived")}
+              />
+            )}
+            {admin && (
+              <button className="primary" onClick={() => form()}>
+                <PlusIcon />
+                {t("newProject")}
+              </button>
+            )}
+          </div>
         )}
       </div>
       <div className={`project-grid ${styles.projectGrid}`}>
@@ -409,6 +437,7 @@ export function Directory({ activeSection, profile }: Scope) {
               <p>Role</p>
               <Choice
                 label=""
+                className="filter-choice"
                 value={role ?? "all"}
                 onChange={selectRole}
                 options={[

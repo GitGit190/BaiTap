@@ -12,7 +12,7 @@ export function InitialsAvatar({ name }: { name?: string }) {
   return (
     <Avatar.Root
       aria-hidden="true"
-      className={`grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ${
+      className={`grid size-[26px] shrink-0 place-items-center rounded-full text-xs font-semibold ${
         name
           ? "bg-surface-selected text-accent-strong"
           : "bg-status-todo-surface text-status-todo-text"

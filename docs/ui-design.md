@@ -20,22 +20,22 @@ Mặc định **Light**. Công tắc Radix “Chế độ tối” bật Dark v�
 
 | Semantic token | Light | Dark | Dùng cho |
 | --- | --- | --- | --- |
-| `--color-surface-page` | `#F7F8F9` | `#181413` | Nền trang, khoảng trống giữa các vùng |
-| `--color-surface-raised` | `#FFFFFF` | `#241F1D` | Card, bảng, input, menu, drawer và dialog |
-| `--color-surface-hover` | `#F1F2F4` | `#332B28` | Hàng, menu item và nút phụ khi hover |
+| `--color-surface-page` | `#F7F8F9` | `#111111` | Nền trang, khoảng trống giữa các vùng |
+| `--color-surface-raised` | `#FFFFFF` | `#1C1C1E` | Card, bảng, input, menu, drawer và dialog |
+| `--color-surface-hover` | `#F1F2F4` | `#2A2A2A` | Hàng, menu item và nút phụ khi hover |
 | `--color-surface-selected` | `#FFE9E0` | `#512919` | Mục đang chọn, vùng thả hợp lệ |
-| `--color-text-primary` | `#3D1000` | `#FFF2EC` | Heading, tiêu đề task, giá trị đang nhập |
-| `--color-text-secondary` | `#4B1907` | `#EBD0C6` | Nhãn, nội dung phụ, mô tả |
-| `--color-text-muted` | `#67544D` | `#C9B1A8` | Metadata, ngày, placeholder, trục biểu đồ |
+| `--color-text-primary` | `#000000` | `#FFFFFF` | Heading, tiêu đề task, giá trị đang nhập |
+| `--color-text-secondary` | `#374151` | `#D1D5DB` | Nhãn, nội dung phụ, mô tả |
+| `--color-text-muted` | `#6B7280` | `#9CA3AF` | Metadata, ngày, placeholder, trục biểu đồ |
 | `--color-action-primary` | `#FF875C` | `#FF875C` | Nền hành động chính và dấu chọn |
 | `--color-action-primary-hover` | `#FF4B0A` | `#FF4B0A` | Hành động chính khi hover hoặc nhấn |
 | `--color-on-primary` | `#3D1000` | `#3D1000` | Chữ, icon, spinner trên cả hai nền cam |
 | `--color-accent-strong` | `#993100` | `#FFAE8D` | Link có gạch chân, vạch active, đường biểu đồ, viền tiến độ |
-| `--color-border-subtle` | `#DCDFE4` | `#493D38` | Đường phân cách trang trí |
-| `--color-border-control` | `#806961` | `#B5998E` | Ranh giới input và lựa chọn chưa bật |
+| `--color-border-subtle` | `#DCDFE4` | `#343A40` | Đường phân cách trang trí |
+| `--color-border-control` | `#9CA3AF` | `#565D66` | Ranh giới input và lựa chọn chưa bật |
 | `--color-focus-ring` | `#813000` | `#FFD2BE` | Vòng focus bàn phím trên nền trang hoặc thẻ |
-| `--color-surface-disabled` | `#E9E7E6` | `#38302D` | Control bị khóa, kèm chữ muted |
-| `--color-surface-scrim` | `rgb(20 12 8 / 40%)` | `rgb(0 0 0 / 64%)` | Lớp phủ dưới modal |
+| `--color-surface-disabled` | `#E5E7EB` | `#2B3038` | Control bị khóa, kèm chữ muted |
+| `--color-surface-scrim` | `rgb(0 0 0 / 40%)` | `rgb(0 0 0 / 64%)` | Lớp phủ dưới modal |
 | `--color-warning` | `#FFD400` | `#FFD400` | Nền cảnh báo vàng, kèm chữ `--color-on-primary` và icon |
 | `--color-danger` | `#AE2E24` | `#FF9C8F` | Lỗi, thao tác phá hủy, quá hạn |
 | `--color-on-danger` | `#FFFFFF` | `#3D1000` | Chữ và icon trên nền danger |
@@ -127,11 +127,13 @@ Khoảng cách theo hệ 4 px. Nét viền, vòng focus và bo góc có kích th
 | `--spacing-inset-page` | 16 / 20 / 24 / 32 px | Lề trang theo bốn mức chiều rộng bên dưới |
 | `--spacing-section` | 32 px | Giữa các vùng nội dung |
 | `--spacing-action` | 32 px | Chiều cao tối thiểu của nút desktop |
-| `--spacing-field` | 36 px | Input và Select desktop |
+| `--spacing-field` | 36 px | Input desktop |
 | `--spacing-touch` | 44 px | Vùng chạm tối thiểu trên thiết bị cảm ứng, hàng List |
 | `--spacing-navigation` | 190 px | Điều hướng bên, logo, ngôn ngữ và theme |
 | `--spacing-lane` | 280–320 px | Cột Board, cuộn ngang trong vùng Board khi thiếu chỗ |
 | `--spacing-detail` | Tối đa 640 px khi mở bên cạnh nội dung | Chi tiết task chiếm toàn màn hình trên điện thoại |
+
+Select dùng wrapper `Choice` có chiều cao mặc định 28 px, kể cả trong toolbar lọc; thiết bị cảm ứng vẫn giữ vùng chạm tối thiểu 44 px.
 
 ### Bố cục theo kích thước màn hình
 
@@ -219,7 +221,7 @@ Khai báo trực tiếp giá trị mặc định của design token trong `@them
 
 Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu chỉ có một team hợp lệ, chọn sẵn. Nếu có nhiều team, hiển thị bộ chọn. Nếu chưa được gán nhóm, giải thích cách liên hệ Admin. Giữ team trong URL để có thể chia sẻ đúng Board. Chọn một task mở drawer, giữ URL bộ lọc để đóng drawer quay lại đúng trang.
 
-Sidebar và menu Điều hướng trên điện thoại ưu tiên dự án trong URL. Ở các trang ngoài dự án, hiển thị các liên kết được phép của dự án đang hoạt động mà tài khoản vừa mở gần nhất. Trình duyệt ghi nhớ theo tài khoản và ưu tiên nhóm gần nhất còn hợp lệ của từng dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
+Các liên kết dự án hiển thị thành tab cuộn ngang trong vùng nội dung chính, bên dưới tiêu đề trang; tab hiện tại có vạch accent bên dưới. Sidebar desktop và menu Điều hướng trên điện thoại giữ các liên kết toàn cục. Ở các trang ngoài dự án, sidebar hiển thị liên kết toàn cục theo vai trò. Trình duyệt ghi nhớ dự án và nhóm vừa mở gần nhất theo tài khoản để chọn phạm vi cho các liên kết dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
 
 ## Board trên desktop
 
@@ -227,19 +229,21 @@ Sidebar và menu Điều hướng trên điện thoại ưu tiên dự án trong
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Colen     Dự án / COL / Web ▾                          + Tạo task   VI   MN │
 ├───────────────┬──────────────────────────────────────────────────────────────┤
-│ Tổng quan     │ Board     Web ▾     Tất cả sprint ▾     Người phụ trách ▾   │
-│ List          │ Sprint 03     ████████████░░░░░░     8/12 · 67%             │
-│ ▸ Board       │                                                              │
-│ Backlog       │ CẦN LÀM  3   ĐANG LÀM  2    ĐANG DUYỆT  1   ĐÃ XONG  8      │
-│ Sprint        │ ┌──────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐    │
-│ Báo cáo       │ │ COL-18   │ │ COL-12     │ │ COL-9      │ │ COL-4      │    │
+│ Tổng quan     │ List   Board   Backlog   Sprints   Reports   Members         │
+│               ├──────────────────────────────────────────────────────────────┤
+│ Tài khoản     │ Board     Web ▾     Tất cả sprint ▾     Người phụ trách ▾   │
+│ Nhóm          │ Sprint 03     ████████████░░░░░░     8/12 · 67%             │
+│               │                                                              │
+│               │ CẦN LÀM  3   ĐANG LÀM  2    ĐANG DUYỆT  1   ĐÃ XONG  8      │
+│               │ ┌──────────┐ ┌────────────┐ ┌────────────┐ ┌────────────┐    │
+│               │ │ COL-18   │ │ COL-12     │ │ COL-9      │ │ COL-4      │    │
 │               │ │ Bộ lọc   │ │ Sửa form   │ │ Test API   │ │ Đăng nhập  │    │
-│ Cài đặt       │ │ +2 sprint│ │ Cao     MN │ │ Vừa     AN │ │ Thấp    TA │    │
+│               │ │ +2 sprint│ │ Cao     MN │ │ Vừa     AN │ │ Thấp    TA │    │
 │               │ └──────────┘ └────────────┘ └────────────┘ └────────────┘    │
 └───────────────┴──────────────────────────────────────────────────────────────┘
 ```
 
-- Các nhóm điều hướng có thể thu gọn độc lập. Đầu trang Board hiển thị tên dự án và bộ chọn nhóm. Sidebar chứa bộ chọn ngôn ngữ, công tắc chế độ tối và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
+- Các nhóm toàn cục trong sidebar có thể thu gọn độc lập. Tab dự án nằm ngang ở đầu vùng nội dung. Đầu trang Board hiển thị tên dự án và bộ chọn nhóm. Sidebar chứa bộ chọn ngôn ngữ, công tắc chế độ tối và menu tài khoản. Hiển thị tiến độ khi có quyền báo cáo. Con số tiến độ luôn theo toàn sprint, độc lập bộ lọc Board.
 - Dùng màu theo [design token](#design-token) của theme hiện tại. Giữ tiêu đề 1–2 dòng, hiển thị mã, ưu tiên, avatar, hạn và badge sprint.
 - Dùng bộ lọc Tất cả, Đang chạy, Backlog hoặc sprint cụ thể. Board mặc định hiển thị mọi task chưa xóa trong cặp. Thẻ ngoài sprint active giảm khoảng 10% độ sáng của nền và chữ. Khi hover hoặc focus, trả độ sáng bình thường. Không bỏ pointer events. Giữ độ tương phản chữ thường tối thiểu 4.5:1 theo [WCAG](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - Client sắp các sprint PLANNED theo `position` tăng dần. Khi có sprint ACTIVE, nhãn của sprint kế tiếp là “Còn 1 sprint”, tiếp nữa là “Còn 2 sprint”. Tính theo thứ tự dự kiến hiện tại và cập nhật khi sắp lại. Không trừ ID. Backlog và sprint đã đóng có nhãn riêng. Nếu chưa có ACTIVE hoặc thiếu quyền xem sprint, giữ độ sáng bình thường.
@@ -293,7 +297,7 @@ Toolbar danh bạ Users đặt ô tìm tên hoặc email và bộ lọc vai trò
 
 Form chỉnh sửa ghép trường dài và trường ngắn theo hai cột 7:3 khi đủ chỗ, ví dụ tên và vai trò, email và trạng thái, tên task và ưu tiên. Màn hình hẹp xếp các trường theo chiều dọc.
 
-Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Khi mở dự án, các liên kết theo quyền nằm bên dưới, trong nhóm có nhãn là tên dự án. Nhãn nhóm dùng cỡ 12/16, độ đậm 400 và màu muted. Các nhóm cho phép thu gọn riêng. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Mobile đưa điều hướng lên đầu trang. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.
+Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Quản trị viên. Sidebar Member có Dự án, Công việc của tôi và Nhóm của tôi. Các liên kết theo quyền của dự án nằm trong navigator ngang ở đầu vùng nội dung, có thể cuộn khi thiếu chỗ. Mobile giữ menu điều hướng toàn cục dưới logo. Board cấp nhóm dùng tên dự án làm tiêu đề và nhãn Nhóm trên bộ chọn team.
 
 Trong Quản lý nhóm, nút Xem tất cả và Thu gọn nằm ngay dưới danh sách thành viên. Nút Thêm mở hộp thoại liệt kê tài khoản đang hoạt động ngoài nhóm. Nút Gỡ mở hộp thoại liệt kê thành viên hiện tại. Cả hai hỗ trợ tìm theo tên hoặc email và giữ các ô đã chọn khi đổi từ khóa. Khi nhóm trống, rê chuột hoặc dùng Tab tại nút Gỡ để xem lý do.
 

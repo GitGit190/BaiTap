@@ -2,19 +2,20 @@
 @theme static {
   --color-surface-page: #f7f8f9;
   --color-surface-raised: #ffffff;
+  --color-surface-workspace: #ffffff;
   --color-surface-hover: #f1f2f4;
   --color-surface-selected: #ffe9e0;
-  --color-text-primary: #3d1000;
-  --color-text-secondary: #4b1907;
-  --color-text-muted: #67544d;
+  --color-text-primary: #000000;
+  --color-text-secondary: #374151;
+  --color-text-muted: #6b7280;
   --color-action-primary: #ff875c;
   --color-action-primary-hover: #ff4b0a;
   --color-on-primary: #3d1000;
   --color-accent-strong: #993100;
   --color-border-subtle: #dcdfe4;
-  --color-border-control: #806961;
+  --color-border-control: #9ca3af;
   --color-focus-ring: #813000;
-  --color-surface-disabled: #e9e7e6;
+  --color-surface-disabled: #e5e7eb;
   --color-warning: #ffd400;
   --color-danger: #ae2e24;
   --color-on-danger: #ffffff;
@@ -33,7 +34,7 @@
   --color-priority-medium: #805400;
   --color-priority-low: #0055cc;
   --color-priority-lowest: #44546f;
-  --color-surface-scrim: rgb(20 12 8 / 40%);
+  --color-surface-scrim: rgb(0 0 0 / 40%);
   --font-sans: "Inter", system-ui, sans-serif;
   --font-mono: "Geist Mono", monospace;
   --radius-control: 4px;
@@ -45,21 +46,22 @@
   --duration-feedback: 100ms;
 }
 :root[data-theme="dark"] {
-  --color-surface-page: #181413;
-  --color-surface-raised: #241f1d;
-  --color-surface-hover: #332b28;
+  --color-surface-page: #111111;
+  --color-surface-raised: #1c1c1e;
+  --color-surface-workspace: #252525;
+  --color-surface-hover: #2a2a2a;
   --color-surface-selected: #512919;
-  --color-text-primary: #fff2ec;
-  --color-text-secondary: #ebd0c6;
-  --color-text-muted: #c9b1a8;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
   --color-action-primary: #ff875c;
   --color-action-primary-hover: #ff4b0a;
   --color-on-primary: #3d1000;
   --color-accent-strong: #ffae8d;
-  --color-border-subtle: #493d38;
-  --color-border-control: #b5998e;
+  --color-border-subtle: #343a40;
+  --color-border-control: #565d66;
   --color-focus-ring: #ffd2be;
-  --color-surface-disabled: #38302d;
+  --color-surface-disabled: #2b3038;
   --color-warning: #ffd400;
   --color-danger: #ff9c8f;
   --color-on-danger: #3d1000;
@@ -83,21 +85,22 @@
 }
 @media (prefers-color-scheme: dark) {
   :root[data-theme="system"] {
-    --color-surface-page: #181413;
-    --color-surface-raised: #241f1d;
-    --color-surface-hover: #332b28;
+    --color-surface-page: #111111;
+    --color-surface-raised: #1c1c1e;
+    --color-surface-workspace: #252525;
+    --color-surface-hover: #2a2a2a;
     --color-surface-selected: #512919;
-    --color-text-primary: #fff2ec;
-    --color-text-secondary: #ebd0c6;
-    --color-text-muted: #c9b1a8;
+    --color-text-primary: #ffffff;
+    --color-text-secondary: #d1d5db;
+    --color-text-muted: #9ca3af;
     --color-action-primary: #ff875c;
     --color-action-primary-hover: #ff4b0a;
     --color-on-primary: #3d1000;
     --color-accent-strong: #ffae8d;
-    --color-border-subtle: #493d38;
-    --color-border-control: #b5998e;
+    --color-border-subtle: #343a40;
+    --color-border-control: #565d66;
     --color-focus-ring: #ffd2be;
-    --color-surface-disabled: #38302d;
+    --color-surface-disabled: #2b3038;
     --color-warning: #ffd400;
     --color-danger: #ff9c8f;
     --color-on-danger: #3d1000;
@@ -355,9 +358,46 @@ button,
     var(--font-sans);
 }
 
+.toolbar .choice,
+.filters .choice,
+.team-toolbar .choice,
+.user-directory-filters .choice,
+.choice.filter-choice {
+  min-height: 28px;
+}
+
+.task-list-toolbar .choice {
+  min-height: 28px;
+}
+
+@media (pointer: coarse) {
+  .toolbar .choice,
+  .filters .choice,
+  .team-toolbar .choice,
+  .user-directory-filters .choice,
+  .choice.filter-choice,
+  .task-list-toolbar .choice {
+    min-height: 44px;
+  }
+}
+
+.search-clear {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  min-height: 28px;
+}
+
+@media (pointer: coarse) {
+  .workspace .search-clear {
+    min-width: 28px;
+    min-height: 28px;
+  }
+}
+
 @layer components {
   .choice {
-    @apply inline-flex items-center justify-between gap-2 min-h-field max-w-full rounded-control bg-surface-raised font-medium;
+    @apply inline-flex h-7 min-h-7 items-center justify-between gap-2 max-w-full rounded-control bg-surface-raised font-medium;
     padding: 2px 8px;
     border: 1px solid var(--color-border-control);
   }

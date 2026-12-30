@@ -53,6 +53,7 @@ export function UserCompletion({ userId }: { userId: string }) {
       <div className="flex flex-wrap items-end gap-2">
         <Choice
           label={t("completionPeriod")}
+          className="filter-choice"
           value={period}
           options={completionPeriods.map((value) => ({
             value,

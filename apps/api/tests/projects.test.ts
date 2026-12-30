@@ -267,3 +267,29 @@ it("T05-T08 isolates memberships, permissions and archived resources", async () 
   ).toBe(204);
   expect((await member.call("GET", pair + "/members")).statusCode).toBe(404);
 }, 30000);
+
+it("updates a project key even after tasks exist and rejects duplicate keys", async () => {
+  const login = await fixture();
+  const { call, project, pair, profile } = await login("admin");
+  const otherKey = profile.projects.find((p) => "/projects/" + p.id !== project)?.key;
+  expect(otherKey).toBeTruthy();
+
+  const duplicate = await call("PATCH", project, { key: otherKey });
+  expect(duplicate.statusCode).toBe(409);
+  expect(duplicate.json().error.code).toBe("KEY_IN_USE");
+
+  const createdTask = await call("POST", pair + "/tasks", {
+    title: "Task before key rename",
+  });
+  expect(createdTask.statusCode).toBe(201);
+  const oldCode = createdTask.json().code as string;
+  const suffix = oldCode.slice(oldCode.indexOf("-"));
+
+  const renamed = await call("PATCH", project, { key: "RENAMED" });
+  expect(renamed.statusCode).toBe(200);
+  expect(renamed.json().key).toBe("RENAMED");
+
+  const taskDetail = await call("GET", "/tasks/" + createdTask.json().id);
+  expect(taskDetail.statusCode).toBe(200);
+  expect(taskDetail.json().code).toBe("RENAMED" + suffix);
+}, 30000);

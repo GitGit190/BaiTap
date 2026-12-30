@@ -68,8 +68,13 @@ export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
           }
         }}
       >
-        {teams.slice(0, badgeLimit).map((team) => (
-          <span className={styles.teamBadge} aria-hidden="true" key={team.id}>
+        {teams.slice(0, badgeLimit).map((team, index) => (
+          <span
+            className={styles.teamBadge}
+            aria-hidden="true"
+            key={team.id}
+            style={{ zIndex: badgeLimit - index }}
+          >
             {Array.from(graphemes.segment(team.name), ({ segment }) => segment)
               .slice(0, 4)
               .join("")}

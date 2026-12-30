@@ -8,7 +8,7 @@ h1 {
 }
 .primary,
 .secondary {
-  @apply inline-flex items-center justify-center gap-2 min-h-action;
+  @apply inline-flex h-7 min-h-7 items-center justify-center gap-2;
   padding: 6px 12px;
   @apply font-medium rounded-control;
 }
@@ -210,6 +210,6 @@ textarea {
   .primary,
   .secondary,
   .demo button {
-    @apply min-h-touch;
+    @apply min-h-7;
   }
 }

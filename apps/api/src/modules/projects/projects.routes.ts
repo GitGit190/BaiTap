@@ -230,12 +230,22 @@ export function projectRoutes(route: Endpoint) {
         .refine((v) => Object.keys(v).length > 0)
         .parse(ctx.req.body);
     if (input.key && input.key !== p.key) {
-      ensure(p.nextTaskNumber === 1, 409, "KEY_LOCKED");
       ensure(
-        !ctx.db.projects.some((x) => x.key === input.key),
+        !ctx.db.projects.some((x) => x.id !== p.id && x.key === input.key),
         409,
         "KEY_IN_USE",
       );
+      const oldPrefix = p.key + "-";
+      const pairIds = new Set(
+        ctx.db.projectTeams
+          .filter((pair) => pair.projectId === p.id)
+          .map((pair) => pair.id),
+      );
+      for (const task of ctx.db.tasks) {
+        if (pairIds.has(task.projectTeamId) && task.code.startsWith(oldPrefix)) {
+          task.code = input.key + "-" + task.code.slice(oldPrefix.length);
+        }
+      }
     }
     ctx.audit("project.updated", p.id, p, { ...p, ...input });
     Object.assign(p, input);
