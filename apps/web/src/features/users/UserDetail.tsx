@@ -120,9 +120,9 @@ export function UserDetail({
                     className={styles.projectHeading}
                     href={`/projects/${membership.key}/list`}
                   >
-                    <SystemAvatar avatarId={membership.avatarId} size={28} />
+                    <SystemAvatar avatarId={membership.avatarId} size={42} />
                     <span className={styles.projectText}>
-                      <span className={styles.projectName}>
+                      <span className={styles.projectName} title={membership.name}>
                         {membership.name}
                       </span>
                       <span className={styles.projectMeta}>
