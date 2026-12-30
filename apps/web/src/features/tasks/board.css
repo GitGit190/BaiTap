@@ -13,7 +13,6 @@
   box-shadow: var(--shadow-flat);
   border-radius: 8px;
   padding: 0 8px 12px;
-  @apply min-h-80;
   scroll-snap-align: start;
   @apply grid gap-related content-start min-w-0;
 }
