@@ -18,6 +18,23 @@ Ví dụ, `features/tasks/components/CreateTaskDialog.tsx` gọi `createTask` v�
 
 ## Code và module
 
+### Nguyên tắc chọn cách triển khai
+
+Ưu tiên cách triển khai đơn giản, đáp ứng yêu cầu hiện tại và dễ kiểm thử. Khi có nhiều phương án cùng đáp ứng nghiệp vụ, chọn phương án ít thành phần và ít chi phí bảo trì hơn.
+
+- **KISS** · Ưu tiên hàm và luồng xử lý rõ ràng. Dùng cấu trúc dữ liệu và công cụ sẵn có trước khi thêm tầng trung gian.
+- **SOLID** · Giữ mỗi module có một lý do thay đổi. Mở rộng qua điểm mở rộng khi có nhu cầu thực tế. Giữ hợp đồng thay thế nhất quán, chia interface theo nhu cầu của bên dùng và đặt phụ thuộc vào hợp đồng khi cần thay thế hoặc kiểm thử.
+- **DRY** · Gom quy tắc nghiệp vụ trùng nhau về một nơi. Chỉ trích xuất phần dùng chung khi các trường hợp thực sự có cùng ý nghĩa và thay đổi cùng nhau.
+- **YAGNI** · Chỉ triển khai chức năng và khả năng mở rộng đã có trong yêu cầu. Tránh thêm interface, lớp hoặc mẫu thiết kế cho tình huống giả định.
+
+Áp dụng cho cả web và API. Khi review, đối chiếu với [yêu cầu](requirements.md) và [kiến trúc](architecture.md), giữ ranh giới module hiện có và kiểm thử hành vi được thay đổi.
+
+### Nhắc đọc tài liệu trong Codex
+
+Hook `UserPromptSubmit` trong `.codex/hooks.json` nhắc đọc quy ước, kiến trúc, yêu cầu và kế hoạch trước khi triển khai. Mở Codex tại thư mục gốc và xem xét, tin cậy hook bằng `/hooks` nếu ứng dụng yêu cầu. Script `scripts/codex-doc-reminder.mjs` kiểm tra các file tồn tại và trả lời nhắc ngắn để hạn chế tăng ngữ cảnh.
+
+Hook nhắc việc đọc tài liệu, chưa xác nhận mô hình đã đọc hoặc hiểu nội dung. Khi triển khai vẫn phải đọc tài liệu liên quan và đối chiếu diff, kiểm thử theo yêu cầu.
+
 - **DRY** · Mỗi quy tắc nghiệp vụ có một nơi định nghĩa. List và Board dùng chung logic đổi trạng thái, kiểm tra quyền và cập nhật cache. Đặt schema, enum và mã lỗi dùng chung ở `@colen/shared`. Backend luôn kiểm tra lại quyền và dữ liệu khi ghi.
 - Mỗi hàm có một trách nhiệm, ưu tiên điều kiện trả về sớm. Đặt tên cho hằng số nghiệp vụ như `DEFAULT_PAGE_SIZE` và `SESSION_TTL_DAYS`. Dùng enum hoặc union cho tập giá trị hữu hạn. Tránh số và chuỗi khó hiểu rải rác trong code.
 - Comment giải thích lý do hoặc ràng buộc khó thấy. Dùng JSDoc cho API dùng chung có tác dụng phụ, lỗi hoặc điều kiện đặc biệt, ví dụ thời điểm chốt số liệu sprint. Tránh lặp lại chữ ký hàm.

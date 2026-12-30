@@ -2,6 +2,8 @@
 
 Đọc [kế hoạch](docs/implementation-plan.md) và [nghiệp vụ](docs/requirements.md) trước khi thay đổi tính năng. Monorepo dùng npm workspaces theo [kiến trúc](docs/architecture.md). Kiểm tra cây thư mục và các script hiện có trước khi chạy lệnh.
 
+Trước mỗi lượt triển khai mới, đọc lại [quy ước](docs/conventions.md), [kiến trúc](docs/architecture.md) và [yêu cầu](docs/requirements.md). Dùng yêu cầu làm nguồn chuẩn cho hành vi nghiệp vụ và đọc thêm tài liệu theo phạm vi thay đổi. Hook Codex nhắc bước này khi được bật.
+
 - Viết code bằng tiếng Anh, bao gồm tên file, thư mục, biến, hàm, kiểu, component, API, key i18n, comment, log và test. Dùng tiếng Anh trong OpenAPI. Tài liệu Markdown và trao đổi dùng tiếng Việt.
 - Giao diện mặc định là tiếng Việt (`vi`), hỗ trợ tiếng Anh (`en`). Lưu lựa chọn trong cookie `colen_locale`, giữ URL độc lập với ngôn ngữ. Lấy chuỗi hiển thị qua i18n, giữ nguyên nội dung do người dùng nhập. Tuân thủ [quy ước](docs/conventions.md) và [thiết kế UI](docs/ui-design.md).
 - Đặt routing, layout và ghép trang trong `apps/web/src/app`. Giữ Axios, RTK Query, Redux store và i18n bên ngoài thư mục này. Bổ sung cả bản dịch vi và en cho mỗi chuỗi hiển thị.

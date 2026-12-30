@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/codex-doc-reminder.mjs",
+            "statusMessage": "Reminding Codex to read project documents",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
