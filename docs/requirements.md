@@ -2,6 +2,41 @@
 
 [Trang chính](../README.md) · [Quyền](permissions.md) · [Kiểm thử](testing.md)
 
+Tài liệu này là nguồn chuẩn cho hành vi nghiệp vụ và tiêu chí nghiệm thu. [Kế hoạch kiểm thử](testing.md) ánh xạ các yêu cầu sang ca kiểm thử và ghi bằng chứng thực thi. Khi phát hiện mâu thuẫn, đối chiếu yêu cầu trước và làm rõ các điểm nghiệp vụ còn mở.
+
+## Giai đoạn tiếp theo · Biểu mẫu và quy trình theo dự án
+
+Người quản trị cấu hình biểu mẫu và quy trình riêng cho từng loại công việc trong từng dự án. Các yêu cầu R12–R23 dưới đây chưa được xác nhận triển khai. R01–R11 mô tả hành vi hiện có và tiếp tục là cơ sở hồi quy; danh mục trạng thái và biểu mẫu cố định trong giai đoạn trước cần được chuyển sang cấu hình khi nâng cấp.
+
+| ID | Hành vi và tiêu chí nghiệm thu |
+| --- | --- |
+| R12 · Loại công việc | Tạo, sửa, xóa loại công việc theo dự án, ví dụ Task, Bug, Story, Request. Mỗi loại liên kết với biểu mẫu và quy trình riêng. Hiển thị loại phù hợp khi tạo và chỉnh sửa công việc. |
+| R13 · Trường tùy chỉnh | Quản lý tạo, sửa, xóa trường theo dự án. Hỗ trợ Text, Textarea, Number, Date, Checkbox, Radio, Select, Multi Select và User Picker. Cấu hình lựa chọn cho trường có danh mục và kiểm tra giá trị theo kiểu. |
+| R14 · Biểu mẫu động | Thiết kế bằng kéo thả trường, sắp xếp hàng và cột, gom nhóm. Mỗi trường hỗ trợ giá trị mặc định, bắt buộc và chỉ đọc theo cấu hình. Xem trước biểu mẫu với dữ liệu mẫu trước khi áp dụng. |
+| R15 · Điều kiện | Cấu hình ẩn, hiện hoặc yêu cầu nhập một trường dựa trên giá trị trường khác. Hỗ trợ kết hợp AND/OR. Giao diện và API đánh giá nhất quán; trường bị ẩn không gây lỗi bắt buộc. |
+| R16 · Trạng thái | Tạo, sửa, xóa trạng thái theo dự án, tùy chỉnh tên, màu và nhóm To Do, In Progress hoặc Done. Nhóm được dùng khi tính tiến độ và báo cáo sprint. |
+| R17 · Quy trình động | Dựng sơ đồ kéo thả với node là trạng thái, đường nối là chuyển tiếp có hướng. Chọn trạng thái khởi tạo và các chuyển tiếp hợp lệ cho từng loại công việc. Lưu và mở lại giữ bố cục sơ đồ. |
+| R18 · Chuyển tiếp | Cấu hình điều kiện, người hoặc quyền được thực hiện và thông tin cần cập nhật khi chuyển trạng thái. API kiểm tra trạng thái nguồn, đích, điều kiện, quyền theo dự án và phạm vi cặp dự án–nhóm, cùng các trường bắt buộc trước khi ghi. |
+| R19 · Công việc | Khi tạo hoặc sửa, hiển thị biểu mẫu theo loại công việc và cấu hình đang áp dụng. API kiểm tra kiểu dữ liệu, trường bắt buộc, chỉ đọc và quy tắc điều kiện. Chỉ cho chuyển trạng thái theo quy trình và lưu dữ liệu chuyển tiếp cùng thay đổi trạng thái. |
+| R20 · List | Cho chọn trường tùy chỉnh làm cột. Hỗ trợ tìm kiếm, lọc và sắp xếp theo kiểu trường tại API; giữ lựa chọn và bộ lọc qua URL theo quy ước List hiện có. |
+| R21 · Kanban | Hiển thị cột theo cấu hình trạng thái. Khi kéo thẻ, làm nổi bật đích hợp lệ theo quy trình của thẻ; mở biểu mẫu thu thập thông tin nếu chuyển tiếp yêu cầu. Khi lưu lỗi, chỉ hoàn tác thẻ liên quan. |
+| R22 · Quản lý cấu hình | Lưu bản nháp, xem trước và áp dụng cấu hình biểu mẫu, quy trình. Khi sửa hoặc xóa trường, trạng thái, loại hay quy trình đang được dùng, hiển thị tác động và xử lý dữ liệu hiện có mà không làm mất giá trị hoặc lịch sử. Cấu hình không hợp lệ không được áp dụng. |
+| R23 · Lịch sử | Ghi biến động giá trị trường tùy chỉnh và chuyển trạng thái, gồm tài khoản, thời điểm, giá trị cũ và mới. Lịch sử vẫn đọc được sau khi cấu hình thay đổi. |
+
+### Ràng buộc triển khai và tương thích
+
+- Tiếp tục stack giai đoạn 1. Fastify sở hữu quy tắc nghiệp vụ và xác thực dữ liệu. Web dùng RTK Query và Axios cho API, hỗ trợ VI/EN và bố cục desktop, mobile. Nội dung người dùng giữ nguyên.
+- Thiết kế lưu trữ có phiên bản cho cấu hình đã áp dụng và bản nháp. Định danh trường, trạng thái và chuyển tiếp ổn định để giữ liên kết dữ liệu và lịch sử. Không hardcode trường tùy chỉnh, trạng thái hay quy trình của từng dự án trong logic ứng dụng.
+- Trước khi áp dụng thay đổi có tác động, cho quản trị viên xem các công việc bị ảnh hưởng và chọn cách xử lý hợp lệ, như ánh xạ trạng thái hoặc lưu giá trị trường cũ để tra cứu. Từ chối áp dụng nếu còn tham chiếu chưa được xử lý. Ghi cấu hình, dữ liệu liên quan và lịch sử trong cùng lần lưu.
+- Bảo toàn phân quyền, Sprint, Backlog và báo cáo Sprint. Báo cáo dùng nhóm trạng thái và dữ liệu lịch sử tại thời điểm ghi nhận; thay đổi cấu hình không sửa snapshot sprint đã đóng. Giữ Q29 đang mở và tiếp tục hỗ trợ mở lại trong sprint đang chạy.
+- Kiểm thử hồi quy R01–R11, dữ liệu cũ và lỗi ghi; bổ sung ca kiểm thử cho từng kiểu trường, điều kiện AND/OR, chuyển tiếp hợp lệ và bị từ chối, bản nháp, áp dụng có dữ liệu, kéo thả và giao diện VI/EN trên desktop và mobile.
+
+### Lựa chọn thư viện sơ đồ
+
+Chọn [React Flow](https://reactflow.dev/) (`@xyflow/react`) cho trình chỉnh sửa quy trình vì ứng dụng dùng React. Thư viện có [node tùy chỉnh](https://reactflow.dev/learn/customization/custom-nodes), đường nối, thao tác kéo và [kiểm tra kết nối](https://reactflow.dev/examples/interaction/validation). Có thể biểu diễn trạng thái bằng node React và mở bảng cấu hình khi chọn đường nối. Cần tự xây logic nghiệp vụ, lưu cấu hình và thao tác thay thế trên mobile.
+
+[maxGraph](https://maxgraph.github.io/maxGraph/) là thư viện TypeScript cho sơ đồ tương tác với nhiều hình và kiểu hiển thị. React Flow phù hợp hơn với nhu cầu ghép node và bảng cấu hình bằng component React hiện có. Quyết định này không thay đổi vai trò dnd-kit trên Kanban.
+
 ## Phạm vi và ví dụ xuyên suốt
 
 Dự án COL có nhóm Web và nhóm Checkout. Nhóm Web còn tham gia dự án PAY. Minh tham gia COL/Web và PAY/Web, có quyền Manager ở COL và Base Member ở PAY.

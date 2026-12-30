@@ -1,5 +1,30 @@
 # Kế hoạch kiểm thử và demo
 
+## Nguồn chuẩn và truy vết yêu cầu
+
+[requirements.md](requirements.md) là nguồn chuẩn cho hành vi nghiệp vụ và tiêu chí nghiệm thu. Kế hoạch kiểm thử diễn giải yêu cầu thành ca kiểm thử. Khi có mâu thuẫn, đối chiếu yêu cầu và cập nhật ca kiểm thử; nếu yêu cầu chưa rõ, ghi câu hỏi nghiệp vụ trước khi chọn kết quả kỳ vọng. Không dùng kết quả test hiện tại để thay đổi yêu cầu một cách ngầm định.
+
+Mỗi ca mới cần ghi ID yêu cầu, dữ liệu đầu vào, thao tác và kết quả kỳ vọng. Chỉ ghi nhận đạt khi đã chạy và có bằng chứng. R01–R11 tiếp tục là bộ hồi quy; R12–R23 là phạm vi mới, chưa xác nhận triển khai hoặc kiểm thử.
+
+### Ca nghiệm thu dự kiến cho R12–R23
+
+| Yêu cầu | Tình huống cần kiểm tra | Kết quả kỳ vọng |
+| --- | --- | --- |
+| R12 | Tạo hai loại ở một dự án, sửa hoặc xóa loại đang được dùng | Mỗi loại dùng đúng biểu mẫu và quy trình; dữ liệu đang dùng được xử lý theo R22 |
+| R13 | Nhập giá trị hợp lệ và sai kiểu cho cả chín kiểu trường | Lưu đúng kiểu, báo lỗi cho giá trị sai và giữ lựa chọn hợp lệ |
+| R14 | Kéo trường qua hàng, cột và nhóm; đặt mặc định, bắt buộc, chỉ đọc | Xem trước và biểu mẫu sau khi áp dụng phản ánh bố cục, thuộc tính đã lưu |
+| R15 | Thử các tổ hợp AND/OR, thay đổi trường điều khiển | Ẩn, hiện và yêu cầu nhập nhất quán giữa giao diện và API |
+| R16 | Đổi tên, màu và nhóm trạng thái đang dùng | Hiển thị đúng cấu hình; báo cáo đã chốt giữ nguyên |
+| R17 | Tạo sơ đồ, chọn trạng thái đầu, lưu và mở lại | Giữ node, đường nối có hướng và vị trí; cấu hình không hợp lệ không được áp dụng |
+| R18 | Thử chuyển đúng và sai luồng, điều kiện, quyền và thông tin bắt buộc | Chỉ chuyển khi mọi điều kiện thỏa mãn; dữ liệu và trạng thái lưu cùng nhau |
+| R19 | Tạo, sửa công việc theo hai loại; gửi giá trị trái cấu hình | Hiển thị đúng biểu mẫu, API từ chối dữ liệu không hợp lệ |
+| R20 | Chọn cột và phối hợp tìm kiếm, lọc, sắp xếp theo kiểu trường | Kết quả đúng kiểu, phân trang đúng và URL khôi phục được bộ lọc |
+| R21 | Kéo thẻ đến cột hợp lệ hoặc không hợp lệ, chuyển tiếp cần nhập thêm, mô phỏng lỗi lưu | Làm nổi bật đích hợp lệ, mở biểu mẫu khi cần và chỉ hoàn tác thẻ lỗi |
+| R22 | Lưu nháp, xem trước, áp dụng thay đổi có dữ liệu và mô phỏng lỗi ghi | Bản nháp không ảnh hưởng công việc đang dùng; áp dụng giữ dữ liệu, lỗi không tạo thay đổi dở dang |
+| R23 | Sửa trường và chuyển trạng thái, sau đó đổi cấu hình | Lịch sử giữ người thao tác, thời điểm, giá trị cũ và mới |
+
+Chạy thêm hồi quy phân quyền, Sprint, Backlog và báo cáo Sprint trên dữ liệu cũ và mới. Kiểm tra VI/EN, bàn phím và thao tác thay thế cho kéo thả trên desktop, mobile. Giữ Q29 ở trạng thái chờ quyết định theo yêu cầu nghiệp vụ.
+
 ## Bộ chọn trên tên dự án
 
 Hai ca trong `e2e/project-heading-selector.spec.ts` đã đạt trên Chrome với bản production và dữ liệu tạm. Các ca kiểm tra hover, giữ mở, đóng khi bấm ra ngoài và danh sách theo vai trò.
