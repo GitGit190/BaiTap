@@ -10,6 +10,8 @@ Trong List và danh sách công việc của sprint, Admin có thể bấm tên 
 
 Trong User Detail, tên nhóm và chức danh nằm trong cụm cao bằng avatar 28px, căn giữa theo chiều dọc. Tên nhóm dùng chữ 13px, chức danh bên dưới dùng chữ xám 12px. Tên dài được rút gọn khi thiếu chỗ.
 
+Danh sách dự án trong User Detail căn giữa avatar với tên và thông tin dự án. Tên dự án dùng chữ 18px. Khoảng cách từ thông tin dự án đến danh sách nhóm là 8px, giữa các nhóm là 2px.
+
 Tên dự án phía trên tiêu đề trong vùng nội dung chính mở bộ chọn dự án khi rê chuột. Bấm tên để giữ danh sách mở và bấm ra ngoài để đóng. Admin tìm theo tên hoặc mã, Member thấy các dự án mình tham gia. Danh sách hiển thị avatar và chữ 12px, dùng dữ liệu phiên hiện tại và hiển thị thêm dòng khi cuộn.
 
 ## Design token

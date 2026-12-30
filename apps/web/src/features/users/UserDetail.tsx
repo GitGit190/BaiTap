@@ -115,22 +115,26 @@ export function UserDetail({
           {projects.length ? (
             <ul className={styles.entries}>
               {projects.map((membership) => (
-                <li key={membership.id}>
+                <li className={styles.projectEntry} key={membership.id}>
                   <Link
-                    className="font-semibold text-accent-strong hover:underline"
+                    className={styles.projectHeading}
                     href={`/projects/${membership.key}/list`}
                   >
                     <SystemAvatar avatarId={membership.avatarId} size={28} />
-                    {membership.name}
+                    <span className={styles.projectText}>
+                      <span className={styles.projectName}>
+                        {membership.name}
+                      </span>
+                      <span className={styles.projectMeta}>
+                        {membership.key}
+                        {membership.preset &&
+                          ` · ${t(membership.preset === "MANAGER" ? "manager" : "base")}`}
+                        {membership.archivedAt && ` · ${t("archived")}`}
+                      </span>
+                    </span>
                   </Link>
-                  <p className="subtle">
-                    {membership.key}
-                    {membership.preset &&
-                      ` · ${t(membership.preset === "MANAGER" ? "manager" : "base")}`}
-                    {membership.archivedAt && ` · ${t("archived")}`}
-                  </p>
                   {membership.teams.length > 0 && (
-                    <ul className="mt-1 text-sm">
+                    <ul className={styles.projectTeams}>
                       {membership.teams.map((team) => (
                         <li key={team.id}>
                           <div className={styles.teamMembership}>

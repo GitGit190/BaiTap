@@ -15,6 +15,34 @@
   @apply mt-2 pt-2;
   border-top: 1px solid var(--color-border-subtle);
 }
+.projectEntry {
+  @apply grid gap-2;
+}
+.projectHeading {
+  @apply flex min-w-0 items-center gap-2;
+}
+.projectHeading > :first-child {
+  @apply shrink-0;
+}
+.projectText {
+  @apply grid min-w-0;
+}
+.projectName {
+  @apply text-accent-strong font-semibold;
+  font-size: var(--text-size-18);
+  line-height: var(--leading-type-24);
+}
+.projectHeading:hover .projectName {
+  @apply underline;
+}
+.projectMeta {
+  @apply text-text-muted;
+  font-size: var(--text-size-12);
+  line-height: var(--leading-type-16);
+}
+.projectTeams {
+  @apply grid gap-0.5;
+}
 .teamMembership {
   @apply flex min-w-0 items-center gap-2;
 }
