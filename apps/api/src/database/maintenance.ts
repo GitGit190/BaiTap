@@ -8,10 +8,96 @@ import { refreshDemoPeople } from "./seed/refresh-people";
 import { JsonStore, persist } from "./jsonStore";
 import { validate } from "./schema";
 import { seed } from "./seed";
+import { avatarIds } from "@colen/shared";
 const read = async (path: string) =>
   validate(JSON.parse(await readFile(path, "utf8")));
 export async function maintain(dir: string, args: string[]) {
   const [command, ...flags] = args;
+  if (command === "assign-avatars") {
+    const store = await JsonStore.load(dir);
+    const plan = store.read((db) => {
+      const entities = [...db.projects, ...db.teams];
+      return {
+        changed: entities.reduce(
+          (count, entity, index) =>
+            count +
+            Number(entity.avatarId !== avatarIds[index % avatarIds.length]),
+          0,
+        ),
+        projects: db.projects.length,
+        teams: db.teams.length,
+        uniqueAvatarIds: new Set(entities.map((entity) => entity.avatarId))
+          .size,
+      };
+    });
+    if (!plan.changed)
+      return {
+        ...plan,
+        revision: store.read((db) => db.revision),
+        backup: undefined,
+      };
+    const backup = await store.backup();
+    const result = await store.write((db) => {
+      const actor = db.users.find(
+        (user) => user.role === "ADMIN" && !user.disabledAt,
+      );
+      if (!actor) throw Error("An active administrator is required");
+      let changed = 0;
+      const at = new Date().toISOString();
+      const requestId = "maintenance:assign-avatars";
+      for (const [index, project] of db.projects.entries()) {
+        const avatarId = avatarIds[index % avatarIds.length];
+        if (project.avatarId === avatarId) continue;
+        const before = structuredClone(project);
+        project.avatarId = avatarId;
+        db.auditLogs.push({
+          id: randomUUID(),
+          actorId: actor.id,
+          projectId: project.id,
+          projectTeamId: null,
+          action: "project.updated",
+          entityType: "project",
+          entityId: project.id,
+          before,
+          after: structuredClone(project),
+          at,
+          requestId,
+        });
+        changed++;
+      }
+      for (const [index, team] of db.teams.entries()) {
+        const avatarId =
+          avatarIds[(db.projects.length + index) % avatarIds.length];
+        if (team.avatarId === avatarId) continue;
+        const before = structuredClone(team);
+        team.avatarId = avatarId;
+        db.auditLogs.push({
+          id: randomUUID(),
+          actorId: actor.id,
+          projectId: null,
+          projectTeamId: null,
+          action: "team.updated",
+          entityType: "team",
+          entityId: team.id,
+          before,
+          after: structuredClone(team),
+          at,
+          requestId,
+        });
+        changed++;
+      }
+      const entities = [...db.projects, ...db.teams];
+      return {
+        changed,
+        revision: db.revision,
+        projects: db.projects.length,
+        teams: db.teams.length,
+        uniqueAvatarIds: new Set(entities.map((entity) => entity.avatarId))
+          .size,
+      };
+    });
+    return { ...result, backup };
+  }
   if (command === "refresh-demo-people") {
     const store = await JsonStore.load(dir);
     const counts = store.read(refreshDemoPeople);
@@ -55,7 +141,7 @@ export async function maintain(dir: string, args: string[]) {
     folder = join(dir, "backups");
   if (!["check", "backup", "restore", "reset", "migrate"].includes(command))
     throw Error(
-      "Expected check, backup, restore, reset, migrate, expand-directory, enrich-demo or refresh-demo-people",
+      "Expected check, backup, restore, reset, migrate, expand-directory, enrich-demo, refresh-demo-people or assign-avatars",
     );
   const restoring = command === "restore";
   if ((restoring || command === "reset") && !flags.includes("--confirm"))

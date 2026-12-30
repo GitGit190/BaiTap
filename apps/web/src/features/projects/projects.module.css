@@ -30,7 +30,7 @@
   @apply flex min-h-2 shrink-0 cursor-pointer items-center rounded-full;
 }
 .teamBadge {
-  @apply relative grid size-8 text-xs shrink-0 place-items-center rounded-full bg-surface-raised font-medium text-action-primary;
+  @apply relative grid size-8 shrink-0 place-items-center overflow-hidden rounded-full bg-surface-raised;
   border: 1px solid var(--color-border-control);
   box-shadow: var(--shadow-raised);
 }

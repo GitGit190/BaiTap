@@ -128,6 +128,8 @@ Khi đóng, lấy số liệu **trước** event trả task về Backlog. Ghi sn
 
 Seed tạo 500 tài khoản và 100 nhóm. Các nhóm bổ sung thuộc danh bạ chung, có thể gắn vào dự án khi cần. Để bổ sung vào database hiện có, dừng API rồi chạy `npm run db -w @colen/api -- expand-directory` từ root. Lệnh sao lưu trước khi thêm và bảo toàn các bản ghi hiện có.
 
+Để phân bổ lại avatar cho toàn bộ project và team trong database hiện có, dừng API rồi chạy `npm run db -w @colen/api -- assign-avatars`. Lệnh gán tuần tự 40 avatar hệ thống, dùng mỗi ID một lần trước khi quay vòng, sao lưu trước khi ghi và thêm audit cùng transaction.
+
 Danh bạ seed mới dùng tên hư cấu và chức danh theo nhóm, ví dụ Frontend Developer ở Web và Site Reliability Engineer ở Platform. Chức danh thuộc membership của nhóm. Role tài khoản và preset quyền theo dự án được lưu riêng. Tên và chức danh đã lưu trong database hiện có được giữ nguyên.
 
 Để cập nhật tên và chức danh demo cũ, xem trước số bản ghi bằng `npm run db -w @colen/api -- refresh-demo-people`. Dừng API rồi chạy lại với `--apply` để sao lưu và ghi thay đổi. Lệnh nhận diện dữ liệu demo cũ, giữ nguyên ID, email, quyền, phiên và task.

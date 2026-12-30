@@ -6,6 +6,34 @@ import { persist, JsonStore } from "../src/database/jsonStore";
 import { enrichWorkspace } from "../src/database/seed/workspace";
 import { maintain } from "../src/database/maintenance";
 
+it("assigns distinct system avatars across project and team records with an atomic audit trail", async () => {
+  const { dir } = await (await fixture())("admin");
+  const store = await JsonStore.load(dir);
+  await store.write((db) => {
+    for (const project of db.projects) project.avatarId = "avatar-01";
+    for (const team of db.teams) team.avatarId = "avatar-01";
+  });
+  const before = store.read((db) => db.auditLogs.length);
+  const result = await maintain(dir, ["assign-avatars"]);
+  if (!("changed" in result)) throw Error("Avatar assignment did not run");
+  expect(result.changed).toBeGreaterThan(0);
+  expect(result.uniqueAvatarIds).toBe(40);
+  expect(result.backup).toBeTruthy();
+  const updated = (await JsonStore.load(dir)).read((db) => db);
+  const entityAvatars = [
+    ...updated.projects.map((project) => project.avatarId),
+    ...updated.teams.map((team) => team.avatarId),
+  ];
+  expect(new Set(entityAvatars.slice(0, 40)).size).toBe(40);
+  expect(updated.auditLogs.length - before).toBe(result.changed);
+  const revision = updated.revision;
+  expect(await maintain(dir, ["assign-avatars"])).toMatchObject({
+    changed: 0,
+    revision,
+    backup: undefined,
+  });
+}, 30000);
+
 it("refreshes legacy demo identities without changing their links or custom titles", async () => {
   const { dir } = await (await fixture())("admin");
   const store = await JsonStore.load(dir);
