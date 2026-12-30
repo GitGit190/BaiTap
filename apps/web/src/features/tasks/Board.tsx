@@ -12,7 +12,7 @@ import {
   pointerWithin,
 } from "@dnd-kit/core";
 import { CalendarIcon } from "@radix-ui/react-icons";
-import { status, type TaskCard, type Sprint, type Person } from "@colen/shared";
+import { status, type TaskCard, type Sprint, type Person, type ConfigStatus } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
 import type { ProjectScope } from "@/layouts/Workspace";
@@ -25,6 +25,8 @@ import { useStatusChange } from "./Status";
 import { useDrawer } from "./TaskDrawer";
 import { Progress } from "../sprints/Reports";
 import "./board.css";
+import { configurationApi } from "@/services/configurationApi";
+import { useTaskTransition } from "../configuration/TaskTransition";
 export function Board(scope: ProjectScope) {
   const { projectTeamApiPath, project } = scope,
     t = useTranslations("tasks");
@@ -34,6 +36,7 @@ export function Board(scope: ProjectScope) {
     refetchOnMountOrArgChange: true,
   });
   const members = projectsApi.useAssigneesQuery(projectTeamApiPath);
+  const configuration = configurationApi.useConfigurationQuery(scope.projectApiPath);
   if (result.error || !result.currentData)
     return (
       <>
@@ -74,6 +77,7 @@ export function Board(scope: ProjectScope) {
       </div>
       <BoardGrid
         rows={rows}
+        statuses={configuration.currentData?.config?.statuses}
         ticketProps={(task) => ({
           open,
           sprints,
@@ -91,8 +95,10 @@ export function Board(scope: ProjectScope) {
 export function BoardGrid<T extends TaskCard>({
   rows,
   ticketProps,
+  statuses,
 }: {
   rows: T[];
+  statuses?: ConfigStatus[];
   ticketProps: (
     task: T,
   ) => Omit<React.ComponentProps<typeof Ticket>, "task">;
@@ -100,6 +106,7 @@ export function BoardGrid<T extends TaskCard>({
   const [drag, setDrag] = useState<TaskCard>();
   const pending = useAppSelector((s) => s.changes);
   const change = useStatusChange();
+  const transition = useTaskTransition();
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, {
@@ -116,17 +123,27 @@ export function BoardGrid<T extends TaskCard>({
       onDragCancel={() => setDrag(undefined)}
       onDragEnd={({ active, over }) => {
         const moved = rows.find((task) => task.id === active.id);
-        if (moved && over) void change(moved, String(over.id));
+        if (moved && over) {
+          if (moved.configured) {
+            const matches = moved.configurationTransitions?.filter((edge) =>
+              statuses ? edge.to === String(over.id) : edge.status === String(over.id)) ?? [];
+            if (matches.length === 1) transition.request(moved, matches[0].to);
+          }
+          else void change(moved, String(over.id));
+        }
         setDrag(undefined);
       }}
     >
       <div className="board">
-        {status.options.map((value) => {
+        {(statuses ? [...new Set([...statuses.map((s) => s.id), ...rows.flatMap((task) => task.configured ? [task.configured.statusId] : [])])] : status.options).map((value) => {
+          const configuredStatus = statuses?.find((s) => s.id === value) ?? rows.find((task) => task.configurationStatus?.id === value)?.configurationStatus;
+          const valid = !!drag?.configured && !!drag.configurationTransitions?.some((edge) => (statuses ? edge.to : edge.status) === value);
           const group = rows.filter(
-            (task) => visibleStatus(task, pending) === value,
+            (task) => (statuses ? task.configured?.statusId ?? visibleStatus(task, pending) : visibleStatus(task, pending)) === value,
           );
           return (
-            <Lane key={value} value={value} count={group.length}>
+            <Lane key={value} value={value} count={group.length} label={configuredStatus?.name}
+              valid={valid} disabled={!!drag?.configured && !valid}>
               {group.map((task) => (
                 <Ticket key={task.id} task={task} {...ticketProps(task)} />
               ))}
@@ -142,6 +159,7 @@ export function BoardGrid<T extends TaskCard>({
           </div>
         )}
       </DragOverlay>
+      {transition.dialog}
     </DndContext>
   );
 }
@@ -149,21 +167,28 @@ function Lane({
   value,
   count,
   children,
+  label,
+  valid,
+  disabled,
 }: {
   value: string;
   count: number;
   children: React.ReactNode;
+  label?: string;
+  valid?: boolean;
+  disabled?: boolean;
 }) {
-  const { setNodeRef, isOver } = useDroppable({ id: value });
+  const { setNodeRef, isOver } = useDroppable({ id: value, disabled });
   const t = useTranslations("tasks");
   return (
     <section
       ref={setNodeRef}
       data-lane={value}
       className={"lane " + value + (isOver ? " target" : "")}
+      style={valid ? { outline: "2px solid var(--color-status-in-progress-text)", outlineOffset: -2 } : undefined}
     >
       <h2>
-        {t(value)} <span className="status">{count}</span>
+        {label ?? t(value)} <span className="status">{count}</span>
       </h2>
       {children}
     </section>

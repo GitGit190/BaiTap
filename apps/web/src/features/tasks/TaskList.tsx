@@ -26,12 +26,16 @@ import { useAppSelector } from "@/store/hooks";
 import { visibleStatus } from "./changes";
 import { useDrawer } from "./TaskDrawer";
 import "./task-list-columns.css";
-const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted"];
+import { configurationApi } from "@/services/configurationApi";
+import { CustomListControls } from "../configuration/CustomListControls";
+const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted", "statusId", "columns", "customFieldId", "customValue", "customOperator", "sortFieldId", "sortDirection"];
 
 function ListStatusPill({ task }: { task: TaskCard }) {
   const t = useTranslations("tasks");
   const value = useAppSelector((state) => visibleStatus(task, state.changes));
-  return <span className={`status rounded-full! ${value}`}>{t(value)}</span>;
+  return task.configurationStatus
+    ? <span className="status rounded-full!" style={{ color: task.configurationStatus.color }}>{task.configurationStatus.name}</span>
+    : <span className={`status rounded-full! ${value}`}>{t(value)}</span>;
 }
 
 function TaskTitle({
@@ -75,15 +79,23 @@ export function TaskList(scope: ProjectScope) {
   const [sheet, setSheet] = useState(false);
   const [searchText, setSearchText] = useState(params.get("q") ?? "");
   const { create, open, drawer } = useDrawer(scope);
+  const configuration = configurationApi.useConfigurationQuery(projectApiPath);
+  const config = configuration.currentData?.config;
   const showSprints = project.permissions.includes("VIEW_SPRINT");
   const query = Object.fromEntries(
     keys.filter((k) => params.get(k)).map((k) => [k, params.get(k)!]),
   );
   useEffect(() => setSearchText(query.q ?? ""), [query.q]);
   function update(key: string, value: string) {
+    updateMany({ [key]: value });
+  }
+  function updateMany(patch: Record<string, string>) {
     const next = new URLSearchParams(query);
-    if (value && value !== "all") next.set(key, value);
-    else next.delete(key);
+    for (const [key, value] of Object.entries(patch)) {
+      if (value && value !== "all") next.set(key, value);
+      else next.delete(key);
+    }
+    const key = Object.keys(patch)[0];
     if (key === "teamId") {
       next.delete("assigneeId");
       next.delete("sprintId");
@@ -99,7 +111,7 @@ export function TaskList(scope: ProjectScope) {
   });
   const { people = [], sprints = [] } = directory.currentData ?? {};
   const result = tasksApi.useListInfiniteQuery(
-    { url: projectApiPath + "/tasks", params: query },
+    { url: projectApiPath + "/tasks", params: Object.fromEntries(Object.entries(query).filter(([key]) => key !== "columns")) },
     { refetchOnMountOrArgChange: true },
   );
   const pages = result.currentData?.pages;
@@ -182,6 +194,18 @@ export function TaskList(scope: ProjectScope) {
           ? sprints.find((s) => s.id === r.sprintId)?.name
           : t("backlog"),
     });
+  for (const field of config?.fields ?? []) {
+    if (!(query.columns ?? "").split(",").includes(field.id)) continue;
+    columns.push({
+      id: "custom_" + field.id, header: field.name,
+      accessorFn: (task) => {
+        const value = task.configured?.values[field.id];
+        if (field.type === "userPicker" && typeof value === "string")
+          return people.find((person) => person.id === value)?.displayName ?? value;
+        return Array.isArray(value) ? value.join(", ") : value == null ? "—" : String(value);
+      },
+    });
+  }
 
   const table = useReactTable({
     autoResetPageIndex: false,
@@ -218,11 +242,8 @@ export function TaskList(scope: ProjectScope) {
           avatarId: p.avatarId,
         })),
       )}
-      {pick(
-        "status",
-        "status",
-        status.options.map((value) => ({ value, label: t(value) })),
-      )}
+      {config ? pick("statusId", "status", config.statuses.map((s) => ({ value: s.id, label: s.name }))) :
+        pick("status", "status", status.options.map((value) => ({ value, label: t(value) })))}
       {pick("assigneeId", "assignee", [
         { value: "unassigned", label: t("unassigned") },
         ...people.map((p) => ({ value: p.id, label: p.displayName })),
@@ -301,6 +322,7 @@ export function TaskList(scope: ProjectScope) {
         <div className="filters">{filters}</div>
         <div className="ml-auto">{create}</div>
       </div>
+      {config && <CustomListControls config={config} query={query} update={updateMany} />}
       {sheet && (
         <Modal title={t("filters")} close={() => setSheet(false)}>
           <div className="stack">
@@ -354,7 +376,7 @@ export function TaskList(scope: ProjectScope) {
                         data-index={item.index}
                       >
                         {row.getVisibleCells().map((cell) => (
-                          <td key={cell.id} data-label={t(cell.column.id)}>
+                          <td key={cell.id} data-label={cell.column.id.startsWith("custom_") ? String(cell.column.columnDef.header) : t(cell.column.id)}>
                             {cell.column.id === "title" ? (
                               <TaskTitle task={row.original} open={open} />
                             ) : (

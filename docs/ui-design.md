@@ -1,5 +1,13 @@
 # Thiết kế giao diện
 
+## Biểu mẫu và quy trình theo dự án
+
+Admin mở Biểu mẫu và quy trình trong điều hướng dự án. Trang có các mục Loại công việc, Trường tùy chỉnh, Trạng thái, Bố cục biểu mẫu và Quy trình. Chỉnh sửa trong bản nháp, xem trước biểu mẫu và xem tác động trước khi áp dụng.
+
+Trên desktop, kéo trường từ danh sách vào nhóm, hàng hoặc cột. Trình sửa quy trình dùng React Flow với trạng thái và đường chuyển tiếp có hướng. Chọn đường nối để sửa điều kiện và trường bắt buộc. Trên màn hình hẹp, bộ chọn và nút thêm cung cấp thao tác thay thế cho kéo thả.
+
+Task hiển thị trường theo loại và điều kiện. Board đánh dấu cột có chuyển tiếp hợp lệ, mở biểu mẫu khi cần nhập thêm. List cho chọn cột, lọc và sắp xếp theo trường. Nhãn cấu hình do người dùng nhập được giữ nguyên ở cả VI và EN.
+
 [Yêu cầu](requirements.md) · [Hợp đồng dữ liệu](api.md) · [Kiểm thử giao diện](testing.md)
 
 Giao diện Colen tham khảo cách tổ chức của Jira. Ưu tiên nhận biết dự án và nhóm đang xem, chuyển nhanh giữa List, Board, Backlog và Reports, mở chi tiết tại chỗ. Dùng tên và nhận diện Colen, Tailwind CSS, Radix UI và Radix Icons. Có thể dùng thành phần shadcn/ui dựa trên Radix, thống nhất icon bằng `@radix-ui/react-icons`. Dùng Sonner cho thông báo ngắn, giữ lỗi cần xử lý cạnh trường nhập hoặc thẻ liên quan.

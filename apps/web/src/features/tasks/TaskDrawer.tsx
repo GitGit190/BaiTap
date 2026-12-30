@@ -20,6 +20,8 @@ import { projectsApi } from "@/services/projectsApi";
 import { TaskForm } from "./TaskForm";
 import { Priority } from "./Priority";
 import { Status } from "./Status";
+import { ConfiguredTaskFields } from "../configuration/TaskTransition";
+import { configurationApi } from "@/services/configurationApi";
 
 export function useDrawer(scope: ProjectScope) {
   const [id, open] = useState("");
@@ -247,6 +249,8 @@ function Content({
   const locked = !!sprintId && (!sprint || sprint.state === "COMPLETED");
   const comments = tasksApi.useCommentsQuery(id),
     history = tasksApi.useHistoryQuery(id);
+  const configuredHistory = configurationApi.useConfigurationHistoryQuery(id, { skip: !task.configured });
+  const configurationText = useTranslations("configuration");
   const pending = useAppSelector((s) => s.changes[id]);
   const busy = !!pending || isLoading || refreshing;
   const editable = can("EDIT_TASK");
@@ -435,6 +439,7 @@ function Content({
           {task.reporter.displayName} · {date(task.createdAt)}
         </dd>
       </dl>
+      {task.configured && <ConfiguredTaskFields task={task} projectPath={scope.projectApiPath} editable={editable && !busy} />}
       {can("MOVE_TASK") &&
         !locked &&
         targets.length > 0 &&
@@ -507,11 +512,15 @@ function Content({
           </button>
         </form>
       )}
-      <h3>{t("history")}</h3>
+      <h3>{task.configured ? configurationText("history") : t("history")}</h3>
+      {task.configured && (configuredHistory.error || !configuredHistory.currentData ? <QueryState query={configuredHistory} /> :
+        configuredHistory.currentData.map((event, index) => <div className="toolbar" key={index}>
+          {event.actor} · {date(event.at)} · {event.kind === "status" ? t("status") : event.kind === "configuration" ? configurationText(event.key === "type" ? "types" : "revision") : event.key} · {String(event.before ?? "—")} → {String(event.after ?? "—")}
+        </div>))}
       {history.error || !history.currentData ? (
         <QueryState query={history} />
       ) : (
-        history.currentData.map((m, i) => (
+        history.currentData.filter((m) => !task.configured || !configuredHistory.currentData?.some((event) => event.kind === "status" && event.at === m.at)).map((m, i) => (
           <div className="toolbar" key={i}>
             {m.actor.displayName}
             <span className="subtle">{date(m.at)}</span>

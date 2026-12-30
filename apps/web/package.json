@@ -27,6 +27,7 @@
     "@reduxjs/toolkit": "^2",
     "@tanstack/react-table": "^8",
     "@tanstack/react-virtual": "^3.15.1",
+    "@xyflow/react": "^13.1.0",
     "axios": "^1",
     "echarts": "^6",
     "next": "16.5.2",

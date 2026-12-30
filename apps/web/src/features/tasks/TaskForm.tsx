@@ -8,7 +8,24 @@ import type { ProjectScope } from "@/layouts/Workspace";
 import { projectsApi } from "@/services/projectsApi";
 import { tasksApi } from "@/services/tasksApi";
 import { useWrite } from "@/hooks/useWrite";
+import { configurationApi } from "@/services/configurationApi";
+import { QueryState } from "@/components/ui/QueryState";
+import { ConfiguredTaskForm } from "../configuration/ConfiguredTaskForm";
 export function TaskForm({
+  scope,
+  done,
+}: {
+  scope: ProjectScope;
+  done: () => void;
+}) {
+  const query = configurationApi.useConfigurationQuery(scope.projectApiPath);
+  if (query.error || !query.currentData) return <QueryState query={query} />;
+  return query.currentData.config
+    ? <ConfiguredTaskForm scope={scope} done={done} config={query.currentData.config} />
+    : <LegacyTaskForm scope={scope} done={done} />;
+}
+
+function LegacyTaskForm({
   scope,
   done,
 }: {

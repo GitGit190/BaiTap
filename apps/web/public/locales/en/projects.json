@@ -1,5 +1,6 @@
 {
   "administrator": "Administrator",
+  "configuration": "Forms and workflows",
   "searchProjects": "Search projects by name or key",
   "selectProject": "Select project, current {name}",
   "myTasks": "My tasks",

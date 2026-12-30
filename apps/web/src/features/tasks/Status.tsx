@@ -5,6 +5,7 @@ import { tasksApi } from "@/services/tasksApi";
 import { useAppSelector } from "@/store/hooks";
 import { Choice } from "@/components/ui/Controls";
 import { visibleStatus } from "./changes";
+import { useTaskTransition } from "../configuration/TaskTransition";
 export function useStatusChange() {
   const t = useTranslations("tasks"),
     p = useTranslations("projects");
@@ -32,6 +33,22 @@ export function Status({
   task: TaskCard;
   editable?: boolean;
 }) {
+  if (task.configured) return <ConfiguredStatus task={task} editable={editable} />;
+  return <LegacyStatus task={task} editable={editable} />;
+}
+function ConfiguredStatus({ task, editable }: { task: TaskCard; editable: boolean }) {
+  const t = useTranslations("tasks");
+  const { request, dialog } = useTaskTransition();
+  return <div className="stack">
+    {editable ? <Choice label={t("status")} value={task.configured!.statusId}
+      options={[{ value: task.configured!.statusId, label: task.configurationStatus?.name ?? "" },
+        ...(task.configurationTransitions ?? []).map((e) => ({ value: e.to, label: e.name }))]}
+      onChange={(value) => request(task, value)} /> :
+      <span className="status" style={{ color: task.configurationStatus?.color }}>{task.configurationStatus?.name}</span>}
+    {dialog}
+  </div>;
+}
+function LegacyStatus({ task, editable = false }: { task: TaskCard; editable?: boolean }) {
   const t = useTranslations("tasks"),
     change = useStatusChange();
   const pending = useAppSelector((s) => s.changes);

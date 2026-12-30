@@ -130,6 +130,13 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         requiresActiveProject: true,
       },
       {
+        labelKey: "configuration",
+        href: ({ projectPagePath }) => `${projectPagePath}/settings/configuration`,
+        icon: GearIcon,
+        role: "ADMIN",
+        requiresActiveProject: true,
+      },
+      {
         labelKey: "teams",
         href: ({ projectPagePath }) => `${projectPagePath}/settings/teams`,
         icon: GearIcon,

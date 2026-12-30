@@ -25,6 +25,7 @@ export const baseApi = createApi({
     "Sprint",
     "Report",
     "Audit",
+    "Configuration",
   ],
   endpoints: (builder) => ({
     health: builder.query<Health, void>({ query: () => ({ url: "/health" }) }),

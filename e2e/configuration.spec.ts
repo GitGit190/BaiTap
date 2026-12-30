@@ -1,0 +1,86 @@
+import { expect, test } from "@playwright/test";
+import type { SessionProfile, TaskConfiguration } from "@colen/shared";
+
+test("configures a workflow and uses its form on the board", async ({
+  page,
+}) => {
+  test.setTimeout(180_000);
+  await page.goto("/login");
+  await page
+    .getByRole("button", { name: "Quản trị viên", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Đăng nhập", exact: true }).click();
+  await expect(page).toHaveURL(/\/projects$/);
+  const profile: SessionProfile = await (
+    await page.request.get("/api/v1/auth/me")
+  ).json();
+  const teamId = profile.projects[0].teams[0].teamId;
+  const headers = { origin: new URL(page.url()).origin };
+  const created = await page.request.post("/api/v1/projects", {
+    headers,
+    data: { key: "FLOWTEST", name: "Workflow test" },
+  });
+  expect(created.ok()).toBeTruthy();
+  const project = await created.json();
+  const path = "/api/v1/projects/" + project.id;
+  expect(
+    (
+      await page.request.post(path + "/teams", { headers, data: { teamId } })
+    ).ok(),
+  ).toBeTruthy();
+  const draft = await (
+    await page.request.get(path + "/configuration/draft")
+  ).json();
+  const config: TaskConfiguration = draft.config;
+  config.fields.push({
+    id: "severity",
+    name: "Severity",
+    type: "text",
+    options: [],
+    defaultValue: null,
+    required: true,
+    readOnly: false,
+    visibleWhen: null,
+    requiredWhen: null,
+  });
+  config.types[0].form = [
+    { id: "details", name: "Details", rows: [["severity"]] },
+  ];
+  config.types[0].workflow.transitions.find(
+    (e) => e.from === "TODO" && e.to === "DONE",
+  )!.requiredFieldIds = ["severity"];
+  const saved = await page.request.put(path + "/configuration/draft", {
+    headers: { ...headers, "If-Match": '"0"' },
+    data: config,
+  });
+  expect(saved.ok()).toBeTruthy();
+  const published = await page.request.post(path + "/configuration/publish", {
+    headers: { ...headers, "If-Match": '"1"' },
+    data: {},
+  });
+  expect(published.ok()).toBeTruthy();
+
+  await page.goto("/projects/FLOWTEST/settings/configuration");
+  await page.getByRole("button", { name: "Quy trình", exact: true }).click();
+  await expect(page.locator(".react-flow__node")).toHaveCount(4);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".react-flow__node").first()).toBeVisible();
+  await page.goto(`/projects/FLOWTEST/teams/${teamId}/board`);
+  await page
+    .getByRole("button", { name: "Tạo công việc", exact: true })
+    .click();
+  await page.getByLabel("Tiêu đề", { exact: true }).fill("Configured task");
+  await page.getByLabel("Severity *", { exact: true }).fill("High");
+  await page.getByRole("button", { name: "Lưu", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Configured task", exact: true })
+    .click();
+  await page.getByRole("combobox", { name: "Trạng thái", exact: true }).click();
+  await page.getByRole("option", { name: "Done", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Chuyển trạng thái", exact: true })
+    .click();
+  await expect(
+    page.getByRole("combobox", { name: "Trạng thái", exact: true }),
+  ).toContainText("Done");
+});

@@ -162,7 +162,7 @@ export function SprintDetail(
                             <span
                               className={`status rounded-full! ${task.status}`}
                             >
-                              {t(task.status)}
+                              {"configurationStatus" in task && task.configurationStatus ? task.configurationStatus.name : t(task.status)}
                             </span>
                           </td>
                           {"title" in task && (
