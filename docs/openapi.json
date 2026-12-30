@@ -59,6 +59,663 @@
     }
   ],
   "paths": {
+    "/projects/{projectId}/configuration": {
+      "get": {
+        "operationId": "getProjectConfiguration",
+        "summary": "Read active project configuration",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "revision",
+                    "config"
+                  ],
+                  "properties": {
+                    "revision": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "config": {
+                      "allOf": [
+                        {
+                          "$ref": "#/components/schemas/TaskConfiguration"
+                        }
+                      ],
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/configuration/draft": {
+      "get": {
+        "operationId": "getConfigurationDraft",
+        "summary": "Read draft as administrator",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "version",
+                    "revision",
+                    "config",
+                    "hasDraft"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "config": {
+                      "$ref": "#/components/schemas/TaskConfiguration"
+                    },
+                    "hasDraft": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          }
+        }
+      },
+      "put": {
+        "operationId": "saveConfigurationDraft",
+        "summary": "Save a draft as administrator",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "required": true,
+            "description": "Current draft version in double quotes. Use \"0\" for a new configuration.",
+            "schema": { "type": "string", "pattern": "^\"(0|[1-9][0-9]*)\"$" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaskConfiguration"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "version",
+                    "revision",
+                    "config",
+                    "hasDraft"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "revision": {
+                      "type": "integer",
+                      "nullable": true
+                    },
+                    "config": {
+                      "$ref": "#/components/schemas/TaskConfiguration"
+                    },
+                    "hasDraft": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          },
+          "412": {
+            "description": "Version conflict"
+          },
+          "428": {
+            "description": "Version required"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/configuration/impact": {
+      "get": {
+        "operationId": "configurationImpact",
+        "summary": "Inspect draft impact as administrator",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "issues",
+                    "taskCount",
+                    "missingTypes",
+                    "missingStatuses"
+                  ],
+                  "properties": {
+                    "issues": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "taskCount": {
+                      "type": "integer"
+                    },
+                    "missingTypes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "pattern": "^[a-zA-Z0-9_-]+$"
+                      }
+                    },
+                    "missingStatuses": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 80,
+                        "pattern": "^[a-zA-Z0-9_-]+$"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          }
+        }
+      }
+    },
+    "/projects/{projectId}/configuration/publish": {
+      "post": {
+        "operationId": "publishConfiguration",
+        "summary": "Publish a draft and map existing tasks",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [],
+                "properties": {
+                  "types": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    }
+                  },
+                  "statuses": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          },
+          "412": {
+            "description": "Version conflict"
+          },
+          "428": {
+            "description": "Version required"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/configuration": {
+      "get": {
+        "operationId": "getTaskConfiguration",
+        "summary": "Read the task configuration revision",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "nullable": true,
+                  "properties": {
+                    "config": {
+                      "$ref": "#/components/schemas/TaskConfiguration"
+                    },
+                    "type": {
+                      "$ref": "#/components/schemas/ConfigurationTaskType"
+                    },
+                    "projectId": {
+                      "type": "string",
+                      "format": "uuid"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/task-type": {
+      "patch": {
+        "operationId": "changeTaskType",
+        "summary": "Change task type without changing its current status",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "typeId"
+                ],
+                "properties": {
+                  "typeId": {
+                    "type": "string"
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/FieldValue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          },
+          "412": {
+            "description": "Version conflict"
+          },
+          "428": {
+            "description": "Version required"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/configured-values": {
+      "patch": {
+        "operationId": "updateConfiguredValues",
+        "summary": "Update custom field values",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/FieldValue"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          },
+          "412": {
+            "description": "Version conflict"
+          },
+          "428": {
+            "description": "Version required"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/transition": {
+      "patch": {
+        "operationId": "transitionConfiguredTask",
+        "summary": "Apply a configured transition",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/IfMatch"
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "statusId"
+                ],
+                "properties": {
+                  "statusId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-zA-Z0-9_-]+$"
+                  },
+                  "values": {
+                    "type": "object",
+                    "additionalProperties": {
+                      "$ref": "#/components/schemas/FieldValue"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          },
+          "412": {
+            "description": "Version conflict"
+          },
+          "428": {
+            "description": "Version required"
+          }
+        }
+      }
+    },
+    "/tasks/{taskId}/configuration-history": {
+      "get": {
+        "operationId": "configurationHistory",
+        "summary": "Read field and transition history",
+        "tags": [
+          "Task configuration"
+        ],
+        "parameters": [
+          {
+            "name": "taskId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "additionalProperties": true
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "409": {
+            "description": "Configuration conflict"
+          }
+        }
+      }
+    },
     "/health": {
       "get": {
         "tags": [
@@ -4054,6 +4711,414 @@
       }
     },
     "schemas": {
+      "FieldValue": {
+        "oneOf": [
+          {
+            "type": "string",
+            "nullable": true
+          },
+          {
+            "type": "number"
+          },
+          {
+            "type": "boolean"
+          },
+          {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        ]
+      },
+      "ConfigurationRule": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fieldId",
+              "operator",
+              "value"
+            ],
+            "properties": {
+              "fieldId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "operator": {
+                "type": "string",
+                "enum": [
+                  "eq",
+                  "neq",
+                  "contains",
+                  "empty"
+                ]
+              },
+              "value": {
+                "$ref": "#/components/schemas/FieldValue"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "mode",
+              "rules"
+            ],
+            "properties": {
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "and",
+                  "or"
+                ]
+              },
+              "rules": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ConfigurationRule"
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CustomField": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "type",
+          "options",
+          "defaultValue",
+          "required",
+          "readOnly",
+          "visibleWhen",
+          "requiredWhen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "text",
+              "textarea",
+              "number",
+              "date",
+              "checkbox",
+              "radio",
+              "select",
+              "multiSelect",
+              "userPicker"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "defaultValue": {
+            "$ref": "#/components/schemas/FieldValue"
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "readOnly": {
+            "type": "boolean"
+          },
+          "visibleWhen": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConfigurationRule"
+              }
+            ],
+            "nullable": true
+          },
+          "requiredWhen": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConfigurationRule"
+              }
+            ],
+            "nullable": true
+          }
+        }
+      },
+      "ConfigurationStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "color",
+          "category"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "todo",
+              "progress",
+              "done"
+            ]
+          }
+        }
+      },
+      "ConfigurationTransition": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "from",
+          "to",
+          "requiredFieldIds",
+          "condition",
+          "actor"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "from": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "to": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "requiredFieldIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[a-zA-Z0-9_-]+$"
+            }
+          },
+          "condition": {
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/ConfigurationRule"
+              }
+            ],
+            "nullable": true
+          },
+          "actor": {
+            "type": "string",
+            "enum": [
+              "member",
+              "assignee",
+              "reporter"
+            ]
+          }
+        }
+      },
+      "ConfigurationTaskType": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "form",
+          "workflow"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "form": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name",
+                "rows"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "rows": {
+                  "type": "array",
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 80,
+                      "pattern": "^[a-zA-Z0-9_-]+$"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "workflow": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "initialStatusId",
+              "statusIds",
+              "positions",
+              "transitions"
+            ],
+            "properties": {
+              "initialStatusId": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[a-zA-Z0-9_-]+$"
+              },
+              "statusIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                }
+              },
+              "positions": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "x",
+                    "y"
+                  ],
+                  "properties": {
+                    "x": {
+                      "type": "number"
+                    },
+                    "y": {
+                      "type": "number"
+                    }
+                  }
+                }
+              },
+              "transitions": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/ConfigurationTransition"
+                }
+              }
+            }
+          }
+        }
+      },
+      "TaskConfiguration": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "fields",
+          "statuses",
+          "types"
+        ],
+        "properties": {
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CustomField"
+            }
+          },
+          "statuses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationStatus"
+            }
+          },
+          "types": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationTaskType"
+            }
+          }
+        }
+      },
+      "ConfiguredTask": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "typeId",
+          "statusId",
+          "revision",
+          "values"
+        ],
+        "properties": {
+          "typeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "statusId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "revision": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FieldValue"
+            }
+          }
+        }
+      },
       "Error": {
         "type": "object",
         "additionalProperties": false,
@@ -4844,6 +5909,55 @@
           "version"
         ],
         "properties": {
+          "configured": {
+            "$ref": "#/components/schemas/ConfiguredTask"
+          },
+          "configurationStatus": {
+            "$ref": "#/components/schemas/ConfigurationStatus"
+          },
+          "configurationTransitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "to",
+                "name",
+                "status",
+                "requiredFieldIds"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/TaskStatus"
+                },
+                "requiredFieldIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-zA-Z0-9_-]+$"
+                  }
+                }
+              }
+            }
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -4921,6 +6035,55 @@
           "updatedAt"
         ],
         "properties": {
+          "configured": {
+            "$ref": "#/components/schemas/ConfiguredTask"
+          },
+          "configurationStatus": {
+            "$ref": "#/components/schemas/ConfigurationStatus"
+          },
+          "configurationTransitions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "to",
+                "name",
+                "status",
+                "requiredFieldIds"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "to": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80,
+                  "pattern": "^[a-zA-Z0-9_-]+$"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/TaskStatus"
+                },
+                "requiredFieldIds": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 80,
+                    "pattern": "^[a-zA-Z0-9_-]+$"
+                  }
+                }
+              }
+            }
+          },
           "id": {
             "type": "string",
             "format": "uuid"
@@ -5038,6 +6201,18 @@
           "title"
         ],
         "properties": {
+          "typeId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
+          },
+          "values": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FieldValue"
+            }
+          },
           "title": {
             "type": "string",
             "minLength": 1,

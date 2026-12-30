@@ -11,6 +11,9 @@ import {
   projectTeamSchema,
   taskSchema,
   sprintSchema,
+  configurationSchema,
+  fieldValueSchema,
+  configurationIssues,
 } from "@colen/shared";
 const state = z.strictObject({
   status,
@@ -23,6 +26,21 @@ const extra = z.record(z.string(), z.unknown()).nullable();
 const database = z.strictObject({
   schemaVersion: z.literal(1),
   revision: count,
+  projectConfigurations: z.array(z.strictObject({
+    projectId: id,
+    version: z.int().positive(),
+    activeRevision: z.int().positive().nullable(),
+    draft: configurationSchema.nullable(),
+    revisions: z.array(z.strictObject({
+      revision: z.int().positive(), config: configurationSchema,
+      at: timestamp, actorId: id,
+    })),
+  })).optional(),
+  configurationEvents: z.array(z.strictObject({
+    taskId: id, actorId: id, at: timestamp, revision: count,
+    kind: z.enum(["field", "status", "configuration"]),
+    key: text, before: fieldValueSchema, after: fieldValueSchema,
+  })).optional(),
   users: z.array(userSchema.extend({ passwordHash: text })),
   sessions: z.array(
     z.strictObject({
@@ -161,10 +179,24 @@ export function validate(input: unknown): Db {
     );
   }
   const tasks = unique(db.tasks.map((t) => t.id));
+  unique((db.projectConfigurations ?? []).map((c) => c.projectId));
+  for (const config of db.projectConfigurations ?? []) {
+    check(projects.has(config.projectId));
+    unique(config.revisions.map((r) => String(r.revision)));
+    check(config.activeRevision === null || config.revisions.some((r) => r.revision === config.activeRevision));
+    for (const revision of config.revisions)
+      check(users.has(revision.actorId) && configurationIssues(revision.config).length === 0);
+  }
   unique(db.tasks.map((t) => t.code));
   for (const t of db.tasks) {
     const pair = pairs.get(t.projectTeamId);
     const p = db.projects.find((x) => x.id === pair?.projectId);
+    if (t.configured) {
+      const config = db.projectConfigurations?.find((c) => c.projectId === p?.id)
+        ?.revisions.find((r) => r.revision === t.configured?.revision)?.config;
+      const type = config?.types.find((item) => item.id === t.configured?.typeId);
+      check(type && type.workflow.statusIds.includes(t.configured.statusId));
+    }
     check(
       p &&
         t.code.startsWith(p.key + "-") &&
@@ -183,6 +215,8 @@ export function validate(input: unknown): Db {
         ),
       );
   }
+  for (const event of db.configurationEvents ?? [])
+    check(tasks.has(event.taskId) && users.has(event.actorId));
   for (const s of db.sprintSnapshots) {
     check(db.sprints.some((x) => x.id === s.sprintId) && users.has(s.closedBy));
     check(

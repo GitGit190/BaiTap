@@ -34,7 +34,7 @@ export async function fixture(save?: Parameters<typeof buildApp>[1]) {
         headers: {
           origin,
           cookie,
-          ...(version ? { "if-match": '"' + version + '"' } : {}),
+          ...(version !== undefined ? { "if-match": '"' + version + '"' } : {}),
         },
       });
     const profile = (await call("GET", "/auth/me")).json<SessionProfile>();

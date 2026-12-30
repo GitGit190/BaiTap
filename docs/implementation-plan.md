@@ -81,3 +81,17 @@ Mỗi module hoàn thành cần có test liên quan và một commit riêng theo
 ## Việc để riêng theo yêu cầu
 
 - [ ] **Q29** · Sau khi có câu trả lời nghiệp vụ về reopen task Done của sprint đã đóng, cập nhật các tài liệu liên quan và thêm test riêng. Không dùng việc này để trì hoãn P1–P7.
+
+## Giai đoạn 2 · Biểu mẫu và quy trình động
+
+[R12–R23](requirements.md) là nguồn chuẩn. [Thiết kế cấu hình](dynamic-configuration.md) ghi mô hình và giới hạn tương thích. Các mục dưới đây chỉ được đánh dấu khi có bằng chứng kiểm thử.
+
+| Phase | Phạm vi | Nghiệm thu |
+| --- | --- | --- |
+| P8 | Hợp đồng và lưu trữ cấu hình theo dự án | Đọc được DB cũ, bản nháp và bản áp dụng độc lập, kiểm thử quan hệ |
+| P9 | Quy tắc biểu mẫu, chuyển tiếp và lịch sử | Kiểm thử kiểu trường, AND/OR, quyền và ghi cùng giao dịch |
+| P10 | Trang quản trị cấu hình và trình sửa sơ đồ | Kéo thả, chỉnh thuộc tính, xem trước, áp dụng có kiểm tra tác động |
+| P11 | Task, List và Board theo cấu hình | Tạo sửa theo loại, chuyển đúng luồng, lọc và sắp xếp trường |
+| P12 | Tương thích và nghiệm thu | Hồi quy Sprint, Backlog, báo cáo, VI/EN và mobile |
+
+Ưu tiên thêm module độc lập và chỉ tích hợp tại các điểm cần thiết. Dự án chưa áp dụng cấu hình tiếp tục dùng hành vi hiện tại. Dùng DB tạm cho test, giữ nguyên dữ liệu demo và snapshot sprint đã đóng.

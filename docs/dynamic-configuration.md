@@ -1,0 +1,26 @@
+# Thiết kế cấu hình động
+
+[Yêu cầu](requirements.md) · [Kế hoạch](implementation-plan.md) · [Kiểm thử](testing.md)
+
+R12–R23 quyết định hành vi. Các quyết định dưới đây hướng dẫn triển khai theo từng phase và cần được đối chiếu với kết quả kiểm thử.
+
+## Tham khảo
+
+- [Jira](https://support.atlassian.com/jira-cloud-administration/docs/work-with-issue-workflows/) gắn workflow với loại công việc và dự án. [Chuyển tiếp](https://support.atlassian.com/jira-cloud-administration/docs/create-workflow-transitions/) có hướng và có thể được chỉnh trong sơ đồ.
+- [ClickUp](https://help.clickup.com/hc/en-us/articles/30974227164311-Create-Custom-Fields-by-task-type) tổ chức trường theo loại task. [Biểu mẫu](https://help.clickup.com/hc/en-us/articles/30720189184791-Use-conditional-logic-in-Forms) hỗ trợ quy tắc có nhiều điều kiện.
+- Colen dùng React Flow cho sơ đồ, giữ dnd-kit cho Board hiện có. Thiết kế giao diện riêng theo stack và quy ước Colen.
+
+## Mô hình dự kiến
+
+- Mỗi dự án có bản nháp và các phiên bản cấu hình đã áp dụng. Bản đã áp dụng được giữ để đọc lịch sử. Dự án chưa áp dụng tiếp tục dùng luồng cũ.
+- Cấu hình chứa danh mục loại, trường, trạng thái, biểu mẫu và quy trình. Mỗi loại tham chiếu biểu mẫu và quy trình. ID ổn định khi đổi tên. Trạng thái có nhóm To Do, In Progress hoặc Done để tương thích báo cáo.
+- Bố cục biểu mẫu gồm nhóm, hàng, cột và ID trường. Thuộc tính gồm mặc định, bắt buộc, chỉ đọc và điều kiện. Điều kiện gồm nhóm AND/OR và phép so sánh có kiểu.
+- Quy trình có trạng thái đầu, các node có vị trí và chuyển tiếp có hướng. Mỗi chuyển tiếp có điều kiện, phạm vi người thực hiện và các trường cần nhập.
+- Task tham chiếu loại, trạng thái và phiên bản cấu hình, lưu giá trị theo ID trường. Dữ liệu trường cũ được giữ trong lịch sử khi trường bị bỏ khỏi biểu mẫu. Không sửa snapshot sprint đã đóng.
+- Áp dụng cấu hình cần xem tác động và giải quyết tham chiếu không còn hợp lệ. Cấu hình, ánh xạ task, lịch sử và audit ghi trong một lần ghi của JsonStore. Không tự xóa giá trị khi đổi kiểu.
+
+## Tích hợp
+
+Fastify xác thực cấu hình và giá trị khi ghi. Web lấy cấu hình qua RTK Query và Axios, dùng cùng quy tắc đánh giá điều kiện. Trang quản trị có bản nháp, xem trước và áp dụng. Task, List và Board dùng cấu hình theo dự án đã áp dụng. Các dự án cũ giữ hành vi hiện tại cho đến khi áp dụng.
+
+Việc ánh xạ nhóm trạng thái sang trạng thái tương thích của hệ thống hiện tại giúp giữ cách tính Done. Khi đọc lịch sử, dùng trạng thái tại thời điểm sự kiện. Q29 vẫn chờ quyết định nghiệp vụ.

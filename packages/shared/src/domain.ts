@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { avatarIdSchema } from "./avatars";
+import { configuredTaskSchema } from "./task-configuration";
 
 export const id = z.uuid();
 export const timestamp = z.iso.datetime();
@@ -103,6 +104,7 @@ export const taskSchema = taskFields.required().extend({
   deletedAt: timestamp.nullable(),
   deletedBy: id.nullable(),
   version: z.int().positive(),
+  configured: configuredTaskSchema.optional(),
 });
 export const sprintSchema = z.strictObject({
   id,
@@ -136,7 +138,12 @@ export type TaskCard = Omit<
   | "createdAt"
   | "updatedAt"
   | "sprintId"
-> & { teamId: string; sprintId?: string | null };
+> & {
+  teamId: string;
+  sprintId?: string | null;
+  configurationStatus?: { id: string; name: string; color: string; category: "todo" | "progress" | "done" };
+  configurationTransitions?: { id: string; to: string; name: string; status: TaskRecord["status"]; requiredFieldIds: string[] }[];
+};
 export type Task = TaskCard & {
   description: string | null;
   reporter: Person;

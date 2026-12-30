@@ -2,6 +2,16 @@
 
 [Kiến trúc](architecture.md) · [Quy tắc nghiệp vụ](requirements.md) · [Kiểm thử](testing.md)
 
+## Cấu hình động
+
+Schema phiên bản 1 chấp nhận hai collection tùy chọn để đọc nguyên dữ liệu cũ.
+
+- `projectConfigurations` lưu projectId, version, activeRevision, draft và các revisions bất biến gồm cấu hình, người áp dụng và thời điểm.
+- `tasks.configured` lưu typeId, statusId, revision và values theo ID trường. Trường đã bỏ khỏi bố cục vẫn được giữ trong dữ liệu phiên bản và giá trị task.
+- `configurationEvents` ghi thay đổi trường, trạng thái và phiên bản cùng taskId, actorId, thời điểm và revision của lần ghi.
+
+Khi áp dụng lần đầu, lưu thêm phiên bản tương thích với trạng thái cũ. Task thuộc sprint đã đóng giữ phiên bản cũ. Task khác được ánh xạ sang phiên bản mới trong cùng lần ghi. Trạng thái nhóm được ánh xạ về trạng thái tương thích để báo cáo cũ tiếp tục tính đúng Done. Snapshot đã đóng giữ nguyên. Xem [thiết kế cấu hình](dynamic-configuration.md).
+
 ## Phạm vi lưu trữ
 
 Fastify chạy một tiến trình ghi, dùng một file `db.json` trong `DATA_DIR`. File chứa trạng thái hiện tại và lịch sử. Mỗi repository chỉ làm việc trên snapshot hoặc bản nháp được cấp. Service gọi nhiều repository trong cùng một lần ghi khi chuyển nhóm, xóa thành viên hoặc đóng sprint.

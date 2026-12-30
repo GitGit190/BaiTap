@@ -6,6 +6,26 @@ Mở [openapi.json](openapi.json) trong Swagger Editor hoặc nhập vào Postma
 
 Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID dạng UUID. Ví dụ rút gọn ID cho dễ đọc. `P` viết tắt cho `/projects/:projectId`, `C` cho `/projects/:projectId/teams/:teamId` và `T` cho `/tasks/:taskId`. Backend tra cặp từ hai ID. URL UI dùng project key và đổi sang ID từ danh sách dự án được phép.
 
+## Cấu hình biểu mẫu và quy trình
+
+| Method và route | Hành vi |
+| --- | --- |
+| `GET P/configuration` | Phiên bản và cấu hình đang áp dụng, hoặc `null` khi dùng luồng cũ. Cần VIEW_TASK. |
+| `GET P/configuration/draft` | Admin đọc bản nháp, phiên bản và cờ hasDraft. Chưa có bản nháp thì trả cấu hình hiện hành hoặc mẫu tương thích. |
+| `PUT P/configuration/draft` | Admin lưu cấu hình nháp với If-Match, dùng version 0 khi chưa có bản ghi. Không đổi hành vi đang chạy. |
+| `GET P/configuration/impact` | Admin xem số công việc và ID loại, trạng thái cần ánh xạ, cùng lỗi tham chiếu của bản nháp. |
+| `POST P/configuration/publish` | Admin áp dụng bản nháp với If-Match. Body gồm hai bảng ánh xạ ID `types` và `statuses`. Ghi cấu hình, task và lịch sử cùng lần lưu. |
+| `POST C/tasks` | Khi có cấu hình, nhận thêm `typeId` và `values` theo ID trường. Trạng thái đầu lấy từ workflow. |
+| `GET T/configuration` | Cấu hình và loại theo phiên bản của task, hoặc null cho task cũ. |
+| `PATCH T/configured-values` | Nhận map giá trị trường, dùng If-Match và EDIT_TASK. |
+| `PATCH T/task-type` | Nhận `typeId` và `values`, dùng If-Match và EDIT_TASK. Loại mới phải chứa trạng thái hiện tại. Giữ giá trị trường cũ. |
+| `PATCH T/transition` | Nhận `statusId`, `values` tùy chọn, dùng If-Match và CHANGE_STATUS. Kiểm tra chuyển tiếp, điều kiện và trường bắt buộc. |
+| `GET T/configuration-history` | Lịch sử giá trị, trạng thái và phiên bản, kèm người và thời điểm. |
+
+List nhận `statusId`, `customFieldId`, `customOperator` (eq, contains, gt, lt), `customValue` dạng JSON, `sortFieldId` và `sortDirection` (asc, desc). Tìm kiếm gồm mã, tiêu đề và giá trị tùy chỉnh khi dự án đã áp dụng cấu hình. Các tham số được xử lý trước phân trang.
+
+Task đã có cấu hình dùng `T/transition`; route `T/status` dành cho task theo luồng cũ. Xem [thiết kế](dynamic-configuration.md) và [OpenAPI](openapi.json).
+
 ## Quy ước chung
 
 - `200` trả đối tượng hoặc danh sách, `201` khi tạo, `204` khi xóa hoặc logout thành công không có body. Mọi route cần phiên trừ login và healthcheck.

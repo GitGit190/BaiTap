@@ -1,6 +1,8 @@
 import {
   id,
   status,
+  evaluateRule,
+  compatibleStatus,
   type TaskRecord,
   type TaskCard,
   type Task,
@@ -8,16 +10,23 @@ import {
 import { z } from "zod";
 import type { Db } from "../../database/schema";
 import { find, pageFields, person, type Context } from "../../hooks/authorize";
+import { configurationFor } from "../configuration/configuration.service";
 
 export const sprintFilter = z.union([id, z.literal("backlog")]).optional();
 export const listQuery = z.strictObject({
   ...pageFields,
   q: z.string().trim().optional(),
   status: status.optional(),
+  statusId: z.string().optional(),
   teamId: id.optional(),
   sprintId: sprintFilter,
   assigneeId: z.union([id, z.literal("unassigned")]).optional(),
   deleted: z.enum(["true", "false"]).optional(),
+  customFieldId: z.string().optional(),
+  customOperator: z.enum(["eq", "contains", "gt", "lt"]).optional(),
+  customValue: z.string().optional(),
+  sortFieldId: z.string().optional(),
+  sortDirection: z.enum(["asc", "desc"]).optional(),
 });
 export function filterTasks(
   tasks: TaskRecord[],
@@ -59,6 +68,18 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
     version,
     deletedAt,
   } = t;
+  const config = t.configured && configurationFor(ctx.db, pair.projectId, t.configured.revision);
+  const configurationStatus = config?.statuses.find((item) => item.id === t.configured?.statusId);
+  const type = config?.types.find((item) => item.id === t.configured?.typeId);
+  const configurationTransitions = type?.workflow.transitions.filter((edge) =>
+    edge.from === t.configured?.statusId &&
+    ctx.can(pair.projectId, "CHANGE_STATUS") &&
+    (edge.actor === "member" || (edge.actor === "assignee" ? t.assigneeId : t.reporterId) === ctx.user.id) &&
+    (evaluateRule(edge.condition, t.configured!.values) || edge.requiredFieldIds.length > 0),
+  ).flatMap(({ id, to, requiredFieldIds }) => {
+    const target = config?.statuses.find((s) => s.id === to);
+    return target ? [{ id, to, requiredFieldIds, name: target.name, status: compatibleStatus(target) }] : [];
+  });
   return {
     id,
     code,
@@ -71,6 +92,9 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
     version,
     deletedAt,
     teamId: pair.teamId,
+    ...(t.configured ? { configured: t.configured } : {}),
+    ...(configurationStatus ? { configurationStatus } : {}),
+    ...(configurationTransitions ? { configurationTransitions } : {}),
     ...(ctx.can(pair.projectId, "VIEW_SPRINT") ? { sprintId: t.sprintId } : {}),
   };
 }

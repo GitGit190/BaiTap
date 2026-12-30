@@ -1,5 +1,6 @@
 import { sprintRoutes } from "./modules/sprints/sprints.routes";
 import { taskRoutes } from "./modules/tasks/tasks.routes";
+import { configurationRoutes } from "./modules/configuration/configuration.routes";
 import { userDetailRoutes } from "./modules/users/user-detail.routes";
 import { endpoints } from "./hooks/authorize";
 import { projectRoutes } from "./modules/projects/projects.routes";
@@ -46,6 +47,7 @@ export async function buildApp(
   projectRoutes(endpoints(app, store));
   userDetailRoutes(endpoints(app, store));
   taskRoutes(endpoints(app, store));
+  configurationRoutes(endpoints(app, store));
   sprintRoutes(endpoints(app, store));
   return app;
 }

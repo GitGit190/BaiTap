@@ -7,7 +7,16 @@ import {
   text,
   type TaskRecord,
   type Permission,
+  compatibleStatus,
+  formDefaults,
+  fieldValuesSchema as valuesSchema,
 } from "@colen/shared";
+import {
+  addConfigurationEvent,
+  configurationFor,
+  setValues,
+} from "../configuration/configuration.service";
+import { configuredList } from "../configuration/configuration-list";
 import {
   ensure,
   find,
@@ -73,7 +82,27 @@ export function taskRoutes(route: Endpoint) {
     if (q.sprintId) ensure(ctx.can(p.id, "VIEW_SPRINT"));
     const pairs = ctx.allowed.filter((x) => x.projectId === p.id);
     if (q.teamId) find(pairs.find((x) => x.teamId === q.teamId));
-    const page = paginate(filterTasks(ctx.db.tasks, pairs, q), q);
+    const config = configurationFor(ctx.db, p.id);
+    let tasks = filterTasks(
+      ctx.db.tasks,
+      pairs,
+      config ? { ...q, q: undefined } : q,
+    );
+    if (config && q.q) {
+      const term = q.q.toLocaleLowerCase();
+      tasks = tasks.filter((task) =>
+        [
+          task.code,
+          task.title,
+          ...Object.values(task.configured?.values ?? {}).flat(),
+        ].some((value) =>
+          String(value ?? "")
+            .toLocaleLowerCase()
+            .includes(term),
+        ),
+      );
+    }
+    const page = paginate(configuredList(tasks, config, q), q);
     return { ...page, items: page.items.map((t) => card(ctx, t)) };
   });
   route("GET", C + "/board", (ctx) => {
@@ -107,7 +136,12 @@ export function taskRoutes(route: Endpoint) {
     C + "/tasks",
     (ctx) => {
       const pair = ctx.pair("VIEW_TASK", "CREATE_TASK");
-      const input = taskFields.parse(ctx.req.body);
+      const { typeId, values, ...input } = taskFields
+        .extend({
+          typeId: z.string().optional(),
+          values: valuesSchema.optional(),
+        })
+        .parse(ctx.req.body);
       if (input.assigneeId) {
         ctx.pair("ASSIGN_TASK");
         checkAssignment(ctx.db, pair.id, input.assigneeId);
@@ -117,6 +151,33 @@ export function taskRoutes(route: Endpoint) {
         checkSprint(ctx.db, pair.id, input.sprintId);
       }
       const task = newTask(ctx.project(), pair.id, ctx.user.id, ctx.now, input);
+      const config = configurationFor(ctx.db, pair.projectId);
+      if (config) {
+        const type = find(
+          config.types.find(
+            (item) => item.id === (typeId ?? config.types[0].id),
+          ),
+        );
+        const status = find(
+          config.statuses.find(
+            (item) => item.id === type.workflow.initialStatusId,
+          ),
+        );
+        const revision = find(
+          ctx.db.projectConfigurations?.find(
+            (item) => item.projectId === pair.projectId,
+          )?.activeRevision ?? undefined,
+        );
+        task.configured = {
+          typeId: type.id,
+          statusId: status.id,
+          revision,
+          values: formDefaults(config, type),
+        };
+        task.status = compatibleStatus(status);
+        setValues(ctx, task, values ?? {});
+        addConfigurationEvent(ctx, task, "status", "status", null, status.name);
+      } else ensure(!typeId && !values, 422, "CONFIGURATION_NOT_ACTIVE");
       ctx.db.tasks.push(task);
       record(ctx, task, null, "created");
       return detail(ctx, task);
@@ -157,6 +218,7 @@ export function taskRoutes(route: Endpoint) {
     );
   });
   change("PATCH", "/status", "CHANGE_STATUS", "statusChanged", (ctx, t) => {
+    ensure(!t.configured, 409, "USE_WORKFLOW_TRANSITION");
     const body = z.strictObject({ status }).parse(ctx.req.body);
     if (body.status !== t.status)
       checkSprint(ctx.db, t.projectTeamId, t.sprintId);

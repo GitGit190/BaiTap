@@ -146,6 +146,19 @@ Kiểm tra hai phía mỗi mốc 767/768, 1023/1024, 1279/1280 và 1535/1536 px.
 
 Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. Sau khi có quyết định mới, thêm ca riêng cho task ở sprint đã đóng.
 
+## Giai đoạn 2 · Cấu hình động
+
+R12–R23 là nguồn chuẩn cho các ca sau. Khi thay đổi hành vi, cập nhật kỳ vọng theo yêu cầu nghiệp vụ.
+
+| Ca | Phạm vi | Kỳ vọng | Bằng chứng |
+| --- | --- | --- | --- |
+| T27 | Loại, trường, bố cục, điều kiện | Kiểu dữ liệu và nhóm AND/OR được kiểm tra. Trường ẩn, bắt buộc và chỉ đọc tuân theo quy tắc | `packages/shared/src/task-configuration.test.ts` |
+| T28 | Bản nháp, áp dụng, chuyển tiếp và lịch sử | Bản nháp chưa tác động task. API chặn chuyển sai, kiểm tra trường bắt buộc, lưu lịch sử và lọc theo trường | `apps/api/tests/configuration.test.ts` |
+| T29 | Sơ đồ, Task và Board | Quản trị viên xem được sơ đồ React Flow trên desktop và mobile. Tạo task theo biểu mẫu và chuyển theo luồng | `e2e/configuration.spec.ts` |
+| T30 | Thay đổi cấu hình đã áp dụng | Yêu cầu ánh xạ loại còn được dùng, giữ phiên bản task thuộc sprint đã đóng và cho đổi loại tương thích | `apps/api/tests/configuration.test.ts` |
+
+Chạy `npx vitest run packages/shared/src/task-configuration.test.ts apps/api/tests/configuration.test.ts` cho T27–T28. Chạy `npx playwright test e2e/configuration.spec.ts` với trình duyệt Chromium đã cài cho T29. Dùng thư mục dữ liệu tạm như cấu hình Playwright.
+
 ## Kịch bản demo ngắn
 
 Ca [T01 về theme](../e2e/preferences.spec.ts) kiểm tra thêm màu nền và màu chữ thực tế được sinh từ utility Tailwind trong Light, Dark và chế độ System; không chỉ kiểm tra thuộc tính `data-theme`.
