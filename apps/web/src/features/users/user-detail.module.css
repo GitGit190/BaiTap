@@ -12,7 +12,7 @@
   @apply wrap-anywhere;
 }
 .entries > li + li {
-  @apply mt-2 pt-2;
+  @apply mt-3 pt-3;
   border-top: 1px solid var(--color-border-subtle);
 }
 .projectEntry {
@@ -54,12 +54,12 @@
 }
 .teamName {
   @apply truncate font-medium;
-  font-size: var(--text-size-13);
+  font-size: var(--text-size-12);
   line-height: 1.1;
 }
 .teamRole {
   @apply truncate text-text-muted font-normal;
-  font-size: var(--text-size-12);
+  font-size: 0.625rem;
   line-height: 1.1;
 }
 .historyRow {
