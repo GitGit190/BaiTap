@@ -20,10 +20,7 @@ test("T03 T24 clears private views after permission revocation and account switc
     await page.request.get("/api/v1/auth/me")
   ).json()) as SessionProfile;
   const project = profile.projects.find((p) => p.key === "COL")!;
-  await page
-    .getByRole("button", { name: "Colen Workspace", exact: true })
-    .click();
-  await page.locator(".workspace-project-directory").click();
+  await page.getByRole("link", { name: "Colen Workspace" }).click();
   await page.locator(".task-link").first().click();
   await page.getByRole("button", { name: "Sửa", exact: true }).click();
   await page.getByLabel("Tiêu đề", { exact: true }).fill("Private draft");
@@ -59,10 +56,7 @@ test("T03 T24 clears private views after permission revocation and account switc
   await expect(page).toHaveURL(/\/login$/);
   await expect(page.getByRole("button", { name: "Đăng nhập" })).toBeVisible();
   await signIn(page, "viewer");
-  await page
-    .getByRole("button", { name: "Colen Workspace", exact: true })
-    .click();
-  await page.locator(".workspace-project-directory").click();
+  await page.getByRole("link", { name: "Colen Workspace" }).click();
   await page.locator(".task-link").first().click();
   const dialog = page.getByRole("dialog");
   await expect(

@@ -9,9 +9,8 @@ async function login(page: Page, admin = false) {
     .click({ timeout: 30000 });
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await page
-    .getByRole("button", { name: "Colen Workspace", exact: true })
+    .getByRole("link", { name: "Colen Workspace" })
     .click({ timeout: 30000 });
-  await page.locator(".workspace-project-directory").click();
   await expect(page.locator(".task-link").first()).toBeVisible({
     timeout: 30000,
   });
