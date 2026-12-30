@@ -63,6 +63,23 @@ test("configures a workflow and uses its form on the board", async ({
   await page.goto("/projects/FLOWTEST/settings/configuration");
   await page.getByRole("button", { name: "Quy trình", exact: true }).click();
   await expect(page.locator(".react-flow__node")).toHaveCount(4);
+  const node = page.locator(".react-flow__node").first();
+  const box = (await node.boundingBox())!;
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(
+    box.x + box.width / 2 + 45,
+    box.y + box.height / 2 + 45,
+    { steps: 10 },
+  );
+  await page.mouse.up();
+  await page.getByRole("button", { name: "Lưu bản nháp", exact: true }).click();
+  await expect
+    .poll(async () => {
+      const response = await page.request.get(path + "/configuration/draft");
+      return (await response.json()).config.types[0].workflow.positions.TODO;
+    })
+    .not.toEqual(config.types[0].workflow.positions.TODO);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await page.goto(`/projects/FLOWTEST/teams/${teamId}/board`);
