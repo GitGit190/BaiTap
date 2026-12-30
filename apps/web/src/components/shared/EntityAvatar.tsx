@@ -67,7 +67,7 @@ export function EntityAvatar({
                   disabled={isLoading}
                   onClick={() => void choose(id as AvatarId)}
                 >
-                  <SystemAvatar avatarId={id as AvatarId} size={44} />
+                  <SystemAvatar avatarId={id as AvatarId} size={36} />
                   {selected && (
                     <span className="system-avatar-selected" aria-hidden="true">
                       <CheckIcon />
