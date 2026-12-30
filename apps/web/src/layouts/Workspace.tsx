@@ -13,7 +13,7 @@ import {
 } from "./sidebar-preferences";
 import { Choice } from "@/components/ui/Controls";
 import { Preferences } from "@/components/shared/Preferences";
-import { Brand } from "@/components/shared/Brand";
+import { WorkspaceProjectSelector } from "./WorkspaceProjectSelector";
 import { EntityAvatar } from "@/components/shared/EntityAvatar";
 import { Session, AccountMenu } from "@/features/auth/Session";
 import type { SessionProfile, Project, ProjectTeam } from "@colen/shared";
@@ -225,9 +225,7 @@ function Frame({
     <div className="workspace">
       <aside className="rail">
         <div className="rail-header">
-          <Link className="rail-brand" href="/projects">
-            <Brand />
-          </Link>
+          <WorkspaceProjectSelector profile={profile} project={project} />
           {compact && <WorkspaceAccount user={profile.user} compact />}
         </div>
         {compact ? (

@@ -9,8 +9,9 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
     .tap({ timeout: 30000 });
   await page.getByRole("button", { name: "Đăng nhập" }).tap();
   await page
-    .getByRole("link", { name: "Colen Workspace", exact: true })
+    .getByRole("button", { name: "Colen Workspace", exact: true })
     .tap({ timeout: 30000 });
+  await page.locator(".workspace-project-directory").tap();
   await page.waitForURL("**/list");
   const navigation = page.getByRole("button", { name: "Điều hướng" });
   await expect(navigation).toHaveAttribute("aria-expanded", "false");
@@ -60,7 +61,10 @@ test("T24 puts navigation below the logo and account preferences in the top row"
   await page.getByRole("button", { name: "Đăng nhập" }).tap();
   await page.waitForURL("**/projects");
 
-  const logo = page.getByRole("link", { name: "Colen", exact: true });
+  const logo = page.getByRole("button", {
+    name: "Colen Workspace",
+    exact: true,
+  });
   const navigation = page.getByRole("button", { name: "Điều hướng" });
   const account = page.getByRole("button", { name: "Tùy chọn tài khoản" });
   const { user } = await (await page.request.get("/api/v1/auth/me")).json();

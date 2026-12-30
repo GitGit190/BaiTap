@@ -1,5 +1,7 @@
 {
   "language": "Language",
+  "workspaceName": "Colen Workspace",
+  "loadMore": "Load more",
   "navigation": "Navigation",
   "darkMode": "Dark mode",
   "ready": "Connected",

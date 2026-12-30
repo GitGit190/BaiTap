@@ -1,5 +1,9 @@
 # Kế hoạch kiểm thử và demo
 
+## Bộ chọn dự án trên thanh điều hướng
+
+`e2e/workspace-selector.spec.ts` kiểm tra hiển thị khi rê chuột, giữ popup sau khi bấm, đóng khi bấm ra ngoài, tìm kiếm của Admin và danh sách của Member. Hai ca đã đạt trên Chrome với bản production và dữ liệu tạm.
+
 [Kế hoạch](implementation-plan.md) · [Nghiệp vụ](requirements.md) · [API](api.md)
 
 ## Kết quả kiểm tra local · 16/12/2026

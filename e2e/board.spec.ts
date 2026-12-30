@@ -9,8 +9,9 @@ async function board(page: Page, admin = false) {
     .click({ timeout: 30000 });
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await page
-    .getByRole("link", { name: "Colen Workspace", exact: true })
+    .getByRole("button", { name: "Colen Workspace", exact: true })
     .click({ timeout: 30000 });
+  await page.locator(".workspace-project-directory").click();
   await page.getByRole("link", { name: "Bảng công việc" }).click();
   await page.waitForURL("**/board");
   const team = page.getByRole("combobox", { name: "Nhóm", exact: true });
