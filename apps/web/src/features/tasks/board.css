@@ -23,8 +23,8 @@
 }
 .canvas .lane h2 {
   font: var(--font-weight-semibold)
-    var(--text-size-14)/var(--leading-type-20) var(--font-sans);
-  @apply flex items-center gap-related sticky top-0;
+    var(--text-size-13)/var(--leading-type-18) var(--font-sans);
+  @apply flex items-center gap-related sticky top-0 text-text-muted;
   z-index: 1;
   background: inherit;
   padding: 12px 8px 8px;
