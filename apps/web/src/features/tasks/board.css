@@ -2,7 +2,7 @@
 .board {
   @apply grid;
   grid-template-columns: repeat(4, minmax(var(--spacing-lane), 1fr));
-  @apply items-stretch gap-3 overflow-auto;
+  @apply items-start gap-3 overflow-auto;
   scroll-snap-type: x proximity;
   max-height: calc(85dvh);
   @apply pb-2;
