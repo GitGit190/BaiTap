@@ -85,7 +85,7 @@ export function UserDetail({
             <ul className={styles.entries}>
               {teams.map((team) => (
                 <li key={team.id}>
-                  <strong className="inline-flex items-center gap-2">
+                  <div className={styles.teamMembership}>
                     <EntityAvatar
                       avatarId={team.avatarId}
                       name={team.name}
@@ -93,12 +93,14 @@ export function UserDetail({
                       canEdit={scope.admin}
                       size={28}
                     />
-                    {team.name}
-                  </strong>
-                  <p className="subtle">
-                    {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
-                    {team.jobTitle && ` · ${team.jobTitle}`}
-                  </p>
+                    <div className={styles.teamText}>
+                      <strong>{team.name}</strong>
+                      <p className={styles.teamRole}>
+                        {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
+                        {team.jobTitle && ` · ${team.jobTitle}`}
+                      </p>
+                    </div>
+                  </div>
                 </li>
               ))}
             </ul>
@@ -129,7 +131,7 @@ export function UserDetail({
                     <ul className="mt-1 text-sm">
                       {membership.teams.map((team) => (
                         <li key={team.id}>
-                          <span className="inline-flex items-center gap-2">
+                          <div className={styles.teamMembership}>
                             <EntityAvatar
                               avatarId={team.avatarId}
                               name={team.name}
@@ -137,9 +139,13 @@ export function UserDetail({
                               canEdit={scope.admin}
                               size={24}
                             />
-                            {team.name}
-                          </span>
-                          {team.jobTitle && ` · ${team.jobTitle}`}
+                            <div className={styles.teamText}>
+                              <span>{team.name}</span>
+                              {team.jobTitle && (
+                                <p className={styles.teamRole}>{team.jobTitle}</p>
+                              )}
+                            </div>
+                          </div>
                         </li>
                       ))}
                     </ul>

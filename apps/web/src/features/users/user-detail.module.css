@@ -15,6 +15,20 @@
   @apply mt-2 pt-2;
   border-top: 1px solid var(--color-border-subtle);
 }
+.teamMembership {
+  @apply flex items-start gap-2;
+}
+.teamMembership > :first-child {
+  @apply shrink-0;
+}
+.teamText {
+  @apply grid min-w-0;
+}
+.teamRole {
+  @apply text-text-muted font-normal;
+  font-size: var(--text-size-12);
+  line-height: var(--leading-type-16);
+}
 .historyRow {
   @apply flex flex-wrap items-center gap-2;
 }
