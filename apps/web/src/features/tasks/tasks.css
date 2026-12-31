@@ -216,6 +216,9 @@
     var(--font-sans);
   @apply wrap-anywhere;
 }
+.task-link.deferred-title:not(:hover):not(:focus-visible) {
+  @apply text-text-muted;
+}
 .task-link code,
 .ticket code {
   font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)

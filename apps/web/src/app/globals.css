@@ -170,7 +170,6 @@
   --z-index-layer-overlay: 40;
   --z-index-layer-floating: 50;
   --z-index-layer-notice: 60;
-  --brightness-deferred: 0.9;
   --duration-instant: 0ms;
   --duration-toggle: 150ms;
   --duration-reveal: 200ms;

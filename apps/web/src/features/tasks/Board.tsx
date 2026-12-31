@@ -216,19 +216,22 @@ function Ticket({
   const sprint = sprints?.find((s) => s.id === task.sprintId);
   const movable = editable && sprint?.state !== "COMPLETED";
   const ahead = distance(sprints ?? [], task.sprintId);
+  const deferredTitle = !task.sprintId || (!!active && ahead > 0);
   const assigneeName = person?.displayName ?? t("unassigned");
   return (
     <DraggableTicket
       task={task}
       saving={saving}
       movable={movable}
-      dim={!!active && task.sprintId !== active.id}
     >
       <div className="ticket-head">
         <code>{task.code}</code>
         <Priority value={task.priority} />
       </div>
-      <button className="task-link" onClick={() => open(task.id)}>
+      <button
+        className={deferredTitle ? "task-link deferred-title" : "task-link"}
+        onClick={() => open(task.id)}
+      >
         {task.title}
       </button>
       {sprints && (
@@ -280,13 +283,11 @@ function DraggableTicket({
   task,
   saving,
   movable,
-  dim,
   children,
 }: {
   task: TaskCard;
   saving: boolean;
   movable: boolean;
-  dim: boolean;
   children: React.ReactNode;
 }) {
   const { listeners, setNodeRef, isDragging } = useDraggable({
@@ -301,9 +302,7 @@ function DraggableTicket({
       data-code={task.code}
       aria-busy={saving}
       ref={setNodeRef}
-      className={
-        "ticket panel" + (dim ? " dim" : "") + (isDragging ? " dragging" : "")
-      }
+      className={"ticket panel" + (isDragging ? " dragging" : "")}
     >
       {children}
     </article>

@@ -31,10 +31,6 @@
 }
 .ticket {
   @apply p-inset-compact rounded-surface grid gap-related wrap-anywhere;
-  transition: filter var(--duration-feedback);
-}
-.ticket.dim:not(:hover):not(:focus-within) {
-  filter: brightness(var(--brightness-deferred));
 }
 .ticket:hover,
 .ticket:focus-within {
