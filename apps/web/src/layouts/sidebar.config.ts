@@ -13,6 +13,10 @@ import type { Permission, Project, SessionProfile } from "@colen/shared";
 import type { ComponentType, SVGProps } from "react";
 import TeamsIcon from "@/assets/icons/Teams.svg";
 
+type NavigationIcon = ComponentType<
+  Pick<SVGProps<SVGSVGElement>, "width" | "height" | "aria-hidden">
+>;
+
 type Role = SessionProfile["user"]["role"];
 type SidebarScope = {
   role: Role;
@@ -31,7 +35,7 @@ type Visibility = {
 };
 type SidebarItem = Visibility & {
   labelKey: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  icon: NavigationIcon;
   href: string | ((context: SidebarContext) => string);
 };
 type SidebarGroupConfig = Visibility & {
@@ -43,7 +47,7 @@ type SidebarGroupConfig = Visibility & {
 };
 export type ResolvedSidebarItem = {
   labelKey: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
+  icon: NavigationIcon;
   href: string;
 };
 export type ResolvedSidebarGroup = {
