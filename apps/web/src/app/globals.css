@@ -298,10 +298,14 @@ button,
   @apply min-w-(--radix-select-trigger-width) max-h-(--radix-select-content-available-height) z-layer-floating overflow-auto;
 }
 .option {
-  @apply flex;
+  @apply flex cursor-pointer;
   outline: none;
 }
 .option[data-highlighted] {
+  outline: none;
+  box-shadow: none;
+}
+.option[data-highlighted]:focus-visible:not(:hover) {
   outline: 2px solid var(--color-focus-ring);
   outline-offset: -2px;
 }

@@ -7,12 +7,15 @@ export type MembershipImpact = {
     title: string;
     completed: boolean;
     projectTeamId: string;
+    teamName: string;
+    projectName: string;
   }[];
   members: {
     id: string;
     displayName: string;
     projectTeamId: string;
     teamName: string;
+    projectName: string;
     jobTitle: string | null;
   }[];
 };

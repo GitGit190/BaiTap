@@ -3,6 +3,56 @@ import type { MembershipImpact } from "@colen/shared";
 import { fixture } from "./fixture";
 import { persist } from "../src/database/jsonStore";
 
+it("transfers a task in another team and leaves unconnected tasks unassigned", async () => {
+  const login = await fixture();
+  const admin = await login("admin");
+  const team = admin.profile.projects[0].teams[1];
+  const pair = admin.project + "/teams/" + team.teamId;
+  const members = (await admin.call("GET", pair + "/members")).json<
+    { id: string }[]
+  >();
+  const [departing] = members;
+  const projectMembers = (await admin.call("GET", admin.project + "/members")).json<{ user: { id: string } }[]>();
+  const replacement = projectMembers.find((member) => member.user.id !== departing.id)!.user;
+  expect((await admin.call("PUT", "/teams/" + team.teamId + "/members/" + replacement.id, { jobTitle: null })).statusCode).toBe(200);
+  expect((await admin.call("PUT", pair + "/members/" + replacement.id)).statusCode).toBe(200);
+  const create = async (title: string) => {
+    const response = await admin.call("POST", pair + "/tasks", {
+      title,
+      assigneeId: departing.id,
+    });
+    expect(response.statusCode).toBe(201);
+    return response.json<{ id: string }>();
+  };
+  const connected = await create("Connected task");
+  const unconnected = await create("Unconnected task");
+  const path =
+    "/users/" + departing.id + "/project-memberships/" + team.projectId;
+  const impact = (
+    await admin.call("GET", path + "/impact")
+  ).json<MembershipImpact>();
+  expect(
+    impact.members.some(
+      (m) => m.projectTeamId === team.id && m.id === replacement.id,
+    ),
+  ).toBe(true);
+  expect(
+    (
+      await admin.call("POST", path + "/remove", {
+        keepCompleted: true,
+        reassignOpen: true,
+        assignments: [{ taskId: connected.id, userId: replacement.id }],
+      })
+    ).statusCode,
+  ).toBe(204);
+  expect(
+    (await admin.call("GET", "/tasks/" + connected.id)).json().assigneeId,
+  ).toBe(replacement.id);
+  expect(
+    (await admin.call("GET", "/tasks/" + unconnected.id)).json().assigneeId,
+  ).toBeNull();
+}, 30000);
+
 it("keeps completed assignments and transfers unfinished tasks when removing a project member", async () => {
   const login = await fixture();
   const admin = await login("admin");

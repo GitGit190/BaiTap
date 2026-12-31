@@ -10,7 +10,8 @@
   "reassignOpen": "Gán công việc chưa hoàn thành cho thành viên mới",
   "selectAll": "Chọn tất cả công việc",
   "selected": "Đã chọn {count} công việc",
-  "flowHelp": "Chọn công việc rồi nối với thành viên cùng nhóm dự án. Khi chọn nhiều, dùng điểm nối của vùng chọn. Bạn cũng có thể bấm vào thành viên.",
+  "flowHelp": "Nối công việc với thành viên cùng nhóm dự án. Chọn nhiều để dùng điểm nối của vùng chọn. Bấm đường nối để xóa. Công việc chưa nối sẽ được bỏ gán.",
+  "removeConnection": "Xóa đường nối",
   "noEligibleMembers": "Một số công việc chưa có thành viên khác trong nhóm dự án để nhận.",
   "confirmRemove": "Xác nhận gỡ"
 }

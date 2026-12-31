@@ -201,10 +201,13 @@ Dùng viền subtle kèm shadow trên Dark. Thứ tự z-index từ thấp lên 
 | --- | --- |
 | Input, Select | Nền raised, viền control, chữ primary. Lỗi có viền danger và thông báo cạnh trường. Giữ vòng focus khi lỗi. |
 | Checkbox, Radio | Dấu chọn 16 px, vùng chạm bao gồm label. Phân biệt checked, unchecked và indeterminate bằng hình dạng. |
+| Dropdown, Select | Mục có thể chọn dùng con trỏ pointer và nền surface-hover khi rê chuột. Không thêm viền hoặc bóng khi hover. Giữ chỉ báo focus-visible cho thao tác bàn phím. |
 | Table, List | Tiêu đề cột dùng label, ô dùng body. Hover dùng surface-hover, chọn dùng surface-selected và dấu kiểm. |
 | Card, cột Board | Cột dùng nền page. Thẻ dùng raised, inset-compact và shadow-raised. Khi kéo đổi sang shadow-dragging. `--brightness-deferred` bằng 0.9 cho thẻ ngoài sprint, trả về 1 khi hover hoặc focus-within. Giữ rõ focus và tương phản trong cả hai theme. |
 | Dialog, drawer | Nền raised, lớp phủ scrim, shadow-overlay và cỡ tiêu đề theo bảng typography. Trả focus về điểm mở khi đóng. |
 | Toast | Nền raised, chữ primary, icon theo mức độ. Lỗi cần xử lý vẫn hiện cạnh trường hoặc thẻ sau khi toast biến mất. |
+
+Trong hộp gỡ thành viên, hai lựa chọn xử lý task Done hiển thị dạng checkbox loại trừ nhau. Nhãn giữ người phụ trách hiện tại dùng màu primary. Sơ đồ gán có vùng tương tác đường nối rộng 32 px. Khi rê vào đường nối, đường và con trỏ hình kéo chuyển đỏ. Bấm đường nối để bỏ gán task.
 
 | Token | Thời lượng | Dùng khi |
 | --- | ---: | --- |

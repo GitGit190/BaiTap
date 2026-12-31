@@ -35,7 +35,6 @@ export function MembershipRemoval({
   const required = (query.currentData?.tasks ?? []).filter((task) =>
     task.completed ? !keepCompleted : reassignOpen,
   );
-  const complete = required.every((task) => !!assignments[task.id]);
   const members = query.currentData?.members ?? [];
   const missingMembers = required.some(
     (task) =>
@@ -43,8 +42,7 @@ export function MembershipRemoval({
   );
 
   async function remove() {
-    if (!query.currentData || query.isFetching || !complete || isLoading)
-      return;
+    if (!query.currentData || query.isFetching || isLoading) return;
     await write(
       {
         url: membershipPath(userId, target) + "/remove",
@@ -52,10 +50,12 @@ export function MembershipRemoval({
         data: {
           keepCompleted,
           reassignOpen,
-          assignments: required.map((task) => ({
-            taskId: task.id,
-            userId: assignments[task.id],
-          })),
+          assignments: required
+            .filter((task) => assignments[task.id])
+            .map((task) => ({
+              taskId: task.id,
+              userId: assignments[task.id],
+            })),
         },
       },
       close,
@@ -90,23 +90,19 @@ export function MembershipRemoval({
             <p>{t("impact", { count: query.currentData.tasks.length })}</p>
             <fieldset className="stack">
               <legend>{t("completedQuestion")}</legend>
-              <div className="flex flex-wrap gap-2">
-                <button
-                  type="button"
-                  className={keepCompleted ? "primary" : styles.outline}
-                  aria-pressed={keepCompleted}
-                  onClick={() => setKeepCompleted(true)}
-                >
-                  {t("keepCompleted")}
-                </button>
-                <button
-                  type="button"
-                  className={keepCompleted ? styles.outline : "primary"}
-                  aria-pressed={!keepCompleted}
-                  onClick={() => setKeepCompleted(false)}
-                >
-                  {t("transferCompleted")}
-                </button>
+              <div className="stack">
+                <div className={styles.primaryChoice}>
+                  <Check
+                    label={t("keepCompleted")}
+                    checked={keepCompleted}
+                    onChange={() => setKeepCompleted(true)}
+                  />
+                </div>
+                <Check
+                  label={t("transferCompleted")}
+                  checked={!keepCompleted}
+                  onChange={() => setKeepCompleted(false)}
+                />
               </div>
             </fieldset>
             <Check
@@ -126,6 +122,13 @@ export function MembershipRemoval({
                     ...Object.fromEntries(taskIds.map((id) => [id, userId])),
                   }))
                 }
+                onClear={(taskId) =>
+                  setAssignments((previous) => {
+                    const next = { ...previous };
+                    delete next[taskId];
+                    return next;
+                  })
+                }
               />
             )}
             {missingMembers && <p role="alert">{t("noEligibleMembers")}</p>}
@@ -139,7 +142,7 @@ export function MembershipRemoval({
               </button>
               <button
                 className="primary"
-                disabled={!complete || isLoading || query.isFetching}
+                disabled={isLoading || query.isFetching}
                 onClick={() => void remove()}
               >
                 {isLoading ? c("loading") : t("confirmRemove")}

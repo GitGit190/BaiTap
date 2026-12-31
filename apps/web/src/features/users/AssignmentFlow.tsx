@@ -17,23 +17,37 @@ import { Check } from "@/components/ui/Controls";
 import styles from "./membership.module.css";
 
 type TaskData = {
+  projectTeamId: string;
   label: string;
+  detail: string;
   checked: boolean;
   hideHandle: boolean;
   onCheck: (checked: boolean) => void;
+  onClear?: () => void;
 };
 type TaskNode = Node<TaskData, "task">;
-type MemberNode = Node<{ label: string; detail: string }, "member">;
+type MemberNode = Node<{ label: string; detail: string; projectTeamId: string }, "member">;
 type GroupNode = Node<{ label: string }, "group">;
 
 function TaskCard({ data }: NodeProps<TaskNode>) {
+  const t = useTranslations("membership");
   return (
-    <div className={`${styles.node} ${data.checked ? styles.checked : ""}`}>
+    <div className={`${styles.node} ${data.checked ? styles.checked : ""}`} data-project-team-id={data.projectTeamId}>
       <Check
         label={data.label}
         checked={data.checked}
         onChange={data.onCheck}
       />
+      <span className={styles.nodeDetail}>{data.detail}</span>
+      {data.onClear && (
+        <button
+          type="button"
+          className="sr-only focus:not-sr-only"
+          onClick={data.onClear}
+        >
+          {t("removeConnection")}
+        </button>
+      )}
       <Handle
         type="source"
         position={Position.Right}
@@ -45,15 +59,17 @@ function TaskCard({ data }: NodeProps<TaskNode>) {
     </div>
   );
 }
+
 function MemberCard({ data }: NodeProps<MemberNode>) {
   return (
-    <div className={styles.node}>
+    <div className={styles.node} data-project-team-id={data.projectTeamId}>
       <Handle type="target" position={Position.Left} />
       <strong>{data.label}</strong>
-      <span className="subtle">{data.detail}</span>
+      <span className={styles.nodeDetail}>{data.detail}</span>
     </div>
   );
 }
+
 function GroupCard({ data }: NodeProps<GroupNode>) {
   return (
     <div className={styles.group} aria-label={data.label}>
@@ -61,22 +77,30 @@ function GroupCard({ data }: NodeProps<GroupNode>) {
     </div>
   );
 }
+
 const nodeTypes = { task: TaskCard, member: MemberCard, group: GroupCard };
-const rowHeight = 82;
+const rowHeight = 90;
+const taskNodeId = (id: string) => "task_" + id;
+const memberNodeId = (pairId: string, id: string) =>
+  "member_" + pairId + "_" + id;
 
 export function AssignmentFlow({
   tasks,
   members,
   assignments,
   onAssign,
+  onClear,
 }: {
   tasks: MembershipImpact["tasks"];
   members: MembershipImpact["members"];
   assignments: Record<string, string>;
   onAssign: (taskIds: string[], userId: string) => void;
+  onClear: (taskId: string) => void;
 }) {
   const t = useTranslations("membership");
+  const taskText = useTranslations("tasks");
   const [selected, setSelected] = useState<Set<string>>(() => new Set());
+  const [invalid, setInvalid] = useState(false);
   const selectedTasks = tasks.filter((task) => selected.has(task.id));
   const multiple = selectedTasks.length > 1;
   function check(id: string, checked: boolean) {
@@ -86,30 +110,43 @@ export function AssignmentFlow({
       else next.delete(id);
       return next;
     });
+    setInvalid(false);
   }
   const taskNodes: TaskNode[] = tasks.map((task, index) => ({
-    id: "task:" + task.id,
+    id: taskNodeId(task.id),
     type: "task",
     position: { x: 16, y: 16 + index * rowHeight },
     draggable: false,
     selectable: false,
     zIndex: 2,
     data: {
+        projectTeamId: task.projectTeamId,
       label: task.code + " · " + task.title,
+      detail: [
+        task.projectName,
+        task.teamName,
+        !assignments[task.id] && taskText("unassigned"),
+      ]
+        .filter(Boolean)
+        .join(" · "),
       checked: selected.has(task.id),
       hideHandle: multiple && selected.has(task.id),
       onCheck: (checked) => check(task.id, checked),
+      onClear: assignments[task.id] ? () => onClear(task.id) : undefined,
     },
   }));
   const memberNodes: MemberNode[] = members.map((member, index) => ({
-    id: "member:" + member.projectTeamId + ":" + member.id,
+    id: memberNodeId(member.projectTeamId, member.id),
     type: "member",
     position: { x: 350, y: 16 + index * rowHeight },
     draggable: false,
     selectable: false,
     data: {
+        projectTeamId: member.projectTeamId,
       label: member.displayName,
-      detail: [member.teamName, member.jobTitle].filter(Boolean).join(" · "),
+      detail: [member.projectName, member.teamName, member.jobTitle]
+        .filter(Boolean)
+        .join(" · "),
     },
   }));
   const indices = tasks.flatMap((task, index) =>
@@ -127,8 +164,7 @@ export function AssignmentFlow({
           style: {
             width: 286,
             height:
-              (Math.max(...indices) - Math.min(...indices)) * rowHeight + 80,
-            pointerEvents: "none",
+              (Math.max(...indices) - Math.min(...indices)) * rowHeight + 84,
           },
           data: { label: t("selected", { count: selectedTasks.length }) },
         },
@@ -139,42 +175,62 @@ export function AssignmentFlow({
     return userId
       ? [
           {
-            id: "assignment:" + task.id,
-            source: "task:" + task.id,
-            target: "member:" + task.projectTeamId + ":" + userId,
+            id: "assignment_" + task.id,
+            source: taskNodeId(task.id),
+            target: memberNodeId(task.projectTeamId, userId),
             selectable: false,
+            interactionWidth: 32,
           },
         ]
       : [];
   });
+  function assign(ids: string[], target: string, group = false) {
+    const member = members.find(
+      (item) => memberNodeId(item.projectTeamId, item.id) === target,
+    );
+    if (!member || !ids.length) return;
+    if (
+      !ids.every((id) => {
+        const task = tasks.find((item) => item.id === id);
+        if (!task) return false;
+        if (!group) return task.projectTeamId === member.projectTeamId;
+        return members.some(
+          (item) =>
+            item.id === member.id && item.projectTeamId === task.projectTeamId,
+        );
+      })
+    ) {
+      setInvalid(true);
+      return;
+    }
+    setInvalid(false);
+    onAssign(ids, member.id);
+  }
   function connect(connection: Connection) {
-    const member = memberNodes.find((node) => node.id === connection.target);
-    if (!member) return;
-    const [, pairId, userId] = member.id.split(":");
-    const sourceId = connection.source.startsWith("task:")
-      ? connection.source.slice(5)
-      : "";
     const ids =
       connection.source === "selection"
         ? selectedTasks.map((task) => task.id)
-        : sourceId
-          ? [sourceId]
-          : [];
-    const valid = ids.filter((id) =>
-      tasks.some((task) => task.id === id && task.projectTeamId === pairId),
-    );
-    if (valid.length === ids.length && valid.length) onAssign(valid, userId);
+        : tasks
+            .filter((task) => taskNodeId(task.id) === connection.source)
+            .map((task) => task.id);
+    assign(ids, connection.target, connection.source === "selection");
   }
   return (
     <div className="stack">
       <Check
         label={t("selectAll")}
         checked={tasks.length > 0 && selectedTasks.length === tasks.length}
-        onChange={(checked) =>
-          setSelected(new Set(checked ? tasks.map((task) => task.id) : []))
-        }
+        onChange={(checked) => {
+          setSelected(new Set(checked ? tasks.map((task) => task.id) : []));
+          setInvalid(false);
+        }}
       />
       <p className="subtle">{t("flowHelp")}</p>
+      {invalid && (
+        <p role="alert" className="text-danger">
+          {taskText("assigneeOutsideTeam")}
+        </p>
+      )}
       <div className={styles.flowScroll}>
         <div
           className={styles.flow}
@@ -198,16 +254,20 @@ export function AssignmentFlow({
             minZoom={1}
             maxZoom={1}
             onConnect={connect}
+            onEdgeClick={(_, edge) => {
+              const task = tasks.find(
+                (item) => "assignment_" + item.id === edge.id,
+              );
+              if (task) onClear(task.id);
+            }}
             onNodeClick={(_, node) => {
-              if (node.type !== "member" || !selectedTasks.length) return;
-              const [, pairId, userId] = node.id.split(":");
-              if (selectedTasks.every((task) => task.projectTeamId === pairId))
-                onAssign(
+              if (node.type === "member")
+                assign(
                   selectedTasks.map((task) => task.id),
-                  userId,
+                  node.id,
+                  selectedTasks.length > 1,
                 );
             }}
-            proOptions={{ hideAttribution: true }}
           />
         </div>
       </div>

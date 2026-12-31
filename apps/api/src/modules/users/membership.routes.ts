@@ -43,13 +43,21 @@ function impact(ctx: Context, target: MembershipTarget): MembershipImpact {
         task.assigneeId === userId &&
         !task.deletedAt,
     )
-    .map((task) => ({
-      id: task.id,
-      code: task.code,
-      title: task.title,
-      completed: task.status === "DONE",
-      projectTeamId: task.projectTeamId,
-    }));
+    .map((task) => {
+      const pair = find(pairs.find((p) => p.id === task.projectTeamId));
+      return {
+        id: task.id,
+        code: task.code,
+        title: task.title,
+        completed: task.status === "DONE",
+        projectTeamId: task.projectTeamId,
+        teamName: find(ctx.db.teams.find((team) => team.id === pair.teamId))
+          .name,
+        projectName: find(
+          ctx.db.projects.find((project) => project.id === pair.projectId),
+        ).name,
+      };
+    });
   const members = ctx.db.projectTeamMembers.flatMap((membership) => {
     if (!pairIds.has(membership.projectTeamId) || membership.userId === userId)
       return [];
@@ -68,6 +76,9 @@ function impact(ctx: Context, target: MembershipTarget): MembershipImpact {
         displayName: user.displayName,
         projectTeamId: pair.id,
         teamName: team.name,
+        projectName: find(
+          ctx.db.projects.find((project) => project.id === pair.projectId),
+        ).name,
         jobTitle: roster.jobTitle,
       },
     ];
@@ -107,13 +118,13 @@ export function membershipRoutes(route: Endpoint) {
         const required = current.tasks.filter((task) =>
           task.completed ? !input.keepCompleted : input.reassignOpen,
         );
-        ensure(assignments.size === required.length, 422, "INVALID_REQUEST");
-        for (const task of required) {
+        for (const [taskId, userId] of assignments) {
+          const task = find(required.find((item) => item.id === taskId));
           ensure(
             current.members.some(
               (member) =>
                 member.projectTeamId === task.projectTeamId &&
-                member.id === assignments.get(task.id),
+                member.id === userId,
             ),
             422,
             "ASSIGNEE_OUTSIDE_TEAM",

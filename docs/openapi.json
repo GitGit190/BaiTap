@@ -106,7 +106,9 @@
                           "code",
                           "title",
                           "completed",
-                          "projectTeamId"
+                          "projectTeamId",
+                          "teamName",
+                          "projectName"
                         ],
                         "properties": {
                           "id": {
@@ -119,6 +121,8 @@
                           "title": {
                             "type": "string"
                           },
+                          "teamName": { "type": "string" },
+                          "projectName": { "type": "string" },
                           "completed": {
                             "type": "boolean"
                           },
@@ -139,6 +143,7 @@
                           "displayName",
                           "projectTeamId",
                           "teamName",
+                          "projectName",
                           "jobTitle"
                         ],
                         "properties": {
@@ -156,6 +161,7 @@
                           "teamName": {
                             "type": "string"
                           },
+                          "projectName": { "type": "string" },
                           "jobTitle": {
                             "type": "string",
                             "nullable": true
@@ -298,7 +304,9 @@
                           "code",
                           "title",
                           "completed",
-                          "projectTeamId"
+                          "projectTeamId",
+                          "teamName",
+                          "projectName"
                         ],
                         "properties": {
                           "id": {
@@ -311,6 +319,8 @@
                           "title": {
                             "type": "string"
                           },
+                          "teamName": { "type": "string" },
+                          "projectName": { "type": "string" },
                           "completed": {
                             "type": "boolean"
                           },
@@ -331,6 +341,7 @@
                           "displayName",
                           "projectTeamId",
                           "teamName",
+                          "projectName",
                           "jobTitle"
                         ],
                         "properties": {
@@ -348,6 +359,7 @@
                           "teamName": {
                             "type": "string"
                           },
+                          "projectName": { "type": "string" },
                           "jobTitle": {
                             "type": "string",
                             "nullable": true

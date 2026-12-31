@@ -19,6 +19,7 @@
   "HIGH": "High",
   "HIGHEST": "Highest",
   "unassigned": "Unassigned",
+  "assigneeOutsideTeam": "The assignee must belong to the task's team in the same project.",
   "backlog": "Backlog",
   "reporter": "Reporter",
   "comments": "Comments",
