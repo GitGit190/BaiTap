@@ -106,5 +106,6 @@
   "icon_reader": "Đọc",
   "icon_stack": "Xếp chồng",
   "fieldDetails": "Thuộc tính trường",
-  "statusDetails": "Thuộc tính trạng thái"
+  "statusDetails": "Thuộc tính trạng thái",
+  "nameRequired": "Tên không được để trống."
 }

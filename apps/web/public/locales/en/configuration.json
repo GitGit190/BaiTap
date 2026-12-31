@@ -106,5 +106,6 @@
   "icon_reader": "Reader",
   "icon_stack": "Stack",
   "fieldDetails": "Field properties",
-  "statusDetails": "Status properties"
+  "statusDetails": "Status properties",
+  "nameRequired": "Name is required."
 }

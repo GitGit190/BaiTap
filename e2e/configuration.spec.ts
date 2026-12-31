@@ -86,11 +86,18 @@ test("configures a workflow and uses its form on the board", async ({
   await expect(page).toHaveURL(/\/settings\/configuration\/workflow$/);
   await page.getByRole("link", { name: "Tổng quan", exact: true }).click();
   await expect(
-    types.getByRole("textbox", { name: "Nhập tên loại công việc" }).last(),
-  ).toHaveValue("Temporary type");
+    types.getByRole("button", { name: "Tên · Temporary type" }),
+  ).toBeVisible();
   await expect(
-    fields.getByRole("textbox", { name: "Nhập tên trường" }).last(),
-  ).toHaveValue("Temporary field");
+    fields.getByRole("button", { name: "Tên · Temporary field" }),
+  ).toBeVisible();
+  await types.getByRole("button", { name: "Tên · Temporary type" }).click();
+  const nameEditor = types.getByRole("textbox", { name: "Tên", exact: true });
+  await nameEditor.fill("Cancelled name");
+  await nameEditor.press("Escape");
+  await expect(
+    types.getByRole("button", { name: "Tên · Temporary type" }),
+  ).toBeVisible();
   await expect(
     types.getByRole("link", {
       name: "Chưa thiết lập biểu mẫu · Temporary type",

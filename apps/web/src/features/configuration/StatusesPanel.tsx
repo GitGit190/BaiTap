@@ -6,6 +6,7 @@ import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
 import { ColorPicker } from "./ColorPicker";
 import { IconTooltip } from "./IconTooltip";
+import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function StatusesPanel() {
@@ -30,15 +31,13 @@ export function StatusesPanel() {
                   })
                 }
               />
-              <input
-                className={styles.inlineName}
-                aria-label={t("statusName")}
+              <InlineName
                 value={status.name}
-                maxLength={100}
-                onChange={(event) =>
+                onChange={(name) =>
                   update((draft) => {
-                    draft.statuses.find((item) => item.id === status.id)!.name =
-                      event.target.value;
+                    draft.statuses.find(
+                      (entry) => entry.id === status.id,
+                    )!.name = name;
                   })
                 }
               />

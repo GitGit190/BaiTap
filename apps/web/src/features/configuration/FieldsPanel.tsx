@@ -7,6 +7,7 @@ import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { FieldDetails } from "./FieldDetails";
 import { InlineCreate } from "./InlineCreate";
 import { IconTooltip } from "./IconTooltip";
+import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function FieldsPanel() {
@@ -22,15 +23,12 @@ export function FieldsPanel() {
           <li key={field.id}>
             <div className={styles.row}>
               <TextIcon aria-hidden="true" />
-              <input
-                className={styles.inlineName}
-                aria-label={t("fieldName")}
+              <InlineName
                 value={field.name}
-                maxLength={100}
-                onChange={(event) =>
+                onChange={(name) =>
                   update((draft) => {
-                    draft.fields.find((item) => item.id === field.id)!.name =
-                      event.target.value;
+                    draft.fields.find((entry) => entry.id === field.id)!.name =
+                      name;
                   })
                 }
               />

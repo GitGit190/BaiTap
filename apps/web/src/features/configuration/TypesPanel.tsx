@@ -10,6 +10,7 @@ import { InlineCreate } from "./InlineCreate";
 import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
 import { ColorPicker } from "./ColorPicker";
 import { IconTooltip } from "./IconTooltip";
+import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function TypesPanel() {
@@ -39,15 +40,12 @@ export function TypesPanel() {
                     })
                   }
                 />
-                <input
-                  className={styles.inlineName}
-                  aria-label={t("typeName")}
+                <InlineName
                   value={item.name}
-                  maxLength={100}
-                  onChange={(event) =>
+                  onChange={(name) =>
                     update((draft) => {
                       draft.types.find((entry) => entry.id === item.id)!.name =
-                        event.target.value;
+                        name;
                     })
                   }
                 />

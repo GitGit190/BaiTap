@@ -119,3 +119,5 @@ Biểu tượng có thể đổi cần mở bộ chọn khi bấm. Khi rê chu�
 hiển thị biểu tượng bút để gợi ý thao tác. Các nút và liên kết chỉ có biểu tượng
 cần tooltip và tên truy cập được qua `aria-label`. Dùng SVG riêng qua SVGR
 khi Radix chưa có biểu tượng phù hợp.
+
+Tên hiển thị dạng văn bản khi chưa chỉnh. Bấm tên để mở ô nhập, lưu bản nháp khi Enter hoặc rời ô và hủy bằng Escape.
