@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { FileTextIcon, Share2Icon, TrashIcon } from "@radix-ui/react-icons";
+import { FileTextIcon, TrashIcon } from "@radix-ui/react-icons";
+import WorkflowIcon from "@/assets/icons/task-types/workflow.svg";
 import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
 import MissingWorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
@@ -85,7 +86,7 @@ export function TypesPanel() {
                     onClick={() => setTypeId(item.id)}
                   >
                     {hasWorkflow ? (
-                      <Share2Icon aria-hidden />
+                      <WorkflowIcon aria-hidden />
                     ) : (
                       <MissingWorkflowIcon aria-hidden />
                     )}
