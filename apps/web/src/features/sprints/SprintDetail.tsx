@@ -170,6 +170,7 @@ export function SprintDetail(
                             <>
                               <td data-label={t("assignee")}>
                                 <ListAssignee
+                                  avatarSize={17}
                                   name={task.assigneeName ?? undefined}
                                   profileId={
                                     scope.admin ? task.assigneeId : undefined
