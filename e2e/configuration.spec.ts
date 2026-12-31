@@ -86,19 +86,28 @@ test("configures a workflow and uses its form on the board", async ({
   await expect(page).toHaveURL(/\/settings\/configuration\/workflow$/);
   await page.getByRole("link", { name: "Tổng quan", exact: true }).click();
   await expect(
-    types.getByRole("button", { name: "Temporary type", exact: true }),
+    types.getByRole("textbox", { name: "Nhập tên loại công việc" }).last(),
+  ).toHaveValue("Temporary type");
+  await expect(
+    fields.getByRole("textbox", { name: "Nhập tên trường" }).last(),
+  ).toHaveValue("Temporary field");
+  await expect(
+    types.getByRole("link", {
+      name: "Chưa thiết lập biểu mẫu · Temporary type",
+    }),
   ).toBeVisible();
   await expect(
-    fields.getByRole("button", { name: "Temporary field", exact: true }),
+    types.getByRole("link", {
+      name: "Chưa thiết lập quy trình · Temporary type",
+    }),
   ).toBeVisible();
+  await types.getByRole("button", { name: "Đổi biểu tượng" }).last().click();
+  await page.getByRole("button", { name: "Tài liệu", exact: true }).click();
   await fields
-    .getByRole("button", { name: "Temporary field", exact: true })
+    .getByRole("button", { name: "Thuộc tính trường · Temporary field" })
     .click();
   await fields.getByRole("button", { name: "Xóa", exact: true }).click();
-  await types
-    .getByRole("button", { name: "Temporary type", exact: true })
-    .click();
-  await types.getByRole("button", { name: "Xóa", exact: true }).click();
+  await types.getByRole("button", { name: "Xóa · Temporary type" }).click();
   await page.getByRole("link", { name: "Quy trình", exact: true }).click();
   await expect(page.locator(".react-flow__node")).toHaveCount(4);
   const node = page.locator(".react-flow__node").first();

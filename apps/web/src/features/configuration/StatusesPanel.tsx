@@ -1,9 +1,11 @@
 "use client";
 import { useState } from "react";
-import { CircleIcon, Pencil1Icon, TrashIcon } from "@radix-ui/react-icons";
+import { GearIcon, TrashIcon } from "@radix-ui/react-icons";
 import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
+import { ColorPicker } from "./ColorPicker";
+import { IconTooltip } from "./IconTooltip";
 import styles from "./configuration.module.css";
 
 export function StatusesPanel() {
@@ -18,56 +20,43 @@ export function StatusesPanel() {
         {config.statuses.map((status) => (
           <li key={status.id}>
             <div className={styles.row}>
-              <CircleIcon aria-hidden style={{ color: status.color }} />
-              <button
-                type="button"
-                className={styles.name}
-                onClick={() =>
-                  setEditing(editing === status.id ? "" : status.id)
+              <ColorPicker
+                value={status.color}
+                onChange={(color) =>
+                  update((draft) => {
+                    draft.statuses.find(
+                      (item) => item.id === status.id,
+                    )!.color = color;
+                  })
                 }
-              >
-                {status.name}
-              </button>
-              <button
-                type="button"
-                aria-label={t("edit") + " · " + status.name}
-                onClick={() =>
-                  setEditing(editing === status.id ? "" : status.id)
+              />
+              <input
+                className={styles.inlineName}
+                aria-label={t("statusName")}
+                value={status.name}
+                maxLength={100}
+                onChange={(event) =>
+                  update((draft) => {
+                    draft.statuses.find((item) => item.id === status.id)!.name =
+                      event.target.value;
+                  })
                 }
-              >
-                <Pencil1Icon />
-              </button>
+              />
+              <IconTooltip label={t("statusDetails")}>
+                <button
+                  type="button"
+                  aria-label={t("statusDetails") + " · " + status.name}
+                  aria-expanded={editing === status.id}
+                  onClick={() =>
+                    setEditing(editing === status.id ? "" : status.id)
+                  }
+                >
+                  <GearIcon aria-hidden="true" />
+                </button>
+              </IconTooltip>
             </div>
             {editing === status.id && (
               <div className={styles.details}>
-                <label>
-                  {t("name")}
-                  <input
-                    value={status.name}
-                    maxLength={100}
-                    onChange={(event) =>
-                      update((draft) => {
-                        draft.statuses.find(
-                          (item) => item.id === status.id,
-                        )!.name = event.target.value;
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  {t("color")}
-                  <input
-                    type="color"
-                    value={status.color}
-                    onChange={(event) =>
-                      update((draft) => {
-                        draft.statuses.find(
-                          (item) => item.id === status.id,
-                        )!.color = event.target.value;
-                      })
-                    }
-                  />
-                </label>
                 <Choice
                   label={t("category")}
                   value={status.category}
@@ -101,7 +90,7 @@ export function StatusesPanel() {
                     setEditing("");
                   }}
                 >
-                  <TrashIcon /> {t("remove")}
+                  <TrashIcon aria-hidden="true" /> {t("remove")}
                 </button>
               </div>
             )}
@@ -120,12 +109,7 @@ export function StatusesPanel() {
           setColor("#64748b");
         }}
       >
-        <input
-          type="color"
-          aria-label={t("color")}
-          value={color}
-          onChange={(event) => setColor(event.target.value)}
-        />
+        <ColorPicker value={color} onChange={setColor} />
       </InlineCreate>
     </section>
   );

@@ -31,3 +31,8 @@ Việc ánh xạ nhóm trạng thái sang trạng thái tương thích của h�
 Mỗi loại có thể lưu `icon` (task, bug, story, epic) và `color` dạng
 `#RRGGBB`. Hai thuộc tính là tùy chọn để đọc cấu hình đã lưu trước đây.
 Giao diện tổng quan dùng biểu tượng và màu để phân biệt các loại.
+
+Danh sách biểu tượng mới dùng 10 biểu tượng Radix trong bộ chọn. Các giá trị
+`task`, `bug`, `story` và `epic` đã lưu vẫn được đọc và ánh xạ sang
+biểu tượng tương ứng khi hiển thị. Loại mới có form trống và workflow khởi tạo
+với trạng thái đầu tiên, chưa có chuyển tiếp.

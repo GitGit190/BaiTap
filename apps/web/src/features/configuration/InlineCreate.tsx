@@ -2,6 +2,7 @@
 import { useState, type ReactNode } from "react";
 import { CheckIcon, Cross2Icon, PlusIcon } from "@radix-ui/react-icons";
 import { useConfigurationEditor } from "./ConfigurationProvider";
+import { IconTooltip } from "./IconTooltip";
 import styles from "./configuration.module.css";
 
 export function InlineCreate({
@@ -58,22 +59,22 @@ export function InlineCreate({
         maxLength={100}
         onChange={(event) => setName(event.target.value)}
       />
-      <button
-        type="submit"
-        aria-label={t("create")}
-        title={t("create")}
-        disabled={!name.trim()}
-      >
-        <CheckIcon aria-hidden />
-      </button>
-      <button
-        type="button"
-        aria-label={t("cancel")}
-        title={t("cancel")}
-        onClick={close}
-      >
-        <Cross2Icon aria-hidden />
-      </button>
+      <IconTooltip label={t("create")}>
+        <span>
+          <button
+            type="submit"
+            aria-label={t("create")}
+            disabled={!name.trim()}
+          >
+            <CheckIcon aria-hidden />
+          </button>
+        </span>
+      </IconTooltip>
+      <IconTooltip label={t("cancel")}>
+        <button type="button" aria-label={t("cancel")} onClick={close}>
+          <Cross2Icon aria-hidden />
+        </button>
+      </IconTooltip>
     </form>
   );
 }

@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import { Pencil1Icon, TextIcon } from "@radix-ui/react-icons";
+import { GearIcon, TextIcon } from "@radix-ui/react-icons";
 import { fieldTypes, type CustomField } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { FieldDetails } from "./FieldDetails";
 import { InlineCreate } from "./InlineCreate";
+import { IconTooltip } from "./IconTooltip";
 import styles from "./configuration.module.css";
 
 export function FieldsPanel() {
@@ -20,27 +21,32 @@ export function FieldsPanel() {
         {config.fields.map((field) => (
           <li key={field.id}>
             <div className={styles.row}>
-              <TextIcon aria-hidden />
-              <button
-                type="button"
-                className={styles.name}
-                onClick={() => {
-                  setFieldId(field.id);
-                  setEditing(editing === field.id ? "" : field.id);
-                }}
-              >
-                {field.name}
-              </button>
-              <button
-                type="button"
-                aria-label={t("edit") + " · " + field.name}
-                onClick={() => {
-                  setFieldId(field.id);
-                  setEditing(editing === field.id ? "" : field.id);
-                }}
-              >
-                <Pencil1Icon />
-              </button>
+              <TextIcon aria-hidden="true" />
+              <input
+                className={styles.inlineName}
+                aria-label={t("fieldName")}
+                value={field.name}
+                maxLength={100}
+                onChange={(event) =>
+                  update((draft) => {
+                    draft.fields.find((item) => item.id === field.id)!.name =
+                      event.target.value;
+                  })
+                }
+              />
+              <IconTooltip label={t("fieldDetails")}>
+                <button
+                  type="button"
+                  aria-label={t("fieldDetails") + " · " + field.name}
+                  aria-expanded={editing === field.id}
+                  onClick={() => {
+                    setFieldId(field.id);
+                    setEditing(editing === field.id ? "" : field.id);
+                  }}
+                >
+                  <GearIcon aria-hidden="true" />
+                </button>
+              </IconTooltip>
             </div>
             {editing === field.id && fieldId === field.id && (
               <div className={styles.details}>

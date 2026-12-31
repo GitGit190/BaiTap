@@ -5375,7 +5375,7 @@
           },
           "icon": {
             "type": "string",
-            "enum": ["task", "bug", "story", "epic"]
+            "enum": ["checkCircled", "fileText", "layers", "clipboard", "listBullet", "target", "lightningBolt", "bookmark", "reader", "stack", "task", "bug", "story", "epic"]
           },
           "color": {
             "type": "string",

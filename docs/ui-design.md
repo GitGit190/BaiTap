@@ -336,3 +336,11 @@ Trạng thái. Trên màn hình rộng, ba danh sách nằm cạnh nhau và có 
 cách. Màn hình hẹp xếp dọc. Nút Thêm mở hàng nhập có viền với tên và các thuộc
 tính tương ứng. Chọn tên để chỉnh chi tiết. Mỗi loại có liên kết đến bố cục
 biểu mẫu và quy trình. Nút Lưu bản nháp và Áp dụng dùng chung cho cấu hình.
+
+## Chỉnh sửa loại công việc
+
+Mỗi hàng cho phép sửa tên trực tiếp, chọn một trong 10 biểu tượng Radix và chọn
+màu bằng ô vuông bo góc. Hover hoặc focus vào biểu tượng hiển thị bút chỉnh sửa.
+Liên kết Form và Workflow có dấu cảnh báo đỏ khi loại chưa có bố cục trường
+hoặc chưa có chuyển tiếp. Tooltip giải thích từng thao tác và mở được bằng
+bàn phím. Loại mới bắt đầu với bố cục trống và một trạng thái khởi tạo.

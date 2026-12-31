@@ -1,127 +1,127 @@
 "use client";
 import { useState } from "react";
-import type { ConfigTaskType } from "@colen/shared";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import {
-  FileTextIcon,
-  Pencil1Icon,
-  Share2Icon,
-  TrashIcon,
-} from "@radix-ui/react-icons";
+import { FileTextIcon, Share2Icon, TrashIcon } from "@radix-ui/react-icons";
+import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
+import MissingWorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
-import { TaskIconChoice, TaskTypeIcon } from "./TaskTypeIcon";
+import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
+import { ColorPicker } from "./ColorPicker";
+import { IconTooltip } from "./IconTooltip";
 import styles from "./configuration.module.css";
 
 export function TypesPanel() {
-  const { t, config, update, type, setTypeId } = useConfigurationEditor();
-  const [editing, setEditing] = useState("");
+  const { t, config, update, setTypeId } = useConfigurationEditor();
   const pathname = usePathname();
-  const [icon, setIcon] = useState<NonNullable<ConfigTaskType["icon"]>>("task");
+  const [icon, setIcon] = useState<TaskIconName>("checkCircled");
   const [color, setColor] = useState("#64748b");
+  const firstStatus = config.statuses[0].id;
   return (
     <section className={styles.section}>
       <h2>{t("types")}</h2>
       <p>{t("typeDescription")}</p>
       <ul className={styles.list}>
-        {config.types.map((item) => (
-          <li key={item.id}>
-            <div className={styles.row}>
-              <TaskTypeIcon icon={item.icon} color={item.color} />
-              <button
-                className={styles.name}
-                type="button"
-                onClick={() => setEditing(editing === item.id ? "" : item.id)}
-              >
-                {item.name}
-              </button>
-              <Link
-                href={pathname + "/form"}
-                title={t("form")}
-                aria-label={t("form") + " · " + item.name}
-                onClick={() => setTypeId(item.id)}
-              >
-                <FileTextIcon />
-              </Link>
-              <Link
-                href={pathname + "/workflow"}
-                title={t("workflow")}
-                aria-label={t("workflow") + " · " + item.name}
-                onClick={() => setTypeId(item.id)}
-              >
-                <Share2Icon />
-              </Link>
-              <button
-                type="button"
-                aria-label={t("edit") + " · " + item.name}
-                onClick={() => setEditing(editing === item.id ? "" : item.id)}
-              >
-                <Pencil1Icon />
-              </button>
-            </div>
-            {editing === item.id && (
-              <div className={styles.details}>
-                <label>
-                  {t("name")}
-                  <input
-                    value={item.name}
-                    maxLength={100}
-                    onChange={(event) =>
-                      update((draft) => {
-                        draft.types.find(
-                          (entry) => entry.id === item.id,
-                        )!.name = event.target.value;
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  {t("taskIcon")}
-                  <TaskIconChoice
-                    value={item.icon ?? "task"}
-                    onChange={(icon) =>
-                      update((draft) => {
-                        draft.types.find(
-                          (entry) => entry.id === item.id,
-                        )!.icon = icon;
-                      })
-                    }
-                  />
-                </label>
-                <label>
-                  {t("color")}
-                  <input
-                    type="color"
-                    value={item.color ?? "#64748b"}
-                    onChange={(event) =>
-                      update((draft) => {
-                        draft.types.find(
-                          (entry) => entry.id === item.id,
-                        )!.color = event.target.value;
-                      })
-                    }
-                  />
-                </label>
-                <button
-                  type="button"
-                  className="secondary"
-                  disabled={config.types.length === 1}
-                  onClick={() => {
+        {config.types.map((item) => {
+          const hasForm = item.form.some((group) => group.rows.length > 0);
+          const hasWorkflow = item.workflow.transitions.length > 0;
+          return (
+            <li key={item.id}>
+              <div className={styles.row}>
+                <TaskIconPicker
+                  icon={item.icon}
+                  color={item.color}
+                  onChange={(icon) =>
                     update((draft) => {
-                      draft.types = draft.types.filter(
-                        (entry) => entry.id !== item.id,
-                      );
-                    });
-                    setEditing("");
-                  }}
+                      draft.types.find((entry) => entry.id === item.id)!.icon =
+                        icon;
+                    })
+                  }
+                />
+                <input
+                  className={styles.inlineName}
+                  aria-label={t("typeName")}
+                  value={item.name}
+                  maxLength={100}
+                  onChange={(event) =>
+                    update((draft) => {
+                      draft.types.find((entry) => entry.id === item.id)!.name =
+                        event.target.value;
+                    })
+                  }
+                />
+                <IconTooltip label={hasForm ? t("form") : t("missingForm")}>
+                  <Link
+                    href={pathname + "/form"}
+                    aria-label={
+                      (hasForm ? t("form") : t("missingForm")) +
+                      " · " +
+                      item.name
+                    }
+                    onClick={() => setTypeId(item.id)}
+                  >
+                    {hasForm ? (
+                      <FileTextIcon aria-hidden />
+                    ) : (
+                      <MissingFormIcon aria-hidden />
+                    )}
+                  </Link>
+                </IconTooltip>
+                <IconTooltip
+                  label={hasWorkflow ? t("workflow") : t("missingWorkflow")}
                 >
-                  <TrashIcon /> {t("remove")}
-                </button>
+                  <Link
+                    href={pathname + "/workflow"}
+                    aria-label={
+                      (hasWorkflow ? t("workflow") : t("missingWorkflow")) +
+                      " · " +
+                      item.name
+                    }
+                    onClick={() => setTypeId(item.id)}
+                  >
+                    {hasWorkflow ? (
+                      <Share2Icon aria-hidden />
+                    ) : (
+                      <MissingWorkflowIcon aria-hidden />
+                    )}
+                  </Link>
+                </IconTooltip>
+                <ColorPicker
+                  value={item.color ?? "#64748b"}
+                  onChange={(color) =>
+                    update((draft) => {
+                      draft.types.find((entry) => entry.id === item.id)!.color =
+                        color;
+                    })
+                  }
+                />
+                <IconTooltip
+                  label={
+                    config.types.length === 1 ? t("lastType") : t("remove")
+                  }
+                >
+                  <span tabIndex={config.types.length === 1 ? 0 : undefined}>
+                    <button
+                      type="button"
+                      aria-label={t("remove") + " · " + item.name}
+                      disabled={config.types.length === 1}
+                      onClick={() =>
+                        update((draft) => {
+                          draft.types = draft.types.filter(
+                            (entry) => entry.id !== item.id,
+                          );
+                        })
+                      }
+                    >
+                      <TrashIcon aria-hidden />
+                    </button>
+                  </span>
+                </IconTooltip>
               </div>
-            )}
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
       <InlineCreate
         label={t("addType")}
@@ -130,26 +130,26 @@ export function TypesPanel() {
           const id = newId();
           update((draft) => {
             draft.types.push({
-              ...structuredClone(type),
               id,
               name,
               icon,
               color,
+              form: [],
+              workflow: {
+                initialStatusId: firstStatus,
+                statusIds: [firstStatus],
+                positions: {},
+                transitions: [],
+              },
             });
           });
           setTypeId(id);
-          setEditing(id);
-          setIcon("task");
+          setIcon("checkCircled");
           setColor("#64748b");
         }}
       >
-        <TaskIconChoice value={icon} onChange={setIcon} />
-        <input
-          type="color"
-          aria-label={t("color")}
-          value={color}
-          onChange={(event) => setColor(event.target.value)}
-        />
+        <TaskIconPicker icon={icon} color={color} onChange={setIcon} />
+        <ColorPicker value={color} onChange={setColor} />
       </InlineCreate>
     </section>
   );
