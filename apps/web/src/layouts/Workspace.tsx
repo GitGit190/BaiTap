@@ -143,20 +143,6 @@ function Frame({
   );
   const groupLabel = (group: (typeof navigationGroups)[number]) =>
     group.labelKey ? t(group.labelKey) : group.label;
-  const title =
-    routeRoot === "my-tasks"
-      ? "myTasks"
-      : routeRoot === "my-teams"
-        ? "myTeams"
-        : routeRoot === "admin" && projectKey === "users" && projectSubroute
-          ? "userDetail"
-          : routeRoot === "admin" && activeSection === "teams"
-            ? "roster"
-            : projectSubroute === "sprints"
-              ? "sprints"
-              : t.has(activeSection)
-                ? activeSection
-                : "projects";
   const chooseTeam = project && projectSubroute === "teams";
   const teamSelector =
     chooseTeam && project.teams.length > 0 ? (
@@ -289,25 +275,17 @@ function Frame({
       </aside>
       <main className="workspace-main">
         <div className="canvas">
-          {!(routeRoot === "projects" && !projectKey) && (
+          {project && (
             <div className="section-heading">
-              <div className="page-heading">
-                {project && (
-                  <div className="page-heading-context">
-                    <EntityAvatar
-                      avatarId={project.avatarId}
-                      name={project.name}
-                      url={`/projects/${project.id}`}
-                      canEdit={admin && !project.archivedAt}
-                      size={20}
-                    />
-                    <ProjectHeadingSelector
-                      profile={profile}
-                      project={project}
-                    />
-                  </div>
-                )}
-                <h1>{t(title)}</h1>
+              <div className="page-heading-context">
+                <EntityAvatar
+                  avatarId={project.avatarId}
+                  name={project.name}
+                  url={`/projects/${project.id}`}
+                  canEdit={admin && !project.archivedAt}
+                  size={20}
+                />
+                <ProjectHeadingSelector profile={profile} project={project} />
               </div>
             </div>
           )}

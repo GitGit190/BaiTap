@@ -22,11 +22,11 @@ Trong User Detail, tên nhóm và chức danh nằm trong cụm cao bằng avata
 
 Danh sách dự án trong User Detail căn giữa avatar 42px với tên và thông tin dự án. Tên dự án dùng chữ 18px. Khoảng cách từ thông tin dự án đến danh sách nhóm là 16px, giữa các nhóm là 2px. Tên dự án và nhóm dài được rút gọn khi thiếu chỗ.
 
-Tên dự án phía trên tiêu đề trong vùng nội dung chính mở bộ chọn dự án khi rê chuột. Bấm tên để giữ danh sách mở và bấm ra ngoài để đóng. Admin tìm theo tên hoặc mã, Member thấy các dự án mình tham gia. Danh sách hiển thị avatar và chữ 12px, dùng dữ liệu phiên hiện tại và hiển thị thêm dòng khi cuộn.
+Vùng nội dung chính không hiển thị tiêu đề tên trang. Tên dự án phía trên thanh điều hướng mở bộ chọn dự án khi rê chuột. Bấm tên để giữ danh sách mở và bấm ra ngoài để đóng. Admin tìm theo tên hoặc mã, Member thấy các dự án mình tham gia. Danh sách hiển thị avatar và chữ 12px, dùng dữ liệu phiên hiện tại và hiển thị thêm dòng khi cuộn.
 
 ## Design token
 
-Bộ chọn team theo phạm vi dự án nằm dưới tiêu đề trang, căn trái. Trên Board, Backlog và Sprint, bộ chọn nằm cùng hàng với nút tạo ở bên phải khi có quyền tạo. Trên Reports hoặc khi chưa chọn team, hiển thị bộ chọn dưới tiêu đề mà không cần nút tạo. Cho phép xuống hàng nếu chiều rộng không đủ.
+Bộ chọn team theo phạm vi dự án nằm trong thanh công cụ của trang, căn trái. Trên Board, Backlog và Sprint, bộ chọn nằm cùng hàng với nút tạo ở bên phải khi có quyền tạo. Trên Reports hoặc khi chưa chọn team, hiển thị bộ chọn mà không cần nút tạo. Cho phép xuống hàng nếu chiều rộng không đủ.
 
 Colen dùng **một tầng semantic token**. Mỗi tên diễn tả mục đích sử dụng và trỏ thẳng đến giá trị. Ví dụ, nút chính và checkbox đã chọn cùng dùng `--color-action-primary`. Không tạo thêm bảng màu đánh số hay biến riêng cho từng component.
 
@@ -231,6 +231,8 @@ Khai báo trực tiếp giá trị mặc định của design token trong `@them
 
 ## Điều hướng
 
+Các liên kết dự án hiển thị thành tab cuộn ngang trong vùng nội dung chính, bên dưới bộ chọn dự án; tab hiện tại có vạch accent bên dưới. Sidebar desktop và menu Điều hướng trên điện thoại giữ các liên kết toàn cục. Ở các trang ngoài dự án, sidebar hiển thị liên kết toàn cục theo vai trò. Trình duyệt ghi nhớ dự án và nhóm vừa mở gần nhất theo tài khoản để chọn phạm vi cho các liên kết dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
+
 | Màn hình | Đường dẫn chung cho VI và EN | Phạm vi |
 | --- | --- | --- |
 | Đăng nhập | `/login` | Công khai |
@@ -242,7 +244,6 @@ Khai báo trực tiếp giá trị mặc định của design token trong `@them
 
 Khi chuyển dự án, bỏ team hoặc sprint không thuộc đích. Nếu chỉ có một team hợp lệ, chọn sẵn. Nếu có nhiều team, hiển thị bộ chọn. Nếu chưa được gán nhóm, giải thích cách liên hệ Admin. Giữ team trong URL để có thể chia sẻ đúng Board. Chọn một task mở drawer, giữ URL bộ lọc để đóng drawer quay lại đúng trang.
 
-Các liên kết dự án hiển thị thành tab cuộn ngang trong vùng nội dung chính, bên dưới tiêu đề trang; tab hiện tại có vạch accent bên dưới. Sidebar desktop và menu Điều hướng trên điện thoại giữ các liên kết toàn cục. Ở các trang ngoài dự án, sidebar hiển thị liên kết toàn cục theo vai trò. Trình duyệt ghi nhớ dự án và nhóm vừa mở gần nhất theo tài khoản để chọn phạm vi cho các liên kết dự án. Khi có nhiều nhóm hợp lệ mà chưa chọn nhóm, liên kết cấp nhóm mở bộ chọn hiện có. Phạm vi nội dung của mỗi trang vẫn lấy từ URL và hồ sơ phiên.
 
 Project và team dùng một trong 40 avatar SVG vuông có sẵn trong `apps/web/src/assets/avatars`. Avatar team đứng trước tên nhóm trong danh bạ, thẻ project và danh sách nhóm. Các avatar ở huy hiệu team trên thẻ project được clip theo khung tròn. Admin đổi avatar qua nút sửa xuất hiện khi hover hoặc focus; popup chỉ chọn asset hệ thống và không nhận upload.
 

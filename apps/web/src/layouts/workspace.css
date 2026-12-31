@@ -250,9 +250,6 @@
 .section-heading {
   @apply justify-between;
 }
-.page-heading {
-  @apply grid min-w-0 gap-1;
-}
 .page-heading-context {
   @apply flex min-w-0 items-center gap-2 text-text-muted;
   font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
@@ -266,9 +263,6 @@
     font-size: var(--text-size-18);
     line-height: var(--leading-type-24);
   }
-}
-.canvas .section-heading h1 {
-  @apply min-w-0;
 }
 .toolbar {
   @apply gap-related;
