@@ -254,10 +254,8 @@
   justify-content: flex-start;
 }
 
-.impactAlert {
-  position: sticky;
-  top: 0.5rem;
-  z-index: 5;
+.impactAlert,
+.impactToast {
   padding: 0.75rem 1rem;
   border: 1px solid var(--color-border-control);
   border-radius: var(--radius-surface);
@@ -265,10 +263,21 @@
   box-shadow: var(--shadow-floating);
   font-size: 0.875rem;
 }
-.impactAlert p {
+.impactAlert {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 5;
+}
+.impactToast {
+  width: var(--width);
+  max-width: calc(100vw - 2rem);
+}
+.impactAlert p,
+.impactToast p {
   margin-block: 0.25rem;
 }
-.impactAlert ul {
+.impactAlert ul,
+.impactToast ul {
   max-height: 7rem;
   overflow: auto;
   padding-inline-start: 1.25rem;

@@ -81,7 +81,7 @@ test("configures a workflow and uses its form on the board", async ({
     .filter({ has: page.getByRole("heading", { name: "Trường tùy chỉnh" }) });
   await fields.getByRole("button", { name: "Tên · Severity" }).click();
   await expect(
-    page.getByRole("alert").filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
+    page.locator("[data-sonner-toast]").filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
   ).toContainText(config.types[0].name);
   await fields
     .getByRole("textbox", { name: "Tên", exact: true })

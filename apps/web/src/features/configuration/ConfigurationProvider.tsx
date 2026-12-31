@@ -17,7 +17,7 @@ import {
   type ConfigurationTarget,
 } from "@/services/configurationApi";
 import { useConfigurationAutosave } from "./useConfigurationAutosave";
-import { ConfigurationImpactAlert } from "./ConfigurationImpactAlert";
+import { ConfigurationImpactToast } from "./ConfigurationImpactAlert";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export const newId = () => crypto.randomUUID();
@@ -187,7 +187,7 @@ function ConfigurationWorkspace({
             </Link>
           ))}
         </nav>
-        {impactTarget && <ConfigurationImpactAlert target={impactTarget} />}
+        {impactTarget && <ConfigurationImpactToast target={impactTarget} />}
         {children}
         {!!issues.length && (
           <p role="alert">
