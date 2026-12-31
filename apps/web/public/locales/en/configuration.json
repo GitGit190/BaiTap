@@ -107,5 +107,12 @@
   "icon_stack": "Stack",
   "fieldDetails": "Field properties",
   "statusDetails": "Status properties",
-  "nameRequired": "Name is required."
+  "nameRequired": "Name is required.",
+  "icon_bug": "Bug",
+  "icon_plan": "Plan",
+  "icon_rocket": "Rocket",
+  "icon_code": "Code",
+  "icon_gear": "Settings",
+  "icon_activityLog": "Activity log",
+  "icon_archive": "Archive"
 }

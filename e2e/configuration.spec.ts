@@ -109,7 +109,12 @@ test("configures a workflow and uses its form on the board", async ({
     }),
   ).toBeVisible();
   await types.getByRole("button", { name: "Đổi biểu tượng" }).last().click();
-  await page.getByRole("button", { name: "Tài liệu", exact: true }).click();
+  await page.getByRole("button", { name: "Lỗi", exact: true }).click();
+  await types.getByRole("button", { name: "Đổi màu" }).last().click();
+  await page.getByRole("button", { name: "#2563eb", exact: true }).click();
+  await expect(
+    types.getByRole("button", { name: "Tên · Temporary type" }),
+  ).toHaveCSS("color", "rgb(37, 99, 235)");
   await fields
     .getByRole("button", { name: "Thuộc tính trường · Temporary field" })
     .click();

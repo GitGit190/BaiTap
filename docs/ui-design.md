@@ -339,8 +339,12 @@ biểu mẫu và quy trình. Nút Lưu bản nháp và Áp dụng dùng chung ch
 
 ## Chỉnh sửa loại công việc
 
-Mỗi hàng cho phép sửa tên trực tiếp, chọn một trong 10 biểu tượng Radix và chọn
-màu bằng ô vuông bo góc. Hover hoặc focus vào biểu tượng hiển thị bút chỉnh sửa.
+Mỗi hàng cho phép sửa tên trực tiếp, chọn biểu tượng liên quan đến công việc và
+chọn màu bằng ô vuông bo góc. Hover hoặc focus vào biểu tượng hiển thị bút chỉnh sửa.
 Liên kết Form và Workflow có dấu cảnh báo đỏ khi loại chưa có bố cục trường
 hoặc chưa có chuyển tiếp. Tooltip giải thích từng thao tác và mở được bằng
 bàn phím. Loại mới bắt đầu với bố cục trống và một trạng thái khởi tạo.
+
+Màu của loại công việc áp dụng cho tên và biểu tượng trong danh sách, kể cả
+khi chỉnh tên. Danh sách chọn kiểu trường hiển thị biểu tượng bên trái nhãn
+ở cả nút chọn và từng lựa chọn.

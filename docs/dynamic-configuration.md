@@ -28,11 +28,11 @@ Việc ánh xạ nhóm trạng thái sang trạng thái tương thích của h�
 
 ## Biểu tượng loại công việc
 
-Mỗi loại có thể lưu `icon` (task, bug, story, epic) và `color` dạng
-`#RRGGBB`. Hai thuộc tính là tùy chọn để đọc cấu hình đã lưu trước đây.
-Giao diện tổng quan dùng biểu tượng và màu để phân biệt các loại.
+Mỗi loại có thể lưu `icon` và `color` dạng `#RRGGBB`. Hai thuộc tính là
+tùy chọn để đọc cấu hình đã lưu trước đây. Bộ chọn dùng SVG Radix và SVG
+riêng cho biểu tượng lỗi. Các giá trị cũ `task`, `story` và `epic` vẫn được
+ánh xạ khi hiển thị. Giá trị `bug` dùng biểu tượng lỗi trong bộ chọn.
 
-Danh sách biểu tượng mới dùng 10 biểu tượng Radix trong bộ chọn. Các giá trị
-`task`, `bug`, `story` và `epic` đã lưu vẫn được đọc và ánh xạ sang
-biểu tượng tương ứng khi hiển thị. Loại mới có form trống và workflow khởi tạo
-với trạng thái đầu tiên, chưa có chuyển tiếp.
+Loại mới có form trống và workflow khởi tạo với trạng thái đầu tiên, chưa có
+chuyển tiếp. Màu áp dụng cho tên loại và biểu tượng trên trang tổng quan,
+đồng thời hiển thị trên tên trong các bộ chọn loại.

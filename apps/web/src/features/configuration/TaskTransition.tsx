@@ -172,7 +172,11 @@ export function ConfiguredTaskFields({
             .filter((item) =>
               item.workflow.statusIds.includes(task.configured!.statusId),
             )
-            .map((item) => ({ value: item.id, label: item.name }))}
+            .map((item) => ({
+              value: item.id,
+              label: item.name,
+              textColor: item.color,
+            }))}
           onChange={(id) => {
             const next = config.types.find((item) => item.id === id)!;
             const defaults = formDefaults(config, next);

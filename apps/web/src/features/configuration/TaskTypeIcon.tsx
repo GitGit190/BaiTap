@@ -16,6 +16,14 @@ import bookmark from "@/assets/icons/task-types/bookmark.svg";
 import reader from "@/assets/icons/task-types/reader.svg";
 import stack from "@/assets/icons/task-types/stack.svg";
 
+import bug from "@/assets/icons/task-types/bug.svg";
+import plan from "@/assets/icons/task-types/plan.svg";
+import rocket from "@/assets/icons/task-types/rocket.svg";
+import code from "@/assets/icons/task-types/code.svg";
+import gear from "@/assets/icons/task-types/gear.svg";
+import activityLog from "@/assets/icons/task-types/activityLog.svg";
+import archive from "@/assets/icons/task-types/archive.svg";
+
 export type TaskIconName = (typeof taskTypeIcons)[number];
 const icons = {
   checkCircled,
@@ -28,10 +36,16 @@ const icons = {
   bookmark,
   reader,
   stack,
+  bug,
+  plan,
+  rocket,
+  code,
+  gear,
+  activityLog,
+  archive,
 };
 const legacyIcons: Record<string, TaskIconName> = {
   task: "checkCircled",
-  bug: "lightningBolt",
   story: "fileText",
   epic: "layers",
 };

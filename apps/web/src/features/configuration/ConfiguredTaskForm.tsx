@@ -101,6 +101,7 @@ export function ConfiguredTaskForm({
         options={config.types.map((item) => ({
           value: item.id,
           label: item.name,
+          textColor: item.color,
         }))}
         onChange={(v) => {
           const next = config.types.find((item) => item.id === v)!;

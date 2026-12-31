@@ -87,8 +87,15 @@ export const taskTypeIcons = [
   "bookmark",
   "reader",
   "stack",
+  "bug",
+  "plan",
+  "rocket",
+  "code",
+  "gear",
+  "activityLog",
+  "archive",
 ] as const;
-const legacyTaskTypeIcons = ["task", "bug", "story", "epic"] as const;
+const legacyTaskTypeIcons = ["task", "story", "epic"] as const;
 export const taskTypeSchema = z.strictObject({
   id: key,
   name: z.string().trim().min(1).max(100),

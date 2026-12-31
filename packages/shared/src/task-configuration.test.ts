@@ -24,6 +24,9 @@ describe("task configuration", () => {
   it("accepts optional task type appearance and rejects invalid colors", () => {
     const type = legacyConfiguration().types[0];
     expect(taskTypeSchema.safeParse(type).success).toBe(true);
+    expect(taskTypeSchema.safeParse({ ...type, icon: "plan" }).success).toBe(
+      true,
+    );
     expect(taskTypeSchema.safeParse({ ...type, icon: "bug" }).success).toBe(
       true,
     );

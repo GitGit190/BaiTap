@@ -107,5 +107,12 @@
   "icon_stack": "Xếp chồng",
   "fieldDetails": "Thuộc tính trường",
   "statusDetails": "Thuộc tính trạng thái",
-  "nameRequired": "Tên không được để trống."
+  "nameRequired": "Tên không được để trống.",
+  "icon_bug": "Lỗi",
+  "icon_plan": "Kế hoạch",
+  "icon_rocket": "Tên lửa",
+  "icon_code": "Mã nguồn",
+  "icon_gear": "Cài đặt",
+  "icon_activityLog": "Nhật ký hoạt động",
+  "icon_archive": "Lưu trữ"
 }

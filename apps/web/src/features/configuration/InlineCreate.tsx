@@ -8,11 +8,13 @@ import styles from "./configuration.module.css";
 export function InlineCreate({
   label,
   placeholder,
+  inputColor,
   onCreate,
   children,
 }: {
   label: string;
   placeholder: string;
+  inputColor?: string;
   onCreate: (name: string) => void;
   children?: ReactNode;
 }) {
@@ -53,6 +55,7 @@ export function InlineCreate({
       {children}
       <input
         autoFocus
+        style={{ color: inputColor }}
         aria-label={placeholder}
         placeholder={placeholder}
         value={name}

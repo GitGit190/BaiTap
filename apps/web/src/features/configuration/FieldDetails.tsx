@@ -1,12 +1,14 @@
 "use client";
 import { useConfigurationEditor } from "./ConfigurationProvider";
 import { useState } from "react";
-import { fieldTypes, type CustomField } from "@colen/shared";
+import { type CustomField } from "@colen/shared";
 import { Check, Choice } from "@/components/ui/Controls";
 import { RuleEditor } from "./RuleEditor";
+import { useFieldTypeOptions } from "./FieldTypeIcon";
 
 export function FieldDetails() {
   const { t, config, update, field, updateField } = useConfigurationEditor();
+  const fieldOptions = useFieldTypeOptions();
   return (
     <div className="panel stack">
       {field && (
@@ -21,7 +23,7 @@ export function FieldDetails() {
           <Choice
             label={t("type")}
             value={field.type}
-            options={fieldTypes.map((v) => ({ value: v, label: t(v) }))}
+            options={fieldOptions}
             onChange={(v) =>
               updateField({
                 type: v as CustomField["type"],

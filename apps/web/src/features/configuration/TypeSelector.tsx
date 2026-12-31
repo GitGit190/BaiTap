@@ -8,7 +8,11 @@ export function TypeSelector() {
     <Choice
       label={t("types")}
       value={type.id}
-      options={config.types.map((x) => ({ value: x.id, label: x.name }))}
+      options={config.types.map((x) => ({
+        value: x.id,
+        label: x.name,
+        textColor: x.color,
+      }))}
       onChange={(id) => {
         setTypeId(id);
         setPreview(false);

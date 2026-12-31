@@ -41,6 +41,7 @@ export function TypesPanel() {
                   }
                 />
                 <InlineName
+                  color={item.color}
                   value={item.name}
                   onChange={(name) =>
                     update((draft) => {
@@ -124,6 +125,7 @@ export function TypesPanel() {
       <InlineCreate
         label={t("addType")}
         placeholder={t("typeName")}
+        inputColor={color}
         onCreate={(name) => {
           const id = newId();
           update((draft) => {

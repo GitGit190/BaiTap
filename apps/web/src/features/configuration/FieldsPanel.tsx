@@ -1,10 +1,11 @@
 "use client";
 import { useState } from "react";
-import { GearIcon, TextIcon } from "@radix-ui/react-icons";
-import { fieldTypes, type CustomField } from "@colen/shared";
+import { GearIcon } from "@radix-ui/react-icons";
+import { type CustomField } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { FieldDetails } from "./FieldDetails";
+import { FieldTypeIcon, useFieldTypeOptions } from "./FieldTypeIcon";
 import { InlineCreate } from "./InlineCreate";
 import { IconTooltip } from "./IconTooltip";
 import { InlineName } from "./InlineName";
@@ -12,6 +13,7 @@ import styles from "./configuration.module.css";
 
 export function FieldsPanel() {
   const { t, config, update, fieldId, setFieldId } = useConfigurationEditor();
+  const fieldOptions = useFieldTypeOptions();
   const [editing, setEditing] = useState("");
   const [newType, setNewType] = useState<CustomField["type"]>("text");
   return (
@@ -22,7 +24,7 @@ export function FieldsPanel() {
         {config.fields.map((field) => (
           <li key={field.id}>
             <div className={styles.row}>
-              <TextIcon aria-hidden="true" />
+              <FieldTypeIcon type={field.type} />
               <InlineName
                 value={field.name}
                 onChange={(name) =>
@@ -81,7 +83,7 @@ export function FieldsPanel() {
           label={t("type")}
           externalLabel
           value={newType}
-          options={fieldTypes.map((value) => ({ value, label: t(value) }))}
+          options={fieldOptions}
           onChange={(value) => setNewType(value as CustomField["type"])}
         />
       </InlineCreate>

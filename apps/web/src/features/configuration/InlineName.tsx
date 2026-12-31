@@ -5,9 +5,11 @@ import styles from "./configuration.module.css";
 
 export function InlineName({
   value,
+  color,
   onChange,
 }: {
   value: string;
+  color?: string;
   onChange: (value: string) => void;
 }) {
   const { t } = useConfigurationEditor();
@@ -33,6 +35,7 @@ export function InlineName({
       <button
         type="button"
         className={styles.displayName}
+        style={{ color }}
         aria-label={t("name") + " · " + value}
         onClick={() => {
           cancelled.current = false;
@@ -48,6 +51,7 @@ export function InlineName({
     <span className={styles.nameEditor}>
       <input
         autoFocus
+        style={{ color }}
         aria-label={t("name")}
         aria-invalid={invalid}
         value={draft}
