@@ -5,11 +5,18 @@
   max-height: 440px;
 }
 .flow {
-  min-width: 610px;
+  min-width: 750px;
 }
 .node {
   @apply flex h-16 flex-col justify-center rounded-control border border-border-control bg-surface-raised px-3 text-text-primary;
   width: 250px;
+}
+.memberNode {
+  width: 375px;
+}
+.flow :global(.react-flow__handle) {
+  width: 12px;
+  height: 12px;
 }
 .node :global(.check) {
   @apply min-w-0;

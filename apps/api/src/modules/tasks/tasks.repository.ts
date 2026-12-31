@@ -88,6 +88,7 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
     status,
     priority,
     assigneeId,
+    assignee: assigneeId ? actor(ctx, assigneeId) : null,
     dueDate,
     version,
     deletedAt,

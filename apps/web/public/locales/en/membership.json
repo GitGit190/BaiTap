@@ -3,6 +3,7 @@
   "changeRole": "Change role",
   "removeTeam": "Remove from team",
   "removeProject": "Remove from project",
+  "removeProjectNamed": "Remove from project “{name}”",
   "impact": "{count} tasks are assigned to this user.",
   "completedQuestion": "How should completed tasks be handled?",
   "keepCompleted": "Keep the current assignee",
@@ -10,8 +11,8 @@
   "reassignOpen": "Assign unfinished tasks to new members",
   "selectAll": "Select all tasks",
   "selected": "{count} tasks selected",
-  "flowHelp": "Connect tasks to members of the same project team. Use the selection handle for multiple tasks. Click a connection to remove it. Unconnected tasks will be unassigned.",
+  "flowHelp": "Connect tasks to members of the same project, including other teams. Use the selection handle for multiple tasks. Click a connection to remove it. Unconnected tasks will be unassigned.",
   "removeConnection": "Remove connection",
-  "noEligibleMembers": "Some tasks have no other eligible project team member.",
+  "noEligibleMembers": "Some tasks have no other project member available.",
   "confirmRemove": "Confirm removal"
 }

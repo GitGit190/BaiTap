@@ -108,7 +108,8 @@
                           "completed",
                           "projectTeamId",
                           "teamName",
-                          "projectName"
+                          "projectName",
+                          "projectId"
                         ],
                         "properties": {
                           "id": {
@@ -123,6 +124,7 @@
                           },
                           "teamName": { "type": "string" },
                           "projectName": { "type": "string" },
+                          "projectId": { "type": "string", "format": "uuid" },
                           "completed": {
                             "type": "boolean"
                           },
@@ -144,6 +146,7 @@
                           "projectTeamId",
                           "teamName",
                           "projectName",
+                          "projectId",
                           "jobTitle"
                         ],
                         "properties": {
@@ -162,6 +165,7 @@
                             "type": "string"
                           },
                           "projectName": { "type": "string" },
+                          "projectId": { "type": "string", "format": "uuid" },
                           "jobTitle": {
                             "type": "string",
                             "nullable": true
@@ -306,7 +310,8 @@
                           "completed",
                           "projectTeamId",
                           "teamName",
-                          "projectName"
+                          "projectName",
+                          "projectId"
                         ],
                         "properties": {
                           "id": {
@@ -321,6 +326,7 @@
                           },
                           "teamName": { "type": "string" },
                           "projectName": { "type": "string" },
+                          "projectId": { "type": "string", "format": "uuid" },
                           "completed": {
                             "type": "boolean"
                           },
@@ -342,6 +348,7 @@
                           "projectTeamId",
                           "teamName",
                           "projectName",
+                          "projectId",
                           "jobTitle"
                         ],
                         "properties": {
@@ -360,6 +367,7 @@
                             "type": "string"
                           },
                           "projectName": { "type": "string" },
+                          "projectId": { "type": "string", "format": "uuid" },
                           "jobTitle": {
                             "type": "string",
                             "nullable": true
@@ -6303,6 +6311,7 @@
           "status",
           "priority",
           "assigneeId",
+          "assignee",
           "dueDate",
           "version"
         ],
@@ -6389,6 +6398,16 @@
             "type": "string",
             "format": "uuid",
             "nullable": true
+          },
+          "assignee": {
+            "type": "object",
+            "nullable": true,
+            "additionalProperties": false,
+            "required": ["id", "displayName"],
+            "properties": {
+              "id": { "type": "string", "format": "uuid" },
+              "displayName": { "type": "string" }
+            }
           },
           "sprintId": {
             "type": "string",

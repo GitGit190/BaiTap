@@ -140,6 +140,7 @@ export type TaskCard = Omit<
   | "sprintId"
 > & {
   teamId: string;
+  assignee?: Person | null;
   sprintId?: string | null;
   configurationStatus?: { id: string; name: string; color: string; category: "todo" | "progress" | "done" };
   configurationTransitions?: { id: string; to: string; name: string; status: TaskRecord["status"]; requiredFieldIds: string[] }[];

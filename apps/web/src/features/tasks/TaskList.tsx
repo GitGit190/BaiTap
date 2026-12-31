@@ -167,6 +167,7 @@ export function TaskList(scope: ProjectScope) {
         <ListAssignee
           profileId={scope.admin ? row.original.assigneeId : undefined}
           name={
+            row.original.assignee?.displayName ??
             people.find((person) => person.id === row.original.assigneeId)
               ?.displayName
           }

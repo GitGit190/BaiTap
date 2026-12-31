@@ -51,6 +51,7 @@ function impact(ctx: Context, target: MembershipTarget): MembershipImpact {
         title: task.title,
         completed: task.status === "DONE",
         projectTeamId: task.projectTeamId,
+        projectId: pair.projectId,
         teamName: find(ctx.db.teams.find((team) => team.id === pair.teamId))
           .name,
         projectName: find(
@@ -58,12 +59,14 @@ function impact(ctx: Context, target: MembershipTarget): MembershipImpact {
         ).name,
       };
     });
+  const projectIds = new Set(pairs.map((pair) => pair.projectId));
+  const pairsById = new Map(ctx.db.projectTeams.map((pair) => [pair.id, pair]));
   const members = ctx.db.projectTeamMembers.flatMap((membership) => {
-    if (!pairIds.has(membership.projectTeamId) || membership.userId === userId)
+    const pair = find(pairsById.get(membership.projectTeamId));
+    if (!projectIds.has(pair.projectId) || membership.userId === userId)
       return [];
     const user = find(ctx.db.users.find((u) => u.id === membership.userId));
     if (user.disabledAt) return [];
-    const pair = find(pairs.find((p) => p.id === membership.projectTeamId));
     const team = find(ctx.db.teams.find((t) => t.id === pair.teamId));
     const roster = find(
       ctx.db.teamMembers.find(
@@ -75,6 +78,7 @@ function impact(ctx: Context, target: MembershipTarget): MembershipImpact {
         id: user.id,
         displayName: user.displayName,
         projectTeamId: pair.id,
+        projectId: pair.projectId,
         teamName: team.name,
         projectName: find(
           ctx.db.projects.find((project) => project.id === pair.projectId),
@@ -123,11 +127,10 @@ export function membershipRoutes(route: Endpoint) {
           ensure(
             current.members.some(
               (member) =>
-                member.projectTeamId === task.projectTeamId &&
-                member.id === userId,
+                member.projectId === task.projectId && member.id === userId,
             ),
             422,
-            "ASSIGNEE_OUTSIDE_TEAM",
+            "ASSIGNEE_OUTSIDE_PROJECT",
           );
         }
         for (const task of current.tasks) {

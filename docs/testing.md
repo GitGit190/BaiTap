@@ -161,7 +161,7 @@ Chạy `npx vitest run packages/shared/src/task-configuration.test.ts apps/api/t
 
 ## Kịch bản demo ngắn
 
-Luồng gỡ thành viên từ chi tiết người dùng có kiểm thử tại `apps/api/tests/membership.test.ts`. Kiểm tra giữ assignee của task Done, chuyển task chưa hoàn thành theo cặp và bỏ gán khi gỡ khỏi nhóm.
+Luồng gỡ thành viên từ chi tiết người dùng có kiểm thử tại `apps/api/tests/membership.test.ts`. Kiểm tra giữ assignee của task Done, chuyển task cho thành viên nhóm khác trong cùng dự án và bỏ gán khi không có kết nối.
 
 Ca [T01 về theme](../e2e/preferences.spec.ts) kiểm tra thêm màu nền và màu chữ thực tế được sinh từ utility Tailwind trong Light, Dark và chế độ System; không chỉ kiểm tra thuộc tính `data-theme`.
 

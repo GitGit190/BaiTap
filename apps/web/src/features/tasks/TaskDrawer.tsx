@@ -347,6 +347,9 @@ function Content({
                   label: p.displayName,
                   value: p.id,
                 })),
+                ...(task.assignee && !members.currentData?.some((p) => p.id === task.assigneeId)
+                  ? [{ label: task.assignee.displayName, value: task.assignee.id }]
+                  : []),
               ]}
               onChange={(v) =>
                 write({

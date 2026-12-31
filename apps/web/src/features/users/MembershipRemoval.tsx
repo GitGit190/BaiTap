@@ -31,14 +31,15 @@ export function MembershipRemoval({
   const { write, isLoading } = useWrite();
   const [keepCompleted, setKeepCompleted] = useState(true);
   const [reassignOpen, setReassignOpen] = useState(false);
-  const [assignments, setAssignments] = useState<Record<string, string>>({});
+  const [assignments, setAssignments] = useState<
+    Record<string, { userId: string; projectTeamId: string }>
+  >({});
   const required = (query.currentData?.tasks ?? []).filter((task) =>
     task.completed ? !keepCompleted : reassignOpen,
   );
   const members = query.currentData?.members ?? [];
   const missingMembers = required.some(
-    (task) =>
-      !members.some((member) => member.projectTeamId === task.projectTeamId),
+    (task) => !members.some((member) => member.projectId === task.projectId),
   );
 
   async function remove() {
@@ -54,7 +55,7 @@ export function MembershipRemoval({
             .filter((task) => assignments[task.id])
             .map((task) => ({
               taskId: task.id,
-              userId: assignments[task.id],
+              userId: assignments[task.id].userId,
             })),
         },
       },
@@ -64,7 +65,11 @@ export function MembershipRemoval({
 
   return (
     <Modal
-      title={t(target.kind === "team" ? "removeTeam" : "removeProject")}
+      title={
+        target.kind === "team"
+          ? t("removeTeam")
+          : t("removeProjectNamed", { name })
+      }
       close={() => {
         if (!isLoading) close();
       }}
@@ -73,9 +78,11 @@ export function MembershipRemoval({
       descriptionId={descriptionId}
     >
       <div className="stack">
-        <p id={descriptionId}>
-          <strong>{name}</strong>
-        </p>
+        {target.kind === "team" && (
+          <p>
+            <strong>{name}</strong>
+          </p>
+        )}
         {query.isError ? (
           <div role="alert">
             {c("offline")}{" "}
@@ -87,7 +94,9 @@ export function MembershipRemoval({
           <p role="status">{c("loading")}</p>
         ) : (
           <>
-            <p>{t("impact", { count: query.currentData.tasks.length })}</p>
+            <p id={descriptionId}>
+              {t("impact", { count: query.currentData.tasks.length })}
+            </p>
             <fieldset className="stack">
               <legend>{t("completedQuestion")}</legend>
               <div className="stack">
@@ -116,10 +125,12 @@ export function MembershipRemoval({
                 tasks={required}
                 members={members}
                 assignments={assignments}
-                onAssign={(taskIds, userId) =>
+                onAssign={(taskIds, userId, projectTeamId) =>
                   setAssignments((previous) => ({
                     ...previous,
-                    ...Object.fromEntries(taskIds.map((id) => [id, userId])),
+                    ...Object.fromEntries(
+                      taskIds.map((id) => [id, { userId, projectTeamId }]),
+                    ),
                   }))
                 }
                 onClear={(taskId) =>

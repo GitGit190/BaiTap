@@ -20,6 +20,7 @@
   "HIGHEST": "Cao nhất",
   "unassigned": "Chưa giao",
   "assigneeOutsideTeam": "Người phụ trách phải thuộc đúng nhóm trong dự án của công việc.",
+  "assigneeOutsideProject": "Người phụ trách phải là thành viên của dự án chứa công việc.",
   "backlog": "Backlog",
   "reporter": "Người tạo",
   "comments": "Bình luận",

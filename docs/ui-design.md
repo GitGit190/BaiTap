@@ -209,6 +209,8 @@ Dùng viền subtle kèm shadow trên Dark. Thứ tự z-index từ thấp lên 
 
 Trong hộp gỡ thành viên, hai lựa chọn xử lý task Done hiển thị dạng checkbox loại trừ nhau. Nhãn giữ người phụ trách hiện tại dùng màu primary. Sơ đồ gán có vùng tương tác đường nối rộng 32 px. Khi rê vào đường nối, đường và con trỏ hình kéo chuyển đỏ. Bấm đường nối để bỏ gán task.
 
+Node thành viên rộng 375 px, tăng 50% so với node 250 px ban đầu. Handle của sơ đồ rộng và cao 12 px. Tiêu đề hộp gỡ khỏi dự án hiển thị tên dự án trong ngoặc kép. Sơ đồ cho phép nối với thành viên nhóm khác trong cùng dự án.
+
 | Token | Thời lượng | Dùng khi |
 | --- | ---: | --- |
 | `--duration-instant` | 0 ms | Cập nhật optimistic, hiển thị focus và thông tin lỗi |

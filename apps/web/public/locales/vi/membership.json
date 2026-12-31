@@ -3,6 +3,7 @@
   "changeRole": "Đổi chức danh",
   "removeTeam": "Gỡ khỏi nhóm",
   "removeProject": "Gỡ khỏi dự án",
+  "removeProjectNamed": "Gỡ khỏi dự án “{name}”",
   "impact": "Có {count} công việc đang được giao cho người dùng này.",
   "completedQuestion": "Với công việc đã hoàn thành, bạn muốn xử lý thế nào?",
   "keepCompleted": "Giữ người phụ trách hiện tại",
@@ -10,8 +11,8 @@
   "reassignOpen": "Gán công việc chưa hoàn thành cho thành viên mới",
   "selectAll": "Chọn tất cả công việc",
   "selected": "Đã chọn {count} công việc",
-  "flowHelp": "Nối công việc với thành viên cùng nhóm dự án. Chọn nhiều để dùng điểm nối của vùng chọn. Bấm đường nối để xóa. Công việc chưa nối sẽ được bỏ gán.",
+  "flowHelp": "Nối công việc với thành viên cùng dự án, kể cả nhóm khác. Chọn nhiều để dùng điểm nối của vùng chọn. Bấm đường nối để xóa. Công việc chưa nối sẽ được bỏ gán.",
   "removeConnection": "Xóa đường nối",
-  "noEligibleMembers": "Một số công việc chưa có thành viên khác trong nhóm dự án để nhận.",
+  "noEligibleMembers": "Một số công việc chưa có thành viên khác trong dự án để nhận.",
   "confirmRemove": "Xác nhận gỡ"
 }

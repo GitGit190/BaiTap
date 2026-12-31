@@ -26,13 +26,19 @@ type TaskData = {
   onClear?: () => void;
 };
 type TaskNode = Node<TaskData, "task">;
-type MemberNode = Node<{ label: string; detail: string; projectTeamId: string }, "member">;
+type MemberNode = Node<
+  { label: string; detail: string; projectTeamId: string },
+  "member"
+>;
 type GroupNode = Node<{ label: string }, "group">;
 
 function TaskCard({ data }: NodeProps<TaskNode>) {
   const t = useTranslations("membership");
   return (
-    <div className={`${styles.node} ${data.checked ? styles.checked : ""}`} data-project-team-id={data.projectTeamId}>
+    <div
+      className={`${styles.node} ${data.checked ? styles.checked : ""}`}
+      data-project-team-id={data.projectTeamId}
+    >
       <Check
         label={data.label}
         checked={data.checked}
@@ -62,7 +68,10 @@ function TaskCard({ data }: NodeProps<TaskNode>) {
 
 function MemberCard({ data }: NodeProps<MemberNode>) {
   return (
-    <div className={styles.node} data-project-team-id={data.projectTeamId}>
+    <div
+      className={`${styles.node} ${styles.memberNode}`}
+      data-project-team-id={data.projectTeamId}
+    >
       <Handle type="target" position={Position.Left} />
       <strong>{data.label}</strong>
       <span className={styles.nodeDetail}>{data.detail}</span>
@@ -93,8 +102,8 @@ export function AssignmentFlow({
 }: {
   tasks: MembershipImpact["tasks"];
   members: MembershipImpact["members"];
-  assignments: Record<string, string>;
-  onAssign: (taskIds: string[], userId: string) => void;
+  assignments: Record<string, { userId: string; projectTeamId: string }>;
+  onAssign: (taskIds: string[], userId: string, projectTeamId: string) => void;
   onClear: (taskId: string) => void;
 }) {
   const t = useTranslations("membership");
@@ -120,7 +129,7 @@ export function AssignmentFlow({
     selectable: false,
     zIndex: 2,
     data: {
-        projectTeamId: task.projectTeamId,
+      projectTeamId: task.projectTeamId,
       label: task.code + " · " + task.title,
       detail: [
         task.projectName,
@@ -142,7 +151,7 @@ export function AssignmentFlow({
     draggable: false,
     selectable: false,
     data: {
-        projectTeamId: member.projectTeamId,
+      projectTeamId: member.projectTeamId,
       label: member.displayName,
       detail: [member.projectName, member.teamName, member.jobTitle]
         .filter(Boolean)
@@ -171,20 +180,20 @@ export function AssignmentFlow({
       ]
     : [];
   const edges: Edge[] = tasks.flatMap((task) => {
-    const userId = assignments[task.id];
-    return userId
+    const assignment = assignments[task.id];
+    return assignment
       ? [
           {
             id: "assignment_" + task.id,
             source: taskNodeId(task.id),
-            target: memberNodeId(task.projectTeamId, userId),
+            target: memberNodeId(assignment.projectTeamId, assignment.userId),
             selectable: false,
             interactionWidth: 32,
           },
         ]
       : [];
   });
-  function assign(ids: string[], target: string, group = false) {
+  function assign(ids: string[], target: string) {
     const member = members.find(
       (item) => memberNodeId(item.projectTeamId, item.id) === target,
     );
@@ -193,18 +202,14 @@ export function AssignmentFlow({
       !ids.every((id) => {
         const task = tasks.find((item) => item.id === id);
         if (!task) return false;
-        if (!group) return task.projectTeamId === member.projectTeamId;
-        return members.some(
-          (item) =>
-            item.id === member.id && item.projectTeamId === task.projectTeamId,
-        );
+        return task.projectId === member.projectId;
       })
     ) {
       setInvalid(true);
       return;
     }
     setInvalid(false);
-    onAssign(ids, member.id);
+    onAssign(ids, member.id, member.projectTeamId);
   }
   function connect(connection: Connection) {
     const ids =
@@ -213,7 +218,7 @@ export function AssignmentFlow({
         : tasks
             .filter((task) => taskNodeId(task.id) === connection.source)
             .map((task) => task.id);
-    assign(ids, connection.target, connection.source === "selection");
+    assign(ids, connection.target);
   }
   return (
     <div className="stack">
@@ -228,7 +233,7 @@ export function AssignmentFlow({
       <p className="subtle">{t("flowHelp")}</p>
       {invalid && (
         <p role="alert" className="text-danger">
-          {taskText("assigneeOutsideTeam")}
+          {taskText("assigneeOutsideProject")}
         </p>
       )}
       <div className={styles.flowScroll}>
@@ -265,7 +270,6 @@ export function AssignmentFlow({
                 assign(
                   selectedTasks.map((task) => task.id),
                   node.id,
-                  selectedTasks.length > 1,
                 );
             }}
           />

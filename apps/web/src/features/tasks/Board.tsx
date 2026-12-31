@@ -85,7 +85,7 @@ export function Board(scope: ProjectScope) {
           editable:
             !project.archivedAt &&
             project.permissions.includes("CHANGE_STATUS"),
-          person: members.currentData?.find((p) => p.id === task.assigneeId),
+          person: task.assignee ?? members.currentData?.find((p) => p.id === task.assigneeId),
         })}
       />
       {drawer}

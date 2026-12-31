@@ -179,6 +179,6 @@ Admin có thể sửa `displayName`, `email`, `role` và trạng thái `disabled
 
 ### Gỡ thành viên từ chi tiết người dùng
 
-Admin dùng `GET /users/{userId}/team-memberships/{teamId}/impact` hoặc `GET /users/{userId}/project-memberships/{projectId}/impact` để lấy task bị ảnh hưởng và các thành viên có thể nhận theo từng cặp.
+Admin dùng `GET /users/{userId}/team-memberships/{teamId}/impact` hoặc `GET /users/{userId}/project-memberships/{projectId}/impact` để lấy task bị ảnh hưởng và các thành viên có thể nhận trong cùng dự án, kèm nhóm của họ.
 
-Gửi `POST` tới cùng đường dẫn với hậu tố `/remove` thay cho `/impact`. Body gồm `keepCompleted`, `reassignOpen` và `assignments` là danh sách `{ taskId, userId }`. Mỗi kết nối phải có người nhận trong đúng cặp. Task cần chuyển mà không có kết nối sẽ được bỏ gán. Task Done giữ nguyên assignee khi `keepCompleted` là true. API tính lại tác động và lưu thay đổi cùng lịch sử trong một lần ghi. Thành công trả 204.
+Gửi `POST` tới cùng đường dẫn với hậu tố `/remove` thay cho `/impact`. Body gồm `keepCompleted`, `reassignOpen` và `assignments` là danh sách `{ taskId, userId }`. Mỗi kết nối phải có người nhận trong cùng dự án, có thể thuộc nhóm khác. Task cần chuyển mà không có kết nối sẽ được bỏ gán. Task Done giữ nguyên assignee khi `keepCompleted` là true. API tính lại tác động và lưu thay đổi cùng lịch sử trong một lần ghi. Thành công trả 204.

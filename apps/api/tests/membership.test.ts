@@ -12,10 +12,6 @@ it("transfers a task in another team and leaves unconnected tasks unassigned", a
     { id: string }[]
   >();
   const [departing] = members;
-  const projectMembers = (await admin.call("GET", admin.project + "/members")).json<{ user: { id: string } }[]>();
-  const replacement = projectMembers.find((member) => member.user.id !== departing.id)!.user;
-  expect((await admin.call("PUT", "/teams/" + team.teamId + "/members/" + replacement.id, { jobTitle: null })).statusCode).toBe(200);
-  expect((await admin.call("PUT", pair + "/members/" + replacement.id)).statusCode).toBe(200);
   const create = async (title: string) => {
     const response = await admin.call("POST", pair + "/tasks", {
       title,
@@ -31,11 +27,11 @@ it("transfers a task in another team and leaves unconnected tasks unassigned", a
   const impact = (
     await admin.call("GET", path + "/impact")
   ).json<MembershipImpact>();
-  expect(
-    impact.members.some(
-      (m) => m.projectTeamId === team.id && m.id === replacement.id,
-    ),
-  ).toBe(true);
+  const replacement = impact.members.find(
+    (member) =>
+      member.projectId === team.projectId && member.projectTeamId !== team.id,
+  )!;
+  expect(replacement).toBeDefined();
   expect(
     (
       await admin.call("POST", path + "/remove", {

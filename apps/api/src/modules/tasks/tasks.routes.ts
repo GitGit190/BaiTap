@@ -41,6 +41,7 @@ import {
   record,
   checkAssignment,
   eligible,
+  eligibleProjectMember,
   checkSprint,
 } from "./tasks.service";
 
@@ -274,7 +275,7 @@ export function taskRoutes(route: Endpoint) {
   });
   change("POST", "/restore", "RESTORE_TASK", "restored", (ctx, t) => {
     t.deletedAt = t.deletedBy = null;
-    if (t.assigneeId && !eligible(ctx.db, t.projectTeamId, t.assigneeId))
+    if (t.assigneeId && !eligibleProjectMember(ctx.db, t.projectTeamId, t.assigneeId))
       t.assigneeId = null;
     const snapshot = ctx.db.sprintSnapshots.find(
       (s) => s.sprintId === t.sprintId,

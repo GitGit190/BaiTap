@@ -23,6 +23,12 @@ export function eligible(db: Db, pairId: string, userId: string) {
     ) && db.users.some((u) => u.id === userId && !u.disabledAt)
   );
 }
+export function eligibleProjectMember(db: Db, pairId: string, userId: string) {
+  const projectId = db.projectTeams.find((pair) => pair.id === pairId)?.projectId;
+  return !!projectId &&
+    db.projectMembers.some((member) => member.projectId === projectId && member.userId === userId) &&
+    db.users.some((user) => user.id === userId && !user.disabledAt);
+}
 export function checkAssignment(db: Db, pairId: string, userId: string | null) {
   ensure(!userId || eligible(db, pairId, userId), 422, "ASSIGNEE_OUTSIDE_TEAM");
 }
@@ -73,7 +79,7 @@ export function record(
   action: string,
 ) {
   if (previous?.status === "DONE" && task.status !== "DONE")
-    checkAssignment(ctx.db, task.projectTeamId, task.assigneeId);
+    ensure(!task.assigneeId || eligibleProjectMember(ctx.db, task.projectTeamId, task.assigneeId), 422, "ASSIGNEE_OUTSIDE_PROJECT");
   const before = previous ? state(previous) : null,
     after = state(task);
   if (previous) {

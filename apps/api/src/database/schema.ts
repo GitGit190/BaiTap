@@ -146,7 +146,7 @@ export function validate(input: unknown): Db {
     check(projects.has(m.projectId) && users.has(m.userId));
     unique(m.permissions);
   }
-  const assigned = unique(
+  unique(
     db.projectTeamMembers.map((m) => m.projectTeamId + m.userId),
   );
   for (const m of db.projectTeamMembers) {
@@ -206,7 +206,7 @@ export function validate(input: unknown): Db {
     if (t.assigneeId)
       check(
         users.has(t.assigneeId) &&
-          (t.deletedAt || t.status === "DONE" || assigned.has(t.projectTeamId + t.assigneeId)),
+          (t.deletedAt || t.status === "DONE" || members.has(pair!.projectId + t.assigneeId)),
       );
     if (t.sprintId)
       check(
