@@ -1,0 +1,40 @@
+@reference "../../app/globals.css";
+
+.flowScroll {
+  @apply overflow-auto rounded-control border border-border-subtle;
+  max-height: 440px;
+}
+.flow {
+  min-width: 610px;
+}
+.node {
+  @apply flex h-16 flex-col justify-center rounded-control border border-border-control bg-surface-raised px-3 text-text-primary;
+  width: 250px;
+}
+.node :global(.check) {
+  @apply min-w-0;
+}
+.checked {
+  border: 2px solid #2563eb;
+}
+.group {
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  background: rgb(37 99 235 / 8%);
+  width: 100%;
+  height: 100%;
+}
+.group :global(.react-flow__handle) {
+  pointer-events: auto;
+}
+.removalModal {
+  max-width: min(850px, calc(100vw - 2rem));
+  width: 100%;
+}
+.outline {
+  @apply rounded-control border px-3 py-2 text-text-primary;
+  border-color: #000;
+}
+:global([data-theme="dark"]) .outline {
+  border-color: #fff;
+}

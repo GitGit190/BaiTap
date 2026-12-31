@@ -59,6 +59,390 @@
     }
   ],
   "paths": {
+    "/users/{userId}/team-memberships/{teamId}/impact": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get affected tasks and eligible members before removing a team membership",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "tasks",
+                    "members"
+                  ],
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "code",
+                          "title",
+                          "completed",
+                          "projectTeamId"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "completed": {
+                            "type": "boolean"
+                          },
+                          "projectTeamId": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "displayName",
+                          "projectTeamId",
+                          "teamName",
+                          "jobTitle"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "displayName": {
+                            "type": "string"
+                          },
+                          "projectTeamId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "teamName": {
+                            "type": "string"
+                          },
+                          "jobTitle": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/team-memberships/{teamId}/remove": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Remove a team membership and resolve task assignments",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "teamId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "keepCompleted",
+                  "reassignOpen",
+                  "assignments"
+                ],
+                "properties": {
+                  "keepCompleted": {
+                    "type": "boolean"
+                  },
+                  "reassignOpen": {
+                    "type": "boolean"
+                  },
+                  "assignments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "taskId",
+                        "userId"
+                      ],
+                      "properties": {
+                        "taskId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Membership removed"
+          }
+        }
+      }
+    },
+    "/users/{userId}/project-memberships/{projectId}/impact": {
+      "get": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Get affected tasks and eligible members before removing a project membership",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "tasks",
+                    "members"
+                  ],
+                  "properties": {
+                    "tasks": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "code",
+                          "title",
+                          "completed",
+                          "projectTeamId"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "code": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "completed": {
+                            "type": "boolean"
+                          },
+                          "projectTeamId": {
+                            "type": "string",
+                            "format": "uuid"
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    },
+                    "members": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "displayName",
+                          "projectTeamId",
+                          "teamName",
+                          "jobTitle"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "displayName": {
+                            "type": "string"
+                          },
+                          "projectTeamId": {
+                            "type": "string",
+                            "format": "uuid"
+                          },
+                          "teamName": {
+                            "type": "string"
+                          },
+                          "jobTitle": {
+                            "type": "string",
+                            "nullable": true
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/users/{userId}/project-memberships/{projectId}/remove": {
+      "post": {
+        "tags": [
+          "Users"
+        ],
+        "summary": "Remove a project membership and resolve task assignments",
+        "parameters": [
+          {
+            "name": "userId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "projectId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "keepCompleted",
+                  "reassignOpen",
+                  "assignments"
+                ],
+                "properties": {
+                  "keepCompleted": {
+                    "type": "boolean"
+                  },
+                  "reassignOpen": {
+                    "type": "boolean"
+                  },
+                  "assignments": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "taskId",
+                        "userId"
+                      ],
+                      "properties": {
+                        "taskId": {
+                          "type": "string",
+                          "format": "uuid"
+                        },
+                        "userId": {
+                          "type": "string",
+                          "format": "uuid"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          }
+        },
+        "responses": {
+          "204": {
+            "description": "Membership removed"
+          }
+        }
+      }
+    },
     "/projects/{projectId}/configuration": {
       "get": {
         "operationId": "getProjectConfiguration",
@@ -1210,7 +1594,8 @@
                               "required": [
                                 "id",
                                 "name",
-                                "jobTitle"
+                                "jobTitle",
+                                "type"
                               ],
                               "properties": {
                                 "id": {
@@ -1223,7 +1608,8 @@
                                 "jobTitle": {
                                   "type": "string",
                                   "nullable": true
-                                }
+                                },
+                                "type": { "type": "string", "enum": ["FUNCTIONAL", "CROSS_FUNCTIONAL"] }
                               }
                             }
                           }

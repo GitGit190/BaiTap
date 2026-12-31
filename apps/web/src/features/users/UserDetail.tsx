@@ -3,12 +3,15 @@ import Link from "next/link";
 import { useFormatter, useTranslations } from "next-intl";
 import { QueryState } from "@/components/ui/QueryState";
 import { SystemAvatar } from "@/components/shared/SystemAvatar";
-import { EntityAvatar } from "@/components/shared/EntityAvatar";
+import type { MembershipTarget } from "@colen/shared";
 import type { Scope } from "@/layouts/Workspace";
 import { userDetailApi } from "@/services/userDetailApi";
 import { TaskDetail } from "@/features/tasks/TaskDrawer";
 import { UserCompletion } from "./UserCompletion";
 import { ProfileField } from "./ProfileField";
+import { TeamMembership } from "./TeamMembership";
+import { MembershipMenu } from "./MembershipMenu";
+import { MembershipRemoval } from "./MembershipRemoval";
 import styles from "./user-detail.module.css";
 
 export function UserDetail({
@@ -25,6 +28,13 @@ export function UserDetail({
   const format = useFormatter();
   const [page, setPage] = useState(1);
   const [taskId, setTaskId] = useState("");
+  const [editing, setEditing] = useState("");
+  const [removal, setRemoval] = useState<{
+    target: MembershipTarget;
+    name: string;
+  } | null>(null);
+  const remove = (target: MembershipTarget, name: string) =>
+    setRemoval({ target, name });
   const query = userDetailApi.useUserDetailQuery({ userId, page });
   const data = query.currentData ?? query.data;
   if (!data || query.isError) return <QueryState query={query} />;
@@ -59,16 +69,30 @@ export function UserDetail({
             <dt>{t("name")}</dt>
             <dd>
               {scope.admin ? (
-                <ProfileField userId={userId} field="displayName" label={t("name")} value={user.displayName} />
-              ) : user.displayName}
+                <ProfileField
+                  userId={userId}
+                  field="displayName"
+                  label={t("name")}
+                  value={user.displayName}
+                />
+              ) : (
+                user.displayName
+              )}
             </dd>
           </div>
           <div>
             <dt>{auth("email")}</dt>
             <dd>
               {scope.admin ? (
-                <ProfileField userId={userId} field="email" label={auth("email")} value={user.email} />
-              ) : user.email}
+                <ProfileField
+                  userId={userId}
+                  field="email"
+                  label={auth("email")}
+                  value={user.email}
+                />
+              ) : (
+                user.email
+              )}
             </dd>
           </div>
           <div>
@@ -94,24 +118,15 @@ export function UserDetail({
             <ul className={styles.entries}>
               {teams.map((team) => (
                 <li key={team.id}>
-                  <div className={styles.teamMembership}>
-                    <EntityAvatar
-                      avatarId={team.avatarId}
-                      name={team.name}
-                      url={`/teams/${team.id}`}
-                      canEdit={scope.admin}
-                      size={24}
-                    />
-                    <div className={styles.teamText}>
-                      <strong className={styles.teamName} title={team.name}>
-                        {team.name}
-                      </strong>
-                      <p className={styles.teamRole}>
-                        {t(team.type === "FUNCTIONAL" ? "functional" : "cross")}
-                        {team.jobTitle && ` · ${team.jobTitle}`}
-                      </p>
-                    </div>
-                  </div>
+                  <TeamMembership
+                    team={team}
+                    userId={userId}
+                    admin={scope.admin}
+                    editing={editing === "team:" + team.id}
+                    edit={() => setEditing("team:" + team.id)}
+                    finish={() => setEditing("")}
+                    remove={remove}
+                  />
                 </li>
               ))}
             </ul>
@@ -125,52 +140,54 @@ export function UserDetail({
             <ul className={styles.entries}>
               {projects.map((membership) => (
                 <li className={styles.projectEntry} key={membership.id}>
-                  <Link
-                    className={styles.projectHeading}
-                    href={`/projects/${membership.key}/list`}
-                  >
-                    <SystemAvatar avatarId={membership.avatarId} size={42} />
-                    <span className={styles.projectText}>
-                      <span className={styles.projectName} title={membership.name}>
-                        {membership.name}
+                  <div className={styles.membershipRow}>
+                    <Link
+                      className={styles.projectHeading}
+                      href={`/projects/${membership.key}/list`}
+                    >
+                      <SystemAvatar avatarId={membership.avatarId} size={42} />
+                      <span className={styles.projectText}>
+                        <span
+                          className={styles.projectName}
+                          title={membership.name}
+                        >
+                          {membership.name}
+                        </span>
+                        <span className={styles.projectMeta}>
+                          {membership.key}
+                          {membership.preset &&
+                            ` · ${t(membership.preset === "MANAGER" ? "manager" : "base")}`}
+                          {membership.archivedAt && ` · ${t("archived")}`}
+                        </span>
                       </span>
-                      <span className={styles.projectMeta}>
-                        {membership.key}
-                        {membership.preset &&
-                          ` · ${t(membership.preset === "MANAGER" ? "manager" : "base")}`}
-                        {membership.archivedAt && ` · ${t("archived")}`}
-                      </span>
-                    </span>
-                  </Link>
+                    </Link>
+                    {scope.admin && (
+                      <MembershipMenu
+                        target={{ kind: "project", id: membership.id }}
+                        onRemove={() =>
+                          remove(
+                            { kind: "project", id: membership.id },
+                            membership.name,
+                          )
+                        }
+                      />
+                    )}
+                  </div>
                   {membership.teams.length > 0 && (
                     <ul className={styles.projectTeams}>
                       {membership.teams.map((team) => (
                         <li key={team.id}>
-                          <div className={styles.teamMembership}>
-                            <EntityAvatar
-                              avatarId={team.avatarId}
-                              name={team.name}
-                              url={`/teams/${team.id}`}
-                              canEdit={scope.admin}
-                              size={24}
-                            />
-                            <div className={styles.teamText}>
-                              <span
-                                className={styles.teamName}
-                                title={team.name}
-                              >
-                                {team.name}
-                              </span>
-                              {team.jobTitle && (
-                                <p
-                                  className={styles.teamRole}
-                                  title={team.jobTitle}
-                                >
-                                  {team.jobTitle}
-                                </p>
-                              )}
-                            </div>
-                          </div>
+                          <TeamMembership
+                            team={team}
+                            userId={userId}
+                            admin={scope.admin}
+                            editing={editing === membership.id + ":" + team.id}
+                            edit={() =>
+                              setEditing(membership.id + ":" + team.id)
+                            }
+                            finish={() => setEditing("")}
+                            remove={remove}
+                          />
                         </li>
                       ))}
                     </ul>
@@ -260,6 +277,14 @@ export function UserDetail({
             projectApiPath: `/projects/${project.id}`,
             projectTeamApiPath: `/projects/${project.id}/teams/${pair.teamId}`,
           }}
+        />
+      )}
+      {removal && (
+        <MembershipRemoval
+          userId={userId}
+          target={removal.target}
+          name={removal.name}
+          close={() => setRemoval(null)}
         />
       )}
     </div>

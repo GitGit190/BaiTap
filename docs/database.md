@@ -88,6 +88,8 @@ ID thực thể là UUID. Bản ghi chính có `id`, `createdAt`, `updatedAt`. K
 | `projectTeams` | `id` ánh xạ một cặp duy nhất `(projectId,teamId)`. |
 | `projectTeamMembers` | Khóa `(projectTeamId,userId)`. User phải có mặt trong teamMembers và projectMembers tương ứng. |
 | `tasks` | `projectTeamId`, `code` duy nhất, `title`, `description?`, `reporterId`, `assigneeId?`, `priority`, `dueDate?`, `status`, `sprintId?`, `version`, `deletedAt?`, `deletedBy?`. |
+
+Task Done có thể giữ `assigneeId` sau khi người đó rời cặp dự án–nhóm. Khi mở lại, cần gán người đang tham gia đúng cặp.
 | `comments` | `taskId`, `authorId`, `body`, `deletedAt?`, `deletedBy?`. Lưu theo ID task khi chuyển nhóm. |
 | `sprints` | `projectTeamId`, `name`, `position`, `state`, `plannedStart`, `plannedEnd`, `startedAt?`, `completedAt?`, `version`. Thời gian dự kiến tách khỏi thời gian thực tế. |
 | `taskEvents` | `taskId`, `actorId`, `kind`, `at`, `revision`, `seq`, `before?`, `after`. Mỗi trạng thái chứa `projectTeamId, sprintId, status, deleted`. Chỉ thêm mới. |

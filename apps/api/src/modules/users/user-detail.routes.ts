@@ -216,6 +216,7 @@ function userDetail(
             id: teamId,
             name: find(teamsById.get(teamId)).name,
             avatarId: find(teamsById.get(teamId)).avatarId,
+            type: find(teamsById.get(teamId)).type,
             jobTitle: titles.get(teamId) ?? null,
           })),
       };

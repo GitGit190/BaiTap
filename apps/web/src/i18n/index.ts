@@ -12,6 +12,8 @@ import visprints from "../../public/locales/vi/sprints.json";
 import ensprints from "../../public/locales/en/sprints.json";
 import viconfiguration from "../../public/locales/vi/configuration.json";
 import enconfiguration from "../../public/locales/en/configuration.json";
+import vimembership from "../../public/locales/vi/membership.json";
+import enmembership from "../../public/locales/en/membership.json";
 export const messages = {
   vi: {
     common: vicommon,
@@ -21,6 +23,7 @@ export const messages = {
     tasks: vitasks,
     sprints: visprints,
     configuration: viconfiguration,
+    membership: vimembership,
   },
   en: {
     common: encommon,
@@ -30,5 +33,6 @@ export const messages = {
     tasks: entasks,
     sprints: ensprints,
     configuration: enconfiguration,
+    membership: enmembership,
   },
 };

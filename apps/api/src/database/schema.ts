@@ -206,7 +206,7 @@ export function validate(input: unknown): Db {
     if (t.assigneeId)
       check(
         users.has(t.assigneeId) &&
-          (t.deletedAt || assigned.has(t.projectTeamId + t.assigneeId)),
+          (t.deletedAt || t.status === "DONE" || assigned.has(t.projectTeamId + t.assigneeId)),
       );
     if (t.sprintId)
       check(

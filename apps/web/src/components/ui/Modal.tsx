@@ -8,11 +8,17 @@ export function Modal({
   close,
   children,
   drawer = false,
+  className,
+  alert = false,
+  descriptionId,
 }: {
   title: string;
   close: () => void;
   children: React.ReactNode;
   drawer?: boolean;
+  className?: string;
+  alert?: boolean;
+  descriptionId?: string;
 }) {
   const t = useTranslations("common");
   const [previous] = useState(() =>
@@ -28,8 +34,9 @@ export function Modal({
       <Dialog.Portal>
         <Dialog.Overlay className="scrim" />
         <Dialog.Content
-          className={drawer ? "modal drawer" : "modal"}
-          aria-describedby={undefined}
+          className={`modal${drawer ? " drawer" : ""}${className ? " " + className : ""}`}
+          role={alert ? "alertdialog" : "dialog"}
+          aria-describedby={descriptionId}
           onCloseAutoFocus={(e) => {
             if (previous instanceof HTMLElement && previous.isConnected) {
               e.preventDefault();

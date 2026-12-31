@@ -161,6 +161,8 @@ Chạy `npx vitest run packages/shared/src/task-configuration.test.ts apps/api/t
 
 ## Kịch bản demo ngắn
 
+Luồng gỡ thành viên từ chi tiết người dùng có kiểm thử tại `apps/api/tests/membership.test.ts`. Kiểm tra giữ assignee của task Done, chuyển task chưa hoàn thành theo cặp và bỏ gán khi gỡ khỏi nhóm.
+
 Ca [T01 về theme](../e2e/preferences.spec.ts) kiểm tra thêm màu nền và màu chữ thực tế được sinh từ utility Tailwind trong Light, Dark và chế độ System; không chỉ kiểm tra thuộc tính `data-theme`.
 
 Ca [bố cục bộ chọn team](../e2e/team-toolbar.spec.ts) kiểm tra Board, Backlog, Sprint, Reports và danh sách sprint cấp dự án ở 1440 px và 375 px với VI/EN. Bộ chọn phải nằm bên trái dưới H1, cùng hàng và thẳng đáy với nút tạo nếu có; kiểm tra cả luồng chọn team trước khi vào Board.

@@ -1,0 +1,16 @@
+{
+  "actions": "Membership actions",
+  "changeRole": "Change role",
+  "removeTeam": "Remove from team",
+  "removeProject": "Remove from project",
+  "impact": "{count} tasks are assigned to this user.",
+  "completedQuestion": "How should completed tasks be handled?",
+  "keepCompleted": "Keep the current assignee",
+  "transferCompleted": "Transfer to another member",
+  "reassignOpen": "Assign unfinished tasks to new members",
+  "selectAll": "Select all tasks",
+  "selected": "{count} tasks selected",
+  "flowHelp": "Select tasks and connect them to a member of the same project team. For multiple tasks, use the selection handle. You can also click a member.",
+  "noEligibleMembers": "Some tasks have no other eligible project team member.",
+  "confirmRemove": "Confirm removal"
+}

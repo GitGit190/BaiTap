@@ -50,6 +50,7 @@ export class JsonStore {
   read<T>(select: (db: Db) => T) {
     return select(structuredClone(this.current));
   }
+  /** Runs one transaction on a private draft and publishes it only after persistence succeeds. */
   write<T>(update: (db: Db) => T) {
     const work = this.queue.then(async () => {
       const draft = structuredClone(this.current);

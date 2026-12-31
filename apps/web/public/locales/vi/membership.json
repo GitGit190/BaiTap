@@ -1,0 +1,16 @@
+{
+  "actions": "Thao tác thành viên",
+  "changeRole": "Đổi chức danh",
+  "removeTeam": "Gỡ khỏi nhóm",
+  "removeProject": "Gỡ khỏi dự án",
+  "impact": "Có {count} công việc đang được giao cho người dùng này.",
+  "completedQuestion": "Với công việc đã hoàn thành, bạn muốn xử lý thế nào?",
+  "keepCompleted": "Giữ người phụ trách hiện tại",
+  "transferCompleted": "Chuyển cho thành viên khác",
+  "reassignOpen": "Gán công việc chưa hoàn thành cho thành viên mới",
+  "selectAll": "Chọn tất cả công việc",
+  "selected": "Đã chọn {count} công việc",
+  "flowHelp": "Chọn công việc rồi nối với thành viên cùng nhóm dự án. Khi chọn nhiều, dùng điểm nối của vùng chọn. Bạn cũng có thể bấm vào thành viên.",
+  "noEligibleMembers": "Một số công việc chưa có thành viên khác trong nhóm dự án để nhận.",
+  "confirmRemove": "Xác nhận gỡ"
+}

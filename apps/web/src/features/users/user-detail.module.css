@@ -46,6 +46,15 @@
 .teamMembership {
   @apply flex min-w-0 items-center gap-2;
 }
+.membershipRow {
+  @apply flex min-w-0 items-center justify-between gap-2;
+}
+.membershipRow > .teamMembership {
+  @apply grow;
+}
+.teamText:has(input) {
+  @apply h-auto;
+}
 .teamMembership > :first-child {
   @apply shrink-0;
 }

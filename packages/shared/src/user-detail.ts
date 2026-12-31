@@ -25,6 +25,7 @@ export type UserDetail = {
       id: string;
       name: string;
       avatarId: Team["avatarId"];
+      type: Team["type"];
       jobTitle: string | null;
     }[];
   })[];

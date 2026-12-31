@@ -176,3 +176,9 @@ Danh bạ người dùng nhận thêm `q` để tìm trong tên hoặc email, kh
 Admin có thể sửa `displayName`, `email`, `role` và trạng thái `disabled` qua `PATCH /users/{userId}`. Email được chuẩn hóa chữ thường và kiểm tra trùng. API từ chối hạ vai trò của Admin đang hoạt động cuối cùng và từ chối tự vô hiệu hóa.
 
 `GET /me/tasks` trả task chưa xóa được giao cho tài khoản hiện tại trong phạm vi `VIEW_TASK`, kèm hồ sơ `assignee` (`id`, `displayName`) và cờ `canChangeStatus`. `GET /me/teams` trả các nhóm có tài khoản hiện tại trong roster.
+
+### Gỡ thành viên từ chi tiết người dùng
+
+Admin dùng `GET /users/{userId}/team-memberships/{teamId}/impact` hoặc `GET /users/{userId}/project-memberships/{projectId}/impact` để lấy task bị ảnh hưởng và các thành viên có thể nhận theo từng cặp.
+
+Gửi `POST` tới cùng đường dẫn với hậu tố `/remove` thay cho `/impact`. Body gồm `keepCompleted`, `reassignOpen` và `assignments` là danh sách `{ taskId, userId }`. Mỗi task cần chuyển phải có đúng một người nhận trong cặp. Task chưa hoàn thành được bỏ gán nếu `reassignOpen` là false. API tính lại tác động và lưu thay đổi cùng lịch sử trong một lần ghi. Thành công trả 204.

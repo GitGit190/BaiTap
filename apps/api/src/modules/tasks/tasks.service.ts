@@ -72,6 +72,8 @@ export function record(
   previous: TaskRecord | null,
   action: string,
 ) {
+  if (previous?.status === "DONE" && task.status !== "DONE")
+    checkAssignment(ctx.db, task.projectTeamId, task.assigneeId);
   const before = previous ? state(previous) : null,
     after = state(task);
   if (previous) {

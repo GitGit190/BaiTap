@@ -61,12 +61,14 @@ Dự án COL có nhóm Web và nhóm Checkout. Nhóm Web còn tham gia dự án 
 | R10 · Báo cáo | ECharts vẽ số task Done cuối từng ngày. Thanh tiến độ hiển thị số Done trên tổng task và tỷ lệ. Giữ nguyên số liệu khi đã đóng sprint. |
 | R11 · Trải nghiệm | Hỗ trợ màn hình lớn, laptop, tablet và iPhone. Tiếng Việt mặc định, hỗ trợ tiếng Anh. Lưu ngôn ngữ trong cookie để giữ lựa chọn khi tải lại. Chỉ dịch giao diện, giữ nguyên URL, nội dung người dùng và số liệu. |
 
+Trong chi tiết người dùng, mỗi nhóm và dự án có menu thao tác cho Admin. Nhóm đa chuyên môn cho phép sửa chức danh trực tiếp và lưu khi rời ô. Gỡ thành viên mở hộp xác nhận với lựa chọn giữ người phụ trách của task Done, chuyển người phụ trách và chọn nhiều task trên sơ đồ cố định.
+
 ## Quy tắc task
 
 - Mã `COL-1` do server cấp, tăng theo dự án qua mọi nhóm. Mã không đổi khi chuyển nhóm và không tái sử dụng sau xóa.
 - Tiêu đề sau khi trim dài 1–255 ký tự. Mô tả Markdown, hạn chót, người phụ trách và sprint có thể trống. Reporter lấy từ phiên tạo task.
 - Ưu tiên từ `LOWEST`, `LOW`, `MEDIUM`, `HIGH` đến `HIGHEST`. Mặc định `MEDIUM`. Trạng thái lần lượt là `TODO`, `IN_PROGRESS`, `IN_REVIEW`, `DONE`. Khởi tạo ở `TODO`.
-- Người phụ trách phải đang tham gia đúng cặp. Khi Admin gỡ thành viên, hiển thị số task bị ảnh hưởng và cho chọn người thay thế hợp lệ hoặc bỏ gán. Áp dụng một lần, giữ tác giả, bình luận và lịch sử. Gỡ trên một cặp không thay đổi cặp khác.
+- Người phụ trách mới phải đang tham gia đúng cặp. Khi Admin gỡ thành viên khỏi một cặp, dự án hoặc nhóm, hiển thị số task bị ảnh hưởng. Gỡ khỏi dự án áp dụng cho các cặp trong dự án, gỡ khỏi nhóm áp dụng cho các cặp dùng nhóm đó. Admin có thể giữ người phụ trách của task Done hoặc chuyển cho thành viên khác trong đúng cặp. Với task chưa hoàn thành, Admin có thể chọn người nhận hoặc bỏ gán. Sơ đồ cho phép chọn nhiều task và nối với thành viên phù hợp. Áp dụng một lần, giữ tác giả, bình luận và lịch sử. Task Done giữ người phụ trách cũ phải được gán lại hợp lệ trước khi mở lại.
 - Chuyển nhóm giữ mã, nội dung, trạng thái, bình luận và lịch sử. Kiểm tra quyền ở cả hai đầu, gỡ sprint, giữ assignee nếu còn hợp lệ. Task xuất hiện ở Backlog mới. Từ chối chuyển khác project.
 - Xóa mềm ẩn task khỏi truy vấn làm việc, giữ sự kiện cũ. Khi khôi phục, kiểm tra lại assignee và sprint. Quy tắc mặc định ở [quyết định thiết kế](decisions.md). Không sửa số liệu đã chốt.
 - Tạo task và mỗi lần đổi trạng thái thực sự phát sinh mốc lịch sử. Mở lại trong sprint active được tính theo trạng thái mới ngay trong ngày đó.
