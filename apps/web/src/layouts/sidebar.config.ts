@@ -10,6 +10,8 @@ import {
   TimerIcon,
 } from "@radix-ui/react-icons";
 import type { Permission, Project, SessionProfile } from "@colen/shared";
+import type { ComponentType, SVGProps } from "react";
+import TeamsIcon from "@/assets/icons/Teams.svg";
 
 type Role = SessionProfile["user"]["role"];
 type SidebarScope = {
@@ -29,7 +31,7 @@ type Visibility = {
 };
 type SidebarItem = Visibility & {
   labelKey: string;
-  icon: typeof DashboardIcon;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
   href: string | ((context: SidebarContext) => string);
 };
 type SidebarGroupConfig = Visibility & {
@@ -41,7 +43,7 @@ type SidebarGroupConfig = Visibility & {
 };
 export type ResolvedSidebarItem = {
   labelKey: string;
-  icon: typeof DashboardIcon;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
   href: string;
 };
 export type ResolvedSidebarGroup = {
@@ -139,7 +141,7 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
       {
         labelKey: "teams",
         href: ({ projectPagePath }) => `${projectPagePath}/settings/teams`,
-        icon: GearIcon,
+        icon: TeamsIcon,
         role: "ADMIN",
         requiresActiveProject: true,
       },
