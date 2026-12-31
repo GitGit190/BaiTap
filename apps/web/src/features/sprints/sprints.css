@@ -2,6 +2,7 @@
 
 .sprint-task-table .list-identity > [aria-hidden="true"] {
   font-size: 10px;
+  white-space: nowrap;
 }
 
 .sprint-overdue {
