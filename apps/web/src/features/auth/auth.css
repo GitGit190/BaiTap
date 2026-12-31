@@ -13,7 +13,7 @@ h1 {
   @apply font-medium rounded-control;
 }
 .primary {
-  @apply bg-action-primary text-on-primary;
+  @apply bg-action-primary text-white;
 }
 .primary:active {
   @apply bg-action-primary-hover;

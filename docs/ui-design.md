@@ -67,7 +67,7 @@ Mặc định **Light**. Công tắc Radix “Chế độ tối” bật Dark v�
 | Board | Vùng nhận thả dùng nền selected và viền accent-strong. Thẻ bình thường dùng nền raised. Trạng thái và mức ưu tiên có màu nghiệp vụ riêng. |
 | Ngoại lệ | Xóa dùng danger, cảnh báo dùng warning, thành công dùng success. Không đổi các màu này sang cam khi hover. |
 
-Trên hai nền cam, chữ `#3D1000` đạt **6,97:1** ở trạng thái thường và **4,92:1** khi hover. Chữ trắng lần lượt chỉ đạt 2,37:1 và 3,35:1. Giữ chữ tối cả trong Dark. Khi nhấn, giữ nền hover và thêm viền trong 2 px màu on-primary. Loading giữ chiều rộng nút, hiển thị spinner và ngăn gửi lặp. Focus-visible có viền ngoài 2 px, cách control 2 px bằng màu mặt nền.
+Nút chính dùng chữ trắng qua utility `text-white` ở cả Light và Dark. Tương phản với nền cam hiện tại là 2,37:1 ở trạng thái thường và 3,35:1 khi hover, thấp hơn mức 4,5:1 cho chữ thông thường. Các control khác tiếp tục dùng token `--color-on-primary`. Khi nhấn, giữ nền hover và thêm viền trong 2 px màu on-primary. Loading giữ chiều rộng nút, hiển thị spinner và ngăn gửi lặp. Focus-visible có viền ngoài 2 px, cách control 2 px bằng màu mặt nền.
 
 ### Typography và phân cấp nội dung
 
