@@ -1,5 +1,7 @@
 # Thiết kế giao diện
 
+Trong chi tiết tài khoản, Admin bấm tên hoặc email để chỉnh trực tiếp. Rời ô hoặc nhấn Enter để lưu, nhấn Escape để hủy. Giá trị không hợp lệ được giữ trong ô để sửa.
+
 ## Biểu mẫu và quy trình theo dự án
 
 Admin mở Biểu mẫu và quy trình trong điều hướng dự án. Trang có các mục Loại công việc, Trường tùy chỉnh, Trạng thái, Bố cục biểu mẫu và Quy trình. Chỉnh sửa trong bản nháp, xem trước biểu mẫu và xem tác động trước khi áp dụng.

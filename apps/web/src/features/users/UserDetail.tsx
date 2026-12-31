@@ -8,6 +8,7 @@ import type { Scope } from "@/layouts/Workspace";
 import { userDetailApi } from "@/services/userDetailApi";
 import { TaskDetail } from "@/features/tasks/TaskDrawer";
 import { UserCompletion } from "./UserCompletion";
+import { ProfileField } from "./ProfileField";
 import styles from "./user-detail.module.css";
 
 export function UserDetail({
@@ -56,11 +57,19 @@ export function UserDetail({
         <dl className={styles.facts}>
           <div>
             <dt>{t("name")}</dt>
-            <dd>{user.displayName}</dd>
+            <dd>
+              {scope.admin ? (
+                <ProfileField userId={userId} field="displayName" label={t("name")} value={user.displayName} />
+              ) : user.displayName}
+            </dd>
           </div>
           <div>
             <dt>{auth("email")}</dt>
-            <dd>{user.email}</dd>
+            <dd>
+              {scope.admin ? (
+                <ProfileField userId={userId} field="email" label={auth("email")} value={user.email} />
+              ) : user.email}
+            </dd>
           </div>
           <div>
             <dt>{t("role")}</dt>
