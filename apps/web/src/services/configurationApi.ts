@@ -6,6 +6,7 @@ export type ConfigurationDraft = {
   revision: number | null;
   config: TaskConfiguration;
   hasDraft: boolean;
+  usedTypeIds: string[];
 };
 export type ConfigurationTarget = {
   kind: "type" | "field" | "status";
@@ -22,7 +23,7 @@ export const configurationApi = baseApi.injectEndpoints({
     }),
     configurationDraft: build.query<ConfigurationDraft, string>({
       query: (path) => ({ url: path + "/configuration/draft" }),
-      providesTags: ["Configuration"],
+      providesTags: ["Configuration", "Task"],
     }),
     configurationImpact: build.query<
       {

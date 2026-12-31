@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTranslations } from "next-intl";
 import { FileTextIcon, TrashIcon } from "@radix-ui/react-icons";
 import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
 import WorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
@@ -11,11 +12,19 @@ import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
 import { ColorPicker } from "./ColorPicker";
 import { IconTooltip } from "./IconTooltip";
 import { InlineName } from "./InlineName";
+import { Modal } from "@/components/ui/Modal";
 import styles from "./configuration.module.css";
 
 export function TypesPanel() {
-  const { t, config, update, setTypeId, setImpactTarget } =
-    useConfigurationEditor();
+  const {
+    t,
+    config,
+    update,
+    setTypeId,
+    setImpactTarget,
+    showColorImpact,
+    usedTypeIds,
+  } = useConfigurationEditor();
   const pathname = usePathname();
   const [icon, setIcon] = useState<TaskIconName>("checkCircled");
   const [color, setColor] = useState("#64748b");
@@ -89,38 +98,26 @@ export function TypesPanel() {
                 </IconTooltip>
                 <ColorPicker
                   value={item.color ?? "#64748b"}
-                  onOpenChange={(open) =>
-                    setImpactTarget(open ? { kind: "type", id: item.id } : null)
-                  }
-                  onChange={(color) =>
+                  onChange={(color) => {
+                    showColorImpact({ kind: "type", id: item.id });
                     update((draft) => {
                       draft.types.find((entry) => entry.id === item.id)!.color =
                         color;
+                    });
+                  }}
+                />
+                <DeleteTypeButton
+                  name={item.name}
+                  inUse={usedTypeIds.includes(item.id)}
+                  lastType={config.types.length === 1}
+                  onDelete={() =>
+                    update((draft) => {
+                      draft.types = draft.types.filter(
+                        (entry) => entry.id !== item.id,
+                      );
                     })
                   }
                 />
-                <IconTooltip
-                  label={
-                    config.types.length === 1 ? t("lastType") : t("remove")
-                  }
-                >
-                  <span tabIndex={config.types.length === 1 ? 0 : undefined}>
-                    <button
-                      type="button"
-                      aria-label={t("remove") + " · " + item.name}
-                      disabled={config.types.length === 1}
-                      onClick={() =>
-                        update((draft) => {
-                          draft.types = draft.types.filter(
-                            (entry) => entry.id !== item.id,
-                          );
-                        })
-                      }
-                    >
-                      <TrashIcon aria-hidden />
-                    </button>
-                  </span>
-                </IconTooltip>
               </div>
             </li>
           );
@@ -156,5 +153,65 @@ export function TypesPanel() {
         <ColorPicker value={color} onChange={setColor} />
       </InlineCreate>
     </section>
+  );
+}
+
+function DeleteTypeButton({
+  name,
+  inUse,
+  lastType,
+  onDelete,
+}: {
+  name: string;
+  inUse: boolean;
+  lastType: boolean;
+  onDelete: () => void;
+}) {
+  const { t } = useConfigurationEditor();
+  const c = useTranslations("common");
+  const [confirming, setConfirming] = useState(false);
+  const disabled = inUse || lastType;
+  return (
+    <>
+      <IconTooltip
+        label={inUse ? t("typeInUse") : lastType ? t("lastType") : t("remove")}
+      >
+        <span tabIndex={disabled ? 0 : undefined}>
+          <button
+            type="button"
+            aria-label={t("remove") + " · " + name}
+            disabled={disabled}
+            onClick={() => setConfirming(true)}
+          >
+            <TrashIcon aria-hidden />
+          </button>
+        </span>
+      </IconTooltip>
+      {confirming && (
+        <Modal title={t("remove")} alert close={() => setConfirming(false)}>
+          <p>{t("confirmDeleteType", { name })}</p>
+          <div className="flex justify-end gap-2">
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => setConfirming(false)}
+            >
+              {c("cancel")}
+            </button>
+            <button
+              type="button"
+              className="secondary destructive"
+              disabled={disabled}
+              onClick={() => {
+                setConfirming(false);
+                onDelete();
+              }}
+            >
+              {c("remove")}
+            </button>
+          </div>
+        </Modal>
+      )}
+    </>
   );
 }

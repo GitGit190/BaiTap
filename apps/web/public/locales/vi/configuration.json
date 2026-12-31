@@ -103,6 +103,8 @@
   "missingForm": "Chưa thiết lập biểu mẫu",
   "missingWorkflow": "Chưa thiết lập quy trình",
   "lastType": "Cần ít nhất một loại công việc",
+  "typeInUse": "Có ít nhất một công việc dùng loại này nên không thể xóa.",
+  "confirmDeleteType": "Bạn có muốn xóa loại công việc {name} không?",
   "icon_checkCircled": "Dấu kiểm trong vòng tròn",
   "icon_fileText": "Tài liệu",
   "icon_layers": "Lớp",

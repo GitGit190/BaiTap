@@ -1,5 +1,11 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type ReactNode,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -29,6 +35,13 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
   const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
     null,
   );
+  const [colorImpactTarget, setColorImpactTarget] =
+    useState<ConfigurationTarget | null>(null);
+  useEffect(() => {
+    if (!colorImpactTarget) return;
+    const timer = setTimeout(() => setColorImpactTarget(null), 5000);
+    return () => clearTimeout(timer);
+  }, [colorImpactTarget]);
   const [typeId, setTypeId] = useState(initial.config.types[0].id);
   const [fieldId, setFieldId] = useState(initial.config.fields[0]?.id ?? "");
   const [preview, setPreview] = useState(false);
@@ -94,6 +107,9 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     path,
     impactTarget,
     setImpactTarget,
+    showColorImpact: setColorImpactTarget,
+    colorImpactTarget,
+    usedTypeIds: initial.usedTypeIds,
     impact,
     mappings,
     setMapping,
@@ -148,6 +164,7 @@ function ConfigurationWorkspace({
     config,
     issues,
     impactTarget,
+    colorImpactTarget,
     impact,
     mappings,
     setMapping,
@@ -188,6 +205,9 @@ function ConfigurationWorkspace({
           ))}
         </nav>
         {impactTarget && <ConfigurationImpactToast target={impactTarget} />}
+        {colorImpactTarget && (
+          <ConfigurationImpactToast target={colorImpactTarget} />
+        )}
         {children}
         {!!issues.length && (
           <p role="alert">

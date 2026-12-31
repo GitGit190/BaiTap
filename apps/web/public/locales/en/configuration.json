@@ -103,6 +103,8 @@
   "missingForm": "Form not configured",
   "missingWorkflow": "Workflow not configured",
   "lastType": "At least one task type is required",
+  "typeInUse": "This task type is used by at least one task and cannot be deleted.",
+  "confirmDeleteType": "Delete task type {name}?",
   "icon_checkCircled": "Check circle",
   "icon_fileText": "Document",
   "icon_layers": "Layers",

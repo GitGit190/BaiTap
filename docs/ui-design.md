@@ -343,6 +343,8 @@ biểu mẫu và quy trình. Trang tự lưu khi rời ô nhập hoặc chọn m
 
 Khi chỉnh một mục trong Tổng quan, hiển thị thông tin tác động trong thông báo ở góc dưới bên phải. Thông báo cập nhật theo mục đang chỉnh và đóng khi kết thúc chỉnh sửa.
 
+Khi đổi màu, thông báo tác động hiển thị trong 5 giây. Nút xóa loại công việc đã được sử dụng bị khóa và có tooltip giải thích. Loại chưa được sử dụng có hộp thoại xác nhận trước khi xóa. Giữ ít nhất một loại công việc.
+
 Mỗi hàng cho phép sửa tên trực tiếp, chọn biểu tượng liên quan đến công việc và
 chọn màu bằng ô vuông bo góc. Hover hoặc focus vào biểu tượng hiển thị bút chỉnh sửa.
 Liên kết Form và Workflow có dấu cảnh báo đỏ khi loại chưa có bố cục trường

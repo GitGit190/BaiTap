@@ -550,7 +550,8 @@
                     "version",
                     "revision",
                     "config",
-                    "hasDraft"
+                    "hasDraft",
+                    "usedTypeIds"
                   ],
                   "properties": {
                     "version": {
@@ -566,6 +567,11 @@
                     },
                     "hasDraft": {
                       "type": "boolean"
+                    },
+                    "usedTypeIds": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "uniqueItems": true
                     }
                   }
                 }
@@ -626,7 +632,8 @@
                     "version",
                     "revision",
                     "config",
-                    "hasDraft"
+                    "hasDraft",
+                    "usedTypeIds"
                   ],
                   "properties": {
                     "version": {
@@ -642,6 +649,11 @@
                     },
                     "hasDraft": {
                       "type": "boolean"
+                    },
+                    "usedTypeIds": {
+                      "type": "array",
+                      "items": { "type": "string" },
+                      "uniqueItems": true
                     }
                   }
                 }

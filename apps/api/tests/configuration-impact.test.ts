@@ -3,7 +3,36 @@ import type { Db } from "../src/database/schema";
 import {
   configurationTargetImpact,
   IMPACT_TASK_LIMIT,
+  usedTaskTypeIds,
 } from "../src/modules/configuration/configuration-impact";
+
+it("includes all project task types, including historical and deleted tasks", () => {
+  const db = {
+    projectTeams: [
+      { id: "pair", projectId: "project" },
+      { id: "other", projectId: "other" },
+    ],
+    tasks: [
+      { projectTeamId: "pair" },
+      {
+        projectTeamId: "pair",
+        sprintId: "closed",
+        configured: { typeId: "bug" },
+      },
+      {
+        projectTeamId: "pair",
+        deletedAt: "2026-01-01",
+        configured: { typeId: "request" },
+      },
+      { projectTeamId: "other", configured: { typeId: "other" } },
+    ],
+  } as unknown as Db;
+  expect(usedTaskTypeIds(db, "project").sort()).toEqual([
+    "bug",
+    "request",
+    "task",
+  ]);
+});
 
 it("limits the task list and excludes other projects and completed sprints", () => {
   const tasks = Array.from({ length: IMPACT_TASK_LIMIT + 2 }, (_, index) => ({

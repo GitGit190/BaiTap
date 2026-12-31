@@ -16,7 +16,7 @@ import {
   transitionTask,
 } from "./configuration.service";
 import { target } from "../tasks/tasks.service";
-import { configurationTargetImpact } from "./configuration-impact";
+import { configurationTargetImpact, usedTaskTypeIds } from "./configuration-impact";
 
 const key = z
   .string()
@@ -64,6 +64,7 @@ export function configurationRoutes(route: Endpoint) {
         configurationFor(ctx.db, project.id) ??
         legacyConfiguration(),
       hasDraft: !!entry?.draft,
+      usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
     };
   });
   route("PUT", P + "/configuration/draft", (ctx) => {
@@ -93,6 +94,7 @@ export function configurationRoutes(route: Endpoint) {
       revision: entry.activeRevision,
       config,
       hasDraft: true,
+      usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
       issues: configurationIssues(config),
     };
   });

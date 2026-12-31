@@ -59,6 +59,18 @@ test("configures a workflow and uses its form on the board", async ({
     data: {},
   });
   expect(published.ok()).toBeTruthy();
+  const existingTask = await page.request.post(
+    `${path}/teams/${teamId}/tasks`,
+    {
+      headers,
+      data: {
+        title: "Existing configured task",
+        typeId: config.types[0].id,
+        values: { severity: "High" },
+      },
+    },
+  );
+  expect(existingTask.ok()).toBeTruthy();
 
   await page.goto("/projects/FLOWTEST/settings/configuration");
   await expect(
@@ -76,12 +88,20 @@ test("configures a workflow and uses its form on the board", async ({
     .getByPlaceholder("Nhập tên loại công việc")
     .fill("Temporary type");
   await types.getByRole("button", { name: "Tạo", exact: true }).click();
+  await expect(
+    types.getByRole("button", { name: `Xóa · ${config.types[0].name}` }),
+  ).toBeDisabled();
+  await expect(
+    types.getByRole("button", { name: "Xóa · Temporary type" }),
+  ).toBeEnabled();
   const fields = page
     .locator("section")
     .filter({ has: page.getByRole("heading", { name: "Trường tùy chỉnh" }) });
   await fields.getByRole("button", { name: "Tên · Severity" }).click();
   await expect(
-    page.locator("[data-sonner-toast]").filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
+    page
+      .locator("[data-sonner-toast]")
+      .filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
   ).toContainText(config.types[0].name);
   await fields
     .getByRole("textbox", { name: "Tên", exact: true })
@@ -120,6 +140,11 @@ test("configures a workflow and uses its form on the board", async ({
   await types.getByRole("button", { name: "Đổi màu" }).last().click();
   await page.getByRole("button", { name: "#2563eb", exact: true }).click();
   await expect(
+    page
+      .locator("[data-sonner-toast]")
+      .filter({ hasText: "Tác động của thay đổi" }),
+  ).toBeVisible();
+  await expect(
     types.getByRole("button", { name: "Tên · Temporary type" }),
   ).toHaveCSS("color", "rgb(37, 99, 235)");
   await fields
@@ -127,6 +152,10 @@ test("configures a workflow and uses its form on the board", async ({
     .click();
   await fields.getByRole("button", { name: "Xóa", exact: true }).click();
   await types.getByRole("button", { name: "Xóa · Temporary type" }).click();
+  await page
+    .getByRole("alertdialog")
+    .getByRole("button", { name: "Xóa", exact: true })
+    .click();
   await page.getByRole("link", { name: "Quy trình", exact: true }).click();
   await expect(page.locator(".react-flow__node")).toHaveCount(4);
   const node = page.locator(".react-flow__node").first();
@@ -155,7 +184,10 @@ test("configures a workflow and uses its form on the board", async ({
   await page.getByLabel("Severity *", { exact: true }).fill("High");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
-    page.locator("article.ticket").filter({ hasText: "Configured task" }).locator(".ticket-type"),
+    page
+      .locator("article.ticket")
+      .filter({ hasText: "Configured task" })
+      .locator(".ticket-type"),
   ).toHaveText("Task");
   await page
     .getByRole("button", { name: "Configured task", exact: true })

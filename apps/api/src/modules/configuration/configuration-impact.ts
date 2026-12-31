@@ -4,6 +4,21 @@ import { configurationFor } from "./configuration.service";
 
 export const IMPACT_TASK_LIMIT = 20;
 
+export function usedTaskTypeIds(db: Db, projectId: string): string[] {
+  const pairs = new Set(
+    db.projectTeams
+      .filter((pair) => pair.projectId === projectId)
+      .map((pair) => pair.id),
+  );
+  return [
+    ...new Set(
+      db.tasks
+        .filter((task) => pairs.has(task.projectTeamId))
+        .map((task) => task.configured?.typeId ?? "task"),
+    ),
+  ];
+}
+
 export function configurationTargetImpact(
   db: Db,
   projectId: string,

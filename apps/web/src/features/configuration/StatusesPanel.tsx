@@ -10,7 +10,8 @@ import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function StatusesPanel() {
-  const { t, config, update, setImpactTarget } = useConfigurationEditor();
+  const { t, config, update, setImpactTarget, showColorImpact } =
+    useConfigurationEditor();
   const [editing, setEditing] = useState("");
   const [color, setColor] = useState("#64748b");
   return (
@@ -23,18 +24,14 @@ export function StatusesPanel() {
             <div className={styles.row}>
               <ColorPicker
                 value={status.color}
-                onOpenChange={(open) =>
-                  setImpactTarget(
-                    open ? { kind: "status", id: status.id } : null,
-                  )
-                }
-                onChange={(color) =>
+                onChange={(color) => {
+                  showColorImpact({ kind: "status", id: status.id });
                   update((draft) => {
                     draft.statuses.find(
                       (item) => item.id === status.id,
                     )!.color = color;
-                  })
-                }
+                  });
+                }}
               />
               <InlineName
                 target={{ kind: "status", id: status.id }}
