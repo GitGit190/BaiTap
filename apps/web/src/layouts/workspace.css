@@ -377,6 +377,9 @@ pre {
   max-height: none;
   border-radius: 0;
 }
+.modal.add-project-members-dialog {
+  width: min(672px, 100vw - 32px);
+}
 .check-grid {
   @apply grid;
   grid-template-columns: repeat(2, 1fr);

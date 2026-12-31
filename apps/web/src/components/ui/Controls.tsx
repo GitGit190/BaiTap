@@ -132,7 +132,7 @@ export function ToggleSwitch({
   className,
   children,
 }: {
-  label: string;
+  label: ReactNode;
   hideLabel?: boolean;
   checked: boolean;
   onChange: (value: boolean) => void;

@@ -1,6 +1,12 @@
 import { Avatar } from "radix-ui";
 
-export function InitialsAvatar({ name }: { name?: string }) {
+export function InitialsAvatar({
+  name,
+  size = 26,
+}: {
+  name?: string;
+  size?: number;
+}) {
   const initials = name
     ?.trim()
     .split(/\s+/)
@@ -12,6 +18,7 @@ export function InitialsAvatar({ name }: { name?: string }) {
   return (
     <Avatar.Root
       aria-hidden="true"
+      style={{ width: size, height: size }}
       className={`grid size-[26px] shrink-0 place-items-center rounded-full text-xs font-semibold ${
         name
           ? "bg-surface-selected text-accent-strong"
