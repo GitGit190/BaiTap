@@ -548,7 +548,18 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
                 {available.map((group) => (
                   <div className="row" key={group.id}>
                     <Check
-                      label={group.name}
+                      label={
+                        <span className="inline-flex items-center gap-2">
+                          {/* eslint-disable-next-line @next/next/no-img-element */}
+                          <img
+                            src={`/avatars/${group.avatarId}.svg`}
+                            alt=""
+                            width={24}
+                            height={24}
+                          />
+                          {group.name}
+                        </span>
+                      }
                       checked={selected.includes(group.id)}
                       onChange={(checked) => {
                         setFailed((ids) => ids.filter((id) => id !== group.id));
