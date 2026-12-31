@@ -67,14 +67,22 @@ export function Choice({
     </Select.Root>
   );
   if (!selectable) {
+    const display = (
+      <span className="inline-flex items-center gap-2">
+        {selectedOption?.avatarId && (
+          <SystemAvatar avatarId={selectedOption.avatarId} size={24} />
+        )}
+        {displayValue}
+      </span>
+    );
     return externalLabel ? (
-      <span>{displayValue}</span>
+      display
     ) : (
       <span className="choice-field">
         <span id={labelId} className="choice-field-label">
           {label}
         </span>
-        <span>{displayValue}</span>
+        {display}
       </span>
     );
   }

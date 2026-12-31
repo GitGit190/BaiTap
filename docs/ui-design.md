@@ -16,6 +16,8 @@ Giao diện Colen tham khảo cách tổ chức của Jira. Ưu tiên nhận bi�
 
 Bấm tên sprint để mở danh sách công việc của sprint trong drawer bên phải. Đóng drawer để trở về danh sách sprint với bộ lọc nhóm đang chọn.
 
+Trang Sprint hiển thị avatar nhóm cạnh tên nhóm trong bộ chọn và trên thẻ sprint theo dự án.
+
 Trong List và danh sách công việc của sprint, Admin có thể bấm tên người phụ trách để mở trang chi tiết tài khoản.
 
 Trong User Detail, tên nhóm và chức danh nằm trong cụm cao bằng avatar 24px, căn giữa theo chiều dọc. Tên nhóm dùng chữ 12px, chức danh bên dưới dùng chữ xám 10px. Tên dài được rút gọn khi thiếu chỗ. Đường phân cách giữa các mục có khoảng cách 12px với nội dung ở mỗi bên.

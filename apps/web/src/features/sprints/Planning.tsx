@@ -17,6 +17,7 @@ import {
 } from "@radix-ui/react-icons";
 import { Progress, Reports } from "./Reports";
 import { StartSprintButton } from "./StartSprintButton";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
 
 function sprintEditor(
   url: string,
@@ -237,7 +238,8 @@ function Sprints({
                 )}
               </h2>
               {scope.pair && (
-                <span className="rounded-full bg-surface-hover px-3 py-1 text-text-secondary">
+                <span className="inline-flex items-center gap-2 rounded-full bg-surface-hover px-3 py-1 text-text-secondary">
+                  <SystemAvatar avatarId={scope.pair.avatarId} size={20} />
                   {scope.pair.name}
                 </span>
               )}
