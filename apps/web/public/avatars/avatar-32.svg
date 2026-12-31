@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-hidden="true">
+  <rect x="1" y="1" width="62" height="62" rx="18" fill="#6366f1"/>
+  <g transform="rotate(167 32 32)"><path d="M32 10 48 19v26L32 54 16 45V19Z" fill="#312e81"/><path d="m32 19 9 5v16l-9 5-9-5V24Z" fill="#facc15"/><circle cx="32" cy="32" r="5" fill="#fde047"/></g>
+</svg>

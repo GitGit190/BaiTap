@@ -44,6 +44,7 @@ export function Members(scope: ProjectScope) {
     ...project.teams.map((team) => ({
       id: team.teamId,
       name: team.name,
+      avatarId: team.avatarId,
       members: matching.filter((member) =>
         member.teamIds.includes(team.teamId),
       ),
@@ -51,6 +52,7 @@ export function Members(scope: ProjectScope) {
     {
       id: "other",
       name: t("membersWithoutVisibleTeam"),
+      avatarId: undefined,
       members: matching.filter((member) => !member.teamIds.length),
     },
   ].filter((group) => group.members.length);
@@ -97,6 +99,17 @@ export function Members(scope: ProjectScope) {
                     aria-hidden
                     className="shrink-0 group-data-[state=closed]:-rotate-90"
                   />
+                  {group.avatarId && (
+                    // The avatar is decorative because the team name follows it.
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={`/avatars/${group.avatarId}.svg`}
+                      alt=""
+                      width={24}
+                      height={24}
+                      className="shrink-0"
+                    />
+                  )}
                   <span className="grow wrap-anywhere">{group.name}</span>
                   <span className="subtle">{group.members.length}</span>
                 </Accordion.Trigger>
