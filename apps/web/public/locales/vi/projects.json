@@ -62,6 +62,7 @@
   "attach": "Thêm nhóm",
   "attachedTeams": "Nhóm đã gắn",
   "searchAvailableTeams": "Tìm nhóm chưa gắn",
+  "searchTeams": "Tìm nhóm",
   "noMatchingTeams": "Không tìm thấy nhóm phù hợp.",
   "attachSelectedTeams": "Thêm {count} nhóm",
   "attachTeamsFailed": "Không thêm được {count} nhóm. Hãy thử lại.",

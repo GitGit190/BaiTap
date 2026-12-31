@@ -71,6 +71,7 @@
   "attach": "Link team",
   "attachedTeams": "Linked teams",
   "searchAvailableTeams": "Search unlinked teams",
+  "searchTeams": "Search teams",
   "noMatchingTeams": "No matching teams.",
   "attachSelectedTeams": "Link {count, plural, one {# team} other {# teams}}",
   "attachTeamsFailed": "Could not link {count, plural, one {# team} other {# teams}}. Try again.",
