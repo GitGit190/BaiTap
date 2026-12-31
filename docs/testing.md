@@ -205,6 +205,8 @@ Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công
 chuyển sang quy trình rồi quay lại để đối chiếu bản nháp. Test cũng kiểm tra
 lưu vị trí sơ đồ và sử dụng biểu mẫu trên Board.
 
+Kiểm tra thẻ Board hiển thị tên loại công việc sau khi tạo từ biểu mẫu. Test API cấu hình đối chiếu loại trả về trên chi tiết công việc.
+
 ### Bố cục bảng List
 
 `e2e/task-list-layout.spec.ts` kiểm tra cột Sprint được ẩn, biểu tượng loại, kích thước avatar nhóm, chữ 12 px và hiệu ứng cuộn khi tiêu đề bị cắt. Kiểm tra thêm chế độ giảm chuyển động để xác nhận hiệu ứng được tắt.

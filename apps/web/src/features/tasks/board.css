@@ -45,6 +45,12 @@
 .ticket-head > .status {
   margin-right: auto;
 }
+.ticket-type {
+  @apply inline-flex items-center gap-inline text-text-muted text-[0.8125rem];
+}
+.ticket-type svg {
+  @apply h-4 w-4;
+}
 .handle {
   @apply cursor-grab touch-none;
   margin-block: -6px;

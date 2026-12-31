@@ -27,6 +27,7 @@ import { Progress } from "../sprints/Reports";
 import "./board.css";
 import { configurationApi } from "@/services/configurationApi";
 import { useTaskTransition } from "../configuration/TaskTransition";
+import { TaskTypeIcon } from "../configuration/TaskTypeIcon";
 export function Board(scope: ProjectScope) {
   const { projectTeamApiPath, project } = scope,
     t = useTranslations("tasks");
@@ -234,6 +235,12 @@ function Ticket({
       >
         {task.title}
       </button>
+      <span className="ticket-type">
+        <span style={{ color: task.configurationType?.color }}>
+          <TaskTypeIcon icon={task.configurationType?.icon} />
+        </span>
+        {task.configurationType?.name ?? task.configured?.typeId ?? t("defaultTaskType")}
+      </span>
       {sprints && (
         <div className="subtle" aria-live="polite">
           {saving

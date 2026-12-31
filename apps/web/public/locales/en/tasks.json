@@ -1,4 +1,5 @@
 {
+  "defaultTaskType": "Task",
   "newTask": "Create task",
   "title": "Title",
   "description": "Description (Markdown)",

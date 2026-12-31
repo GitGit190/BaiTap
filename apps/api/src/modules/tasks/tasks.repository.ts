@@ -94,6 +94,7 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
     deletedAt,
     teamId: pair.teamId,
     ...(t.configured ? { configured: t.configured } : {}),
+    ...(type ? { configurationType: { id: type.id, name: type.name, icon: type.icon, color: type.color } } : {}),
     ...(configurationStatus ? { configurationStatus } : {}),
     ...(configurationTransitions ? { configurationTransitions } : {}),
     ...(ctx.can(pair.projectId, "VIEW_SPRINT") ? { sprintId: t.sprintId } : {}),

@@ -154,6 +154,9 @@ test("configures a workflow and uses its form on the board", async ({
   await page.getByLabel("Tiêu đề", { exact: true }).fill("Configured task");
   await page.getByLabel("Severity *", { exact: true }).fill("High");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
+  await expect(
+    page.locator("article.ticket").filter({ hasText: "Configured task" }).locator(".ticket-type"),
+  ).toHaveText("Task");
   await page
     .getByRole("button", { name: "Configured task", exact: true })
     .click();

@@ -178,6 +178,8 @@ Admin có thể sửa `displayName`, `email`, `role` và trạng thái `disabled
 
 `GET /me/tasks` trả task chưa xóa được giao cho tài khoản hiện tại trong phạm vi `VIEW_TASK`, kèm hồ sơ `assignee` (`id`, `displayName`) và cờ `canChangeStatus`. `GET /me/teams` trả các nhóm có tài khoản hiện tại trong roster.
 
+Các phản hồi `TaskCard` có thể kèm `configurationType` gồm `id`, `name`, `icon` và `color` của loại theo phiên bản cấu hình đã lưu trên công việc. `icon` và `color` là tùy chọn.
+
 ### Gỡ thành viên từ chi tiết người dùng
 
 Admin dùng `GET /users/{userId}/team-memberships/{teamId}/impact` hoặc `GET /users/{userId}/project-memberships/{projectId}/impact` để lấy task bị ảnh hưởng và các thành viên có thể nhận trong cùng dự án, kèm nhóm của họ.

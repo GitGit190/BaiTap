@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { avatarIdSchema } from "./avatars";
-import { configuredTaskSchema } from "./task-configuration";
+import { configuredTaskSchema, type ConfigTaskType } from "./task-configuration";
 
 export const id = z.uuid();
 export const timestamp = z.iso.datetime();
@@ -142,6 +142,7 @@ export type TaskCard = Omit<
   teamId: string;
   assignee?: Person | null;
   sprintId?: string | null;
+  configurationType?: Pick<ConfigTaskType, "id" | "name" | "icon" | "color">;
   configurationStatus?: { id: string; name: string; color: string; category: "todo" | "progress" | "done" };
   configurationTransitions?: { id: string; to: string; name: string; status: TaskRecord["status"]; requiredFieldIds: string[] }[];
 };

@@ -97,6 +97,7 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
   expect(published.statusCode).toBe(200);
   const oldTask = await call("GET", "/tasks/" + original.json().id);
   expect(oldTask.json().configured.typeId).toBe("task");
+  expect(oldTask.json().configurationType).toMatchObject({ id: "task", name: "Task" });
   expect(
     (await call("POST", pair + "/tasks", { title: "Missing" })).statusCode,
   ).toBe(422);
@@ -106,6 +107,7 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
     values: { severity: "high" },
   });
   expect(created.statusCode).toBe(201);
+  expect(created.json().configurationType).toMatchObject({ id: "task", name: "Task" });
   const task = "/tasks/" + created.json().id;
   expect(
     (await call("PATCH", task + "/status", { status: "DONE" }, 1)).statusCode,

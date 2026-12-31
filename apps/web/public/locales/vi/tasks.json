@@ -1,4 +1,5 @@
 {
+  "defaultTaskType": "Công việc",
   "newTask": "Tạo công việc",
   "title": "Tiêu đề",
   "description": "Mô tả (Markdown)",
