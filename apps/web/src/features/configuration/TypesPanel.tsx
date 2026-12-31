@@ -3,9 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FileTextIcon, TrashIcon } from "@radix-ui/react-icons";
-import WorkflowIcon from "@/assets/icons/task-types/workflow.svg";
 import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
-import MissingWorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
+import WorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
 import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
@@ -85,11 +84,7 @@ export function TypesPanel() {
                     }
                     onClick={() => setTypeId(item.id)}
                   >
-                    {hasWorkflow ? (
-                      <WorkflowIcon aria-hidden />
-                    ) : (
-                      <MissingWorkflowIcon aria-hidden />
-                    )}
+                    <WorkflowIcon aria-hidden />
                   </Link>
                 </IconTooltip>
                 <ColorPicker
