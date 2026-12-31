@@ -307,7 +307,7 @@ function AddProjectMembersDialog({
           label={t("team")}
           value={teamId}
           options={[
-            { value: "all", label: t("allTeams") },
+            { value: "all", label: t("allTeams"), centered: true },
             ...scope.project.teams.map(({ teamId: id, name, avatarId }) => ({
               value: id,
               label: name,

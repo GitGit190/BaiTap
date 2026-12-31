@@ -5,7 +5,7 @@ import type { AvatarId } from "@colen/shared";
 import { Select, Checkbox, Switch } from "radix-ui";
 import { CheckIcon, ChevronDownIcon } from "@radix-ui/react-icons";
 import { SystemAvatar } from "@/components/shared/SystemAvatar";
-type Option = { value: string; label: string; avatarId?: AvatarId };
+type Option = { value: string; label: string; avatarId?: AvatarId; centered?: boolean };
 export function Choice({
   label,
   value,
@@ -37,7 +37,7 @@ export function Choice({
   const select = (
     <Select.Root value={value} onValueChange={onChange} disabled={disabled}>
       <Select.Trigger
-        className={className ? `choice ${className}` : "choice"}
+        className={`choice${className ? ` ${className}` : ""}${selectedOption?.centered ? " relative justify-center!" : ""}`}
         aria-label={externalLabel ? label : undefined}
         aria-labelledby={externalLabel ? undefined : labelId}
       >
@@ -45,7 +45,7 @@ export function Choice({
           <SystemAvatar avatarId={selectedOption.avatarId} size={24} />
         )}
         <Select.Value placeholder={placeholder ?? t("selectOption")} />
-        <Select.Icon>
+        <Select.Icon className={selectedOption?.centered ? "absolute right-2" : undefined}>
           <ChevronDownIcon />
         </Select.Icon>
       </Select.Trigger>
@@ -53,10 +53,10 @@ export function Choice({
         <Select.Content position="popper" sideOffset={5} className="menu">
           <Select.Viewport>
             {options.map((o) => (
-              <Select.Item key={o.value} value={o.value} className="option">
+              <Select.Item key={o.value} value={o.value} className={o.centered ? "option relative justify-center!" : "option"}>
                 {o.avatarId && <SystemAvatar avatarId={o.avatarId} size={24} />}
                 <Select.ItemText>{o.label}</Select.ItemText>
-                <Select.ItemIndicator>
+                <Select.ItemIndicator className={o.centered ? "absolute right-3" : undefined}>
                   <CheckIcon />
                 </Select.ItemIndicator>
               </Select.Item>
