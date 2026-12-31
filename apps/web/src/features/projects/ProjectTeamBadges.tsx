@@ -75,7 +75,7 @@ export function ProjectTeamBadges({ teams }: { teams: ProjectTeam[] }) {
             key={team.id}
             style={{ zIndex: badgeLimit - index }}
           >
-            <SystemAvatar avatarId={team.avatarId} size={30} />
+            <SystemAvatar avatarId={team.avatarId} size={24} />
           </span>
         ))}
       </Popover.Trigger>
