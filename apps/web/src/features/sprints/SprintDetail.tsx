@@ -124,7 +124,7 @@ export function SprintDetail(
               )}
               {items.length ? (
                 <div className="panel table-wrap">
-                  <table className="task-table">
+                  <table className="task-table sprint-task-table">
                     <thead>
                       <tr>
                         <th scope="col">
