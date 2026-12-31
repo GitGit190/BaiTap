@@ -7,6 +7,10 @@ export type ConfigurationDraft = {
   config: TaskConfiguration;
   hasDraft: boolean;
 };
+export type ConfigurationTarget = {
+  kind: "type" | "field" | "status";
+  id: string;
+};
 export const configurationApi = baseApi.injectEndpoints({
   endpoints: (build) => ({
     configuration: build.query<
@@ -31,6 +35,20 @@ export const configurationApi = baseApi.injectEndpoints({
     >({
       query: (path) => ({ url: path + "/configuration/impact" }),
       providesTags: ["Configuration"],
+    }),
+    configurationTargetImpact: build.query<
+      {
+        taskCount: number;
+        tasks: { id: string; code: string; title: string }[];
+        forms: { typeId: string; name: string }[];
+      },
+      { path: string; target: ConfigurationTarget }
+    >({
+      query: ({ path, target }) => ({
+        url: path + "/configuration/impact/target",
+        params: target,
+      }),
+      providesTags: ["Configuration", "Task"],
     }),
     taskConfiguration: build.query<
       {

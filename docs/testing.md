@@ -148,6 +148,12 @@ Q29 chờ nghiệp vụ. T21 và T22 kiểm tra reopen khi sprint đang chạy. 
 
 ## Giai đoạn 2 · Cấu hình động
 
+Kiểm tra chỉnh trực tiếp và lưu khi rời ô hoặc chọn giá trị. Khi mở ô tên
+trường, cảnh báo phải liệt kê biểu mẫu dùng trường trước khi lưu. Escape hủy
+thay đổi. Kiểm tra danh sách công việc, giới hạn 20 mục và loại trừ sprint đã
+đóng trong `apps/api/tests/configuration.test.ts` và
+`e2e/configuration.spec.ts`.
+
 R12–R23 là nguồn chuẩn cho các ca sau. Khi thay đổi hành vi, cập nhật kỳ vọng theo yêu cầu nghiệp vụ.
 
 | Ca | Phạm vi | Kỳ vọng | Bằng chứng |

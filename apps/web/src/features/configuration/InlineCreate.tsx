@@ -39,6 +39,17 @@ export function InlineCreate({
   return (
     <form
       className={styles.create}
+      onBlur={(event) => {
+        const next = event.relatedTarget;
+        if (
+          next instanceof HTMLElement &&
+          (event.currentTarget.contains(next) ||
+            next.closest("[data-radix-popper-content-wrapper]"))
+        )
+          return;
+        if (name.trim()) onCreate(name.trim());
+        close();
+      }}
       onSubmit={(event) => {
         event.preventDefault();
         if (!name.trim()) return;

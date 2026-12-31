@@ -663,6 +663,36 @@
         }
       }
     },
+    "/projects/{projectId}/configuration/impact/target": {
+      "get": {
+        "operationId": "configurationTargetImpact",
+        "summary": "Inspect the impact of editing a configuration item",
+        "tags": ["Task configuration"],
+        "parameters": [
+          { "name": "projectId", "in": "path", "required": true, "schema": { "type": "string", "format": "uuid" } },
+          { "name": "kind", "in": "query", "required": true, "schema": { "type": "string", "enum": ["type", "field", "status"] } },
+          { "name": "id", "in": "query", "required": true, "schema": { "type": "string", "minLength": 1, "maxLength": 80, "pattern": "^[a-zA-Z0-9_-]+$" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Affected open-sprint and backlog tasks and form layouts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["taskCount", "tasks", "forms"],
+                  "properties": {
+                    "taskCount": { "type": "integer", "minimum": 0 },
+                    "tasks": { "type": "array", "maxItems": 20, "items": { "type": "object", "required": ["id", "code", "title"], "properties": { "id": { "type": "string" }, "code": { "type": "string" }, "title": { "type": "string" } } } },
+                    "forms": { "type": "array", "items": { "type": "object", "required": ["typeId", "name"], "properties": { "typeId": { "type": "string" }, "name": { "type": "string" } } } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/projects/{projectId}/configuration/impact": {
       "get": {
         "operationId": "configurationImpact",

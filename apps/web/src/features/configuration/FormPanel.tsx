@@ -4,6 +4,7 @@ import { formDefaults } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { ConfiguredFields } from "./ConfiguredFields";
 import { TypeSelector } from "./TypeSelector";
+import { ConfigurationImpactAlert } from "./ConfigurationImpactAlert";
 
 export function FormPanel() {
   const {
@@ -20,6 +21,7 @@ export function FormPanel() {
   return (
     <div className="stack">
       <TypeSelector />
+      <ConfigurationImpactAlert target={{ kind: "type", id: type.id }} />
       <div className="toolbar">
         {config.fields.map((f) => (
           <span

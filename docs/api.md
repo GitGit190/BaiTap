@@ -14,6 +14,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `GET P/configuration/draft` | Admin đọc bản nháp, phiên bản và cờ hasDraft. Chưa có bản nháp thì trả cấu hình hiện hành hoặc mẫu tương thích. |
 | `PUT P/configuration/draft` | Admin lưu cấu hình nháp với If-Match, dùng version 0 khi chưa có bản ghi. Không đổi hành vi đang chạy. |
 | `GET P/configuration/impact` | Admin xem số công việc và ID loại, trạng thái cần ánh xạ, cùng lỗi tham chiếu của bản nháp. |
+| `GET P/configuration/impact/target?kind=field&id=...` | Admin xem số lượng, tối đa 20 công việc và các biểu mẫu liên quan đến loại, trường hoặc trạng thái đang chỉnh. Loại trừ sprint đã đóng. |
 | `POST P/configuration/publish` | Admin áp dụng bản nháp với If-Match. Body gồm hai bảng ánh xạ ID `types` và `statuses`. Ghi cấu hình, task và lịch sử cùng lần lưu. |
 | `POST C/tasks` | Khi có cấu hình, nhận thêm `typeId` và `values` theo ID trường. Trạng thái đầu lấy từ workflow. |
 | `GET T/configuration` | Cấu hình và loại theo phiên bản của task, hoặc null cho task cũ. |

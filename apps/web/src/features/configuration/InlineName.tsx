@@ -1,18 +1,21 @@
 "use client";
 import { useRef, useState } from "react";
 import { useConfigurationEditor } from "./ConfigurationProvider";
+import type { ConfigurationTarget } from "@/services/configurationApi";
 import styles from "./configuration.module.css";
 
 export function InlineName({
   value,
   color,
+  target,
   onChange,
 }: {
   value: string;
   color?: string;
+  target: ConfigurationTarget;
   onChange: (value: string) => void;
 }) {
-  const { t } = useConfigurationEditor();
+  const { t, setImpactTarget } = useConfigurationEditor();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value);
   const [invalid, setInvalid] = useState(false);
@@ -26,6 +29,7 @@ export function InlineName({
       return;
     }
     if (next !== value) onChange(next);
+    setImpactTarget(null);
     setInvalid(false);
     setEditing(false);
   }
@@ -42,6 +46,7 @@ export function InlineName({
           setDraft(value);
           setInvalid(false);
           setEditing(true);
+          setImpactTarget(target);
         }}
       >
         {value}
@@ -69,6 +74,7 @@ export function InlineName({
           if (event.key === "Escape") {
             event.preventDefault();
             cancelled.current = true;
+            setImpactTarget(null);
             setInvalid(false);
             setEditing(false);
           }

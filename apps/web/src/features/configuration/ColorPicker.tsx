@@ -20,13 +20,15 @@ const colors = [
 export function ColorPicker({
   value,
   onChange,
+  onOpenChange,
 }: {
   value: string;
   onChange: (color: string) => void;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const { t } = useConfigurationEditor();
   return (
-    <Popover.Root>
+    <Popover.Root onOpenChange={onOpenChange}>
       <IconTooltip label={t("changeColor")}>
         <Popover.Trigger asChild>
           <button

@@ -3,6 +3,63 @@ import { legacyConfiguration } from "@colen/shared";
 import { fixture } from "./fixture";
 import type { Sprint } from "@colen/shared";
 
+it("previews affected tasks and forms without changing the configuration", async () => {
+  const login = await fixture();
+  const { call, project, pair } = await login("admin");
+  const config = legacyConfiguration();
+  config.fields.push({
+    id: "severity",
+    name: "Severity",
+    type: "text",
+    options: [],
+    defaultValue: null,
+    required: false,
+    readOnly: false,
+    visibleWhen: null,
+    requiredWhen: null,
+  });
+  config.types.push({
+    ...structuredClone(config.types[0]),
+    id: "request",
+    name: "Request",
+  });
+  config.types[1].form = [
+    { id: "details", name: "Details", rows: [["severity"]] },
+  ];
+  const draft = await call("PUT", project + "/configuration/draft", config, 0);
+  const published = await call(
+    "POST",
+    project + "/configuration/publish",
+    {},
+    draft.json().version,
+  );
+  expect(published.statusCode).toBe(200);
+  const task = await call("POST", pair + "/tasks", {
+    title: "Affected task",
+    typeId: "request",
+  });
+  expect(task.statusCode).toBe(201);
+  const before = (await call("GET", project + "/configuration/draft")).json();
+  const response = await call(
+    "GET",
+    project + "/configuration/impact/target?kind=field&id=severity",
+  );
+  expect(response.statusCode).toBe(200);
+  expect(response.json()).toMatchObject({
+    taskCount: 1,
+    tasks: [{ id: task.json().id, title: "Affected task" }],
+    forms: [{ typeId: config.types[1].id, name: config.types[1].name }],
+  });
+  const unrelated = await call(
+    "GET",
+    project + "/configuration/impact/target?kind=field&id=unused",
+  );
+  expect(unrelated.json()).toEqual({ taskCount: 0, tasks: [], forms: [] });
+  expect((await call("GET", project + "/configuration/draft")).json()).toEqual(
+    before,
+  );
+});
+
 it("R12-R23 publishes a draft, validates transitions and retains field history", async () => {
   const login = await fixture();
   const { call, project, pair } = await login("admin");

@@ -140,8 +140,10 @@ chuyển giữa giá trị hiển thị và control chỉnh sửa cho các trư�
    tiếp theo luôn lấy giá trị hiện tại.
 5. Khi hợp lệ và có thay đổi, cập nhật bản nháp của màn hình hoặc gọi mutation
    theo nghiệp vụ. Với mutation, khóa ô nhập khi đang lưu, tránh gửi lặp và
-   chỉ đóng khi thành công. Nếu lỗi, giữ nội dung để người dùng thử lại. Với
-   trang cấu hình, chỉ nút Lưu bản nháp mới gửi toàn bộ cấu hình lên API.
+   chỉ đóng khi thành công. Nếu lỗi, giữ nội dung để người dùng thử lại. Trang
+   cấu hình hiển thị cảnh báo tác động khi mở ô hoặc bộ chọn. Rời ô hoặc
+   chọn giá trị sẽ tự lưu cấu hình hợp lệ qua API. Xử lý ánh xạ còn thiếu
+   trước khi áp dụng và hiển thị lỗi nếu lưu thất bại.
 
 Không hiển thị ô nhập thường trực cho tên có thể chỉnh tại chỗ. Với icon hoặc
 màu, bấm giá trị để mở bộ chọn; giữ icon chỉnh sửa khi hover hoặc focus và

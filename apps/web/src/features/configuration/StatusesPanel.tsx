@@ -10,7 +10,7 @@ import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function StatusesPanel() {
-  const { t, config, update } = useConfigurationEditor();
+  const { t, config, update, setImpactTarget } = useConfigurationEditor();
   const [editing, setEditing] = useState("");
   const [color, setColor] = useState("#64748b");
   return (
@@ -23,6 +23,11 @@ export function StatusesPanel() {
             <div className={styles.row}>
               <ColorPicker
                 value={status.color}
+                onOpenChange={(open) =>
+                  setImpactTarget(
+                    open ? { kind: "status", id: status.id } : null,
+                  )
+                }
                 onChange={(color) =>
                   update((draft) => {
                     draft.statuses.find(
@@ -32,6 +37,7 @@ export function StatusesPanel() {
                 }
               />
               <InlineName
+                target={{ kind: "status", id: status.id }}
                 value={status.name}
                 onChange={(name) =>
                   update((draft) => {
@@ -46,9 +52,14 @@ export function StatusesPanel() {
                   type="button"
                   aria-label={t("statusDetails") + " · " + status.name}
                   aria-expanded={editing === status.id}
-                  onClick={() =>
-                    setEditing(editing === status.id ? "" : status.id)
-                  }
+                  onClick={() => {
+                    setEditing(editing === status.id ? "" : status.id);
+                    setImpactTarget(
+                      editing === status.id
+                        ? null
+                        : { kind: "status", id: status.id },
+                    );
+                  }}
                 >
                   <GearIcon aria-hidden="true" />
                 </button>

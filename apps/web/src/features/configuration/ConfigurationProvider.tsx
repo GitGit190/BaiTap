@@ -3,12 +3,10 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { toast } from "sonner";
 import {
   configurationIssues,
   type CustomField,
   type FieldValue,
-  type TaskConfiguration,
   type ConfigTaskType,
 } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
@@ -16,42 +14,32 @@ import { QueryState } from "@/components/ui/QueryState";
 import {
   configurationApi,
   type ConfigurationDraft,
+  type ConfigurationTarget,
 } from "@/services/configurationApi";
+import { useConfigurationAutosave } from "./useConfigurationAutosave";
+import { ConfigurationImpactAlert } from "./ConfigurationImpactAlert";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export const newId = () => crypto.randomUUID();
 
 function useEditorState(path: string, initial: ConfigurationDraft) {
   const t = useTranslations("configuration");
-  const [config, setConfig] = useState(initial.config);
-  const [version, setVersion] = useState(initial.version);
-  const [saved, setSaved] = useState(JSON.stringify(initial.config));
-  const [hasDraft, setHasDraft] = useState(initial.hasDraft);
+  const { config, update, state, impact, mappings, setMapping, flush } =
+    useConfigurationAutosave(path, initial);
+  const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
+    null,
+  );
   const [typeId, setTypeId] = useState(initial.config.types[0].id);
   const [fieldId, setFieldId] = useState(initial.config.fields[0]?.id ?? "");
   const [preview, setPreview] = useState(false);
   const [previewValues, setPreviewValues] = useState<
     Record<string, FieldValue>
   >({});
-  const [types, setTypes] = useState<Record<string, string>>({});
-  const [statuses, setStatuses] = useState<Record<string, string>>({});
-  const [saveDraft, saving] = configurationApi.useSaveConfigurationMutation();
-  const [publish, publishing] =
-    configurationApi.usePublishConfigurationMutation();
-  const impact = configurationApi.useConfigurationImpactQuery(path, {
-    skip: !hasDraft,
-  });
-  const dirty = saved !== JSON.stringify(config);
   const issues = configurationIssues(config);
   const type =
     config.types.find((item) => item.id === typeId) ?? config.types[0];
   const field =
     config.fields.find((item) => item.id === fieldId) ?? config.fields[0];
-  function update(mutator: (draft: TaskConfiguration) => void) {
-    const next = structuredClone(config);
-    mutator(next);
-    setConfig(next);
-  }
   function updateType(next: ConfigTaskType) {
     update((draft) => {
       draft.types = draft.types.map((item) =>
@@ -67,29 +55,6 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
           patch,
         ),
       );
-  }
-  async function save() {
-    try {
-      const result = await saveDraft({ path, version, config }).unwrap();
-      setVersion(result.version);
-      setSaved(JSON.stringify(config));
-      setHasDraft(true);
-      toast.success(t("saved"));
-    } catch {
-      toast.error(t("invalid"));
-    }
-  }
-  async function apply() {
-    try {
-      await publish({ path, version, types, statuses }).unwrap();
-      setHasDraft(false);
-      setVersion(version + 1);
-      setTypes({});
-      setStatuses({});
-      toast.success(t("saved"));
-    } catch {
-      toast.error(t("invalid"));
-    }
   }
   function place(id: string, groupId: string, rowIndex: number) {
     const next = structuredClone(type);
@@ -126,17 +91,14 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     setPreviewValues,
     place,
     issues,
-    hasDraft,
+    path,
+    impactTarget,
+    setImpactTarget,
     impact,
-    types,
-    setTypes,
-    statuses,
-    setStatuses,
-    saving,
-    publishing,
-    save,
-    apply,
-    dirty,
+    mappings,
+    setMapping,
+    state,
+    flush,
   };
 }
 type EditorState = ReturnType<typeof useEditorState>;
@@ -185,23 +147,24 @@ function ConfigurationWorkspace({
     t,
     config,
     issues,
-    hasDraft,
+    impactTarget,
     impact,
-    types,
-    setTypes,
-    statuses,
-    setStatuses,
-    saving,
-    publishing,
-    save,
-    apply,
-    dirty,
+    mappings,
+    setMapping,
+    state: saveState,
+    flush,
   } = state;
   const pathname = usePathname();
   const root = `/projects/${projectKey}/settings/configuration`;
   return (
     <EditorContext.Provider value={state}>
-      <div className="stack">
+      <div
+        className="stack"
+        data-configuration-workspace
+        onBlurCapture={() => {
+          setTimeout(() => void flush(), 0);
+        }}
+      >
         <nav className="toolbar" aria-label={t("title")}>
           {configurationSections.map((section) => (
             <Link
@@ -224,41 +187,33 @@ function ConfigurationWorkspace({
             </Link>
           ))}
         </nav>
+        {impactTarget && <ConfigurationImpactAlert target={impactTarget} />}
         {children}
         {!!issues.length && (
           <p role="alert">
             {t("issues")} · {issues.join(", ")}
           </p>
         )}
-        {hasDraft && impact.currentData && (
-          <div className="panel stack">
-            <p>
-              {t("impact")} · {impact.currentData.taskCount}
-            </p>
-            {impact.currentData.missingTypes.map((id) => (
+        {saveState === "mapping" && impact && (
+          <div className="panel stack" role="alert">
+            <p>{t("mapping")}</p>
+            {impact.missingTypes.map((id) => (
               <Choice
                 key={id}
                 label={t("mapping") + " · " + id}
-                value={types[id] ?? "__none"}
+                value={mappings.types[id] ?? "__none"}
                 options={[
                   { value: "__none", label: t("none") },
                   ...config.types.map((x) => ({ value: x.id, label: x.name })),
                 ]}
-                onChange={(v) =>
-                  setTypes((m) => {
-                    const next = { ...m };
-                    if (v === "__none") delete next[id];
-                    else next[id] = v;
-                    return next;
-                  })
-                }
+                onChange={(value) => setMapping("types", id, value)}
               />
             ))}
-            {impact.currentData.missingStatuses.map((id) => (
+            {impact.missingStatuses.map((id) => (
               <Choice
                 key={id}
                 label={t("mapping") + " · " + id}
-                value={statuses[id] ?? "__none"}
+                value={mappings.statuses[id] ?? "__none"}
                 options={[
                   { value: "__none", label: t("none") },
                   ...config.statuses.map((x) => ({
@@ -266,40 +221,26 @@ function ConfigurationWorkspace({
                     label: x.name,
                   })),
                 ]}
-                onChange={(v) =>
-                  setStatuses((m) => {
-                    const next = { ...m };
-                    if (v === "__none") delete next[id];
-                    else next[id] = v;
-                    return next;
-                  })
-                }
+                onChange={(value) => setMapping("statuses", id, value)}
               />
             ))}
           </div>
         )}
-        <div className="toolbar">
-          <button
-            className="primary"
-            disabled={saving.isLoading || publishing.isLoading}
-            onClick={() => void save()}
-          >
-            {t("saveDraft")}
-          </button>
-          <button
-            className="secondary"
-            disabled={
-              !hasDraft ||
-              dirty ||
-              !!issues.length ||
-              saving.isLoading ||
-              publishing.isLoading
-            }
-            onClick={() => void apply()}
-          >
-            {t("publish")}
-          </button>
-        </div>
+        {saveState === "saving" && <p role="status">{t("saving")}</p>}
+        {saveState === "saved" && <p role="status">{t("saved")}</p>}
+        {saveState === "incomplete" && <p role="alert">{t("invalid")}</p>}
+        {saveState === "error" && (
+          <div role="alert">
+            <p>{t("saveError")}</p>
+            <button
+              type="button"
+              className="secondary"
+              onClick={() => void flush()}
+            >
+              {t("retry")}
+            </button>
+          </div>
+        )}
       </div>
     </EditorContext.Provider>
   );

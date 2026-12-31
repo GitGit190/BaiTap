@@ -14,7 +14,8 @@ import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function TypesPanel() {
-  const { t, config, update, setTypeId } = useConfigurationEditor();
+  const { t, config, update, setTypeId, setImpactTarget } =
+    useConfigurationEditor();
   const pathname = usePathname();
   const [icon, setIcon] = useState<TaskIconName>("checkCircled");
   const [color, setColor] = useState("#64748b");
@@ -33,6 +34,9 @@ export function TypesPanel() {
                 <TaskIconPicker
                   icon={item.icon}
                   color={item.color}
+                  onOpenChange={(open) =>
+                    setImpactTarget(open ? { kind: "type", id: item.id } : null)
+                  }
                   onChange={(icon) =>
                     update((draft) => {
                       draft.types.find((entry) => entry.id === item.id)!.icon =
@@ -41,6 +45,7 @@ export function TypesPanel() {
                   }
                 />
                 <InlineName
+                  target={{ kind: "type", id: item.id }}
                   color={item.color}
                   value={item.name}
                   onChange={(name) =>
@@ -88,6 +93,9 @@ export function TypesPanel() {
                 </IconTooltip>
                 <ColorPicker
                   value={item.color ?? "#64748b"}
+                  onOpenChange={(open) =>
+                    setImpactTarget(open ? { kind: "type", id: item.id } : null)
+                  }
                   onChange={(color) =>
                     update((draft) => {
                       draft.types.find((entry) => entry.id === item.id)!.color =

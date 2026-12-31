@@ -66,15 +66,17 @@ export function TaskIconPicker({
   icon,
   color,
   onChange,
+  onOpenChange,
 }: {
   icon?: ConfigTaskType["icon"];
   color?: string;
   onChange: (icon: TaskIconName) => void;
+  onOpenChange?: (open: boolean) => void;
 }) {
   const { t } = useConfigurationEditor();
   const selected = resolveTaskIcon(icon);
   return (
-    <Popover.Root>
+    <Popover.Root onOpenChange={onOpenChange}>
       <IconTooltip label={t("changeIcon")}>
         <Popover.Trigger asChild>
           <button

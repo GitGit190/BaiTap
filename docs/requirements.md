@@ -20,14 +20,14 @@ Người quản trị cấu hình biểu mẫu và quy trình riêng cho từng 
 | R19 · Công việc | Khi tạo hoặc sửa, hiển thị biểu mẫu theo loại công việc và cấu hình đang áp dụng. API kiểm tra kiểu dữ liệu, trường bắt buộc, chỉ đọc và quy tắc điều kiện. Chỉ cho chuyển trạng thái theo quy trình và lưu dữ liệu chuyển tiếp cùng thay đổi trạng thái. |
 | R20 · List | Cho chọn trường tùy chỉnh làm cột. Hỗ trợ tìm kiếm, lọc và sắp xếp theo kiểu trường tại API; giữ lựa chọn và bộ lọc qua URL theo quy ước List hiện có. |
 | R21 · Kanban | Hiển thị cột theo cấu hình trạng thái. Khi kéo thẻ, làm nổi bật đích hợp lệ theo quy trình của thẻ; mở biểu mẫu thu thập thông tin nếu chuyển tiếp yêu cầu. Khi lưu lỗi, chỉ hoàn tác thẻ liên quan. |
-| R22 · Quản lý cấu hình | Lưu bản nháp, xem trước và áp dụng cấu hình biểu mẫu, quy trình. Khi sửa hoặc xóa trường, trạng thái, loại hay quy trình đang được dùng, hiển thị tác động và xử lý dữ liệu hiện có mà không làm mất giá trị hoặc lịch sử. Cấu hình không hợp lệ không được áp dụng. |
+| R22 · Quản lý cấu hình | Bấm giá trị để chỉnh trực tiếp. Rời ô nhập, nhấn Enter hoặc chọn giá trị mới để tự động lưu. Hiển thị cảnh báo tác động trong lúc chỉnh trước khi lưu, gồm các công việc liên quan và các biểu mẫu dùng trường tùy chỉnh. Khi xóa hoặc sửa cấu hình đang được dùng, xử lý dữ liệu hiện có mà không làm mất giá trị hoặc lịch sử. Cấu hình không hợp lệ không được áp dụng. |
 | R23 · Lịch sử | Ghi biến động giá trị trường tùy chỉnh và chuyển trạng thái, gồm tài khoản, thời điểm, giá trị cũ và mới. Lịch sử vẫn đọc được sau khi cấu hình thay đổi. |
 
 ### Ràng buộc triển khai và tương thích
 
 - Tiếp tục stack giai đoạn 1. Fastify sở hữu quy tắc nghiệp vụ và xác thực dữ liệu. Web dùng RTK Query và Axios cho API, hỗ trợ VI/EN và bố cục desktop, mobile. Nội dung người dùng giữ nguyên.
 - Thiết kế lưu trữ có phiên bản cho cấu hình đã áp dụng và bản nháp. Định danh trường, trạng thái và chuyển tiếp ổn định để giữ liên kết dữ liệu và lịch sử. Không hardcode trường tùy chỉnh, trạng thái hay quy trình của từng dự án trong logic ứng dụng.
-- Trước khi áp dụng thay đổi có tác động, cho quản trị viên xem các công việc bị ảnh hưởng và chọn cách xử lý hợp lệ, như ánh xạ trạng thái hoặc lưu giá trị trường cũ để tra cứu. Từ chối áp dụng nếu còn tham chiếu chưa được xử lý. Ghi cấu hình, dữ liệu liên quan và lịch sử trong cùng lần lưu.
+- Trong lúc chỉnh, cho quản trị viên xem công việc và biểu mẫu bị ảnh hưởng trước khi tự động lưu. Khi cần ánh xạ trạng thái hoặc loại, yêu cầu chọn ánh xạ hợp lệ trước khi áp dụng. Giữ giá trị trường cũ để tra cứu. Từ chối áp dụng nếu còn tham chiếu chưa được xử lý. Ghi cấu hình, dữ liệu liên quan và lịch sử trong cùng lần áp dụng.
 - Bảo toàn phân quyền, Sprint, Backlog và báo cáo Sprint. Báo cáo dùng nhóm trạng thái và dữ liệu lịch sử tại thời điểm ghi nhận; thay đổi cấu hình không sửa snapshot sprint đã đóng. Giữ Q29 đang mở và tiếp tục hỗ trợ mở lại trong sprint đang chạy.
 - Kiểm thử hồi quy R01–R11, dữ liệu cũ và lỗi ghi; bổ sung ca kiểm thử cho từng kiểu trường, điều kiện AND/OR, chuyển tiếp hợp lệ và bị từ chối, bản nháp, áp dụng có dữ liệu, kéo thả và giao diện VI/EN trên desktop và mobile.
 

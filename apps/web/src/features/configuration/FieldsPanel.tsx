@@ -12,7 +12,8 @@ import { InlineName } from "./InlineName";
 import styles from "./configuration.module.css";
 
 export function FieldsPanel() {
-  const { t, config, update, fieldId, setFieldId } = useConfigurationEditor();
+  const { t, config, update, fieldId, setFieldId, setImpactTarget } =
+    useConfigurationEditor();
   const fieldOptions = useFieldTypeOptions();
   const [editing, setEditing] = useState("");
   const [newType, setNewType] = useState<CustomField["type"]>("text");
@@ -26,6 +27,7 @@ export function FieldsPanel() {
             <div className={styles.row}>
               <FieldTypeIcon type={field.type} />
               <InlineName
+                target={{ kind: "field", id: field.id }}
                 value={field.name}
                 onChange={(name) =>
                   update((draft) => {
@@ -42,6 +44,11 @@ export function FieldsPanel() {
                   onClick={() => {
                     setFieldId(field.id);
                     setEditing(editing === field.id ? "" : field.id);
+                    setImpactTarget(
+                      editing === field.id
+                        ? null
+                        : { kind: "field", id: field.id },
+                    );
                   }}
                 >
                   <GearIcon aria-hidden="true" />
@@ -49,7 +56,22 @@ export function FieldsPanel() {
               </IconTooltip>
             </div>
             {editing === field.id && fieldId === field.id && (
-              <div className={styles.details}>
+              <div
+                className={styles.details}
+                onFocusCapture={() =>
+                  setImpactTarget({ kind: "field", id: field.id })
+                }
+                onBlurCapture={(event) => {
+                  const next = event.relatedTarget;
+                  if (
+                    next instanceof HTMLElement &&
+                    (event.currentTarget.contains(next) ||
+                      next.closest("[data-radix-popper-content-wrapper]"))
+                  )
+                    return;
+                  setImpactTarget(null);
+                }}
+              >
                 <FieldDetails />
               </div>
             )}
@@ -76,6 +98,7 @@ export function FieldsPanel() {
           });
           setFieldId(id);
           setEditing(id);
+          setImpactTarget({ kind: "field", id });
           setNewType("text");
         }}
       >

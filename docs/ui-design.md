@@ -4,7 +4,9 @@ Trong chi tiết tài khoản, Admin bấm tên hoặc email để chỉnh trự
 
 ## Biểu mẫu và quy trình theo dự án
 
-Admin mở Biểu mẫu và quy trình trong điều hướng dự án. Trang có các mục Loại công việc, Trường tùy chỉnh, Trạng thái, Bố cục biểu mẫu và Quy trình. Chỉnh sửa trong bản nháp, xem trước biểu mẫu và xem tác động trước khi áp dụng.
+Admin mở Cấu hình dự án trong điều hướng dự án. Tổng quan có Loại công việc, Trường tùy chỉnh và Trạng thái. Bố cục biểu mẫu và Quy trình có trang riêng. Bấm giá trị để chỉnh trực tiếp, rời ô hoặc chọn giá trị để lưu tự động.
+
+Trong lúc chỉnh, cảnh báo hiển thị số lượng và danh sách công việc bị ảnh hưởng. Khi chỉnh trường tùy chỉnh, cảnh báo hiển thị thêm các biểu mẫu dùng trường đó. Danh sách công việc hiển thị tối đa 20 mục và loại trừ công việc thuộc sprint đã đóng. Khi cần ánh xạ dữ liệu, hiển thị bộ chọn trước khi áp dụng.
 
 Trên desktop, kéo trường từ danh sách vào nhóm, hàng hoặc cột. Trình sửa quy trình dùng React Flow với trạng thái và đường chuyển tiếp có hướng. Chọn đường nối để sửa điều kiện và trường bắt buộc. Trên màn hình hẹp, bộ chọn và nút thêm cung cấp thao tác thay thế cho kéo thả.
 
@@ -335,7 +337,7 @@ Mục Cấu hình dự án mở trang Tổng quan gồm Loại công việc, Tr�
 Trạng thái. Trên màn hình rộng, ba danh sách nằm cạnh nhau và có đường phân
 cách. Màn hình hẹp xếp dọc. Nút Thêm mở hàng nhập có viền với tên và các thuộc
 tính tương ứng. Chọn tên để chỉnh chi tiết. Mỗi loại có liên kết đến bố cục
-biểu mẫu và quy trình. Nút Lưu bản nháp và Áp dụng dùng chung cho cấu hình.
+biểu mẫu và quy trình. Trang tự lưu khi rời ô nhập hoặc chọn màu, biểu tượng hay giá trị mới.
 
 ## Chỉnh sửa loại công việc
 

@@ -79,6 +79,13 @@ test("configures a workflow and uses its form on the board", async ({
   const fields = page
     .locator("section")
     .filter({ has: page.getByRole("heading", { name: "Trường tùy chỉnh" }) });
+  await fields.getByRole("button", { name: "Tên · Severity" }).click();
+  await expect(
+    page.getByRole("alert").filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
+  ).toContainText(config.types[0].name);
+  await fields
+    .getByRole("textbox", { name: "Tên", exact: true })
+    .press("Escape");
   await fields.getByRole("button", { name: "Thêm trường tùy chỉnh" }).click();
   await fields.getByPlaceholder("Nhập tên trường").fill("Temporary field");
   await fields.getByRole("button", { name: "Tạo", exact: true }).click();
@@ -132,10 +139,9 @@ test("configures a workflow and uses its form on the board", async ({
     { steps: 10 },
   );
   await page.mouse.up();
-  await page.getByRole("button", { name: "Lưu bản nháp", exact: true }).click();
   await expect
     .poll(async () => {
-      const response = await page.request.get(path + "/configuration/draft");
+      const response = await page.request.get(path + "/configuration");
       return (await response.json()).config.types[0].workflow.positions.TODO;
     })
     .not.toEqual(config.types[0].workflow.positions.TODO);

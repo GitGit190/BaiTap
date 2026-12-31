@@ -16,6 +16,7 @@ import {
   transitionTask,
 } from "./configuration.service";
 import { target } from "../tasks/tasks.service";
+import { configurationTargetImpact } from "./configuration-impact";
 
 const key = z
   .string()
@@ -28,6 +29,17 @@ const mappingsSchema = z.strictObject({
 });
 
 export function configurationRoutes(route: Endpoint) {
+  route("GET", P + "/configuration/impact/target", (ctx) => {
+    ctx.admin();
+    const project = ctx.project();
+    const target = z
+      .strictObject({
+        kind: z.enum(["type", "field", "status"]),
+        id: key,
+      })
+      .parse(ctx.req.query);
+    return configurationTargetImpact(ctx.db, project.id, target);
+  });
   route("GET", P + "/configuration", (ctx) => {
     const project = ctx.project(ctx.params.projectId, "VIEW_TASK");
     const entry = ctx.db.projectConfigurations?.find(
@@ -98,7 +110,16 @@ export function configurationRoutes(route: Endpoint) {
         .filter((pair) => pair.projectId === project.id)
         .map((pair) => pair.id),
     );
-    const tasks = ctx.db.tasks.filter((task) => pairs.has(task.projectTeamId));
+    const closedSprints = new Set(
+      ctx.db.sprints
+        .filter((sprint) => sprint.state === "COMPLETED")
+        .map((sprint) => sprint.id),
+    );
+    const tasks = ctx.db.tasks.filter(
+      (task) =>
+        pairs.has(task.projectTeamId) &&
+        (!task.sprintId || !closedSprints.has(task.sprintId)),
+    );
     return {
       issues: configurationIssues(draft),
       taskCount: tasks.length,
