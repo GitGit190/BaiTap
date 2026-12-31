@@ -120,4 +120,30 @@ hiển thị biểu tượng bút để gợi ý thao tác. Các nút và liên 
 cần tooltip và tên truy cập được qua `aria-label`. Dùng SVG riêng qua SVGR
 khi Radix chưa có biểu tượng phù hợp.
 
-Tên hiển thị dạng văn bản khi chưa chỉnh. Bấm tên để mở ô nhập, lưu bản nháp khi Enter hoặc rời ô và hủy bằng Escape.
+### Trạng thái chỉnh sửa tại chỗ
+
+Tham khảo [ProfileField](../apps/web/src/features/users/ProfileField.tsx) và
+[InlineName](../apps/web/src/features/configuration/InlineName.tsx). Dùng cách
+chuyển giữa giá trị hiển thị và control chỉnh sửa cho các trường có thể bấm.
+
+1. Khởi tạo `editing` bằng `false`. Ở chế độ hiển thị, render giá trị bằng nút
+   văn bản, có tên truy cập gồm nhãn và giá trị. Chỉ gạch chân khi hover hoặc
+   focus. Giữ nguyên nội dung người dùng nhập.
+2. Khi bấm, chép giá trị hiện tại vào `draft`, xóa lỗi và cờ hủy, bật `editing`.
+   Render control với `autoFocus`, nhãn truy cập và giá trị `draft`. Mỗi lần
+   nhập chỉ cập nhật `draft`.
+3. Khi blur, trim và kiểm tra dữ liệu theo schema của trường. Nếu giá trị không
+   đổi, đóng ô nhập. Nếu không hợp lệ, giữ ô nhập và hiển thị lỗi qua
+   `aria-invalid` cùng thông báo `role="alert"`. Xóa lỗi khi người dùng nhập lại.
+4. Enter ngăn hành vi mặc định rồi gọi `blur()` để dùng chung luồng lưu.
+   Escape đặt cờ hủy trước khi đóng ô nhập để blur không lưu giá trị. Lần mở
+   tiếp theo luôn lấy giá trị hiện tại.
+5. Khi hợp lệ và có thay đổi, cập nhật bản nháp của màn hình hoặc gọi mutation
+   theo nghiệp vụ. Với mutation, khóa ô nhập khi đang lưu, tránh gửi lặp và
+   chỉ đóng khi thành công. Nếu lỗi, giữ nội dung để người dùng thử lại. Với
+   trang cấu hình, chỉ nút Lưu bản nháp mới gửi toàn bộ cấu hình lên API.
+
+Không hiển thị ô nhập thường trực cho tên có thể chỉnh tại chỗ. Với icon hoặc
+màu, bấm giá trị để mở bộ chọn; giữ icon chỉnh sửa khi hover hoặc focus và
+cung cấp tooltip. Kiểm tra Enter, Escape, blur, dữ liệu rỗng và lỗi lưu trong
+các test liên quan.
