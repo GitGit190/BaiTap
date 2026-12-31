@@ -27,7 +27,6 @@ import { visibleStatus } from "./changes";
 import { useDrawer } from "./TaskDrawer";
 import "./task-list-columns.css";
 import { configurationApi } from "@/services/configurationApi";
-import { CustomListControls } from "../configuration/CustomListControls";
 const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted", "statusId", "columns", "customFieldId", "customValue", "customOperator", "sortFieldId", "sortDirection"];
 
 function ListStatusPill({ task }: { task: TaskCard }) {
@@ -323,7 +322,6 @@ export function TaskList(scope: ProjectScope) {
         <div className="filters">{filters}</div>
         <div className="ml-auto">{create}</div>
       </div>
-      {config && <CustomListControls config={config} query={query} update={updateMany} />}
       {sheet && (
         <Modal title={t("filters")} close={() => setSheet(false)}>
           <div className="stack">

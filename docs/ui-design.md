@@ -10,7 +10,7 @@ Trong lúc chỉnh, cảnh báo hiển thị số lượng và danh sách công 
 
 Trên desktop, kéo trường từ danh sách vào nhóm, hàng hoặc cột. Trình sửa quy trình dùng React Flow với trạng thái và đường chuyển tiếp có hướng. Chọn đường nối để sửa điều kiện và trường bắt buộc. Trên màn hình hẹp, bộ chọn và nút thêm cung cấp thao tác thay thế cho kéo thả.
 
-Task hiển thị trường theo loại và điều kiện. Board đánh dấu cột có chuyển tiếp hợp lệ, mở biểu mẫu khi cần nhập thêm. List cho chọn cột, lọc và sắp xếp theo trường. Nhãn cấu hình do người dùng nhập được giữ nguyên ở cả VI và EN.
+Task hiển thị trường theo loại và điều kiện. Board đánh dấu cột có chuyển tiếp hợp lệ, mở biểu mẫu khi cần nhập thêm. List giữ các tham số cột, lọc và sắp xếp trường trong URL, không hiển thị khối điều khiển riêng cho các tham số này. Nhãn cấu hình do người dùng nhập được giữ nguyên ở cả VI và EN.
 
 [Yêu cầu](requirements.md) · [Hợp đồng dữ liệu](api.md) · [Kiểm thử giao diện](testing.md)
 
