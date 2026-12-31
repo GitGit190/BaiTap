@@ -1,5 +1,10 @@
 @reference "../../app/globals.css";
 
+.task-list-wrap {
+  border: 0;
+  box-shadow: none;
+}
+
 .task-list-table :is(td, td *) {
   font-size: 12px;
   line-height: 16px;

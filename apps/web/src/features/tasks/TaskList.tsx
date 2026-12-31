@@ -348,7 +348,7 @@ export function TaskList(scope: ProjectScope) {
         <>
           {items.length ? (
             <div
-              className="panel table-wrap"
+              className="panel table-wrap task-list-wrap"
               ref={viewport}
               style={{ maxHeight: "68dvh" }}
             >
