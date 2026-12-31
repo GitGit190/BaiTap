@@ -112,3 +112,12 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 - Web đọc cookie `colen_locale` để chọn bản dịch. Cả hai ngôn ngữ dùng chung URL và cây route. Việc đổi ngôn ngữ do web xử lý, độc lập với phiên Fastify.
 - Cấu hình server riêng gồm `WEB_ORIGIN`, `DATA_DIR`, `LOG_LEVEL` và thông tin seed local. Cấu hình healthcheck cho API sau khi xác minh database. Không chạy nhiều API dùng cùng file.
 - Xem [README](../README.md) để chạy local, build production và kiểm tra dữ liệu qua các lần khởi động lại.
+
+## Route cấu hình dự án
+
+Mỗi mục cấu hình có một thư mục và một file `page.tsx` dưới
+`apps/web/src/app/(dashboard)/projects/[key]/settings/configuration/`.
+Các đường dẫn con là `types`, `fields`, `statuses`, `form` và `workflow`.
+Đường dẫn `configuration` chuyển đến `types`. Layout dùng chung kiểm tra
+phạm vi dự án và giữ bản nháp đang chỉnh khi chuyển giữa các mục.
+Các panel nằm trong `features/configuration`.

@@ -328,3 +328,10 @@ Sidebar Admin đặt Dự án, Tài khoản và Danh sách nhóm trong nhóm Qu�
 Trong Quản lý nhóm, nút Xem tất cả và Thu gọn nằm ngay dưới danh sách thành viên. Nút Thêm mở hộp thoại liệt kê tài khoản đang hoạt động ngoài nhóm. Nút Gỡ mở hộp thoại liệt kê thành viên hiện tại. Cả hai hỗ trợ tìm theo tên hoặc email và giữ các ô đã chọn khi đổi từ khóa. Khi nhóm trống, rê chuột hoặc dùng Tab tại nút Gỡ để xem lý do.
 
 Khi mở hồ sơ người dùng từ một liên kết trong ứng dụng, giữ trang hiện tại phía sau và hiển thị hồ sơ trong drawer neo bên phải với scrim tối. Drawer cuộn nội dung độc lập và chiếm toàn màn hình trên viewport hẹp. Mở URL hồ sơ trực tiếp hoặc tải lại sẽ hiển thị trang hồ sơ độc lập.
+
+## Điều hướng cấu hình dự án
+
+Mục Cấu hình dự án mở trang Loại công việc. Thanh liên kết bên trong gồm
+Loại công việc, Trường tùy chỉnh, Trạng thái, Bố cục biểu mẫu và Quy trình.
+Mỗi mục có URL riêng và đánh dấu liên kết hiện tại. Chuyển mục giữ các chỉnh sửa
+trong bộ nhớ. Nút Lưu bản nháp và Áp dụng dùng chung cho toàn bộ cấu hình.

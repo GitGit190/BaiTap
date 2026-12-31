@@ -1,6 +1,6 @@
 {
   "administrator": "Quản trị viên",
-  "configuration": "Biểu mẫu và quy trình",
+  "configuration": "Cấu hình dự án",
   "searchProjects": "Tìm dự án theo tên hoặc mã",
   "selectProject": "Chọn dự án, hiện tại {name}",
   "myTasks": "Công việc của tôi",

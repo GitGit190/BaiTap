@@ -61,7 +61,28 @@ test("configures a workflow and uses its form on the board", async ({
   expect(published.ok()).toBeTruthy();
 
   await page.goto("/projects/FLOWTEST/settings/configuration");
-  await page.getByRole("button", { name: "Quy trình", exact: true }).click();
+  await expect(page).toHaveURL(/\/settings\/configuration\/types$/);
+  const typeName = page
+    .getByRole("textbox", { name: "Tên", exact: true })
+    .first();
+  const originalName = await typeName.inputValue();
+  await typeName.fill("Temporary type");
+  for (const [label, section] of [
+    ["Trường tùy chỉnh", "fields"],
+    ["Trạng thái", "statuses"],
+    ["Bố cục biểu mẫu", "form"],
+    ["Quy trình", "workflow"],
+  ]) {
+    await page.getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(
+      new RegExp("/settings/configuration/" + section + "$"),
+    );
+  }
+  await page.getByRole("link", { name: "Loại công việc", exact: true }).click();
+  await expect(typeName).toHaveValue("Temporary type");
+  await typeName.fill(originalName);
+  await page.getByRole("link", { name: "Quy trình", exact: true }).click();
+  await expect(page).toHaveURL(/\/settings\/configuration\/workflow$/);
   await expect(page.locator(".react-flow__node")).toHaveCount(4);
   const node = page.locator(".react-flow__node").first();
   const box = (await node.boundingBox())!;

@@ -192,3 +192,8 @@ Với Minh Nguyễn, mở Atlas, Pulse và Orbit. Kiểm tra hai nhóm ở Atlas
 Đối chiếu danh sách nhóm trong popup trên thẻ dự án với các nhóm API trả về trong phiên. Kiểm tra popup giữ mở khi rê từ cụm badge sang danh sách, mở bằng bàn phím, đóng bằng Escape và mở hoặc đóng bằng thao tác chạm ở viewport 375 px.
 
 Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công khai, kỳ năm/tháng/tuần theo giờ Việt Nam và việc chỉ tính lần Done đầu tiên cho assignee. Ca Playwright mở hồ sơ Minh từ danh sách, xác minh drawer bên phải và scrim, chuyển sang tuần, chọn tuần trước, rồi reload để xác minh URL trực tiếp vẫn hiển thị trang hồ sơ độc lập.
+
+### Điều hướng cấu hình dự án
+
+`e2e/configuration.spec.ts` kiểm tra chuyển hướng từ trang cấu hình sang
+Loại công việc, mở từng URL con và giữ chỉnh sửa chưa lưu khi chuyển mục.
