@@ -12,6 +12,7 @@ import { ListAssignee } from "@/features/tasks/ListAssignee";
 import { useDrawer } from "@/features/tasks/TaskDrawer";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { tasksApi } from "@/services/tasksApi";
+import "./sprints.css";
 
 export function SprintDetail(
   scope: ProjectScope & { sprintId: string; embedded?: boolean },
