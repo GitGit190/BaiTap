@@ -244,7 +244,7 @@ function Sprints({
                 </span>
               )}
               {s.state === "ACTIVE" && s.plannedEnd < today && (
-                <span className="late">
+                <span className="sprint-overdue">
                   <ExclamationTriangleIcon aria-hidden width={16} height={16} />
                   {a("overdue")}
                 </span>

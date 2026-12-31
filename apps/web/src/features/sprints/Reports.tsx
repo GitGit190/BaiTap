@@ -9,6 +9,7 @@ import { init, use as registerCharts } from "echarts/core";
 import { SVGRenderer } from "echarts/renderers";
 import { LineChart } from "echarts/charts";
 import { GridComponent, TooltipComponent } from "echarts/components";
+import "./sprints.css";
 registerCharts([LineChart, GridComponent, TooltipComponent, SVGRenderer]);
 export function Reports({
   scope,
@@ -66,7 +67,7 @@ export function Progress({
   } = query.currentData;
   return (
     <>
-      <div className="progress">
+      <div className="sprint-progress">
         <span>{sprint.name}</span>
         <progress max={100} value={percent} aria-label={t("progress")} />
         <strong>

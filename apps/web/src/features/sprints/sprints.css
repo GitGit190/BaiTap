@@ -1,0 +1,30 @@
+@reference "../../app/globals.css";
+
+.sprint-overdue {
+  @apply inline-flex shrink-0 items-center gap-inline rounded-full bg-warning text-on-primary;
+  padding: 2px 8px;
+  font: var(--font-weight-semibold) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
+
+.sprint-progress {
+  @apply flex min-w-0 max-w-full flex-wrap items-center gap-related tabular-nums;
+}
+
+.sprint-progress progress {
+  @apply h-2 min-w-19 max-w-full flex-1 appearance-none overflow-hidden rounded-full bg-surface-hover;
+  border: 1px solid var(--color-accent-strong);
+  accent-color: var(--color-action-primary);
+}
+
+.sprint-progress progress::-webkit-progress-bar {
+  @apply rounded-full bg-surface-hover;
+}
+
+.sprint-progress progress::-webkit-progress-value {
+  @apply rounded-full bg-action-primary;
+}
+
+.sprint-progress progress::-moz-progress-bar {
+  @apply rounded-full bg-action-primary;
+}
