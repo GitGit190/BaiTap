@@ -149,3 +149,8 @@ Danh bạ seed mới dùng tên hư cấu và chức danh theo nhóm, ví dụ F
 Seed tạo năm dự án, gồm Atlas Customer Portal, Pulse Operations và Orbit Partner Hub. Mỗi cặp dự án–nhóm đang hoạt động có ít nhất năm task, với dữ liệu hạn chót, người phụ trách, sprint, Backlog và lịch sử trạng thái. Mỗi Member mẫu thuộc hai nhóm. Để bổ sung cho dữ liệu hiện có, dừng API và chạy `npm run db -w @colen/api -- enrich-demo` ở root. Lệnh sao lưu trước khi ghi và giữ nguyên các membership đã có.
 
 Tài khoản Minh Nguyễn có ba luồng demo bổ sung để thử bàn giao tài khoản ở Atlas, xử lý sự cố ở Pulse và xuất dữ liệu đối tác ở Orbit. Seed dùng các team Minh đã tham gia, tạo thêm liên kết dự án–nhóm nếu thiếu và bổ sung task, sprint, bình luận, lịch sử trạng thái và audit. Task mẫu có ID ổn định theo cặp dự án–nhóm để chạy lại `enrich-demo` không tạo bản sao.
+
+## Thuộc tính hiển thị loại công việc
+
+Cấu hình loại có thể chứa `icon` và `color`. Hai trường là tùy chọn để
+các bản cấu hình cũ tiếp tục đọc được. Xem [thiết kế cấu hình](dynamic-configuration.md).

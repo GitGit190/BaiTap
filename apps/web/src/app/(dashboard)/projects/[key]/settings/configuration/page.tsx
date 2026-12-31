@@ -1,12 +1,5 @@
-import { redirect } from "next/navigation";
+import { ConfigurationOverview } from "@/features/configuration/ConfigurationOverview";
 
-export default async function ConfigurationPage({
-  params,
-}: {
-  params: Promise<{ key: string }>;
-}) {
-  const { key } = await params;
-  redirect(
-    "/projects/" + encodeURIComponent(key) + "/settings/configuration/types",
-  );
+export default function ConfigurationPage() {
+  return <ConfigurationOverview />;
 }

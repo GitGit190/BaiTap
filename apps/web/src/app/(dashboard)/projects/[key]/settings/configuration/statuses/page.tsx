@@ -1,5 +1,6 @@
-import { StatusesPanel } from "@/features/configuration/StatusesPanel";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-  return <StatusesPanel />;
+export default async function ConfigurationSection({ params }: { params: Promise<{ key: string }> }) {
+  const { key } = await params;
+  redirect("/projects/" + encodeURIComponent(key) + "/settings/configuration");
 }

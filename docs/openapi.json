@@ -5373,6 +5373,14 @@
           "name": {
             "type": "string"
           },
+          "icon": {
+            "type": "string",
+            "enum": ["task", "bug", "story", "epic"]
+          },
+          "color": {
+            "type": "string",
+            "pattern": "^#[0-9a-fA-F]{6}$"
+          },
           "form": {
             "type": "array",
             "items": {

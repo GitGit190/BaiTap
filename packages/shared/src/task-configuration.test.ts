@@ -5,6 +5,7 @@ import {
   fieldAccepts,
   legacyConfiguration,
   validateFieldValues,
+  taskTypeSchema,
   type CustomField,
 } from "./task-configuration";
 
@@ -20,6 +21,20 @@ const field: CustomField = {
   requiredWhen: null,
 };
 describe("task configuration", () => {
+  it("accepts optional task type appearance and rejects invalid colors", () => {
+    const type = legacyConfiguration().types[0];
+    expect(taskTypeSchema.safeParse(type).success).toBe(true);
+    expect(
+      taskTypeSchema.safeParse({ ...type, icon: "bug", color: "#aabbcc" })
+        .success,
+    ).toBe(true);
+    expect(taskTypeSchema.safeParse({ ...type, color: "red" }).success).toBe(
+      false,
+    );
+    expect(taskTypeSchema.safeParse({ ...type, icon: "unknown" }).success).toBe(
+      false,
+    );
+  });
   it("evaluates nested AND and OR conditions", () => {
     const rule = {
       mode: "and" as const,

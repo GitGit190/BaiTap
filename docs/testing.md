@@ -195,5 +195,6 @@ Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công
 
 ### Điều hướng cấu hình dự án
 
-`e2e/configuration.spec.ts` kiểm tra chuyển hướng từ trang cấu hình sang
-Loại công việc, mở từng URL con và giữ chỉnh sửa chưa lưu khi chuyển mục.
+`e2e/configuration.spec.ts` kiểm tra thêm loại và trường trên trang tổng quan,
+chuyển sang quy trình rồi quay lại để đối chiếu bản nháp. Test cũng kiểm tra
+lưu vị trí sơ đồ và sử dụng biểu mẫu trên Board.

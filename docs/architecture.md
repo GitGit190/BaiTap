@@ -115,9 +115,8 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 
 ## Route cấu hình dự án
 
-Mỗi mục cấu hình có một thư mục và một file `page.tsx` dưới
-`apps/web/src/app/(dashboard)/projects/[key]/settings/configuration/`.
-Các đường dẫn con là `types`, `fields`, `statuses`, `form` và `workflow`.
-Đường dẫn `configuration` chuyển đến `types`. Layout dùng chung kiểm tra
-phạm vi dự án và giữ bản nháp đang chỉnh khi chuyển giữa các mục.
+Trang `/projects/[key]/settings/configuration` hiển thị tổng quan loại công việc,
+trường tùy chỉnh và trạng thái. Các URL cũ `types`, `fields` và `statuses`
+chuyển về trang tổng quan. Bố cục biểu mẫu và quy trình có trang `form` và
+`workflow` riêng. Layout giữ bản nháp đang chỉnh khi chuyển giữa các trang.
 Các panel nằm trong `features/configuration`.

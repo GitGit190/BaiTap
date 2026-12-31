@@ -331,7 +331,8 @@ Khi mở hồ sơ người dùng từ một liên kết trong ứng dụng, gi�
 
 ## Điều hướng cấu hình dự án
 
-Mục Cấu hình dự án mở trang Loại công việc. Thanh liên kết bên trong gồm
-Loại công việc, Trường tùy chỉnh, Trạng thái, Bố cục biểu mẫu và Quy trình.
-Mỗi mục có URL riêng và đánh dấu liên kết hiện tại. Chuyển mục giữ các chỉnh sửa
-trong bộ nhớ. Nút Lưu bản nháp và Áp dụng dùng chung cho toàn bộ cấu hình.
+Mục Cấu hình dự án mở trang Tổng quan gồm Loại công việc, Trường tùy chỉnh và
+Trạng thái. Trên màn hình rộng, ba danh sách nằm cạnh nhau và có đường phân
+cách. Màn hình hẹp xếp dọc. Nút Thêm mở hàng nhập có viền với tên và các thuộc
+tính tương ứng. Chọn tên để chỉnh chi tiết. Mỗi loại có liên kết đến bố cục
+biểu mẫu và quy trình. Nút Lưu bản nháp và Áp dụng dùng chung cho cấu hình.

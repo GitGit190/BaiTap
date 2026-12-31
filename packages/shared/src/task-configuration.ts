@@ -76,9 +76,15 @@ const transitionSchema = z.strictObject({
   condition: ruleSchema.nullable().default(null),
   actor: z.enum(["member", "assignee", "reporter"]).default("member"),
 });
+export const taskTypeIcons = ["task", "bug", "story", "epic"] as const;
 export const taskTypeSchema = z.strictObject({
   id: key,
   name: z.string().trim().min(1).max(100),
+  icon: z.enum(taskTypeIcons).optional(),
+  color: z
+    .string()
+    .regex(/^#[0-9a-fA-F]{6}$/)
+    .optional(),
   form: z.array(formGroupSchema),
   workflow: z.strictObject({
     initialStatusId: key,

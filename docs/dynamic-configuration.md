@@ -24,3 +24,10 @@ R12–R23 quyết định hành vi. Các quyết định dưới đây hướng 
 Fastify xác thực cấu hình và giá trị khi ghi. Web lấy cấu hình qua RTK Query và Axios, dùng cùng quy tắc đánh giá điều kiện. Trang quản trị có bản nháp, xem trước và áp dụng. Task, List và Board dùng cấu hình theo dự án đã áp dụng. Các dự án cũ giữ hành vi hiện tại cho đến khi áp dụng.
 
 Việc ánh xạ nhóm trạng thái sang trạng thái tương thích của hệ thống hiện tại giúp giữ cách tính Done. Khi đọc lịch sử, dùng trạng thái tại thời điểm sự kiện. Q29 vẫn chờ quyết định nghiệp vụ.
+
+
+## Biểu tượng loại công việc
+
+Mỗi loại có thể lưu `icon` (task, bug, story, epic) và `color` dạng
+`#RRGGBB`. Hai thuộc tính là tùy chọn để đọc cấu hình đã lưu trước đây.
+Giao diện tổng quan dùng biểu tượng và màu để phân biệt các loại.

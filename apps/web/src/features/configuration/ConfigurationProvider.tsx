@@ -148,13 +148,7 @@ export function useConfigurationEditor() {
   return state;
 }
 
-export const configurationSections = [
-  "types",
-  "fields",
-  "statuses",
-  "form",
-  "workflow",
-] as const;
+export const configurationSections = ["overview", "form", "workflow"] as const;
 
 export function ConfigurationProvider({
   projectApiPath,
@@ -212,12 +206,18 @@ function ConfigurationWorkspace({
           {configurationSections.map((section) => (
             <Link
               key={section}
-              href={`${root}/${section}`}
+              href={section === "overview" ? root : `${root}/${section}`}
               aria-current={
-                pathname === `${root}/${section}` ? "page" : undefined
+                pathname ===
+                (section === "overview" ? root : `${root}/${section}`)
+                  ? "page"
+                  : undefined
               }
               className={
-                pathname === `${root}/${section}` ? "primary" : "secondary"
+                pathname ===
+                (section === "overview" ? root : `${root}/${section}`)
+                  ? "primary"
+                  : "secondary"
               }
             >
               {t(section)}
