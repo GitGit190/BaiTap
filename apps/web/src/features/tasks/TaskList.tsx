@@ -13,7 +13,7 @@ import {
   MagnifyingGlassIcon,
   MixerHorizontalIcon,
 } from "@radix-ui/react-icons";
-import { status, type TaskCard } from "@colen/shared";
+import { status, type ConfigTaskType, type TaskCard } from "@colen/shared";
 import { tasksApi } from "@/services/tasksApi";
 import { Choice, Check } from "@/components/ui/Controls";
 import { ListAssignee } from "./ListAssignee";
@@ -27,28 +27,36 @@ import { visibleStatus } from "./changes";
 import { useDrawer } from "./TaskDrawer";
 import "./task-list-columns.css";
 import { configurationApi } from "@/services/configurationApi";
+import { SystemAvatar } from "@/components/shared/SystemAvatar";
+import { TaskTypeIcon } from "@/features/configuration/TaskTypeIcon";
+import { OverflowText } from "./OverflowText";
 const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted", "statusId", "columns", "customFieldId", "customValue", "customOperator", "sortFieldId", "sortDirection"];
 
 function ListStatusPill({ task }: { task: TaskCard }) {
   const t = useTranslations("tasks");
   const value = useAppSelector((state) => visibleStatus(task, state.changes));
   return task.configurationStatus
-    ? <span className="status rounded-full!" style={{ color: task.configurationStatus.color }}>{task.configurationStatus.name}</span>
+    ? <span className="status list-status rounded-full!" style={{ color: task.configurationStatus.color }}><OverflowText text={task.configurationStatus.name} /></span>
     : <span className={`status rounded-full! ${value}`}>{t(value)}</span>;
 }
 
 function TaskTitle({
   task: r,
   open,
+  type,
 }: {
   task: TaskCard;
   open: (id: string) => void;
+  type?: ConfigTaskType;
 }) {
   const t = useTranslations("tasks");
   const { write } = useWrite();
   return r.deletedAt ? (
     <>
-      {r.code} · {r.title}{" "}
+      <span className="list-task-title">
+        <span className="list-task-icon" style={{ color: type?.color }}><TaskTypeIcon icon={type?.icon} /></span>
+        <code>{r.code}</code><OverflowText text={r.title} />
+      </span>{" "}
       <button
         className="secondary"
         onClick={() =>
@@ -63,9 +71,10 @@ function TaskTitle({
       </button>
     </>
   ) : (
-    <button className="task-link" onClick={() => open(r.id)}>
+    <button className="task-link list-task-title" onClick={() => open(r.id)}>
+      <span className="list-task-icon" style={{ color: type?.color }}><TaskTypeIcon icon={type?.icon} /></span>
       <code>{r.code}</code>
-      {r.title}
+      <OverflowText text={r.title} />
     </button>
   );
 }
@@ -152,7 +161,15 @@ export function TaskList(scope: ProjectScope) {
     {
       id: "team",
       header: t("team"),
-      accessorFn: (r) => groups.find((p) => p.teamId === r.teamId)?.name,
+      cell: ({ row }) => {
+        const team = groups.find((p) => p.teamId === row.original.teamId);
+        return team ? (
+          <span className="list-identity">
+            <SystemAvatar avatarId={team.avatarId} size={16} />
+            <OverflowText text={team.name} />
+          </span>
+        ) : "—";
+      },
     },
     {
       id: "status",
@@ -185,15 +202,6 @@ export function TaskList(scope: ProjectScope) {
     },
   ];
 
-  if (showSprints)
-    columns.push({
-      id: "sprint",
-      header: t("sprint"),
-      accessorFn: (r) =>
-        r.sprintId
-          ? sprints.find((s) => s.id === r.sprintId)?.name
-          : t("backlog"),
-    });
   for (const field of config?.fields ?? []) {
     if (!(query.columns ?? "").split(",").includes(field.id)) continue;
     columns.push({
@@ -344,7 +352,7 @@ export function TaskList(scope: ProjectScope) {
               ref={viewport}
               style={{ maxHeight: "68dvh" }}
             >
-              <table className="task-table">
+              <table className="task-table task-list-table">
                 <thead>
                   {table.getHeaderGroups().map((group) => (
                     <tr key={group.id}>
@@ -377,7 +385,9 @@ export function TaskList(scope: ProjectScope) {
                         {row.getVisibleCells().map((cell) => (
                           <td key={cell.id} data-label={cell.column.id.startsWith("custom_") ? String(cell.column.columnDef.header) : t(cell.column.id)}>
                             {cell.column.id === "title" ? (
-                              <TaskTitle task={row.original} open={open} />
+                              <TaskTitle task={row.original} open={open} type={config?.types.find((type) => type.id === row.original.configured?.typeId)} />
+                            ) : cell.column.id === "dueDate" || cell.column.id.startsWith("custom_") ? (
+                              <OverflowText text={String(cell.getValue() ?? "—")} />
                             ) : (
                               flexRender(
                                 cell.column.columnDef.cell,

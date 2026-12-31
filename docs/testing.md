@@ -204,3 +204,7 @@ Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công
 `e2e/configuration.spec.ts` kiểm tra thêm loại và trường trên trang tổng quan,
 chuyển sang quy trình rồi quay lại để đối chiếu bản nháp. Test cũng kiểm tra
 lưu vị trí sơ đồ và sử dụng biểu mẫu trên Board.
+
+### Bố cục bảng List
+
+`e2e/task-list-layout.spec.ts` kiểm tra cột Sprint được ẩn, biểu tượng loại, kích thước avatar nhóm, chữ 12 px và hiệu ứng cuộn khi tiêu đề bị cắt. Kiểm tra thêm chế độ giảm chuyển động để xác nhận hiệu ứng được tắt.

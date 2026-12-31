@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { InitialsAvatar } from "@/components/ui/InitialsAvatar";
+import { OverflowText } from "./OverflowText";
 
 export function ListAssignee({
   name,
@@ -11,19 +12,19 @@ export function ListAssignee({
 }) {
   const t = useTranslations("tasks");
   return (
-    <span className="inline-flex min-w-0 items-center gap-2" title={name}>
-      <InitialsAvatar name={name} />
+    <span className="list-identity">
+      <InitialsAvatar name={name} size={16} />
       {name && profileId ? (
         <Link
-          className="wrap-anywhere text-accent-strong underline"
+          className="list-identity-name text-accent-strong underline"
           href={`/admin/users/${profileId}`}
           prefetch={false}
         >
-          {name}
+          <OverflowText text={name} />
         </Link>
       ) : (
-        <span className={name ? "wrap-anywhere" : "text-text-muted"}>
-          {name ?? t("unassigned")}
+        <span className={`list-identity-name ${name ? "" : "text-text-muted"}`}>
+          <OverflowText text={name ?? t("unassigned")} />
         </span>
       )}
     </span>

@@ -1,5 +1,75 @@
 @reference "../../app/globals.css";
 
+.task-list-table :is(td, td *) {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.task-list-table .list-task-title,
+.task-list-table .list-identity {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.task-list-table .list-task-title {
+  width: 100%;
+}
+
+.task-list-table .list-task-title code {
+  margin: 0;
+  flex: none;
+}
+
+.list-task-icon {
+  display: inline-flex;
+  flex: none;
+}
+
+.list-task-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.list-identity-name,
+.overflow-text {
+  min-width: 0;
+}
+
+.overflow-text {
+  display: block;
+  overflow: hidden;
+}
+
+.overflow-text > span {
+  display: block;
+  width: max-content;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.task-list-table .list-status {
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .task-list-table td:is(:hover, :focus-within) .overflow-text[data-overflow] > span {
+    max-width: none;
+    overflow: visible;
+    animation: list-text-scroll var(--overflow-duration) linear 0.6s both alternate infinite;
+  }
+
+  @keyframes list-text-scroll {
+    0%, 15% { transform: translateX(0); }
+    85%, 100% { transform: translateX(var(--overflow-offset)); }
+  }
+}
+
 @media (width >= 768px) {
   .table-wrap:has(.task-table) {
     scrollbar-gutter: stable;
