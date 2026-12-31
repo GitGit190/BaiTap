@@ -103,7 +103,7 @@ export function Check({
   onChange,
   disabled,
 }: {
-  label: ReactNode;
+  label: string;
   checked: boolean;
   onChange: (value: boolean) => void;
   disabled?: boolean;

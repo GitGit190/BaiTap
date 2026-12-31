@@ -18,7 +18,6 @@ import { projectsApi, type Member } from "@/services/projectsApi";
 import type { User } from "@colen/shared";
 import { useWrite } from "@/hooks/useWrite";
 import type { ProjectScope } from "@/layouts/Workspace";
-import { TeamSelection } from "./TeamSelection";
 
 export function Members(scope: ProjectScope) {
   const { projectApiPath, admin, profile, project } = scope;
@@ -268,16 +267,21 @@ function AddProjectMembersDialog({
   return (
     <Modal title={t("addMember")} close={close}>
       <div className="stack">
-        <TeamSelection
-          teams={scope.project.teams.map(({ teamId: id, name, avatarId }) => ({ id, name, avatarId }))}
-          selected={teamId ? [teamId] : []}
-          searchLabel={t("searchTeams")}
-          emptyLabel={t("noAttachedTeams")}
-          onChange={([id]) => {
-            setTeamId(id ?? "");
+        <Choice
+          label={t("team")}
+          value={teamId}
+          options={scope.project.teams.map(
+            ({ teamId: id, name, avatarId }) => ({
+              value: id,
+              label: name,
+              avatarId,
+            }),
+          )}
+          placeholder={t("chooseTeamForMembers")}
+          onChange={(id) => {
+            setTeamId(id);
             setSelected([]);
             setFailed([]);
-            setSearch("");
           }}
         />
         {teamId && (
@@ -448,14 +452,22 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
   const t = useTranslations("projects"),
     c = useTranslations("common");
   const [open, setOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const [selected, setSelected] = useState<string[]>([]);
   const groups = projectsApi.useTeamsQuery(undefined, {
     skip: !!project.archivedAt,
   });
   const [manage, { isLoading }] = projectsApi.useManageMutation();
   const linked = new Set(project.teams.map(({ teamId }) => teamId));
+  const normalize = (value: string) =>
+    value
+      .toLocaleLowerCase()
+      .normalize("NFD")
+      .replace(/\p{M}/gu, "")
+      .replaceAll("đ", "d");
+  const term = normalize(search.trim());
   const available = (groups.currentData ?? []).filter(
-    (group) => !linked.has(group.id),
+    (group) => !linked.has(group.id) && normalize(group.name).includes(term),
   );
   const hasAvailableTeams = (groups.currentData ?? []).some(
     (group) => !linked.has(group.id),
@@ -464,6 +476,7 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
 
   function close() {
     setOpen(false);
+    setSearch("");
     setSelected([]);
     setFailed([]);
   }
@@ -523,22 +536,39 @@ export function ProjectTeams({ projectApiPath, project }: ProjectScope) {
       {open && (
         <Modal title={t("attach")} close={close}>
           <div className="stack">
+            <SearchBox
+              label={t("searchAvailableTeams")}
+              value={search}
+              onChange={setSearch}
+            />
             {!groups.currentData ? (
               <QueryState query={groups} />
+            ) : available.length ? (
+              <div className="panel rows max-h-[min(50vh,24rem)] overflow-y-auto">
+                {available.map((group) => (
+                  <div className="row" key={group.id}>
+                    <Check
+                      label={group.name}
+                      checked={selected.includes(group.id)}
+                      onChange={(checked) => {
+                        setFailed((ids) => ids.filter((id) => id !== group.id));
+                        setSelected((ids) =>
+                          checked
+                            ? [...ids, group.id]
+                            : ids.filter((id) => id !== group.id),
+                        );
+                      }}
+                    />
+                    {failed.includes(group.id) && (
+                      <span className="subtle">{t("retry")}</span>
+                    )}
+                  </div>
+                ))}
+              </div>
             ) : (
-              <TeamSelection
-                teams={available}
-                selected={selected}
-                searchLabel={t("searchAvailableTeams")}
-                emptyLabel={t("noAvailableTeams")}
-                multiple
-                disabled={isLoading}
-                failed={failed}
-                onChange={(ids) => {
-                  setSelected(ids);
-                  setFailed((previous) => previous.filter((id) => ids.includes(id)));
-                }}
-              />
+              <p className="empty">
+                {term ? t("noMatchingTeams") : t("noAvailableTeams")}
+              </p>
             )}
             <div className="row justify-end">
               <button type="button" className="secondary" onClick={close}>
