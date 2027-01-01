@@ -11,16 +11,7 @@ import {
 } from "@/services/configurationApi";
 
 type SaveState =
-  "idle" | "pending" | "saving" | "saved" | "incomplete" | "mapping" | "error";
-type Mapping = {
-  types: Record<string, string>;
-  statuses: Record<string, string>;
-};
-type Impact = {
-  taskCount: number;
-  missingTypes: string[];
-  missingStatuses: string[];
-};
+  "idle" | "pending" | "saving" | "saved" | "incomplete" | "inUse" | "error";
 
 export function useConfigurationAutosave(
   path: string,
@@ -30,17 +21,11 @@ export function useConfigurationAutosave(
   const [state, setState] = useState<SaveState>(
     initial.hasDraft ? "pending" : "idle",
   );
-  const [impact, setImpact] = useState<Impact | null>(null);
-  const [mappings, setMappings] = useState<Mapping>({
-    types: {},
-    statuses: {},
-  });
   const latest = useRef(initial.config);
   const version = useRef(initial.version);
   const saved = useRef(JSON.stringify(initial.config));
   const needsPublish = useRef(false);
   const running = useRef(false);
-  const mappingRef = useRef<Mapping>({ types: {}, statuses: {} });
   const [saveDraft] = configurationApi.useSaveConfigurationMutation();
   const [publish] = configurationApi.usePublishConfigurationMutation();
   const [getImpact] = configurationApi.useLazyConfigurationImpactQuery();
@@ -51,9 +36,6 @@ export function useConfigurationAutosave(
     if (JSON.stringify(next) === JSON.stringify(latest.current)) return;
     latest.current = next;
     needsPublish.current = true;
-    mappingRef.current = { types: {}, statuses: {} };
-    setMappings(mappingRef.current);
-    setImpact(null);
     setConfig(next);
     setState("pending");
   }, []);
@@ -85,20 +67,16 @@ export function useConfigurationAutosave(
         if (serialized !== JSON.stringify(latest.current)) continue;
         const affected = await getImpact(path, false).unwrap();
         if (serialized !== JSON.stringify(latest.current)) continue;
-        const mapping = mappingRef.current;
         if (
-          affected.missingTypes.some((id) => !mapping.types[id]) ||
-          affected.missingStatuses.some((id) => !mapping.statuses[id])
+          affected.missingTypes.length || affected.missingStatuses.length
         ) {
-          setImpact(affected);
-          setState("mapping");
+          setState("inUse");
           return;
         }
-        await publish({ path, version: version.current, ...mapping }).unwrap();
+        await publish({ path, version: version.current, types: {}, statuses: {} }).unwrap();
         version.current++;
         if (serialized === JSON.stringify(latest.current)) {
           needsPublish.current = false;
-          setImpact(null);
           setState("saved");
         }
       }
@@ -125,14 +103,5 @@ export function useConfigurationAutosave(
     return () => clearTimeout(timer);
   }, [config, flush]);
 
-  function setMapping(kind: keyof Mapping, id: string, value: string) {
-    const next = structuredClone(mappingRef.current);
-    if (value === "__none") delete next[kind][id];
-    else next[kind][id] = value;
-    mappingRef.current = next;
-    setMappings(next);
-    void flush();
-  }
-
-  return { config, update, state, impact, mappings, setMapping, flush };
+  return { config, update, state, flush };
 }

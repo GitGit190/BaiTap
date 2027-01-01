@@ -15,7 +15,6 @@ import {
   type FieldValue,
   type ConfigTaskType,
 } from "@colen/shared";
-import { Choice } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
 import {
   configurationApi,
@@ -30,7 +29,7 @@ export const newId = () => crypto.randomUUID();
 
 function useEditorState(path: string, initial: ConfigurationDraft) {
   const t = useTranslations("configuration");
-  const { config, update, state, impact, mappings, setMapping, flush } =
+  const { config, update, state, flush } =
     useConfigurationAutosave(path, initial);
   const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
     null,
@@ -110,9 +109,6 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     showColorImpact: setColorImpactTarget,
     colorImpactTarget,
     usedTypeIds: initial.usedTypeIds,
-    impact,
-    mappings,
-    setMapping,
     state,
     flush,
   };
@@ -161,13 +157,9 @@ function ConfigurationWorkspace({
   const state = useEditorState(path, initial);
   const {
     t,
-    config,
     issues,
     impactTarget,
     colorImpactTarget,
-    impact,
-    mappings,
-    setMapping,
     state: saveState,
     flush,
   } = state;
@@ -214,38 +206,7 @@ function ConfigurationWorkspace({
             {t("issues")} · {issues.join(", ")}
           </p>
         )}
-        {saveState === "mapping" && impact && (
-          <div className="panel stack" role="alert">
-            <p>{t("mapping")}</p>
-            {impact.missingTypes.map((id) => (
-              <Choice
-                key={id}
-                label={t("mapping") + " · " + id}
-                value={mappings.types[id] ?? "__none"}
-                options={[
-                  { value: "__none", label: t("none") },
-                  ...config.types.map((x) => ({ value: x.id, label: x.name })),
-                ]}
-                onChange={(value) => setMapping("types", id, value)}
-              />
-            ))}
-            {impact.missingStatuses.map((id) => (
-              <Choice
-                key={id}
-                label={t("mapping") + " · " + id}
-                value={mappings.statuses[id] ?? "__none"}
-                options={[
-                  { value: "__none", label: t("none") },
-                  ...config.statuses.map((x) => ({
-                    value: x.id,
-                    label: x.name,
-                  })),
-                ]}
-                onChange={(value) => setMapping("statuses", id, value)}
-              />
-            ))}
-          </div>
-        )}
+        {saveState === "inUse" && <p role="alert">{t("configurationInUse")}</p>}
         {saveState === "saving" && <p role="status">{t("saving")}</p>}
         {saveState === "saved" && <p role="status">{t("saved")}</p>}
         {saveState === "incomplete" && <p role="alert">{t("invalid")}</p>}

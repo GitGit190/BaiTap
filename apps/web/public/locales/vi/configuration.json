@@ -57,7 +57,7 @@
   "moveUp": "Di chuyển lên",
   "moveDown": "Di chuyển xuống",
   "placeField": "Đặt trường",
-  "mapping": "Ánh xạ dữ liệu hiện có",
+  "configurationInUse": "Chưa thể áp dụng vì công việc đang dùng loại hoặc trạng thái bị xóa. Hãy giữ lại cấu hình đó hoặc chuyển công việc sang loại, trạng thái phù hợp trước.",
   "impact": "Tác động của thay đổi",
   "affectedTasks": "Công việc bị ảnh hưởng",
   "affectedForms": "Biểu mẫu bị ảnh hưởng",

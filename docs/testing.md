@@ -201,6 +201,8 @@ Chi tiết tài khoản có ca API cho quyền Admin, dữ liệu hồ sơ công
 
 ### Điều hướng cấu hình dự án
 
+Kiểm tra Overview không hiển thị bộ chọn ánh xạ dữ liệu. Khi bản nháp bỏ loại hoặc trạng thái còn được task sử dụng, trang phải báo chưa thể áp dụng và giữ bản nháp.
+
 `e2e/configuration.spec.ts` kiểm tra thêm loại và trường trên trang tổng quan,
 chuyển sang quy trình rồi quay lại để đối chiếu bản nháp. Test cũng kiểm tra
 lưu vị trí sơ đồ và sử dụng biểu mẫu trên Board.

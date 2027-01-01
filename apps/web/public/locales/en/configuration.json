@@ -57,7 +57,7 @@
   "placeField": "Place field",
   "moveUp": "Move up",
   "moveDown": "Move down",
-  "mapping": "Map existing data",
+  "configurationInUse": "Changes cannot be applied while tasks use a removed type or status. Keep the configuration or move the affected tasks to a suitable type or status first.",
   "impact": "Change impact",
   "affectedTasks": "Affected tasks",
   "affectedForms": "Affected forms",
