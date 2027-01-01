@@ -2,7 +2,7 @@ import {
   BarChartIcon,
   ColumnsIcon,
   DashboardIcon,
-  GearIcon,
+  FileTextIcon,
   LayersIcon,
   MixerHorizontalIcon,
   PersonIcon,
@@ -122,6 +122,13 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         requiresTeam: true,
       },
       {
+        labelKey: "formAndProjectElement",
+        href: ({ projectPagePath }) => `${projectPagePath}/form-and-project-element`,
+        icon: FileTextIcon,
+        role: "ADMIN",
+        requiresActiveProject: true,
+      },
+      {
         labelKey: "reports",
         href: ({ projectTeamPagePath }) => `${projectTeamPagePath}/reports`,
         icon: BarChartIcon,
@@ -133,13 +140,6 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         href: ({ projectPagePath }) => `${projectPagePath}/settings/members`,
         icon: PersonIcon,
         permissions: ["MANAGE_PERMISSIONS"],
-        requiresActiveProject: true,
-      },
-      {
-        labelKey: "configuration",
-        href: ({ projectPagePath }) => `${projectPagePath}/settings/configuration`,
-        icon: GearIcon,
-        role: "ADMIN",
         requiresActiveProject: true,
       },
       {

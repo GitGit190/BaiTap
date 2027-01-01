@@ -72,7 +72,7 @@ test("configures a workflow and uses its form on the board", async ({
   );
   expect(existingTask.ok()).toBeTruthy();
 
-  await page.goto("/projects/FLOWTEST/settings/configuration");
+  await page.goto("/projects/FLOWTEST/form-and-project-element");
   await expect(
     page.getByRole("heading", { name: "Loại công việc" }),
   ).toBeVisible();
@@ -110,7 +110,7 @@ test("configures a workflow and uses its form on the board", async ({
   await fields.getByPlaceholder("Nhập tên trường").fill("Temporary field");
   await fields.getByRole("button", { name: "Tạo", exact: true }).click();
   await page.getByRole("link", { name: "Quy trình", exact: true }).click();
-  await expect(page).toHaveURL(/\/settings\/configuration\/workflow$/);
+  await expect(page).toHaveURL(/\/form-and-project-element\/workflow$/);
   await page.getByRole("link", { name: "Tổng quan", exact: true }).click();
   await expect(
     types.getByRole("button", { name: "Tên · Temporary type" }),

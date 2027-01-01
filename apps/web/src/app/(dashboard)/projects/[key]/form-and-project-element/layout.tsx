@@ -3,11 +3,7 @@ import type { ReactNode } from "react";
 import { Workspace } from "@/layouts/Workspace";
 import { ConfigurationProvider } from "@/features/configuration/ConfigurationProvider";
 
-export default function ConfigurationLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function ConfigurationLayout({ children }: { children: ReactNode }) {
   return (
     <Workspace>
       {(scope) =>

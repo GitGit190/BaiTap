@@ -115,8 +115,10 @@ Fastify đăng ký logger HTTP `pino-http` ở `onRequest` trước xác thực 
 
 ## Route cấu hình dự án
 
-Trang `/projects/[key]/settings/configuration` hiển thị tổng quan loại công việc,
+Trang `/projects/[key]/form-and-project-element` là mục chính trong điều hướng dự án,
+hiển thị tổng quan loại công việc,
 trường tùy chỉnh và trạng thái. Các URL cũ `types`, `fields` và `statuses`
 chuyển về trang tổng quan. Bố cục biểu mẫu và quy trình có trang `form` và
 `workflow` riêng. Layout giữ bản nháp đang chỉnh khi chuyển giữa các trang.
+Các URL dưới `settings/configuration` chuyển hướng sang route mới tương ứng.
 Các panel nằm trong `features/configuration`.

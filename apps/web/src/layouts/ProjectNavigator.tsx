@@ -20,7 +20,11 @@ export function ProjectNavigator({
           <Link
             key={href}
             href={href}
-            aria-current={activePath === href ? "page" : undefined}
+            aria-current={
+              activePath === href || activePath.startsWith(`${href}/`)
+                ? "page"
+                : undefined
+            }
           >
             <Icon width={16} height={16} aria-hidden />
             <span>{t(labelKey)}</span>

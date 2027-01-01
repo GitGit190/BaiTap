@@ -1,5 +1,6 @@
-import { WorkflowPanel } from "@/features/configuration/WorkflowPanel";
+import { redirect } from "next/navigation";
 
-export default function Page() {
-  return <WorkflowPanel />;
+export default async function Page({ params }: { params: Promise<{ key: string }> }) {
+  const { key } = await params;
+  redirect(`/projects/${encodeURIComponent(key)}/form-and-project-element/workflow`);
 }

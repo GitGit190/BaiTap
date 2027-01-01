@@ -1,6 +1,7 @@
 {
   "administrator": "Administrator",
   "configuration": "Project configuration",
+  "formAndProjectElement": "Form and Project Element",
   "searchProjects": "Search projects by name or key",
   "selectProject": "Select project, current {name}",
   "myTasks": "My tasks",

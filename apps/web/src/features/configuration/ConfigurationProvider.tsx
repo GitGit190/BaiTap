@@ -164,7 +164,7 @@ function ConfigurationWorkspace({
     flush,
   } = state;
   const pathname = usePathname();
-  const root = `/projects/${projectKey}/settings/configuration`;
+  const root = `/projects/${projectKey}/form-and-project-element`;
   return (
     <EditorContext.Provider value={state}>
       <div
