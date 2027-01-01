@@ -5419,8 +5419,7 @@
         "required": [
           "id",
           "name",
-          "form",
-          "workflow"
+          "form"
         ],
         "properties": {
           "id": {
@@ -5434,7 +5433,28 @@
           },
           "icon": {
             "type": "string",
-            "enum": ["checkCircled", "fileText", "layers", "clipboard", "listBullet", "target", "lightningBolt", "bookmark", "reader", "stack", "bug", "plan", "rocket", "code", "gear", "activityLog", "archive", "task", "story", "epic"]
+            "enum": [
+              "checkCircled",
+              "fileText",
+              "layers",
+              "clipboard",
+              "listBullet",
+              "target",
+              "lightningBolt",
+              "bookmark",
+              "reader",
+              "stack",
+              "bug",
+              "plan",
+              "rocket",
+              "code",
+              "gear",
+              "activityLog",
+              "archive",
+              "task",
+              "story",
+              "epic"
+            ]
           },
           "color": {
             "type": "string",
@@ -5474,57 +5494,47 @@
                 }
               }
             }
+          }
+        }
+      },
+      "ConfigurationWorkflow": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "initialStatusId",
+          "positions",
+          "transitions"
+        ],
+        "properties": {
+          "initialStatusId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[a-zA-Z0-9_-]+$"
           },
-          "workflow": {
+          "positions": {
             "type": "object",
-            "additionalProperties": false,
-            "required": [
-              "initialStatusId",
-              "statusIds",
-              "positions",
-              "transitions"
-            ],
-            "properties": {
-              "initialStatusId": {
-                "type": "string",
-                "minLength": 1,
-                "maxLength": 80,
-                "pattern": "^[a-zA-Z0-9_-]+$"
-              },
-              "statusIds": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "minLength": 1,
-                  "maxLength": 80,
-                  "pattern": "^[a-zA-Z0-9_-]+$"
-                }
-              },
-              "positions": {
-                "type": "object",
-                "additionalProperties": {
-                  "type": "object",
-                  "additionalProperties": false,
-                  "required": [
-                    "x",
-                    "y"
-                  ],
-                  "properties": {
-                    "x": {
-                      "type": "number"
-                    },
-                    "y": {
-                      "type": "number"
-                    }
-                  }
-                }
-              },
-              "transitions": {
-                "type": "array",
-                "items": {
-                  "$ref": "#/components/schemas/ConfigurationTransition"
+            "additionalProperties": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "x",
+                "y"
+              ],
+              "properties": {
+                "x": {
+                  "type": "number"
+                },
+                "y": {
+                  "type": "number"
                 }
               }
+            }
+          },
+          "transitions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ConfigurationTransition"
             }
           }
         }
@@ -5535,7 +5545,8 @@
         "required": [
           "fields",
           "statuses",
-          "types"
+          "types",
+          "workflow"
         ],
         "properties": {
           "fields": {
@@ -5555,6 +5566,9 @@
             "items": {
               "$ref": "#/components/schemas/ConfigurationTaskType"
             }
+          },
+          "workflow": {
+            "$ref": "#/components/schemas/ConfigurationWorkflow"
           }
         }
       },

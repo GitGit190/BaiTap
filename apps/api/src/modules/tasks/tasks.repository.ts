@@ -71,7 +71,7 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
   const config = t.configured && configurationFor(ctx.db, pair.projectId, t.configured.revision);
   const configurationStatus = config?.statuses.find((item) => item.id === t.configured?.statusId);
   const type = config?.types.find((item) => item.id === t.configured?.typeId);
-  const configurationTransitions = type?.workflow.transitions.filter((edge) =>
+  const configurationTransitions = config?.workflow.transitions.filter((edge) =>
     edge.from === t.configured?.statusId &&
     ctx.can(pair.projectId, "CHANGE_STATUS") &&
     (edge.actor === "member" || (edge.actor === "assignee" ? t.assigneeId : t.reporterId) === ctx.user.id) &&

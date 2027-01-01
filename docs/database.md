@@ -6,9 +6,12 @@
 
 Schema phiên bản 1 chấp nhận hai collection tùy chọn để đọc nguyên dữ liệu cũ.
 
+- Cấu hình có một `workflow` chung ở cấp dự án. Các loại chỉ lưu thông tin và biểu mẫu.
 - `projectConfigurations` lưu projectId, version, activeRevision, draft và các revisions bất biến gồm cấu hình, người áp dụng và thời điểm.
 - `tasks.configured` lưu typeId, statusId, revision và values theo ID trường. Trường đã bỏ khỏi bố cục vẫn được giữ trong dữ liệu phiên bản và giá trị task.
 - `configurationEvents` ghi thay đổi trường, trạng thái, loại và phiên bản cùng taskId, actorId, thời điểm và revision của lần ghi. Mỗi bản ghi có `change` gồm `attribute`, `before` và `after`. Ví dụ `{"attribute":"type","before":"task","after":"bug"}`.
+
+Khi đọc dữ liệu cũ, lớp lưu trữ hợp nhất workflow của các loại vào cấu hình dự án trong bộ nhớ. Lệnh migrate ghi cả thay đổi này vào file khi có --confirm. Các bản sao lưu cũ vẫn đọc được.
 
 Khi đọc dữ liệu cũ, schema chuyển `key`, `before`, `after` thành `change` trong bộ nhớ. Lần ghi tiếp theo lưu cấu trúc mới. Có thể chạy `npm run db -w @colen/api -- migrate` để xem số bản ghi cần chuyển. Dừng API và chạy thêm `--confirm` để ghi ngay, có bản sao lưu trước khi ghi. Bản sao lưu cũ vẫn đọc được.
 

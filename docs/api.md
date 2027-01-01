@@ -25,7 +25,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 
 List nhận `statusId`, `customFieldId`, `customOperator` (eq, contains, gt, lt), `customValue` dạng JSON, `sortFieldId` và `sortDirection` (asc, desc). Tìm kiếm gồm mã, tiêu đề và giá trị tùy chỉnh khi dự án đã áp dụng cấu hình. Các tham số được xử lý trước phân trang.
 
-Task đã có cấu hình dùng `T/transition`; route `T/status` dành cho task theo luồng cũ. Xem [thiết kế](dynamic-configuration.md) và [OpenAPI](openapi.json).
+Cấu hình trả về có `workflow` chung ở cấp dự án. Đổi loại qua `T/task-type` giữ nguyên trạng thái và không kiểm tra loại theo trạng thái. Task đã có cấu hình dùng `T/transition`; route `T/status` dành cho task theo luồng cũ. Xem [thiết kế](dynamic-configuration.md) và [OpenAPI](openapi.json).
 
 ## Quy ước chung
 

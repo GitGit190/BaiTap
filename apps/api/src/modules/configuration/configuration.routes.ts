@@ -141,18 +141,8 @@ export function configurationRoutes(route: Endpoint) {
         ...new Set(
           tasks
             .filter((task) => {
-              const type = draft.types.find(
-                (item) => item.id === (task.configured?.typeId ?? "task"),
-              );
-              return (
-                !draft.statuses.some(
-                  (status) =>
-                    status.id === (task.configured?.statusId ?? task.status),
-                ) ||
-                (!!type &&
-                  !type.workflow.statusIds.includes(
-                    task.configured?.statusId ?? task.status,
-                  ))
+              return !draft.statuses.some(
+                (status) => status.id === (task.configured?.statusId ?? task.status),
               );
             })
             .map((task) => task.configured?.statusId ?? task.status),
@@ -193,11 +183,6 @@ export function configurationRoutes(route: Endpoint) {
       .strictObject({ typeId: key, values: valuesSchema.default({}) })
       .parse(ctx.req.body);
     const type = find(config.types.find((item) => item.id === body.typeId));
-    ensure(
-      type.workflow.statusIds.includes(configured.statusId),
-      409,
-      "INCOMPATIBLE_TASK_TYPE",
-    );
     const before = structuredClone(task);
     task.configured = { ...configured, typeId: type.id };
     setValues(ctx, task, body.values);

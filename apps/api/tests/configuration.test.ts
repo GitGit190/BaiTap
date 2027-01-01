@@ -3,6 +3,26 @@ import { legacyConfiguration } from "@colen/shared";
 import { fixture } from "./fixture";
 import type { Sprint } from "@colen/shared";
 
+it("keeps the current status when changing task type and uses the project workflow", async () => {
+  const login = await fixture();
+  const { call, project, pair } = await login("admin");
+  const config = legacyConfiguration();
+  config.types.push({ id: "bug", name: "Bug", form: [] });
+  const draft = await call("PUT", project + "/configuration/draft", config, 0);
+  const published = await call("POST", project + "/configuration/publish", {}, draft.json().version);
+  expect(published.statusCode).toBe(200);
+  const created = await call("POST", pair + "/tasks", { title: "Example", typeId: "task" });
+  const task = created.json();
+  const moved = await call("PATCH", "/tasks/" + task.id + "/transition", { statusId: "IN_PROGRESS" }, task.version);
+  expect(moved.statusCode).toBe(200);
+  const changed = await call("PATCH", "/tasks/" + task.id + "/task-type", { typeId: "bug" }, moved.json().version);
+  expect(changed.statusCode).toBe(200);
+  expect(changed.json().configured).toMatchObject({ typeId: "bug", statusId: "IN_PROGRESS" });
+  const completed = await call("PATCH", "/tasks/" + task.id + "/transition", { statusId: "DONE" }, changed.json().version);
+  expect(completed.statusCode).toBe(200);
+  expect(completed.json().configured.statusId).toBe("DONE");
+}, 60000);
+
 it("previews affected tasks and forms without changing the configuration", async () => {
   const login = await fixture();
   const { call, project, pair } = await login("admin");
@@ -78,7 +98,7 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
   config.types[0].form = [
     { id: "details", name: "Details", rows: [["severity"]] },
   ];
-  const edge = config.types[0].workflow.transitions.find(
+  const edge = config.workflow.transitions.find(
     (e) => e.from === "TODO" && e.to === "DONE",
   )!;
   edge.requiredFieldIds = ["severity"];

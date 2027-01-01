@@ -84,15 +84,15 @@ export function StatusesPanel() {
                   className="secondary"
                   disabled={
                     config.statuses.length === 1 ||
-                    config.types.some((type) =>
-                      type.workflow.statusIds.includes(status.id),
-                    )
+                    config.workflow.initialStatusId === status.id ||
+                    config.workflow.transitions.some((edge) => edge.from === status.id || edge.to === status.id)
                   }
                   onClick={() => {
                     update((draft) => {
                       draft.statuses = draft.statuses.filter(
                         (item) => item.id !== status.id,
                       );
+                      delete draft.workflow.positions[status.id];
                     });
                     setEditing("");
                   }}

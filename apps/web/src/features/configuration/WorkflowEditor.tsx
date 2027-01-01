@@ -10,18 +10,16 @@ import {
   type Node,
 } from "@xyflow/react";
 import "@xyflow/react/dist/style.css";
-import type { ConfigTaskType, TaskConfiguration } from "@colen/shared";
+import type { TaskWorkflow, TaskConfiguration } from "@colen/shared";
 import { Choice, Check } from "@/components/ui/Controls";
 import { RuleEditor } from "./RuleEditor";
 
 export function WorkflowEditor({
   config,
-  type,
   onChange,
 }: {
   config: TaskConfiguration;
-  type: ConfigTaskType;
-  onChange: (type: ConfigTaskType) => void;
+  onChange: (workflow: TaskWorkflow) => void;
 }) {
   const t = useTranslations("configuration");
   const [selected, select] = useState("");
@@ -30,10 +28,9 @@ export function WorkflowEditor({
   const [positions, setPositions] = useState<
     Record<string, { x: number; y: number }>
   >({});
-  const workflow = type.workflow;
-  const update = (next: ConfigTaskType["workflow"]) =>
-    onChange({ ...type, workflow: next });
-  const nodes: Node[] = workflow.statusIds.flatMap((id, index) => {
+  const workflow = config.workflow;
+  const update = onChange;
+  const nodes: Node[] = config.statuses.flatMap(({ id }, index) => {
     const status = config.statuses.find((s) => s.id === id);
     return status
       ? [
@@ -92,38 +89,10 @@ export function WorkflowEditor({
   }
   return (
     <div className="stack">
-      <fieldset className="toolbar">
-        <legend>{t("statuses")}</legend>
-        {config.statuses.map((s) => (
-          <Check
-            key={s.id}
-            label={s.name}
-            checked={workflow.statusIds.includes(s.id)}
-            onChange={(checked) => {
-              const statusIds = checked
-                ? [...workflow.statusIds, s.id]
-                : workflow.statusIds.filter((id) => id !== s.id);
-              if (!statusIds.length) return;
-              update({
-                ...workflow,
-                statusIds,
-                initialStatusId: statusIds.includes(workflow.initialStatusId)
-                  ? workflow.initialStatusId
-                  : statusIds[0],
-                transitions: workflow.transitions.filter(
-                  (e) => statusIds.includes(e.from) && statusIds.includes(e.to),
-                ),
-              });
-            }}
-          />
-        ))}
-      </fieldset>
       <Choice
         label={t("initial")}
         value={workflow.initialStatusId}
-        options={config.statuses
-          .filter((s) => workflow.statusIds.includes(s.id))
-          .map((s) => ({ value: s.id, label: s.name }))}
+        options={config.statuses.map((s) => ({ value: s.id, label: s.name }))}
         onChange={(initialStatusId) => update({ ...workflow, initialStatusId })}
       />
       <div className="panel" style={{ height: 360 }}>
@@ -217,11 +186,7 @@ export function WorkflowEditor({
           />
           <fieldset className="stack">
             <legend>{t("required")}</legend>
-            {config.fields
-              .filter((f) =>
-                type.form.some((g) => g.rows.flat().includes(f.id)),
-              )
-              .map((f) => (
+            {config.fields.map((f) => (
                 <Check
                   key={f.id}
                   label={f.name}
@@ -238,9 +203,7 @@ export function WorkflowEditor({
           </fieldset>
           <RuleEditor
             rule={edge.condition}
-            fields={config.fields.filter((f) =>
-              type.form.some((g) => g.rows.flat().includes(f.id)),
-            )}
+            fields={config.fields}
             onChange={(condition) => updateEdge({ condition })}
           />
           <button

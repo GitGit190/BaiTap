@@ -33,8 +33,7 @@ export function configurationTargetImpact(
     types
       .filter((type) => {
         if (target.kind === "type") return type.id === target.id;
-        if (target.kind === "status")
-          return type.workflow.statusIds.includes(target.id);
+        if (target.kind === "status") return false;
         return type.form.some((group) =>
           group.rows.some((row) => row.includes(target.id)),
         );

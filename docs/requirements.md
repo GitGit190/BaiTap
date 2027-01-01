@@ -6,7 +6,7 @@ Tài liệu này là nguồn chuẩn cho hành vi nghiệp vụ và tiêu chí n
 
 ## Giai đoạn tiếp theo · Biểu mẫu và quy trình theo dự án
 
-Người quản trị cấu hình biểu mẫu và quy trình riêng cho từng loại công việc trong từng dự án. Các yêu cầu R12–R23 dưới đây chưa được xác nhận triển khai. R01–R11 mô tả hành vi hiện có và tiếp tục là cơ sở hồi quy; danh mục trạng thái và biểu mẫu cố định trong giai đoạn trước cần được chuyển sang cấu hình khi nâng cấp.
+Người quản trị cấu hình biểu mẫu theo loại công việc và quy trình chung cho từng dự án. Đổi loại công việc giữ nguyên trạng thái hiện tại. Các yêu cầu R12–R23 dưới đây chưa được xác nhận triển khai. R01–R11 mô tả hành vi hiện có và tiếp tục là cơ sở hồi quy; danh mục trạng thái và biểu mẫu cố định trong giai đoạn trước cần được chuyển sang cấu hình khi nâng cấp.
 
 | ID | Hành vi và tiêu chí nghiệm thu |
 | --- | --- |
@@ -17,7 +17,7 @@ Người quản trị cấu hình biểu mẫu và quy trình riêng cho từng 
 | R16 · Trạng thái | Tạo, sửa, xóa trạng thái theo dự án, tùy chỉnh tên, màu và nhóm To Do, In Progress hoặc Done. Nhóm được dùng khi tính tiến độ và báo cáo sprint. |
 | R17 · Quy trình động | Dựng sơ đồ kéo thả với node là trạng thái, đường nối là chuyển tiếp có hướng. Chọn trạng thái khởi tạo và các chuyển tiếp hợp lệ cho từng loại công việc. Lưu và mở lại giữ bố cục sơ đồ. |
 | R18 · Chuyển tiếp | Cấu hình điều kiện, người hoặc quyền được thực hiện và thông tin cần cập nhật khi chuyển trạng thái. API kiểm tra trạng thái nguồn, đích, điều kiện, quyền theo dự án và phạm vi cặp dự án–nhóm, cùng các trường bắt buộc trước khi ghi. |
-| R19 · Công việc | Khi tạo hoặc sửa, hiển thị biểu mẫu theo loại công việc và cấu hình đang áp dụng. API kiểm tra kiểu dữ liệu, trường bắt buộc, chỉ đọc và quy tắc điều kiện. Chỉ cho chuyển trạng thái theo quy trình và lưu dữ liệu chuyển tiếp cùng thay đổi trạng thái. |
+| R19 · Công việc | Khi tạo hoặc sửa, hiển thị biểu mẫu theo loại công việc và cấu hình đang áp dụng. API kiểm tra kiểu dữ liệu, trường bắt buộc, chỉ đọc và quy tắc điều kiện. Chỉ cho chuyển trạng thái theo quy trình chung của dự án và lưu dữ liệu chuyển tiếp cùng thay đổi trạng thái. Loại công việc không giới hạn trạng thái. |
 | R20 · List | Cho chọn trường tùy chỉnh làm cột. Hỗ trợ tìm kiếm, lọc và sắp xếp theo kiểu trường tại API; giữ lựa chọn và bộ lọc qua URL theo quy ước List hiện có. |
 | R21 · Kanban | Hiển thị cột theo cấu hình trạng thái. Khi kéo thẻ, làm nổi bật đích hợp lệ theo quy trình của thẻ; mở biểu mẫu thu thập thông tin nếu chuyển tiếp yêu cầu. Khi lưu lỗi, chỉ hoàn tác thẻ liên quan. |
 | R22 · Quản lý cấu hình | Bấm giá trị để chỉnh trực tiếp. Rời ô nhập, nhấn Enter hoặc chọn giá trị mới để tự động lưu. Hiển thị cảnh báo tác động trong lúc chỉnh trước khi lưu, gồm các công việc liên quan và các biểu mẫu dùng trường tùy chỉnh. Khi xóa hoặc sửa cấu hình đang được dùng, xử lý dữ liệu hiện có mà không làm mất giá trị hoặc lịch sử. Cấu hình không hợp lệ không được áp dụng. |

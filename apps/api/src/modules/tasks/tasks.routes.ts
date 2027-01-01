@@ -161,7 +161,7 @@ export function taskRoutes(route: Endpoint) {
         );
         const status = find(
           config.statuses.find(
-            (item) => item.id === type.workflow.initialStatusId,
+            (item) => item.id === config.workflow.initialStatusId,
           ),
         );
         const revision = find(

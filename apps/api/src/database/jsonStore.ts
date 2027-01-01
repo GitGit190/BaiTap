@@ -11,6 +11,7 @@ import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { validate, type Db } from "./schema";
 import { seed } from "./seed";
+import { migrateWorkflows } from "./migrate-workflows";
 export async function persist(dir: string, db: Db) {
   const tmp = join(dir, "db." + randomUUID() + ".tmp");
   const file = await open(tmp, "wx", 0o600);
@@ -42,9 +43,8 @@ export class JsonStore {
       await mkdir(join(dir, "backups"), { recursive: true });
       return new JsonStore(dir, initial, save);
     }
-    const data = validate(
-      JSON.parse(await readFile(join(dir, "db.json"), "utf8")),
-    );
+    const raw: unknown = JSON.parse(await readFile(join(dir, "db.json"), "utf8"));
+    const data = validate(migrateWorkflows(raw).data);
     return new JsonStore(dir, data, save);
   }
   read<T>(select: (db: Db) => T) {

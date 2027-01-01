@@ -146,11 +146,11 @@ export function FieldDetails() {
                     group.rows = group.rows
                       .map((row) => row.filter((id) => id !== field.id))
                       .filter((row) => row.length);
-                  for (const edge of item.workflow.transitions)
-                    edge.requiredFieldIds = edge.requiredFieldIds.filter(
-                      (id) => id !== field.id,
-                    );
                 }
+                for (const edge of d.workflow.transitions)
+                  edge.requiredFieldIds = edge.requiredFieldIds.filter(
+                    (id) => id !== field.id,
+                  );
               })
             }
           >

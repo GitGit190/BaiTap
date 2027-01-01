@@ -3,6 +3,7 @@ import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
   formDefaults,
+  transitionFormType,
   type FieldValue,
   type TaskCard,
   type TaskConfiguration,
@@ -74,8 +75,11 @@ function TransitionForm({
 }) {
   const t = useTranslations("configuration"),
     c = useTranslations("common");
+  const requiredIds = task.configurationTransitions?.find((edge) => edge.to === statusId)
+    ?.requiredFieldIds ?? [];
+  const formType = transitionFormType(type, requiredIds);
   const [values, setValues] = useState<Record<string, FieldValue>>(() => {
-    const defaults = formDefaults(config, type);
+    const defaults = formDefaults(config, formType);
     return Object.fromEntries(
       Object.entries(defaults).map(([id, value]) => [
         id,
@@ -109,13 +113,10 @@ function TransitionForm({
       </p>
       <ConfiguredFields
         config={config}
-        type={type}
+        type={formType}
         values={values}
         people={members.currentData ?? []}
-        requiredIds={
-          task.configurationTransitions?.find((edge) => edge.to === statusId)
-            ?.requiredFieldIds
-        }
+        requiredIds={requiredIds}
         onChange={(id, value) => setValues((old) => ({ ...old, [id]: value }))}
       />
       <div className="toolbar">
@@ -169,9 +170,6 @@ export function ConfiguredTaskFields({
           label={t("types")}
           value={type.id}
           options={config.types
-            .filter((item) =>
-              item.workflow.statusIds.includes(task.configured!.statusId),
-            )
             .map((item) => ({
               value: item.id,
               label: item.name,

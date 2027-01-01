@@ -1,8 +1,9 @@
 "use client";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
-import type { TaskConfiguration } from "@colen/shared";
-import { Choice } from "@/components/ui/Controls";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { formDefaults, type TaskConfiguration } from "@colen/shared";
+import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { QueryState } from "@/components/ui/QueryState";
 import { configurationApi } from "@/services/configurationApi";
 import { ConfigurationOverview } from "./ConfigurationOverview";
@@ -10,6 +11,8 @@ import { FormPanel } from "./FormPanel";
 import { WorkflowPanel } from "./WorkflowPanel";
 import { TaskTypeIcon } from "./TaskTypeIcon";
 import { FieldTypeIcon } from "./FieldTypeIcon";
+import { FormLibrary } from "./FormLibrary";
+import { ConfiguredFields } from "./ConfiguredFields";
 import styles from "./configuration.module.css";
 
 const ReaderContext = createContext<TaskConfiguration | null>(null);
@@ -49,11 +52,6 @@ function ReadOnlySection({
   section: Section;
 }) {
   const t = useTranslations("configuration");
-  const [typeId, setTypeId] = useState(config.types[0].id);
-  const type =
-    config.types.find((item) => item.id === typeId) ?? config.types[0];
-  const fieldName = (id: string) =>
-    config.fields.find((field) => field.id === id)?.name ?? id;
   const statusName = (id: string) =>
     config.statuses.find((status) => status.id === id)?.name ?? id;
 
@@ -103,50 +101,37 @@ function ReadOnlySection({
     );
   }
 
-  return (
-    <div className="stack">
-      <Choice
-        label={t("types")}
-        value={type.id}
-        options={config.types.map((item) => ({
-          value: item.id,
-          label: item.name,
-        }))}
-        onChange={setTypeId}
-      />
-      {section === "form" ? (
-        type.form.map((group) => (
-          <section className="panel stack" key={group.id}>
-            <h2>{group.name}</h2>
-            {group.rows.map((row, index) => (
-              <div className="toolbar" key={index}>
-                {row.map((id) => (
-                  <span className="secondary" key={id}>
-                    {fieldName(id)}
-                  </span>
-                ))}
-              </div>
-            ))}
-          </section>
-        ))
-      ) : (
-        <section className="panel stack">
-          <h2>{t("workflow")}</h2>
-          <ul className={styles.list}>
-            {type.workflow.statusIds.map((id) => (
-              <li key={id}>{statusName(id)}</li>
-            ))}
-          </ul>
-          <h3>{t("transition")}</h3>
-          <ul className={styles.list}>
-            {type.workflow.transitions.map((edge) => (
-              <li key={edge.id}>
-                {statusName(edge.from)} → {statusName(edge.to)}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-    </div>
+  if (section === "workflow") return (
+    <section className="panel stack">
+      <h2>{t("workflow")}</h2>
+      <ul className={styles.list}>
+        {config.statuses.map((status) => <li key={status.id}>{status.name}</li>)}
+      </ul>
+      <h3>{t("transition")}</h3>
+      <ul className={styles.list}>
+        {config.workflow.transitions.map((edge) => (
+          <li key={edge.id}>{statusName(edge.from)} → {statusName(edge.to)}</li>
+        ))}
+      </ul>
+    </section>
   );
+  return <ReadOnlyForms config={config} />;
+}
+
+function ReadOnlyForms({ config }: { config: TaskConfiguration }) {
+  const t = useTranslations("configuration");
+  const pathname = usePathname();
+  const router = useRouter();
+  const params = useSearchParams();
+  const type = config.types.find((item) => item.id === params.get("form"));
+  if (!type) return <FormLibrary types={config.types}
+    open={(id) => router.push(pathname + "?form=" + encodeURIComponent(id))} />;
+  return <section className="stack">
+    <button className="secondary" onClick={() => router.push(pathname)}>
+      <ArrowLeftIcon aria-hidden /> {t("forms")}
+    </button>
+    <h2>{type.name}</h2>
+    <ConfiguredFields config={config} type={type} values={formDefaults(config, type)}
+      people={[]} disabled onChange={() => {}} />
+  </section>;
 }

@@ -210,7 +210,7 @@ export function validate(input: unknown): Db {
       const config = db.projectConfigurations?.find((c) => c.projectId === p?.id)
         ?.revisions.find((r) => r.revision === t.configured?.revision)?.config;
       const type = config?.types.find((item) => item.id === t.configured?.typeId);
-      check(type && type.workflow.statusIds.includes(t.configured.statusId));
+      check(type && config?.statuses.some((status) => status.id === t.configured!.statusId));
     }
     check(
       p &&

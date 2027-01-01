@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { FileTextIcon, TrashIcon } from "@radix-ui/react-icons";
 import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
-import WorkflowIcon from "@/assets/icons/task-types/missingWorkflow.svg";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
 import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
@@ -28,7 +27,6 @@ export function TypesPanel() {
   const pathname = usePathname();
   const [icon, setIcon] = useState<TaskIconName>("checkCircled");
   const [color, setColor] = useState("#64748b");
-  const firstStatus = config.statuses[0].id;
   return (
     <section className={styles.section}>
       <h2>{t("types")}</h2>
@@ -36,7 +34,6 @@ export function TypesPanel() {
       <ul className={styles.list}>
         {config.types.map((item) => {
           const hasForm = item.form.some((group) => group.rows.length > 0);
-          const hasWorkflow = item.workflow.transitions.length > 0;
           return (
             <li key={item.id}>
               <div className={styles.row}>
@@ -66,7 +63,7 @@ export function TypesPanel() {
                 />
                 <IconTooltip label={hasForm ? t("form") : t("missingForm")}>
                   <Link
-                    href={pathname.replace(/\/project-element$/, "/form")}
+                    href={pathname.replace(/\/project-element$/, "/form") + "?form=" + encodeURIComponent(item.id)}
                     aria-label={
                       (hasForm ? t("form") : t("missingForm")) +
                       " · " +
@@ -79,21 +76,6 @@ export function TypesPanel() {
                     ) : (
                       <MissingFormIcon aria-hidden />
                     )}
-                  </Link>
-                </IconTooltip>
-                <IconTooltip
-                  label={hasWorkflow ? t("workflow") : t("missingWorkflow")}
-                >
-                  <Link
-                    href={pathname.replace(/\/project-element$/, "/workflow")}
-                    aria-label={
-                      (hasWorkflow ? t("workflow") : t("missingWorkflow")) +
-                      " · " +
-                      item.name
-                    }
-                    onClick={() => setTypeId(item.id)}
-                  >
-                    <WorkflowIcon aria-hidden />
                   </Link>
                 </IconTooltip>
                 <ColorPicker
@@ -136,12 +118,6 @@ export function TypesPanel() {
               icon,
               color,
               form: [],
-              workflow: {
-                initialStatusId: firstStatus,
-                statusIds: [firstStatus],
-                positions: {},
-                transitions: [],
-              },
             });
           });
           setTypeId(id);

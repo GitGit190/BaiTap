@@ -46,7 +46,7 @@ test("configures a workflow and uses its form on the board", async ({
   config.types[0].form = [
     { id: "details", name: "Details", rows: [["severity"]] },
   ];
-  config.types[0].workflow.transitions.find(
+  config.workflow.transitions.find(
     (e) => e.from === "TODO" && e.to === "DONE",
   )!.requiredFieldIds = ["severity"];
   const saved = await page.request.put(path + "/configuration/draft", {
@@ -130,11 +130,6 @@ test("configures a workflow and uses its form on the board", async ({
       name: "Chưa thiết lập biểu mẫu · Temporary type",
     }),
   ).toBeVisible();
-  await expect(
-    types.getByRole("link", {
-      name: "Chưa thiết lập quy trình · Temporary type",
-    }),
-  ).toBeVisible();
   await types.getByRole("button", { name: "Đổi biểu tượng" }).last().click();
   await page.getByRole("button", { name: "Lỗi", exact: true }).click();
   await types.getByRole("button", { name: "Đổi màu" }).last().click();
@@ -171,9 +166,9 @@ test("configures a workflow and uses its form on the board", async ({
   await expect
     .poll(async () => {
       const response = await page.request.get(path + "/configuration");
-      return (await response.json()).config.types[0].workflow.positions.TODO;
+      return (await response.json()).config.workflow.positions.TODO;
     })
-    .not.toEqual(config.types[0].workflow.positions.TODO);
+    .not.toEqual(config.workflow.positions.TODO);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await page.goto(`/projects/FLOWTEST/teams/${teamId}/board`);

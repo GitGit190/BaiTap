@@ -9,8 +9,9 @@ import { JsonStore, persist } from "./jsonStore";
 import { validate } from "./schema";
 import { seed } from "./seed";
 import { avatarIds } from "@colen/shared";
+import { migrateWorkflows } from "./migrate-workflows";
 const read = async (path: string) =>
-  validate(JSON.parse(await readFile(path, "utf8")));
+  validate(migrateWorkflows(JSON.parse(await readFile(path, "utf8"))).data);
 export async function maintain(dir: string, args: string[]) {
   const [command, ...flags] = args;
   if (command === "assign-avatars") {
@@ -148,21 +149,22 @@ export async function maintain(dir: string, args: string[]) {
     throw Error("Stop the API first and pass --confirm");
   if (command === "migrate") {
     const raw: unknown = JSON.parse(await readFile(file, "utf8"));
-    const current = validate(raw);
+    const migration = migrateWorkflows(raw);
+    const current = validate(migration.data);
     const events = typeof raw === "object" && raw !== null &&
       "configurationEvents" in raw && Array.isArray(raw.configurationEvents)
       ? raw.configurationEvents : [];
     const changed = events.filter((event: unknown) =>
       typeof event === "object" && event !== null && "key" in event,
     ).length;
-    if (!changed || !flags.includes("--confirm"))
-      return { migratedEvents: changed, revision: current.revision, backup: undefined };
+    if ((!changed && !migration.changed) || !flags.includes("--confirm"))
+      return { migratedEvents: changed, migratedConfigurations: migration.changed, conflictingTransitions: migration.conflicts, revision: current.revision, backup: undefined };
     await mkdir(folder, { recursive: true });
     const backup = join(folder, current.revision + "-" + randomUUID() + ".json");
     await copyFile(file, backup);
     current.revision++;
     await persist(dir, current);
-    return { migratedEvents: changed, revision: current.revision, backup };
+    return { migratedEvents: changed, migratedConfigurations: migration.changed, conflictingTransitions: migration.conflicts, revision: current.revision, backup };
   }
   const current = restoring ? undefined : await read(file);
   if (current && command === "check") {

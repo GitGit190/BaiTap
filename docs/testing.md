@@ -216,3 +216,7 @@ Kiểm tra thẻ Board hiển thị tên loại công việc sau khi tạo từ 
 ### Bố cục bảng List
 
 `e2e/task-list-layout.spec.ts` kiểm tra cột Sprint được ẩn, biểu tượng loại, kích thước avatar nhóm, chữ 12 px và hiệu ứng cuộn khi tiêu đề bị cắt. Kiểm tra thêm chế độ giảm chuyển động để xác nhận hiệu ứng được tắt.
+
+## Quy trình chung của dự án
+
+Kiểm tra API đổi loại khi task đang thực hiện, giữ nguyên trạng thái và chuyển tiếp theo workflow chung. Test nằm trong `apps/api/tests/configuration.test.ts`.

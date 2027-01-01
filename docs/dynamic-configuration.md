@@ -13,9 +13,9 @@ R12–R23 quyết định hành vi. Các quyết định dưới đây hướng 
 ## Mô hình dự kiến
 
 - Mỗi dự án có bản nháp và các phiên bản cấu hình đã áp dụng. Bản đã áp dụng được giữ để đọc lịch sử. Dự án chưa áp dụng tiếp tục dùng luồng cũ.
-- Cấu hình chứa danh mục loại, trường, trạng thái, biểu mẫu và quy trình. Mỗi loại tham chiếu biểu mẫu và quy trình. ID ổn định khi đổi tên. Trạng thái có nhóm To Do, In Progress hoặc Done để tương thích báo cáo.
+- Cấu hình chứa danh mục loại, trường, trạng thái, biểu mẫu và quy trình. Mỗi loại tham chiếu biểu mẫu. Quy trình dùng chung cho mọi loại trong dự án. ID ổn định khi đổi tên. Trạng thái có nhóm To Do, In Progress hoặc Done để tương thích báo cáo.
 - Bố cục biểu mẫu gồm nhóm, hàng, cột và ID trường. Thuộc tính gồm mặc định, bắt buộc, chỉ đọc và điều kiện. Điều kiện gồm nhóm AND/OR và phép so sánh có kiểu.
-- Quy trình có trạng thái đầu, các node có vị trí và chuyển tiếp có hướng. Mỗi chuyển tiếp có điều kiện, phạm vi người thực hiện và các trường cần nhập.
+- Đổi loại task giữ nguyên trạng thái hiện tại. Quy trình dự án có trạng thái đầu, các node có vị trí và chuyển tiếp có hướng. Mỗi chuyển tiếp có điều kiện, phạm vi người thực hiện và các trường cần nhập.
 - Task tham chiếu loại, trạng thái và phiên bản cấu hình, lưu giá trị theo ID trường. Dữ liệu trường cũ được giữ trong lịch sử khi trường bị bỏ khỏi biểu mẫu. Không sửa snapshot sprint đã đóng.
 - Áp dụng cấu hình cần xem tác động và giải quyết tham chiếu không còn hợp lệ. Cấu hình, ánh xạ task, lịch sử và audit ghi trong một lần ghi của JsonStore. Không tự xóa giá trị khi đổi kiểu.
 
@@ -33,6 +33,7 @@ tùy chọn để đọc cấu hình đã lưu trước đây. Bộ chọn dùng
 riêng cho biểu tượng lỗi. Các giá trị cũ `task`, `story` và `epic` vẫn được
 ánh xạ khi hiển thị. Giá trị `bug` dùng biểu tượng lỗi trong bộ chọn.
 
-Loại mới có form trống và workflow khởi tạo với trạng thái đầu tiên, chưa có
-chuyển tiếp. Màu áp dụng cho tên loại và biểu tượng trên trang tổng quan,
+Loại mới có biểu mẫu trống và sử dụng quy trình chung của dự án. Màu áp dụng cho tên loại và biểu tượng trên trang tổng quan,
 đồng thời hiển thị trên tên trong các bộ chọn loại.
+
+Khi chuyển cấu hình cũ, quy trình của các loại được hợp nhất theo cặp trạng thái nguồn và đích. Nếu cùng cặp có quy tắc khác nhau, dùng quy tắc của loại xuất hiện đầu tiên. Trạng thái đầu lấy từ loại đầu tiên. Bản sao lưu giữ cấu hình trước khi chuyển.

@@ -105,21 +105,22 @@ export const taskTypeSchema = z.strictObject({
     .regex(/^#[0-9a-fA-F]{6}$/)
     .optional(),
   form: z.array(formGroupSchema),
-  workflow: z.strictObject({
+});
+export const workflowSchema = z.strictObject({
     initialStatusId: key,
-    statusIds: z.array(key).min(1),
     positions: z.record(
       key,
       z.strictObject({ x: z.number().finite(), y: z.number().finite() }),
     ),
     transitions: z.array(transitionSchema),
-  }),
 });
 export const configurationSchema = z.strictObject({
   fields: z.array(customFieldSchema),
   statuses: z.array(taskStatusSchema).min(1),
   types: z.array(taskTypeSchema).min(1),
+  workflow: workflowSchema,
 });
+export type TaskWorkflow = z.infer<typeof workflowSchema>;
 export type TaskConfiguration = z.infer<typeof configurationSchema>;
 export type CustomField = z.infer<typeof customFieldSchema>;
 export type ConfigStatus = z.infer<typeof taskStatusSchema>;
@@ -226,12 +227,12 @@ export function configurationIssues(config: TaskConfiguration): string[] {
         ruleReferences(field.requiredWhen, available);
       }
     }
-    const workflow = type.workflow;
-    const nodes = new Set(workflow.statusIds);
+  }
+  {
+    const workflow = config.workflow;
+    const nodes = statuses;
     if (
-      nodes.size !== workflow.statusIds.length ||
-      !nodes.has(workflow.initialStatusId) ||
-      workflow.statusIds.some((id) => !statuses.has(id))
+      !nodes.has(workflow.initialStatusId)
     )
       issues.push("INVALID_WORKFLOW");
     if (
@@ -245,10 +246,10 @@ export function configurationIssues(config: TaskConfiguration): string[] {
       if (
         !nodes.has(edge.from) ||
         !nodes.has(edge.to) ||
-        edge.requiredFieldIds.some((id) => !available.has(id))
+        edge.requiredFieldIds.some((id) => !fields.has(id))
       )
         issues.push("INVALID_TRANSITION");
-      ruleReferences(edge.condition, available);
+      ruleReferences(edge.condition, fields);
     }
   }
   return [...new Set(issues)];
@@ -302,6 +303,22 @@ export function formDefaults(
   );
 }
 
+export function transitionFormType(
+  type: ConfigTaskType,
+  requiredIds: string[],
+): ConfigTaskType {
+  const existing = new Set(type.form.flatMap((group) => group.rows.flat()));
+  const missing = [...new Set(requiredIds)].filter((id) => !existing.has(id));
+  if (!missing.length) return type;
+  return {
+    ...type,
+    form: [
+      ...type.form,
+      { id: "transition_fields", name: "", rows: missing.map((id) => [id]) },
+    ],
+  };
+}
+
 export function compatibleStatus(
   status: ConfigStatus,
 ): "TODO" | "IN_PROGRESS" | "IN_REVIEW" | "DONE" {
@@ -325,9 +342,10 @@ export function legacyConfiguration(): TaskConfiguration {
         id: "task",
         name: "Task",
         form: [],
-        workflow: {
+      },
+    ],
+    workflow: {
           initialStatusId: "TODO",
-          statusIds: ids,
           positions: Object.fromEntries(
             ids.map((id, i) => [id, { x: i * 220, y: 80 }]),
           ),
@@ -343,8 +361,6 @@ export function legacyConfiguration(): TaskConfiguration {
                 actor: "member" as const,
               })),
           ),
-        },
-      },
-    ],
+    },
   };
 }

@@ -103,7 +103,7 @@ describe("task configuration", () => {
     const config = legacyConfiguration();
     expect(configurationIssues(config)).toEqual([]);
     config.types[0].form = [{ id: "group", name: "", rows: [["missing"]] }];
-    config.types[0].workflow.initialStatusId = "missing";
+    config.workflow.initialStatusId = "missing";
     expect(configurationIssues(config)).toEqual(
       expect.arrayContaining(["INVALID_LAYOUT", "INVALID_WORKFLOW"]),
     );

@@ -4,6 +4,7 @@ import {
   evaluateRule,
   fieldAccepts,
   formDefaults,
+  transitionFormType,
   legacyConfiguration,
   validateFieldValues,
   type ConfigTaskType,
@@ -87,9 +88,10 @@ export function setValues(
   required: string[] = [],
 ) {
   const { configured, config, type } = taskConfiguration(ctx, task);
-  const previous = currentValues(config, type, configured.values);
-  const values = { ...formDefaults(config, type), ...previous, ...incoming };
-  checkValues(config, type, values, previous, required);
+  const formType = transitionFormType(type, required);
+  const previous = currentValues(config, formType, configured.values);
+  const values = { ...formDefaults(config, formType), ...previous, ...incoming };
+  checkValues(config, formType, values, previous, required);
   for (const field of config.fields) {
     if (field.type === "userPicker" && values[field.id] != null)
       ensure(
@@ -124,9 +126,9 @@ export function transitionTask(
   statusId: string,
   values: Record<string, FieldValue>,
 ) {
-  const { configured, config, type } = taskConfiguration(ctx, task);
+  const { configured, config } = taskConfiguration(ctx, task);
   const edge = find(
-    type.workflow.transitions.find(
+    config.workflow.transitions.find(
       (item) => item.from === configured.statusId && item.to === statusId,
     ),
   );
@@ -209,7 +211,7 @@ export function publishConfiguration(
     const type = config.types.find((item) => item.id === typeId);
     const status = config.statuses.find((item) => item.id === statusId);
     ensure(
-      type && status && type.workflow.statusIds.includes(statusId),
+      type && status,
       409,
       "CONFIGURATION_MAPPING_REQUIRED",
     );
