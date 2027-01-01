@@ -9,6 +9,7 @@ import {
 import { useTranslations } from "next-intl";
 import {
   configurationIssues,
+  referencedFieldIds,
   type FieldValue,
   type ConfigTaskType,
 } from "@colen/shared";
@@ -91,6 +92,7 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     showColorImpact: setColorImpactTarget,
     colorImpactTarget,
     usedTypeIds: initial.usedTypeIds,
+    usedFieldIds: [...new Set([...initial.usedFieldIds, ...referencedFieldIds(config)])],
     state,
     flush,
     missing,

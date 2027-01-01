@@ -16,7 +16,9 @@ import {
   transitionTask,
 } from "./configuration.service";
 import { target } from "../tasks/tasks.service";
-import { configurationTargetImpact, usedTaskTypeIds } from "./configuration-impact";
+import {
+  configurationTargetImpact, removedUsedFieldIds, usedFieldIds, usedTaskTypeIds,
+} from "./configuration-impact";
 
 const key = z
   .string()
@@ -65,6 +67,7 @@ export function configurationRoutes(route: Endpoint) {
         legacyConfiguration(),
       hasDraft: !!entry?.draft,
       usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
+      usedFieldIds: usedFieldIds(ctx.db, project.id),
     };
   });
   route("PUT", P + "/configuration/draft", (ctx) => {
@@ -74,6 +77,7 @@ export function configurationRoutes(route: Endpoint) {
     let entry = entries.find((item) => item.projectId === project.id);
     ctx.version(entry ?? { version: 0 });
     const config = configurationSchema.parse(ctx.req.body);
+    ensure(!removedUsedFieldIds(ctx.db, project.id, config).length, 409, "FIELD_IN_USE");
     if (!entry) {
       entry = {
         projectId: project.id,
@@ -95,6 +99,7 @@ export function configurationRoutes(route: Endpoint) {
       config,
       hasDraft: true,
       usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
+      usedFieldIds: usedFieldIds(ctx.db, project.id),
       issues: configurationIssues(config),
     };
   });
@@ -160,6 +165,7 @@ export function configurationRoutes(route: Endpoint) {
     );
     ctx.version(entry);
     const config = find(entry.draft ?? undefined);
+    ensure(!removedUsedFieldIds(ctx.db, ctx.params.projectId, config).length, 409, "FIELD_IN_USE");
     return publishConfiguration(
       ctx,
       config,

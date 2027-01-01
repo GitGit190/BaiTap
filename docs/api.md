@@ -11,8 +11,8 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | Method và route | Hành vi |
 | --- | --- |
 | `GET P/configuration` | Phiên bản và cấu hình đang áp dụng, hoặc `null` khi dùng luồng cũ. Cần VIEW_TASK. |
-| `GET P/configuration/draft` | Admin đọc bản nháp, phiên bản, cờ hasDraft và `usedTypeIds` của các loại đã có công việc sử dụng trong dự án, kể cả công việc đã xóa mềm hoặc thuộc sprint đóng. Chưa có bản nháp thì trả cấu hình hiện hành hoặc mẫu tương thích. |
-| `PUT P/configuration/draft` | Admin lưu cấu hình nháp với If-Match, dùng version 0 khi chưa có bản ghi. Không đổi hành vi đang chạy. |
+| `GET P/configuration/draft` | Admin đọc bản nháp, phiên bản, cờ hasDraft, `usedTypeIds` và `usedFieldIds`. Trường được dùng trong biểu mẫu, quy trình hoặc có giá trị trên công việc đều được bảo vệ, kể cả công việc đã xóa mềm hoặc thuộc sprint đóng. Chưa có bản nháp thì trả cấu hình hiện hành hoặc mẫu tương thích. |
+| `PUT P/configuration/draft` | Admin lưu cấu hình nháp với If-Match, dùng version 0 khi chưa có bản ghi. Trả 409 với mã FIELD_IN_USE nếu xóa trường đang dùng. Không đổi hành vi đang chạy. |
 | `GET P/configuration/impact` | Admin xem số công việc và ID loại, trạng thái cần ánh xạ, cùng lỗi tham chiếu của bản nháp. |
 | `GET P/configuration/impact/target?kind=field&id=...` | Admin xem số lượng, tối đa 20 công việc và các biểu mẫu liên quan đến loại, trường hoặc trạng thái đang chỉnh. Loại trừ sprint đã đóng. |
 | `POST P/configuration/publish` | Admin áp dụng bản nháp với If-Match. Body gồm hai bảng ánh xạ ID `types` và `statuses`. Ghi cấu hình, task và lịch sử cùng lần lưu. |

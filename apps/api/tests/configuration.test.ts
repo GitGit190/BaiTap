@@ -3,6 +3,31 @@ import { legacyConfiguration } from "@colen/shared";
 import { fixture } from "./fixture";
 import type { Sprint } from "@colen/shared";
 
+it("rejects deleting a field in use until its references are removed", async () => {
+  const { call, project } = await (await fixture())("admin");
+  const config = legacyConfiguration();
+  config.fields.push({
+    id: "summary", name: "Summary", type: "text", options: [], defaultValue: null,
+    required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
+  });
+  config.types[0].form = [{ id: "details", name: "", rows: [["summary"]] }];
+  const draft = await call("PUT", project + "/configuration/draft", config, 0);
+  const published = await call("POST", project + "/configuration/publish", {}, draft.json().version);
+  expect(published.statusCode).toBe(200);
+  const removed = structuredClone(config);
+  removed.fields = [];
+  removed.types[0].form = [];
+  const rejected = await call("PUT", project + "/configuration/draft", removed, published.json().version);
+  expect(rejected.statusCode).toBe(409);
+  const detached = structuredClone(config);
+  detached.types[0].form = [];
+  const saved = await call("PUT", project + "/configuration/draft", detached, published.json().version);
+  const applied = await call("POST", project + "/configuration/publish", {}, saved.json().version);
+  expect(applied.statusCode).toBe(200);
+  const deleted = await call("PUT", project + "/configuration/draft", removed, applied.json().version);
+  expect(deleted.statusCode).toBe(200);
+}, 60000);
+
 it("only accepts types from the applied project configuration", async () => {
   const login = await fixture();
   const { call, project, pair } = await login("admin");

@@ -195,6 +195,35 @@
   background: var(--color-surface-raised);
   border: 1px solid var(--color-border-subtle);
 }
+.fieldTypeTrigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.75rem;
+  min-height: 1.75rem;
+  border-radius: var(--radius-control);
+  color: var(--color-text-secondary);
+}
+.fieldTypeOptions {
+  display: grid;
+  gap: 0.125rem;
+}
+.fieldTypeOptions button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.375rem 0.5rem;
+  border-radius: var(--radius-control);
+  text-align: start;
+}
+.fieldTypeOptions button span {
+  flex: 1;
+}
+.fieldTypeOptions button:hover,
+.fieldTypeOptions button[aria-pressed="true"],
+.fieldTypeTrigger:hover {
+  background: var(--color-surface-selected);
+}
 .iconGrid,
 .colorGrid {
   display: grid;

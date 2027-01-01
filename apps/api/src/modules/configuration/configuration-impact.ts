@@ -1,8 +1,34 @@
-import { legacyConfiguration } from "@colen/shared";
+import { legacyConfiguration, referencedFieldIds } from "@colen/shared";
 import type { Db } from "../../database/schema";
 import { configurationFor } from "./configuration.service";
 
 export const IMPACT_TASK_LIMIT = 20;
+
+export function usedFieldIds(db: Db, projectId: string): string[] {
+  const entry = db.projectConfigurations?.find((item) => item.projectId === projectId);
+  const configs = [configurationFor(db, projectId), entry?.draft].filter(
+    (config) => !!config,
+  );
+  const ids = new Set(configs.flatMap(referencedFieldIds));
+  const pairs = new Set(db.projectTeams.filter((pair) => pair.projectId === projectId)
+    .map((pair) => pair.id));
+  for (const task of db.tasks) {
+    if (!pairs.has(task.projectTeamId)) continue;
+    for (const [id, value] of Object.entries(task.configured?.values ?? {})) {
+      if (value !== null && value !== "" && (!Array.isArray(value) || value.length)) ids.add(id);
+    }
+  }
+  return [...ids];
+}
+
+export function removedUsedFieldIds(db: Db, projectId: string, next: import("@colen/shared").TaskConfiguration) {
+  const entry = db.projectConfigurations?.find((item) => item.projectId === projectId);
+  const existing = [...(configurationFor(db, projectId)?.fields ?? []), ...(entry?.draft?.fields ?? [])];
+  const retained = new Set(next.fields.map((field) => field.id));
+  const used = new Set(usedFieldIds(db, projectId));
+  return [...new Set(existing.filter((field) => !retained.has(field.id) && used.has(field.id))
+    .map((field) => field.id))];
+}
 
 export function usedTaskTypeIds(db: Db, projectId: string): string[] {
   const pairs = new Set(

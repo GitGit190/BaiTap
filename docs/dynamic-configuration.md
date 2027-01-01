@@ -47,4 +47,6 @@ Trình thiết kế lưu nhóm, hàng và tối đa bốn cột mỗi hàng qua 
 
 Trường Radio, Select và Multi Select đã có danh sách lựa chọn tiếp tục dùng danh sách đã lưu. Khi chưa có lựa chọn, người nhập có thể nhập giá trị trực tiếp. Trường bắt buộc theo chuyển tiếp và điều kiện chuyển tiếp vẫn được cấu hình trong quy trình dự án.
 
+Biểu tượng kiểu mở hộp chọn kiểu trường. Chỉ cho xóa trường khi không còn trong biểu mẫu, quy trình hoặc có giá trị trên công việc của dự án. API kiểm tra lại khi lưu và áp dụng.
+
 Kiểm thử hành vi trường và yêu cầu của chuyển tiếp nằm trong `packages/shared/src/task-configuration.test.ts` và `apps/api/tests/configuration.test.ts`.

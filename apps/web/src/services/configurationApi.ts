@@ -7,6 +7,7 @@ export type ConfigurationDraft = {
   config: TaskConfiguration;
   hasDraft: boolean;
   usedTypeIds: string[];
+  usedFieldIds: string[];
 };
 export type ConfigurationTarget = {
   kind: "type" | "field" | "status";

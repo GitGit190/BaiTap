@@ -1,5 +1,4 @@
 "use client";
-import { useTranslations } from "next-intl";
 import {
   CalendarIcon,
   CaretDownIcon,
@@ -10,7 +9,7 @@ import {
   TextAlignLeftIcon,
   TextIcon,
 } from "@radix-ui/react-icons";
-import { fieldTypes, type CustomField } from "@colen/shared";
+import { type CustomField } from "@colen/shared";
 import NumberIcon from "@/assets/icons/field-number.svg";
 
 const icons = {
@@ -27,14 +26,5 @@ const icons = {
 
 export function FieldTypeIcon({ type }: { type: CustomField["type"] }) {
   const Icon = icons[type];
-  return <Icon aria-hidden="true" />;
-}
-
-export function useFieldTypeOptions() {
-  const t = useTranslations("configuration");
-  return fieldTypes.map((value) => ({
-    value,
-    label: t(value),
-    icon: <FieldTypeIcon type={value} />,
-  }));
+  return <Icon aria-hidden="true" width={17} height={17} />;
 }

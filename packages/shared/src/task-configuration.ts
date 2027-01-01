@@ -133,6 +133,21 @@ export const configuredTaskSchema = z.strictObject({
 });
 export type ConfiguredTask = z.infer<typeof configuredTaskSchema>;
 
+export function referencedFieldIds(config: TaskConfiguration): string[] {
+  const ids = new Set(config.types.flatMap((type) =>
+    type.form.flatMap((group) => group.rows.flat())));
+  function collect(rule: Rule | null) {
+    if (!rule) return;
+    if ("mode" in rule) rule.rules.forEach(collect);
+    else ids.add(rule.fieldId);
+  }
+  for (const edge of config.workflow.transitions) {
+    edge.requiredFieldIds.forEach((id) => ids.add(id));
+    collect(edge.condition);
+  }
+  return [...ids];
+}
+
 export function evaluateRule(
   rule: Rule | null,
   values: Record<string, FieldValue>,

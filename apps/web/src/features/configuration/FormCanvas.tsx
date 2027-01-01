@@ -11,13 +11,11 @@ import {
 import {
   formDefaults, type ConfigTaskType, type CustomField, type FieldValue,
 } from "@colen/shared";
-import { Choice } from "@/components/ui/Controls";
 import { Modal } from "@/components/ui/Modal";
 import { newId, useConfigurationEditor } from "./ConfigurationProvider";
 import { ConfiguredFields } from "./ConfiguredFields";
 import { ConfigurationSavingIndicator } from "./ConfigurationSavingIndicator";
-import { FieldTypeIcon, useFieldTypeOptions } from "./FieldTypeIcon";
-import { FieldTypeChoice } from "./FieldsPanel";
+import { FieldTypePicker } from "./FieldTypePicker";
 import { InlineName } from "./InlineName";
 import { moveFormField, removeFormField, type FieldLocation, type FormLayout } from "./form-layout";
 import styles from "./form-editor.module.css";
@@ -65,6 +63,12 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
     if (field) update((draft) => {
       const current = draft.fields.find((item) => item.id === field.id);
       if (current) Object.assign(current, patch);
+    });
+  };
+  const changeFieldType = (id: string, type: CustomField["type"]) => {
+    update((draft) => {
+      const current = draft.fields.find((item) => item.id === id);
+      if (current) Object.assign(current, { type, defaultValue: null });
     });
   };
   return (
@@ -143,6 +147,7 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
                             <div className={styles.column} key={id}>
                               <DropSlot location={{ groupId: group.id, rowIndex: ri, columnIndex: ci }} active={!!dragging} horizontal />
                               <CanvasField field={item} selected={selected === id} onSelect={() => setSelected(id)}
+                                onTypeChange={(next) => changeFieldType(id, next)}
                                 onRemove={() => { setLayout(removeFormField(type.form, id)); setSelected(undefined); }} />
                             </div>
                           );
@@ -167,6 +172,7 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
             <div className={styles.fieldList}>
               {config.fields.map((item) => (
                 <PaletteField key={item.id} field={item} selected={selected === item.id}
+                  onTypeChange={(next) => changeFieldType(item.id, next)}
                   used={used.has(item.id)} onSelect={() => setSelected(item.id)}
                   onAdd={() => append(item.id)} />
               ))}
@@ -221,20 +227,23 @@ function DragHandle({ fieldId, source, label }: {
     aria-label={label}><DragHandleDots2Icon aria-hidden /></button>;
 }
 
-function PaletteField({ field, selected, used, onSelect, onAdd }: {
+function PaletteField({ field, selected, used, onSelect, onAdd, onTypeChange }: {
   field: CustomField; selected: boolean; used: boolean; onSelect: () => void; onAdd: () => void;
+  onTypeChange: (type: CustomField["type"]) => void;
 }) {
   const { t } = useConfigurationEditor();
   return <div className={styles.paletteField} data-selected={selected}>
     <DragHandle source="palette" fieldId={field.id} label={t("dragField") + " · " + field.name} />
-    <button className={styles.fieldName} onClick={onSelect}><FieldTypeIcon type={field.type} /> {field.name}</button>
+    <FieldTypePicker value={field.type} fieldId={field.id} onChange={onTypeChange} />
+    <button className={styles.fieldName} onClick={onSelect}>{field.name}</button>
     <button className="icon-button" disabled={used} aria-label={t("placeField") + " · " + field.name}
       onClick={onAdd}><PlusIcon /></button>
   </div>;
 }
 
-function CanvasField({ field, selected, onSelect, onRemove }: {
+function CanvasField({ field, selected, onSelect, onRemove, onTypeChange }: {
   field: CustomField; selected: boolean; onSelect: () => void; onRemove: () => void;
+  onTypeChange: (type: CustomField["type"]) => void;
 }) {
   const { t } = useConfigurationEditor();
   return <div className={styles.canvasField} data-selected={selected}>
@@ -245,8 +254,8 @@ function CanvasField({ field, selected, onSelect, onRemove }: {
       </button>
       <button className="icon-button" aria-label={t("remove") + " · " + field.name} onClick={onRemove}><Cross2Icon /></button>
     </div>
-    <div className={styles.fieldPlaceholder} aria-hidden>
-      <FieldTypeIcon type={field.type} /> {t(field.type)}
+    <div className={styles.fieldPlaceholder}>
+      <FieldTypePicker value={field.type} fieldId={field.id} onChange={onTypeChange} /> {t(field.type)}
     </div>
   </div>;
 }
@@ -258,14 +267,13 @@ function FieldProperties({ field, onChange }: {
   return <section className={styles.properties}>
     <InlineName target={{ kind: "field", id: field.id }} value={field.name}
       onChange={(name) => onChange({ name })} />
-    <FieldTypeChoice value={field.type} fieldId={field.id}
+    <FieldTypePicker value={field.type} fieldId={field.id}
       onChange={(type) => onChange({ type, defaultValue: null })} />
   </section>;
 }
 
 function CreateField({ close, create }: { close: () => void; create: (field: CustomField) => void }) {
   const { t } = useConfigurationEditor();
-  const options = useFieldTypeOptions();
   const [name, setName] = useState("");
   const [type, setType] = useState<CustomField["type"]>("text");
   const [invalid, setInvalid] = useState(false);
@@ -283,7 +291,11 @@ function CreateField({ close, create }: { close: () => void; create: (field: Cus
     }}>
       <label>{t("name")}<input autoFocus maxLength={100} value={name}
         onChange={(event) => setName(event.target.value)} /></label>
-      <Choice label={t("type")} value={type} options={options} onChange={(value) => setType(value as CustomField["type"])} />
+      <div className="flex items-center gap-2">
+        <span>{t("type")}</span>
+        <FieldTypePicker value={type} onChange={setType} />
+        <span>{t(type)}</span>
+      </div>
       {invalid && <p role="alert">{t("invalid")}</p>}
       <button className="primary" type="submit">{t("create")}</button>
     </form>
