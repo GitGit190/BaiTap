@@ -21,7 +21,7 @@ Base path `/api/v1`. Web gọi cùng origin qua Next rewrite. Payload JSON, ID d
 | `PATCH T/configured-values` | Nhận map giá trị trường, dùng If-Match và EDIT_TASK. |
 | `PATCH T/task-type` | Nhận `typeId` và `values`, dùng If-Match và EDIT_TASK. Loại mới phải chứa trạng thái hiện tại. Giữ giá trị trường cũ. |
 | `PATCH T/transition` | Nhận `statusId`, `values` tùy chọn, dùng If-Match và CHANGE_STATUS. Kiểm tra chuyển tiếp, điều kiện và trường bắt buộc. |
-| `GET T/configuration-history` | Lịch sử giá trị, trạng thái và phiên bản, kèm người và thời điểm. |
+| `GET T/configuration-history` | Lịch sử giá trị, trạng thái, loại và phiên bản, kèm người và thời điểm. `change` chứa `attribute`, `before`, `after`. |
 
 List nhận `statusId`, `customFieldId`, `customOperator` (eq, contains, gt, lt), `customValue` dạng JSON, `sortFieldId` và `sortDirection` (asc, desc). Tìm kiếm gồm mã, tiêu đề và giá trị tùy chỉnh khi dự án đã áp dụng cấu hình. Các tham số được xử lý trước phân trang.
 

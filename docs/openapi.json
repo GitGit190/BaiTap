@@ -1123,7 +1123,7 @@
     "/tasks/{taskId}/configuration-history": {
       "get": {
         "operationId": "configurationHistory",
-        "summary": "Read field and transition history",
+        "summary": "Read task configuration changes",
         "tags": [
           "Task configuration"
         ],
@@ -1147,7 +1147,24 @@
                   "type": "array",
                   "items": {
                     "type": "object",
-                    "additionalProperties": true
+                      "required": ["taskId", "actorId", "at", "revision", "kind", "change", "actor"],
+                      "properties": {
+                        "taskId": { "type": "string", "format": "uuid" },
+                        "actorId": { "type": "string", "format": "uuid" },
+                        "at": { "type": "string", "format": "date-time" },
+                        "revision": { "type": "integer" },
+                        "kind": { "type": "string", "enum": ["field", "status", "configuration"] },
+                        "actor": { "type": "string" },
+                        "change": {
+                          "type": "object",
+                          "required": ["attribute", "before", "after"],
+                          "properties": {
+                            "attribute": { "type": "string" },
+                            "before": { "description": "Previous field value" },
+                            "after": { "description": "New field value" }
+                          }
+                        }
+                      }
                   }
                 }
               }

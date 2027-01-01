@@ -123,8 +123,8 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
   const history = (await call("GET", task + "/configuration-history")).json();
   expect(history).toEqual(
     expect.arrayContaining([
-      expect.objectContaining({ kind: "field", after: "high" }),
-      expect.objectContaining({ kind: "status", after: "Done" }),
+      expect.objectContaining({ kind: "field", change: expect.objectContaining({ after: "high" }) }),
+      expect.objectContaining({ kind: "status", change: expect.objectContaining({ after: "Done" }) }),
     ]),
   );
   const query = new URLSearchParams({

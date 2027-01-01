@@ -76,9 +76,7 @@ export function addConfigurationEvent(
     at: ctx.now,
     revision: ctx.db.revision,
     kind,
-    key,
-    before,
-    after,
+    change: { attribute: key, before, after },
   });
 }
 

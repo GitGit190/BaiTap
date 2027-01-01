@@ -518,7 +518,7 @@ function Content({
       <h3>{task.configured ? configurationText("history") : t("history")}</h3>
       {task.configured && (configuredHistory.error || !configuredHistory.currentData ? <QueryState query={configuredHistory} /> :
         configuredHistory.currentData.map((event, index) => <div className="toolbar" key={index}>
-          {event.actor} · {date(event.at)} · {event.kind === "status" ? t("status") : event.kind === "configuration" ? configurationText(event.key === "type" ? "types" : "revision") : event.key} · {String(event.before ?? "—")} → {String(event.after ?? "—")}
+          {event.actor} · {date(event.at)} · {event.kind === "status" ? t("status") : event.kind === "configuration" ? configurationText(event.change.attribute === "type" ? "types" : "revision") : event.change.attribute} · {String(event.change.before ?? "—")} → {String(event.change.after ?? "—")}
         </div>))}
       {history.error || !history.currentData ? (
         <QueryState query={history} />

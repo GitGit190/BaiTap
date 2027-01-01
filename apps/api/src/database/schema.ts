@@ -23,6 +23,25 @@ const state = z.strictObject({
 });
 const count = z.int().nonnegative();
 const extra = z.record(z.string(), z.unknown()).nullable();
+const configurationChange = z.strictObject({
+  attribute: text,
+  before: fieldValueSchema,
+  after: fieldValueSchema,
+});
+const configurationEvent = z.union([
+  z.strictObject({
+    taskId: id, actorId: id, at: timestamp, revision: count,
+    kind: z.enum(["field", "status", "configuration"]),
+    change: configurationChange,
+  }),
+  z.strictObject({
+    taskId: id, actorId: id, at: timestamp, revision: count,
+    kind: z.enum(["field", "status", "configuration"]),
+    key: text, before: fieldValueSchema, after: fieldValueSchema,
+  }).transform(({ key, before, after, ...event }) => ({
+    ...event, change: { attribute: key, before, after },
+  })),
+]);
 const database = z.strictObject({
   schemaVersion: z.literal(1),
   revision: count,
@@ -36,11 +55,7 @@ const database = z.strictObject({
       at: timestamp, actorId: id,
     })),
   })).optional(),
-  configurationEvents: z.array(z.strictObject({
-    taskId: id, actorId: id, at: timestamp, revision: count,
-    kind: z.enum(["field", "status", "configuration"]),
-    key: text, before: fieldValueSchema, after: fieldValueSchema,
-  })).optional(),
+  configurationEvents: z.array(configurationEvent).optional(),
   users: z.array(userSchema.extend({ passwordHash: text })),
   sessions: z.array(
     z.strictObject({

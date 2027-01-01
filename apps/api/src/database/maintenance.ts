@@ -146,8 +146,26 @@ export async function maintain(dir: string, args: string[]) {
   const restoring = command === "restore";
   if ((restoring || command === "reset") && !flags.includes("--confirm"))
     throw Error("Stop the API first and pass --confirm");
+  if (command === "migrate") {
+    const raw: unknown = JSON.parse(await readFile(file, "utf8"));
+    const current = validate(raw);
+    const events = typeof raw === "object" && raw !== null &&
+      "configurationEvents" in raw && Array.isArray(raw.configurationEvents)
+      ? raw.configurationEvents : [];
+    const changed = events.filter((event: unknown) =>
+      typeof event === "object" && event !== null && "key" in event,
+    ).length;
+    if (!changed || !flags.includes("--confirm"))
+      return { migratedEvents: changed, revision: current.revision, backup: undefined };
+    await mkdir(folder, { recursive: true });
+    const backup = join(folder, current.revision + "-" + randomUUID() + ".json");
+    await copyFile(file, backup);
+    current.revision++;
+    await persist(dir, current);
+    return { migratedEvents: changed, revision: current.revision, backup };
+  }
   const current = restoring ? undefined : await read(file);
-  if (current && (command === "check" || command === "migrate")) {
+  if (current && command === "check") {
     // Schema v1 is the initial release. Reject unknown versions before writing.
     return {
       schemaVersion: current.schemaVersion,

@@ -8,7 +8,9 @@ Schema phiên bản 1 chấp nhận hai collection tùy chọn để đọc nguy
 
 - `projectConfigurations` lưu projectId, version, activeRevision, draft và các revisions bất biến gồm cấu hình, người áp dụng và thời điểm.
 - `tasks.configured` lưu typeId, statusId, revision và values theo ID trường. Trường đã bỏ khỏi bố cục vẫn được giữ trong dữ liệu phiên bản và giá trị task.
-- `configurationEvents` ghi thay đổi trường, trạng thái và phiên bản cùng taskId, actorId, thời điểm và revision của lần ghi.
+- `configurationEvents` ghi thay đổi trường, trạng thái, loại và phiên bản cùng taskId, actorId, thời điểm và revision của lần ghi. Mỗi bản ghi có `change` gồm `attribute`, `before` và `after`. Ví dụ `{"attribute":"type","before":"task","after":"bug"}`.
+
+Khi đọc dữ liệu cũ, schema chuyển `key`, `before`, `after` thành `change` trong bộ nhớ. Lần ghi tiếp theo lưu cấu trúc mới. Có thể chạy `npm run db -w @colen/api -- migrate` để xem số bản ghi cần chuyển. Dừng API và chạy thêm `--confirm` để ghi ngay, có bản sao lưu trước khi ghi. Bản sao lưu cũ vẫn đọc được.
 
 Khi áp dụng lần đầu, lưu thêm phiên bản tương thích với trạng thái cũ. Task thuộc sprint đã đóng giữ phiên bản cũ. Task khác được ánh xạ sang phiên bản mới trong cùng lần ghi. Trạng thái nhóm được ánh xạ về trạng thái tương thích để báo cáo cũ tiếp tục tính đúng Done. Snapshot đã đóng giữ nguyên. Xem [thiết kế cấu hình](dynamic-configuration.md).
 

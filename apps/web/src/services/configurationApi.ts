@@ -65,9 +65,7 @@ export const configurationApi = baseApi.injectEndpoints({
     configurationHistory: build.query<
       {
         kind: "field" | "status" | "configuration";
-        key: string;
-        before: unknown;
-        after: unknown;
+        change: { attribute: string; before: unknown; after: unknown };
         at: string;
         actor: string;
       }[],
