@@ -66,7 +66,7 @@ export function TypesPanel() {
                 />
                 <IconTooltip label={hasForm ? t("form") : t("missingForm")}>
                   <Link
-                    href={pathname + "/form"}
+                    href={pathname.replace(/\/project-element$/, "/form")}
                     aria-label={
                       (hasForm ? t("form") : t("missingForm")) +
                       " · " +
@@ -85,7 +85,7 @@ export function TypesPanel() {
                   label={hasWorkflow ? t("workflow") : t("missingWorkflow")}
                 >
                   <Link
-                    href={pathname + "/workflow"}
+                    href={pathname.replace(/\/project-element$/, "/workflow")}
                     aria-label={
                       (hasWorkflow ? t("workflow") : t("missingWorkflow")) +
                       " · " +

@@ -6,8 +6,6 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
 import {
   configurationIssues,
@@ -122,11 +120,8 @@ export function useConfigurationEditor() {
   return state;
 }
 
-export const configurationSections = ["overview", "form", "workflow"] as const;
-
 export function ConfigurationProvider({
   projectApiPath,
-  project,
   children,
 }: ProjectScope & { children: ReactNode }) {
   const query = configurationApi.useConfigurationDraftQuery(projectApiPath);
@@ -135,7 +130,6 @@ export function ConfigurationProvider({
     <ConfigurationWorkspace
       key={projectApiPath}
       path={projectApiPath}
-      projectKey={project.key}
       initial={query.currentData}
     >
       {children}
@@ -145,12 +139,10 @@ export function ConfigurationProvider({
 
 function ConfigurationWorkspace({
   path,
-  projectKey,
   initial,
   children,
 }: {
   path: string;
-  projectKey: string;
   initial: ConfigurationDraft;
   children: ReactNode;
 }) {
@@ -163,8 +155,6 @@ function ConfigurationWorkspace({
     state: saveState,
     flush,
   } = state;
-  const pathname = usePathname();
-  const root = `/projects/${projectKey}/form-and-project-element`;
   return (
     <EditorContext.Provider value={state}>
       <div
@@ -174,28 +164,6 @@ function ConfigurationWorkspace({
           setTimeout(() => void flush(), 0);
         }}
       >
-        <nav className="toolbar" aria-label={t("title")}>
-          {configurationSections.map((section) => (
-            <Link
-              key={section}
-              href={section === "overview" ? root : `${root}/${section}`}
-              aria-current={
-                pathname ===
-                (section === "overview" ? root : `${root}/${section}`)
-                  ? "page"
-                  : undefined
-              }
-              className={
-                pathname ===
-                (section === "overview" ? root : `${root}/${section}`)
-                  ? "primary"
-                  : "secondary"
-              }
-            >
-              {t(section)}
-            </Link>
-          ))}
-        </nav>
         {impactTarget && <ConfigurationImpactToast target={impactTarget} />}
         {colorImpactTarget && (
           <ConfigurationImpactToast target={colorImpactTarget} />

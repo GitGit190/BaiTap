@@ -1,7 +1,9 @@
 {
   "administrator": "Administrator",
   "configuration": "Project configuration",
-  "formAndProjectElement": "Form and Project Element",
+  "projectElement": "Project Element",
+  "form": "Form",
+  "workflow": "Workflow",
   "searchProjects": "Search projects by name or key",
   "selectProject": "Select project, current {name}",
   "myTasks": "My tasks",

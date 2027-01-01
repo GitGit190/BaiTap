@@ -4,7 +4,7 @@ Trong chi tiết tài khoản, Admin bấm tên hoặc email để chỉnh trự
 
 ## Biểu mẫu và quy trình theo dự án
 
-Admin mở Form và Project Element trong điều hướng dự án. Tổng quan có Loại công việc, Trường tùy chỉnh và Trạng thái. Bố cục biểu mẫu và Quy trình có trang riêng. Bấm giá trị để chỉnh trực tiếp, rời ô hoặc chọn giá trị để lưu tự động.
+Điều hướng dự án có ba mục Thành phần dự án, Biểu mẫu và Quy trình. Thành phần dự án có Loại công việc, Trường tùy chỉnh và Trạng thái. Member xem cấu hình đã áp dụng ở chế độ chỉ đọc. Admin bấm giá trị để chỉnh trực tiếp, rời ô hoặc chọn giá trị để lưu tự động.
 
 Trong lúc chỉnh, cảnh báo hiển thị số lượng và danh sách công việc bị ảnh hưởng. Khi chỉnh trường tùy chỉnh, cảnh báo hiển thị thêm các biểu mẫu dùng trường đó. Danh sách công việc hiển thị tối đa 20 mục và loại trừ công việc thuộc sprint đã đóng. Khi cần ánh xạ dữ liệu, hiển thị bộ chọn trước khi áp dụng.
 

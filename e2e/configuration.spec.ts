@@ -111,7 +111,7 @@ test("configures a workflow and uses its form on the board", async ({
   await fields.getByRole("button", { name: "Tạo", exact: true }).click();
   await page.getByRole("link", { name: "Quy trình", exact: true }).click();
   await expect(page).toHaveURL(/\/form-and-project-element\/workflow$/);
-  await page.getByRole("link", { name: "Tổng quan", exact: true }).click();
+  await page.getByRole("link", { name: "Thành phần dự án", exact: true }).click();
   await expect(
     types.getByRole("button", { name: "Tên · Temporary type" }),
   ).toBeVisible();

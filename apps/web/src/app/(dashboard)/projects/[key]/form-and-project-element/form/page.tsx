@@ -1,5 +1,5 @@
-import { FormPanel } from "@/features/configuration/FormPanel";
+import { ConfigurationSection } from "@/features/configuration/ConfigurationReader";
 
 export default function Page() {
-  return <FormPanel />;
+  return <ConfigurationSection section="form" />;
 }

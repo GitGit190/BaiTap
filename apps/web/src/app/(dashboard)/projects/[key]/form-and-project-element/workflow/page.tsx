@@ -1,5 +1,5 @@
-import { WorkflowPanel } from "@/features/configuration/WorkflowPanel";
+import { ConfigurationSection } from "@/features/configuration/ConfigurationReader";
 
 export default function Page() {
-  return <WorkflowPanel />;
+  return <ConfigurationSection section="workflow" />;
 }

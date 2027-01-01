@@ -122,11 +122,19 @@ export const sidebarGroups: readonly SidebarGroupConfig[] = [
         requiresTeam: true,
       },
       {
-        labelKey: "formAndProjectElement",
-        href: ({ projectPagePath }) => `${projectPagePath}/form-and-project-element`,
+        labelKey: "projectElement",
+        href: ({ projectPagePath }) => `${projectPagePath}/form-and-project-element/project-element`,
         icon: FileTextIcon,
-        role: "ADMIN",
-        requiresActiveProject: true,
+      },
+      {
+        labelKey: "form",
+        href: ({ projectPagePath }) => `${projectPagePath}/form-and-project-element/form`,
+        icon: ReaderIcon,
+      },
+      {
+        labelKey: "workflow",
+        href: ({ projectPagePath }) => `${projectPagePath}/form-and-project-element/workflow`,
+        icon: LayersIcon,
       },
       {
         labelKey: "reports",

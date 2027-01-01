@@ -1,7 +1,9 @@
 {
   "administrator": "Quản trị viên",
   "configuration": "Cấu hình dự án",
-  "formAndProjectElement": "Form và Project Element",
+  "projectElement": "Thành phần dự án",
+  "form": "Biểu mẫu",
+  "workflow": "Quy trình",
   "searchProjects": "Tìm dự án theo tên hoặc mã",
   "selectProject": "Chọn dự án, hiện tại {name}",
   "myTasks": "Công việc của tôi",
