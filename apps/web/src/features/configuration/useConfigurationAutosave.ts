@@ -1,5 +1,7 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
+import { toast } from "sonner";
 import {
   configurationIssues,
   configurationSchema,
@@ -14,11 +16,26 @@ type SaveState =
   "idle" | "pending" | "saving" | "saved" | "incomplete" | "inUse" | "error";
 type MissingReferences = { types: string[]; statuses: string[] };
 
+function changedTypeIds(previous: TaskConfiguration, next: TaskConfiguration) {
+  const oldFields = new Map(previous.fields.map((field) => [field.id, JSON.stringify(field)]));
+  const changedFields = new Set(
+    next.fields.filter((field) => oldFields.get(field.id) !== JSON.stringify(field)).map((field) => field.id),
+  );
+  for (const field of previous.fields)
+    if (!next.fields.some((item) => item.id === field.id)) changedFields.add(field.id);
+  return next.types.filter((type) =>
+    JSON.stringify(type) !== JSON.stringify(previous.types.find((item) => item.id === type.id)) ||
+    type.form.some((group) => group.rows.some((row) => row.some((id) => changedFields.has(id)))),
+  ).map((type) => type.id);
+}
+
 export function useConfigurationAutosave(
   path: string,
   initial: ConfigurationDraft,
 ) {
+  const t = useTranslations("configuration");
   const [config, setConfig] = useState(initial.config);
+  const [savingTypeIds, setSavingTypeIds] = useState<string[]>([]);
   const [state, setState] = useState<SaveState>(
     initial.hasDraft ? "pending" : "idle",
   );
@@ -26,6 +43,7 @@ export function useConfigurationAutosave(
   const latest = useRef(initial.config);
   const version = useRef(initial.version);
   const saved = useRef(JSON.stringify(initial.config));
+  const lastPublished = useRef(structuredClone(initial.config));
   const needsPublish = useRef(false);
   const running = useRef(false);
   const blocked = useRef(false);
@@ -72,8 +90,10 @@ export function useConfigurationAutosave(
           configurationIssues(snapshot).length
         ) {
           setState("incomplete");
+          toast.error(t("invalid"));
           return;
         }
+        setSavingTypeIds(changedTypeIds(lastPublished.current, snapshot));
         setState("saving");
         if (saved.current !== serialized) {
           const result = await saveDraft({
@@ -97,19 +117,28 @@ export function useConfigurationAutosave(
         }
         await publish({ path, version: version.current, types: {}, statuses: {} }).unwrap();
         version.current++;
+        lastPublished.current = snapshot;
         if (serialized === JSON.stringify(latest.current)) {
           needsPublish.current = false;
           setMissing(null);
           setState("saved");
+          toast.success(t("saved"));
         }
       }
     } catch {
       blocked.current = false;
       setState("error");
+      toast.error(t("saveError"), {
+        action: {
+          label: t("retry"),
+          onClick: () => setState("pending"),
+        },
+      });
     } finally {
       running.current = false;
+      setSavingTypeIds([]);
     }
-  }, [path, saveDraft, publish, getImpact]);
+  }, [path, saveDraft, publish, getImpact, t]);
 
   const applyMappings = useCallback(async (
     types: Record<string, string>,
@@ -117,21 +146,26 @@ export function useConfigurationAutosave(
   ) => {
     if (running.current || saved.current !== JSON.stringify(latest.current)) return;
     running.current = true;
+    setSavingTypeIds([...new Set(Object.values(types))]);
     setState("saving");
     try {
       await publish({ path, version: version.current, types, statuses }).unwrap();
       version.current++;
+      lastPublished.current = structuredClone(latest.current);
       blocked.current = false;
       needsPublish.current = saved.current !== JSON.stringify(latest.current);
       setMissing(null);
       setState(needsPublish.current ? "pending" : "saved");
+      toast.success(t("saved"));
     } catch {
-      blocked.current = false;
-      setState("error");
+      blocked.current = true;
+      setState("inUse");
+      toast.error(t("saveError"));
     } finally {
       running.current = false;
+      setSavingTypeIds([]);
     }
-  }, [path, publish]);
+  }, [path, publish, t]);
 
   useEffect(() => {
     if (state !== "pending") return;
@@ -150,5 +184,5 @@ export function useConfigurationAutosave(
     return () => clearTimeout(timer);
   }, [config, flush, state]);
 
-  return { config, update, state, flush, missing, applyMappings };
+  return { config, update, state, flush, missing, applyMappings, savingTypeIds };
 }

@@ -1,3 +1,4 @@
+@import "@radix-ui/themes/styles.css" layer(radix);
 @import "tailwindcss";
 @theme static {
   --color-surface-page: #f7f8f9;

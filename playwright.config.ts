@@ -22,6 +22,7 @@ export default defineConfig({
     env: {
       WEB_ORIGIN: baseURL,
       API_INTERNAL_URL: "http://127.0.0.1:4100",
+      COLEN_NEXT_DIST_DIR: ".next/e2e-" + randomUUID(),
       API_PORT: "4100",
       PORT: "3100",
       LOG_LEVEL: "silent",

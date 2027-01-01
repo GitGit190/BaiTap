@@ -11,7 +11,7 @@ import { FormCanvas } from "./FormCanvas";
 import { FormLibrary } from "./FormLibrary";
 
 export function FormPanel() {
-  const { config, update } = useConfigurationEditor();
+  const { config, update, savingTypeIds } = useConfigurationEditor();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
@@ -24,7 +24,7 @@ export function FormPanel() {
 
   return (
     <>
-      <FormLibrary types={config.types} open={open} create={() => setCreating(true)} />
+      <FormLibrary types={config.types} savingTypeIds={savingTypeIds} open={open} create={() => setCreating(true)} />
       {creating && (
         <CreateForm
           types={config.types}

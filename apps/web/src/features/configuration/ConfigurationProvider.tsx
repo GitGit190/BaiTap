@@ -28,7 +28,7 @@ export const newId = () => crypto.randomUUID();
 
 function useEditorState(path: string, initial: ConfigurationDraft) {
   const t = useTranslations("configuration");
-  const { config, update, state, flush, missing, applyMappings } =
+  const { config, update, state, flush, missing, applyMappings, savingTypeIds } =
     useConfigurationAutosave(path, initial);
   const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
     null,
@@ -112,6 +112,7 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     flush,
     missing,
     applyMappings,
+    savingTypeIds,
   };
 }
 type EditorState = ReturnType<typeof useEditorState>;
@@ -189,21 +190,6 @@ function ConfigurationWorkspace({
             missing={missing}
             apply={(types, statuses) => void applyMappings(types, statuses)}
           />
-        )}
-        {saveState === "saving" && <p role="status">{t("saving")}</p>}
-        {saveState === "saved" && <p role="status">{t("saved")}</p>}
-        {saveState === "incomplete" && <p role="alert">{t("invalid")}</p>}
-        {saveState === "error" && (
-          <div role="alert">
-            <p>{t("saveError")}</p>
-            <button
-              type="button"
-              className="secondary"
-              onClick={() => void flush()}
-            >
-              {t("retry")}
-            </button>
-          </div>
         )}
       </div>
     </EditorContext.Provider>

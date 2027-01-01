@@ -3,10 +3,12 @@ import { useTranslations } from "next-intl";
 import { PlusIcon } from "@radix-ui/react-icons";
 import type { ConfigTaskType } from "@colen/shared";
 import { TaskTypeIcon } from "./TaskTypeIcon";
+import { ConfigurationSavingIndicator } from "./ConfigurationSavingIndicator";
 import styles from "./form-editor.module.css";
 
-export function FormLibrary({ types, open, create }: {
+export function FormLibrary({ types, savingTypeIds = [], open, create }: {
   types: ConfigTaskType[];
+  savingTypeIds?: string[];
   open: (id: string) => void;
   create?: () => void;
 }) {
@@ -23,7 +25,9 @@ export function FormLibrary({ types, open, create }: {
           <span className={styles.thumbnail} style={{ backgroundColor: type.color ?? "#e4c43a" }} aria-hidden>
             <span className={styles.paper}><i /><i /><i /><i /><i /></span>
           </span>
-          <span className={styles.cardName}><TaskTypeIcon icon={type.icon} /> {type.name}</span>
+          <span className={styles.cardName}><TaskTypeIcon icon={type.icon} /> {type.name}
+            {savingTypeIds.includes(type.id) && <ConfigurationSavingIndicator />}
+          </span>
           <span className={styles.caption}>
             {type.form.some((group) => group.rows.length) ? t("formLayoutReady") : t("emptyForm")}
           </span>

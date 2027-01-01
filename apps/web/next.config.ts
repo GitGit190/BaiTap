@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  distDir: process.env.COLEN_NEXT_DIST_DIR ?? ".next",
   transpilePackages: ["@colen/shared"],
   async rewrites() {
     const api = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:4000";

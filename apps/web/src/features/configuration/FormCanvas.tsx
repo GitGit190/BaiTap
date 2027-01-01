@@ -15,12 +15,13 @@ import { Check, Choice } from "@/components/ui/Controls";
 import { Modal } from "@/components/ui/Modal";
 import { newId, useConfigurationEditor } from "./ConfigurationProvider";
 import { ConfiguredFields } from "./ConfiguredFields";
+import { ConfigurationSavingIndicator } from "./ConfigurationSavingIndicator";
 import { FieldTypeIcon, useFieldTypeOptions } from "./FieldTypeIcon";
 import { moveFormField, removeFormField, type FieldLocation, type FormLayout } from "./form-layout";
 import styles from "./form-editor.module.css";
 
 export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () => void }) {
-  const { t, config, update, state, setImpactTarget } = useConfigurationEditor();
+  const { t, config, update, savingTypeIds, setImpactTarget } = useConfigurationEditor();
   const [selected, setSelected] = useState<string>();
   const [dragging, setDragging] = useState<string>();
   const [preview, setPreview] = useState(false);
@@ -69,8 +70,6 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
       <div className={styles.heading}>
         <button className="secondary" onClick={onBack}><ArrowLeftIcon aria-hidden /> {t("forms")}</button>
         <div className={styles.actions}>
-          {(state === "saved" || state === "idle") && <span className={styles.caption} role="status">{t("saved")}</span>}
-          {state === "saving" && <span role="status">{t("saving")}</span>}
           <button className="secondary" onClick={() => {
             if (!preview) setValues(formDefaults(config, type));
             setPreview(!preview);
@@ -98,7 +97,10 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
             <header className={styles.canvasHeader} style={{ borderTopColor: type.color ?? "#e4c43a" }}>
               {preview ? <h2>{type.name}</h2> : (
                 <label className={styles.titleLabel}>
-                  <span>{t("formTypeName")}</span>
+                  <span className="inline-flex items-center gap-2">
+                    {t("formTypeName")}
+                    {savingTypeIds.includes(type.id) && <ConfigurationSavingIndicator />}
+                  </span>
                   <input value={type.name} maxLength={100}
                     onFocus={() => setImpactTarget({ kind: "type", id: type.id })}
                     onBlur={() => setImpactTarget(null)} onChange={(event) =>

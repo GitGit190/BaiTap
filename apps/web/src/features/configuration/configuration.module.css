@@ -36,6 +36,14 @@
 .row {
   min-height: 2rem;
 }
+.savingIndicator {
+  --spinner-animation-duration: 800ms;
+  --spinner-opacity: 1;
+  --space-3: 12px;
+  --radius-1: 3px;
+  color: var(--color-info);
+  flex-shrink: 0;
+}
 .row > svg {
   flex-shrink: 0;
   color: var(--color-text-muted);

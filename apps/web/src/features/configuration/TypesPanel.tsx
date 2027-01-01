@@ -11,6 +11,7 @@ import { TaskIconPicker, type TaskIconName } from "./TaskTypeIcon";
 import { ColorPicker } from "./ColorPicker";
 import { IconTooltip } from "./IconTooltip";
 import { InlineName } from "./InlineName";
+import { ConfigurationSavingIndicator } from "./ConfigurationSavingIndicator";
 import { Modal } from "@/components/ui/Modal";
 import styles from "./configuration.module.css";
 
@@ -23,6 +24,7 @@ export function TypesPanel() {
     setImpactTarget,
     showColorImpact,
     usedTypeIds,
+    savingTypeIds,
   } = useConfigurationEditor();
   const pathname = usePathname();
   const [icon, setIcon] = useState<TaskIconName>("checkCircled");
@@ -61,6 +63,7 @@ export function TypesPanel() {
                     })
                   }
                 />
+                {savingTypeIds.includes(item.id) && <ConfigurationSavingIndicator />}
                 <IconTooltip label={hasForm ? t("form") : t("missingForm")}>
                   <Link
                     href={pathname.replace(/\/project-element$/, "/form") + "?form=" + encodeURIComponent(item.id)}
