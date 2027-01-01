@@ -11,12 +11,14 @@ import {
 import {
   formDefaults, type ConfigTaskType, type CustomField, type FieldValue,
 } from "@colen/shared";
-import { Check, Choice } from "@/components/ui/Controls";
+import { Choice } from "@/components/ui/Controls";
 import { Modal } from "@/components/ui/Modal";
 import { newId, useConfigurationEditor } from "./ConfigurationProvider";
 import { ConfiguredFields } from "./ConfiguredFields";
 import { ConfigurationSavingIndicator } from "./ConfigurationSavingIndicator";
 import { FieldTypeIcon, useFieldTypeOptions } from "./FieldTypeIcon";
+import { FieldTypeChoice } from "./FieldsPanel";
+import { InlineName } from "./InlineName";
 import { moveFormField, removeFormField, type FieldLocation, type FormLayout } from "./form-layout";
 import styles from "./form-editor.module.css";
 
@@ -173,8 +175,7 @@ export function FormCanvas({ type, onBack }: { type: ConfigTaskType; onBack: () 
             <button className="primary" onClick={() => setCreatingField(true)}>
               <PlusIcon aria-hidden /> {t("addField")}
             </button>
-            {field && <FieldProperties field={field} onChange={updateField}
-              groups={type.form} onMove={(groupId) => append(field.id, groupId)} />}
+            {field && <FieldProperties field={field} onChange={updateField} />}
           </aside>}
         </div>
         <DragOverlay>{dragging && <div className={styles.dragLabel}>
@@ -240,52 +241,25 @@ function CanvasField({ field, selected, onSelect, onRemove }: {
     <div className={styles.fieldHeader}>
       <DragHandle source="canvas" fieldId={field.id} label={t("dragField") + " · " + field.name} />
       <button className={styles.fieldName} onClick={onSelect}>
-        {field.name}{field.required ? " *" : ""}
+        {field.name}
       </button>
       <button className="icon-button" aria-label={t("remove") + " · " + field.name} onClick={onRemove}><Cross2Icon /></button>
     </div>
     <div className={styles.fieldPlaceholder} aria-hidden>
-      <FieldTypeIcon type={field.type} /> {field.defaultValue === null ? t(field.type) : String(field.defaultValue)}
+      <FieldTypeIcon type={field.type} /> {t(field.type)}
     </div>
   </div>;
 }
 
-function FieldProperties({ field, onChange, groups, onMove }: {
+function FieldProperties({ field, onChange }: {
   field: CustomField;
   onChange: (patch: Partial<CustomField>) => void;
-  groups: FormLayout;
-  onMove: (groupId: string) => void;
 }) {
-  const { t, config, setImpactTarget } = useConfigurationEditor();
-  const editable = { ...field, required: false, readOnly: false, visibleWhen: null, requiredWhen: null };
-  const previewType: ConfigTaskType = {
-    id: "field_preview", name: "", form: [{ id: "field_preview", name: "", rows: [[field.id]] }],
-  };
-  return <section className={styles.properties}
-    onFocusCapture={() => setImpactTarget({ kind: "field", id: field.id })}
-    onBlurCapture={(event) => {
-      if (!event.currentTarget.contains(event.relatedTarget)) setImpactTarget(null);
-    }}>
-    <h3>{t("fieldDetails")}</h3>
-    <strong>{field.name}</strong>
-    <p>{t("sharedFieldNotice")}</p>
-    <Check label={t("required")} checked={field.required} onChange={(required) => onChange({ required })} />
-    <Check label={t("readOnly")} checked={field.readOnly} onChange={(readOnly) => onChange({ readOnly })} />
-    <div className={styles.defaultField}>
-      <span>{t("defaultValue")}</span>
-      {field.type === "userPicker" ? (
-        <input aria-label={t("defaultValue")} value={String(field.defaultValue ?? "")}
-          onChange={(event) => onChange({ defaultValue: event.target.value || null })} />
-      ) : (
-        <ConfiguredFields config={{ ...config, fields: [editable] }} type={previewType}
-          values={{ [field.id]: field.defaultValue }} people={[]}
-          onChange={(_, defaultValue) => onChange({ defaultValue })} />
-      )}
-    </div>
-    {!!groups.length && <Choice label={t("moveToGroup")} value="__none" options={[
-      { value: "__none", label: t("placeField") },
-      ...groups.map((group, index) => ({ value: group.id, label: group.name || t("groupNumber", { n: index + 1 }) })),
-    ]} onChange={(id) => { if (id !== "__none") onMove(id); }} />}
+  return <section className={styles.properties}>
+    <InlineName target={{ kind: "field", id: field.id }} value={field.name}
+      onChange={(name) => onChange({ name })} />
+    <FieldTypeChoice value={field.type} fieldId={field.id}
+      onChange={(type) => onChange({ type, defaultValue: null })} />
   </section>;
 }
 
@@ -294,27 +268,22 @@ function CreateField({ close, create }: { close: () => void; create: (field: Cus
   const options = useFieldTypeOptions();
   const [name, setName] = useState("");
   const [type, setType] = useState<CustomField["type"]>("text");
-  const [choices, setChoices] = useState("");
   const [invalid, setInvalid] = useState(false);
-  const needsOptions = ["radio", "select", "multiSelect"].includes(type);
   return <Modal title={t("addField")} close={close}>
     <form className="stack" onSubmit={(event) => {
       event.preventDefault();
-      const values = [...new Set(choices.split("\n").map((item) => item.trim()).filter(Boolean))];
-      if (!name.trim() || (needsOptions && !values.length)) {
+      if (!name.trim()) {
         setInvalid(true);
         return;
       }
       create({
-        id: newId(), name: name.trim(), type, options: needsOptions ? values : [],
+        id: newId(), name: name.trim(), type, options: [],
         defaultValue: null, required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
       });
     }}>
       <label>{t("name")}<input autoFocus maxLength={100} value={name}
         onChange={(event) => setName(event.target.value)} /></label>
       <Choice label={t("type")} value={type} options={options} onChange={(value) => setType(value as CustomField["type"])} />
-      {needsOptions && <label>{t("options")}<textarea value={choices}
-        onChange={(event) => setChoices(event.target.value)} /></label>}
       {invalid && <p role="alert">{t("invalid")}</p>}
       <button className="primary" type="submit">{t("create")}</button>
     </form>

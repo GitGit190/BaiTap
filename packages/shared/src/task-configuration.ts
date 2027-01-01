@@ -168,12 +168,12 @@ export function fieldAccepts(field: CustomField, value: FieldValue): boolean {
       return typeof value === "string" && z.iso.date().safeParse(value).success;
     case "radio":
     case "select":
-      return typeof value === "string" && field.options.includes(value);
+      return typeof value === "string" && (!field.options.length || field.options.includes(value));
     case "multiSelect":
       return (
         Array.isArray(value) &&
         new Set(value).size === value.length &&
-        value.every((v) => field.options.includes(v))
+        value.every((v) => !field.options.length || field.options.includes(v))
       );
     case "userPicker":
       return typeof value === "string" && z.uuid().safeParse(value).success;
@@ -199,16 +199,11 @@ export function configurationIssues(config: TaskConfiguration): string[] {
     else if (!available.has(rule.fieldId)) issues.push("UNKNOWN_RULE_FIELD");
   }
   for (const field of config.fields) {
-    if (!fieldAccepts(field, field.defaultValue))
-      issues.push("INVALID_DEFAULT");
     if (
       ["radio", "select", "multiSelect"].includes(field.type) &&
-      (!field.options.length ||
-        new Set(field.options).size !== field.options.length)
+      new Set(field.options).size !== field.options.length
     )
       issues.push("INVALID_OPTIONS");
-    ruleReferences(field.visibleWhen, fields);
-    ruleReferences(field.requiredWhen, fields);
   }
   for (const type of config.types) {
     const layout = type.form.flatMap((group) => group.rows.flat());
@@ -220,13 +215,6 @@ export function configurationIssues(config: TaskConfiguration): string[] {
       issues.push("INVALID_LAYOUT");
     if (new Set(type.form.map((group) => group.id)).size !== type.form.length)
       issues.push("DUPLICATE_GROUP");
-    for (const id of available) {
-      const field = config.fields.find((item) => item.id === id);
-      if (field) {
-        ruleReferences(field.visibleWhen, available);
-        ruleReferences(field.requiredWhen, available);
-      }
-    }
   }
   {
     const workflow = config.workflow;
@@ -259,29 +247,20 @@ export function validateFieldValues(
   config: TaskConfiguration,
   type: ConfigTaskType,
   values: Record<string, FieldValue>,
-  previous: Record<string, FieldValue> = {},
+  _previous: Record<string, FieldValue> = {},
   requiredIds: string[] = [],
 ): Record<string, string> {
+  // Keep the previous-values argument for callers using older configurations.
+  void _previous;
   const errors: Record<string, string> = {};
   const ids = new Set(type.form.flatMap((group) => group.rows.flat()));
   for (const id of Object.keys(values))
     if (!ids.has(id)) errors[id] = "UNKNOWN_FIELD";
   for (const field of config.fields.filter((item) => ids.has(item.id))) {
     const value = values[field.id] ?? null;
-    const visible =
-      requiredIds.includes(field.id) || evaluateRule(field.visibleWhen, values);
-    if (
-      (!visible || field.readOnly) &&
-      JSON.stringify(value) !==
-        JSON.stringify(previous[field.id] ?? field.defaultValue)
-    )
-      errors[field.id] = "READ_ONLY_FIELD";
-    else if (!fieldAccepts(field, value)) errors[field.id] = "INVALID_VALUE";
+    if (!fieldAccepts(field, value)) errors[field.id] = "INVALID_VALUE";
     else if (
-      visible &&
-      (field.required ||
-        (field.requiredWhen && evaluateRule(field.requiredWhen, values)) ||
-        requiredIds.includes(field.id)) &&
+      requiredIds.includes(field.id) &&
       (value === null ||
         value === "" ||
         (Array.isArray(value) && !value.length))
@@ -299,7 +278,7 @@ export function formDefaults(
   return Object.fromEntries(
     config.fields
       .filter((field) => ids.has(field.id))
-      .map((field) => [field.id, field.defaultValue]),
+      .map((field) => [field.id, null]),
   );
 }
 

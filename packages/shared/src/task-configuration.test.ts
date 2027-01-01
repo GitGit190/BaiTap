@@ -3,6 +3,7 @@ import {
   configurationIssues,
   evaluateRule,
   fieldAccepts,
+  formDefaults,
   legacyConfiguration,
   validateFieldValues,
   taskTypeSchema,
@@ -71,7 +72,7 @@ describe("task configuration", () => {
       fieldAccepts({ ...field, type: "multiSelect" }, ["low", "low"]),
     ).toBe(false);
   });
-  it("does not require hidden fields and preserves read-only values", () => {
+  it("uses field types and workflow requirements instead of field-specific behavior", () => {
     const config = legacyConfiguration();
     config.fields = [
       {
@@ -88,6 +89,9 @@ describe("task configuration", () => {
     ).toEqual({});
     expect(
       validateFieldValues(config, type, { flag: true, severity: null }),
+    ).toEqual({});
+    expect(
+      validateFieldValues(config, type, { flag: false, severity: null }, {}, ["severity"]),
     ).toEqual({ severity: "REQUIRED_FIELD" });
     config.fields[0].readOnly = true;
     expect(
@@ -97,7 +101,16 @@ describe("task configuration", () => {
         { flag: true, severity: "high" },
         { severity: "low" },
       ),
-    ).toEqual({ severity: "READ_ONLY_FIELD" });
+    ).toEqual({});
+    config.fields[0].defaultValue = "low";
+    expect(formDefaults(config, type)).toEqual({ severity: null, flag: null });
+  });
+  it("allows new choice fields without predefined options", () => {
+    const config = legacyConfiguration();
+    config.fields = [{ ...field, options: [] }];
+    expect(configurationIssues(config)).toEqual([]);
+    expect(fieldAccepts(config.fields[0], "custom")).toBe(true);
+    expect(fieldAccepts({ ...config.fields[0], type: "multiSelect" }, ["one", "two"])).toBe(true);
   });
   it("rejects dangling workflow and form references", () => {
     const config = legacyConfiguration();

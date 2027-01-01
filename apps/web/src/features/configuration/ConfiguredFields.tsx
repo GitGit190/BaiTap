@@ -1,9 +1,9 @@
 "use client";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import { RadioGroup } from "radix-ui";
 import { Check, Choice } from "@/components/ui/Controls";
 import {
-  evaluateRule,
   type ConfigTaskType,
   type FieldValue,
   type Person,
@@ -43,20 +43,22 @@ export function ConfiguredFields({
             >
               {row.map((id) => {
                 const field = config.fields.find((item) => item.id === id);
-                if (
-                  !field ||
-                  (!requiredIds.includes(id) &&
-                    !evaluateRule(field.visibleWhen, values))
-                )
-                  return null;
+                if (!field) return null;
                 const value = values[id] ?? null;
-                const required =
-                  requiredIds.includes(id) ||
-                  field.required ||
-                  (!!field.requiredWhen &&
-                    evaluateRule(field.requiredWhen, values));
-                const locked = disabled || field.readOnly;
+                const required = requiredIds.includes(id);
+                const locked = disabled;
                 const label = field.name + (required ? " *" : "");
+                if (["radio", "select", "multiSelect"].includes(field.type) && !field.options.length)
+                  return field.type === "multiSelect" ? (
+                    <FreeMultipleValues key={id} label={label} value={Array.isArray(value) ? value : []}
+                      disabled={locked} onChange={(next) => onChange(id, next.length ? next : null)} />
+                  ) : (
+                    <label key={id} className="choice-field">
+                      <span>{label}</span>
+                      <input disabled={locked} value={typeof value === "string" ? value : ""}
+                        onChange={(event) => onChange(id, event.target.value || null)} />
+                    </label>
+                  );
                 if (field.type === "checkbox")
                   return (
                     <Check
@@ -182,4 +184,20 @@ export function ConfiguredFields({
       ))}
     </div>
   );
+}
+
+function FreeMultipleValues({ label, value, disabled, onChange }: {
+  label: string; value: string[]; disabled: boolean; onChange: (value: string[]) => void;
+}) {
+  const t = useTranslations("configuration");
+  const [text, setText] = useState(value.join("\n"));
+  return <label className="choice-field">
+    <span>{label}</span>
+    <textarea disabled={disabled} value={text} placeholder={t("oneValuePerLine")}
+      onChange={(event) => {
+        const next = event.target.value;
+        setText(next);
+        onChange([...new Set(next.split("\n").map((item) => item.trim()).filter(Boolean))]);
+      }} />
+  </label>;
 }

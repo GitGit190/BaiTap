@@ -143,8 +143,11 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
   const oldTask = await call("GET", "/tasks/" + original.json().id);
   expect(oldTask.json().configured.typeId).toBe("task");
   expect(oldTask.json().configurationType).toMatchObject({ id: "task", name: "Task" });
+  const missing = await call("POST", pair + "/tasks", { title: "Missing" });
+  expect(missing.statusCode).toBe(201);
   expect(
-    (await call("POST", pair + "/tasks", { title: "Missing" })).statusCode,
+    (await call("PATCH", "/tasks/" + missing.json().id + "/transition",
+      { statusId: "DONE" }, missing.json().version)).statusCode,
   ).toBe(422);
   const created = await call("POST", pair + "/tasks", {
     title: "Configured",

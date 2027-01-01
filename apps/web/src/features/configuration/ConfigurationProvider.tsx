@@ -9,7 +9,6 @@ import {
 import { useTranslations } from "next-intl";
 import {
   configurationIssues,
-  type CustomField,
   type FieldValue,
   type ConfigTaskType,
 } from "@colen/shared";
@@ -41,7 +40,6 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     return () => clearTimeout(timer);
   }, [colorImpactTarget]);
   const [typeId, setTypeId] = useState(initial.config.types[0].id);
-  const [fieldId, setFieldId] = useState(initial.config.fields[0]?.id ?? "");
   const [preview, setPreview] = useState(false);
   const [previewValues, setPreviewValues] = useState<
     Record<string, FieldValue>
@@ -49,23 +47,12 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
   const issues = configurationIssues(config);
   const type =
     config.types.find((item) => item.id === typeId) ?? config.types[0];
-  const field =
-    config.fields.find((item) => item.id === fieldId) ?? config.fields[0];
   function updateType(next: ConfigTaskType) {
     update((draft) => {
       draft.types = draft.types.map((item) =>
         item.id === next.id ? next : item,
       );
     });
-  }
-  function updateField(patch: Partial<CustomField>) {
-    if (field)
-      update((draft) =>
-        Object.assign(
-          draft.fields.find((f) => f.id === field.id)!,
-          patch,
-        ),
-      );
   }
   function place(id: string, groupId: string, rowIndex: number) {
     const next = structuredClone(type);
@@ -90,10 +77,6 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     update,
     type,
     updateType,
-    field,
-    fieldId,
-    setFieldId,
-    updateField,
     typeId,
     setTypeId,
     preview,

@@ -14,7 +14,7 @@ R12–R23 quyết định hành vi. Các quyết định dưới đây hướng 
 
 - Mỗi dự án có bản nháp và các phiên bản cấu hình đã áp dụng. Bản đã áp dụng được giữ để đọc lịch sử. Dự án chưa áp dụng tiếp tục dùng luồng cũ.
 - Cấu hình chứa danh mục loại, trường, trạng thái, biểu mẫu và quy trình. Mỗi loại tham chiếu biểu mẫu. Quy trình dùng chung cho mọi loại trong dự án. ID ổn định khi đổi tên. Trạng thái có nhóm To Do, In Progress hoặc Done để tương thích báo cáo.
-- Bố cục biểu mẫu gồm nhóm, hàng, cột và ID trường. Thuộc tính gồm mặc định, bắt buộc, chỉ đọc và điều kiện. Điều kiện gồm nhóm AND/OR và phép so sánh có kiểu.
+- Bố cục biểu mẫu gồm nhóm, hàng, cột và ID trường. Khi chỉnh trường, người dùng thay đổi trực tiếp tên và kiểu. Hành vi nhập và kiểm tra giá trị theo kiểu trường. Các thuộc tính hành vi cũ được giữ để đọc phiên bản trước và không áp dụng cho biểu mẫu hiện tại.
 - Đổi loại task giữ nguyên trạng thái hiện tại. Quy trình dự án có trạng thái đầu, các node có vị trí và chuyển tiếp có hướng. Mỗi chuyển tiếp có điều kiện, phạm vi người thực hiện và các trường cần nhập.
 - Bộ chọn loại trong chi tiết lấy danh sách từ cấu hình đang áp dụng của dự án. Bản nháp chỉ có hiệu lực sau khi áp dụng. Khi bỏ loại hoặc trạng thái đang được dùng, quản trị viên chọn mục thay thế trước khi áp dụng toàn bộ bản nháp.
 - Task tham chiếu loại, trạng thái và phiên bản cấu hình, lưu giá trị theo ID trường. Dữ liệu trường cũ được giữ trong lịch sử khi trường bị bỏ khỏi biểu mẫu. Không sửa snapshot sprint đã đóng.
@@ -43,4 +43,8 @@ Khi chuyển cấu hình cũ, quy trình của các loại được hợp nhất
 
 Trang Biểu mẫu liệt kê bố cục theo loại công việc của dự án. Tạo biểu mẫu đồng thời tạo loại công việc cùng tên. Có thể bắt đầu với bố cục trống hoặc sao chép bố cục của loại khác. Các loại hiện có luôn xuất hiện trong danh sách, kể cả khi chưa đặt trường.
 
-Trình thiết kế lưu nhóm, hàng và tối đa bốn cột mỗi hàng qua cấu hình hiện có. Kéo trường từ danh sách vào vị trí giữa các hàng hoặc cột. Có thể dùng nút thêm trường và chuyển nhóm khi không dùng thao tác kéo. Thuộc tính mặc định, bắt buộc và chỉ đọc thuộc trường dùng chung của dự án, nên thay đổi có hiệu lực với mọi biểu mẫu dùng trường đó.
+Trình thiết kế lưu nhóm, hàng và tối đa bốn cột mỗi hàng qua cấu hình hiện có. Kéo trường từ danh sách vào vị trí giữa các hàng hoặc cột. Có thể dùng nút thêm trường để đặt trường vào biểu mẫu. Tên và kiểu thuộc trường dùng chung của dự án, nên thay đổi có hiệu lực với mọi biểu mẫu dùng trường đó.
+
+Trường Radio, Select và Multi Select đã có danh sách lựa chọn tiếp tục dùng danh sách đã lưu. Khi chưa có lựa chọn, người nhập có thể nhập giá trị trực tiếp. Trường bắt buộc theo chuyển tiếp và điều kiện chuyển tiếp vẫn được cấu hình trong quy trình dự án.
+
+Kiểm thử hành vi trường và yêu cầu của chuyển tiếp nằm trong `packages/shared/src/task-configuration.test.ts` và `apps/api/tests/configuration.test.ts`.
