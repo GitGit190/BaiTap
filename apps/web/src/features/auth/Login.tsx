@@ -98,7 +98,7 @@ export function Login() {
                     result.reset();
                     reset({
                       email:
-                        (key === "admin" ? "admin" : "minh") + "@colen.test",
+                        (key === "admin" ? "admin" : "thaibao") + "@colen.test",
                       password: "ColenDemo!24",
                     });
                   }}
