@@ -356,3 +356,9 @@ bàn phím. Loại mới bắt đầu với bố cục trống và một trạng
 Màu của loại công việc áp dụng cho tên và biểu tượng trong danh sách, kể cả
 khi chỉnh tên. Danh sách chọn kiểu trường hiển thị biểu tượng bên trái nhãn
 ở cả nút chọn và từng lựa chọn.
+
+## Thiết kế biểu mẫu
+
+Trang đầu hiển thị các biểu mẫu của dự án dưới dạng thẻ có hình minh họa và tên loại. Nút Tạo biểu mẫu cho phép bắt đầu từ bố cục trống hoặc sao chép bố cục hiện có.
+
+Khi mở biểu mẫu, bố cục nằm ở vùng chính và danh sách trường ở bên phải. Vùng thả giữa các hàng và cột xuất hiện khi kéo. Chọn trường để chỉnh giá trị mặc định, bắt buộc hoặc chỉ đọc. Trên màn hình hẹp, danh sách trường nằm phía trên bố cục và có nút thêm trường. Nút Xem trước hiển thị biểu mẫu với các điều kiện hiện trường.

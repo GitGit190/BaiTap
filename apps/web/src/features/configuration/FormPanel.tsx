@@ -1,187 +1,90 @@
 "use client";
-import { useConfigurationEditor, newId } from "./ConfigurationProvider";
-import { formDefaults } from "@colen/shared";
+import { useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { FileTextIcon } from "@radix-ui/react-icons";
+import { type ConfigTaskType } from "@colen/shared";
+import { Modal } from "@/components/ui/Modal";
 import { Choice } from "@/components/ui/Controls";
-import { ConfiguredFields } from "./ConfiguredFields";
-import { TypeSelector } from "./TypeSelector";
-import { ConfigurationImpactAlert } from "./ConfigurationImpactAlert";
+import { useConfigurationEditor, newId } from "./ConfigurationProvider";
+import { TaskTypeIcon } from "./TaskTypeIcon";
+import { FormCanvas } from "./FormCanvas";
+import { FormLibrary } from "./FormLibrary";
 
 export function FormPanel() {
-  const {
-    t,
-    config,
-    type,
-    updateType,
-    place,
-    preview,
-    setPreview,
-    previewValues,
-    setPreviewValues,
-  } = useConfigurationEditor();
+  const { config, update } = useConfigurationEditor();
+  const router = useRouter();
+  const pathname = usePathname();
+  const params = useSearchParams();
+  const selected = config.types.find((type) => type.id === params.get("form"));
+  const [creating, setCreating] = useState(false);
+  const open = (id: string) => router.push(pathname + "?form=" + encodeURIComponent(id));
+  const back = () => router.push(pathname);
+
+  if (selected) return <FormCanvas key={selected.id} type={selected} onBack={back} />;
+
   return (
-    <div className="stack">
-      <TypeSelector />
-      <ConfigurationImpactAlert target={{ kind: "type", id: type.id }} />
-      <div className="toolbar">
-        {config.fields.map((f) => (
-          <span
-            className="secondary"
-            key={f.id}
-            draggable
-            onDragStart={(e) => e.dataTransfer.setData("text/plain", f.id)}
-          >
-            {f.name}
-          </span>
-        ))}
-      </div>
-      {type.form.map((group, gi) => (
-        <div className="panel stack" key={group.id}>
-          <div
-            className="panel stack"
-            onDragOver={(e) => e.preventDefault()}
-            onDrop={(e) => {
-              e.preventDefault();
-              const id = e.dataTransfer.getData("text/plain");
-              if (config.fields.some((f) => f.id === id))
-                place(id, group.id, -1);
-            }}
-          >
-            {t("addRow")}
-          </div>
-          <input
-            aria-label={t("name")}
-            value={group.name}
-            onChange={(e) => {
-              const next = structuredClone(type);
-              next.form[gi].name = e.target.value;
-              updateType(next);
-            }}
-          />
-          {group.rows.map((row, ri) => (
-            <div
-              className="toolbar panel"
-              key={ri}
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                const id = e.dataTransfer.getData("text/plain");
-                if (config.fields.some((f) => f.id === id))
-                  place(id, group.id, ri);
-              }}
-            >
-              {row.map((id) => (
-                <span
-                  className="secondary"
-                  key={id}
-                  draggable
-                  onDragStart={(e) => e.dataTransfer.setData("text/plain", id)}
-                >
-                  {config.fields.find((f) => f.id === id)?.name}
-                  <button
-                    aria-label={t("remove")}
-                    onClick={() => {
-                      const next = structuredClone(type);
-                      next.form[gi].rows[ri] = row.filter((f) => f !== id);
-                      next.form[gi].rows = next.form[gi].rows.filter(
-                        (r) => r.length,
-                      );
-                      updateType(next);
-                    }}
-                  >
-                    Ã—
-                  </button>
-                </span>
-              ))}
-            </div>
-          ))}
-          <Choice
-            label={t("addRow")}
-            value="__none"
-            options={[
-              { value: "__none", label: t("placeField") },
-              ...config.fields.map((f) => ({
-                value: f.id,
-                label: f.name,
-              })),
-            ]}
-            onChange={(id) => {
-              if (id !== "__none") place(id, group.id, -1);
-            }}
-          />
-          <Choice
-            label={t("addColumn")}
-            value="__none"
-            options={[
-              { value: "__none", label: t("placeField") },
-              ...config.fields.map((f) => ({
-                value: f.id,
-                label: f.name,
-              })),
-            ]}
-            onChange={(id) => {
-              if (id !== "__none")
-                place(id, group.id, group.rows.length ? 0 : -1);
-            }}
-          />
-          <div className="toolbar">
-            <button
-              className="secondary"
-              disabled={gi === 0}
-              onClick={() => {
-                const next = structuredClone(type);
-                [next.form[gi - 1], next.form[gi]] = [
-                  next.form[gi],
-                  next.form[gi - 1],
-                ];
-                updateType(next);
-              }}
-            >
-              {t("moveUp")}
-            </button>
-            <button
-              className="secondary"
-              onClick={() => {
-                const next = structuredClone(type);
-                next.form.splice(gi, 1);
-                updateType(next);
-              }}
-            >
-              {t("remove")}
-            </button>
-          </div>
-        </div>
-      ))}
-      <button
-        className="secondary"
-        onClick={() =>
-          updateType({
-            ...type,
-            form: [...type.form, { id: newId(), name: t("form"), rows: [] }],
-          })
-        }
-      >
-        {t("addGroup")}
-      </button>
-      <button
-        className="secondary"
-        onClick={() => {
-          setPreview(!preview);
-          setPreviewValues(formDefaults(config, type));
-        }}
-      >
-        {t("preview")}
-      </button>
-      {preview && (
-        <ConfiguredFields
-          config={config}
-          type={type}
-          values={previewValues}
-          people={[]}
-          onChange={(id, value) =>
-            setPreviewValues((v) => ({ ...v, [id]: value }))
-          }
+    <>
+      <FormLibrary types={config.types} open={open} create={() => setCreating(true)} />
+      {creating && (
+        <CreateForm
+          types={config.types}
+          close={() => setCreating(false)}
+          create={(name, source) => {
+            const id = newId();
+            const original = config.types.find((type) => type.id === source);
+            update((draft) => {
+              draft.types.push({
+                id,
+                name,
+                icon: original?.icon ?? "checkCircled",
+                color: original?.color,
+                form: original ? structuredClone(original.form) : [{ id: newId(), name: "", rows: [] }],
+              });
+            });
+            setCreating(false);
+            open(id);
+          }}
         />
       )}
-    </div>
+    </>
+  );
+}
+
+function CreateForm({
+  types,
+  close,
+  create,
+}: {
+  types: ConfigTaskType[];
+  close: () => void;
+  create: (name: string, source: string) => void;
+}) {
+  const { t } = useConfigurationEditor();
+  const [name, setName] = useState("");
+  const [source, setSource] = useState("__blank");
+  const [error, setError] = useState(false);
+  return (
+    <Modal title={t("createForm")} close={close}>
+      <form className="stack" onSubmit={(event) => {
+        event.preventDefault();
+        if (!name.trim() || types.some((type) => type.name.toLowerCase() === name.trim().toLowerCase())) {
+          setError(true);
+          return;
+        }
+        create(name.trim(), source);
+      }}>
+        <p>{t("formTypeNotice")}</p>
+        <label>{t("formTypeName")}<input autoFocus maxLength={100} value={name} onChange={(event) => {
+          setName(event.target.value);
+          setError(false);
+        }} /></label>
+        {error && <p role="alert">{t("formNameInvalid")}</p>}
+        <Choice label={t("startingLayout")} value={source} options={[
+          { value: "__blank", label: t("blankForm"), icon: <FileTextIcon /> },
+          ...types.map((type) => ({ value: type.id, label: type.name, icon: <TaskTypeIcon icon={type.icon} /> })),
+        ]} onChange={setSource} />
+        <button className="primary" type="submit">{t("create")}</button>
+      </form>
+    </Modal>
   );
 }

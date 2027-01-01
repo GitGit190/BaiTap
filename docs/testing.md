@@ -220,3 +220,7 @@ Kiểm tra thẻ Board hiển thị tên loại công việc sau khi tạo từ 
 ## Quy trình chung của dự án
 
 Kiểm tra API đổi loại khi task đang thực hiện, giữ nguyên trạng thái và chuyển tiếp theo workflow chung. Test nằm trong `apps/api/tests/configuration.test.ts`.
+
+## Bố cục biểu mẫu
+
+`apps/web/src/features/configuration/form-layout.test.ts` kiểm tra di chuyển trường trong hàng, giữa nhóm, tạo hàng, xóa trường và giới hạn bốn cột.

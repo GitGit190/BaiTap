@@ -37,3 +37,9 @@ Loại mới có biểu mẫu trống và sử dụng quy trình chung của d�
 đồng thời hiển thị trên tên trong các bộ chọn loại.
 
 Khi chuyển cấu hình cũ, quy trình của các loại được hợp nhất theo cặp trạng thái nguồn và đích. Nếu cùng cặp có quy tắc khác nhau, dùng quy tắc của loại xuất hiện đầu tiên. Trạng thái đầu lấy từ loại đầu tiên. Bản sao lưu giữ cấu hình trước khi chuyển.
+
+## Danh sách và trình thiết kế biểu mẫu
+
+Trang Biểu mẫu liệt kê bố cục theo loại công việc của dự án. Tạo biểu mẫu đồng thời tạo loại công việc cùng tên. Có thể bắt đầu với bố cục trống hoặc sao chép bố cục của loại khác. Các loại hiện có luôn xuất hiện trong danh sách, kể cả khi chưa đặt trường.
+
+Trình thiết kế lưu nhóm, hàng và tối đa bốn cột mỗi hàng qua cấu hình hiện có. Kéo trường từ danh sách vào vị trí giữa các hàng hoặc cột. Có thể dùng nút thêm trường và chuyển nhóm khi không dùng thao tác kéo. Thuộc tính mặc định, bắt buộc và chỉ đọc thuộc trường dùng chung của dự án, nên thay đổi có hiệu lực với mọi biểu mẫu dùng trường đó.
