@@ -42,14 +42,19 @@
   @apply flex items-center gap-related flex-wrap font-[0.8125rem] justify-between;
 }
 .ticket-head > code,
-.ticket-head > .status {
+.ticket-head > .status,
+.ticket-head > .ticket-identity {
   margin-right: auto;
+}
+.ticket-identity,
+.ticket-type-icon {
+  @apply inline-flex items-center gap-inline;
+}
+.ticket-type-icon svg {
+  @apply h-4 w-4;
 }
 .ticket-type {
   @apply inline-flex items-center gap-inline text-text-muted text-[0.8125rem];
-}
-.ticket-type svg {
-  @apply h-4 w-4;
 }
 .handle {
   @apply cursor-grab touch-none;

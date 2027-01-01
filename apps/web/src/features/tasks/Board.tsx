@@ -155,7 +155,9 @@ export function BoardGrid<T extends TaskCard>({
       <DragOverlay dropAnimation={null} style={{ zIndex: "var(--z-index-layer-drag)" }}>
         {drag && (
           <div className="panel ticket floating">
-            <code>{drag.code}</code>
+            <div className="ticket-head">
+              <TicketIdentity task={drag} />
+            </div>
             {drag.title}
           </div>
         )}
@@ -195,6 +197,16 @@ function Lane({
     </section>
   );
 }
+function TicketIdentity({ task }: { task: TaskCard }) {
+  return (
+    <span className="ticket-identity">
+      <span className="ticket-type-icon" style={{ color: task.configurationType?.color }}>
+        <TaskTypeIcon icon={task.configurationType?.icon} />
+      </span>
+      <code>{task.code}</code>
+    </span>
+  );
+}
 function Ticket({
   task,
   sprints,
@@ -226,7 +238,7 @@ function Ticket({
       movable={movable}
     >
       <div className="ticket-head">
-        <code>{task.code}</code>
+        <TicketIdentity task={task} />
         <Priority value={task.priority} />
       </div>
       <button
@@ -236,9 +248,6 @@ function Ticket({
         {task.title}
       </button>
       <span className="ticket-type">
-        <span style={{ color: task.configurationType?.color }}>
-          <TaskTypeIcon icon={task.configurationType?.icon} />
-        </span>
         {task.configurationType?.name ?? task.configured?.typeId ?? t("defaultTaskType")}
       </span>
       {sprints && (

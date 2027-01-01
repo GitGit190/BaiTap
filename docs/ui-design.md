@@ -253,6 +253,8 @@ Project và team dùng một trong 40 avatar SVG vuông có sẵn trong `apps/we
 
 ## Board trên desktop
 
+Biểu tượng loại công việc đứng trước mã trên thẻ Board và thẻ đang kéo. Biểu tượng dùng màu của loại theo cấu hình; công việc chưa có cấu hình dùng biểu tượng mặc định. Tên loại nằm dưới tiêu đề.
+
 ```text
 ┌──────────────────────────────────────────────────────────────────────────────┐
 │ Colen     Dự án / COL / Web ▾                          + Tạo task   VI   MN │
