@@ -143,6 +143,7 @@ export function ConfiguredTaskFields({
   const t = useTranslations("configuration"),
     c = useTranslations("common");
   const query = configurationApi.useTaskConfigurationQuery(task.id);
+  const project = configurationApi.useConfigurationQuery(projectPath);
   const people = projectsApi.useAssigneesQuery(
     projectPath + "/teams/" + task.teamId,
   );
@@ -152,6 +153,8 @@ export function ConfiguredTaskFields({
   const { write, isLoading } = useWrite();
   if (query.error || !query.currentData || !task.configured)
     return <QueryState query={query} />;
+  if (project.error || !project.currentData?.config) return <QueryState query={project} />;
+  const projectTypes = project.currentData.config.types;
   const { config } = query.currentData;
   const type =
     config.types.find((item) => item.id === typeId) ?? query.currentData.type;
@@ -169,14 +172,14 @@ export function ConfiguredTaskFields({
         <Choice
           label={t("types")}
           value={type.id}
-          options={config.types
+          options={projectTypes
             .map((item) => ({
               value: item.id,
               label: item.name,
               textColor: item.color,
             }))}
           onChange={(id) => {
-            const next = config.types.find((item) => item.id === id)!;
+            const next = projectTypes.find((item) => item.id === id)!;
             const defaults = formDefaults(config, next);
             setValues(
               Object.fromEntries(

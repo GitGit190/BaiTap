@@ -178,10 +178,14 @@ export function configurationRoutes(route: Endpoint) {
   route("PATCH", T + "/task-type", (ctx) => {
     const task = target(ctx, "EDIT_TASK");
     ctx.version(task);
+    checkSprint(ctx.db, task.projectTeamId, task.sprintId);
     const { configured, config } = taskConfiguration(ctx, task);
     const body = z
       .strictObject({ typeId: key, values: valuesSchema.default({}) })
       .parse(ctx.req.body);
+    const pair = find(ctx.db.projectTeams.find((item) => item.id === task.projectTeamId));
+    const active = find(configurationFor(ctx.db, pair.projectId) ?? undefined);
+    find(active.types.find((item) => item.id === body.typeId));
     const type = find(config.types.find((item) => item.id === body.typeId));
     const before = structuredClone(task);
     task.configured = { ...configured, typeId: type.id };

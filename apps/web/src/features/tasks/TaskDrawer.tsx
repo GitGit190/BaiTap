@@ -442,7 +442,7 @@ function Content({
           {task.reporter.displayName} · {date(task.createdAt)}
         </dd>
       </dl>
-      {task.configured && <ConfiguredTaskFields task={task} projectPath={scope.projectApiPath} editable={editable && !busy} />}
+      {task.configured && <ConfiguredTaskFields task={task} projectPath={scope.projectApiPath} editable={editable && !locked && !busy} />}
       {can("MOVE_TASK") &&
         !locked &&
         targets.length > 0 &&

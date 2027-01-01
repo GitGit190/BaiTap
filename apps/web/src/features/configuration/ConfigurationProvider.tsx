@@ -21,13 +21,14 @@ import {
 } from "@/services/configurationApi";
 import { useConfigurationAutosave } from "./useConfigurationAutosave";
 import { ConfigurationImpactToast } from "./ConfigurationImpactAlert";
+import { ConfigurationMappings } from "./ConfigurationMappings";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export const newId = () => crypto.randomUUID();
 
 function useEditorState(path: string, initial: ConfigurationDraft) {
   const t = useTranslations("configuration");
-  const { config, update, state, flush } =
+  const { config, update, state, flush, missing, applyMappings } =
     useConfigurationAutosave(path, initial);
   const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
     null,
@@ -109,6 +110,8 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     usedTypeIds: initial.usedTypeIds,
     state,
     flush,
+    missing,
+    applyMappings,
   };
 }
 type EditorState = ReturnType<typeof useEditorState>;
@@ -154,6 +157,10 @@ function ConfigurationWorkspace({
     colorImpactTarget,
     state: saveState,
     flush,
+    missing,
+    applyMappings,
+    config,
+    path: projectPath,
   } = state;
   return (
     <EditorContext.Provider value={state}>
@@ -174,7 +181,15 @@ function ConfigurationWorkspace({
             {t("issues")} · {issues.join(", ")}
           </p>
         )}
-        {saveState === "inUse" && <p role="alert">{t("configurationInUse")}</p>}
+        {saveState === "inUse" && missing && (
+          <ConfigurationMappings
+            key={JSON.stringify(missing)}
+            path={projectPath}
+            config={config}
+            missing={missing}
+            apply={(types, statuses) => void applyMappings(types, statuses)}
+          />
+        )}
         {saveState === "saving" && <p role="status">{t("saving")}</p>}
         {saveState === "saved" && <p role="status">{t("saved")}</p>}
         {saveState === "incomplete" && <p role="alert">{t("invalid")}</p>}

@@ -3,6 +3,31 @@ import { legacyConfiguration } from "@colen/shared";
 import { fixture } from "./fixture";
 import type { Sprint } from "@colen/shared";
 
+it("only accepts types from the applied project configuration", async () => {
+  const login = await fixture();
+  const { call, project, pair } = await login("admin");
+  const config = legacyConfiguration();
+  const draft = await call("PUT", project + "/configuration/draft", config, 0);
+  await call("POST", project + "/configuration/publish", {}, draft.json().version);
+  const created = await call("POST", pair + "/tasks", { title: "Example" });
+  const next = structuredClone(config);
+  next.types = [{ id: "taskss", name: "Taskss", form: [] }];
+  const saved = await call("PUT", project + "/configuration/draft", next, 2);
+  const task = created.json();
+  expect((await call("PATCH", "/tasks/" + task.id + "/task-type", {
+    typeId: "taskss",
+  }, task.version)).statusCode).toBe(404);
+  const published = await call("POST", project + "/configuration/publish", {
+    types: { task: "taskss" },
+  }, saved.json().version);
+  expect(published.statusCode).toBe(200);
+  const current = (await call("GET", "/tasks/" + task.id)).json();
+  expect(current.configured.typeId).toBe("taskss");
+  expect((await call("PATCH", "/tasks/" + task.id + "/task-type", {
+    typeId: "task",
+  }, current.version)).statusCode).toBe(404);
+}, 60000);
+
 it("keeps the current status when changing task type and uses the project workflow", async () => {
   const login = await fixture();
   const { call, project, pair } = await login("admin");
