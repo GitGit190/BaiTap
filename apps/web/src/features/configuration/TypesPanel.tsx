@@ -3,7 +3,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { FileTextIcon, TrashIcon } from "@radix-ui/react-icons";
+import { FileTextIcon, Share1Icon, TrashIcon } from "@radix-ui/react-icons";
 import MissingFormIcon from "@/assets/icons/task-types/missingForm.svg";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
@@ -35,7 +35,7 @@ export function TypesPanel() {
       <p>{t("typeDescription")}</p>
       <ul className={styles.list}>
         {config.types.map((item) => {
-          const hasForm = item.form.some((group) => group.rows.length > 0);
+          const formCount = config.forms.filter((form) => form.typeId === item.id).length;
           return (
             <li key={item.id}>
               <div className={styles.row}>
@@ -64,21 +64,30 @@ export function TypesPanel() {
                   }
                 />
                 {savingTypeIds.includes(item.id) && <ConfigurationSavingIndicator />}
-                <IconTooltip label={hasForm ? t("form") : t("missingForm")}>
+                <IconTooltip label={formCount ? t("formCount", { count: formCount }) : t("missingForm")}>
                   <Link
-                    href={pathname.replace(/\/project-element$/, "/form") + "?form=" + encodeURIComponent(item.id)}
+                    href={pathname.replace(/\/project-element$/, "/form") + "?type=" + encodeURIComponent(item.id)}
                     aria-label={
-                      (hasForm ? t("form") : t("missingForm")) +
+                      (formCount ? t("forms") : t("missingForm")) +
                       " · " +
                       item.name
                     }
                     onClick={() => setTypeId(item.id)}
                   >
-                    {hasForm ? (
+                    {formCount ? (
                       <FileTextIcon aria-hidden />
                     ) : (
                       <MissingFormIcon aria-hidden />
                     )}
+                  </Link>
+                </IconTooltip>
+                <IconTooltip label={t("workflow")}>
+                  <Link
+                    href={pathname.replace(/\/project-element$/, "/workflow")}
+                    aria-label={t("workflow") + " · " + item.name}
+                    onClick={() => setTypeId(item.id)}
+                  >
+                    <Share1Icon aria-hidden />
                   </Link>
                 </IconTooltip>
                 <ColorPicker
@@ -93,12 +102,16 @@ export function TypesPanel() {
                 />
                 <DeleteTypeButton
                   name={item.name}
+                  formCount={formCount}
                   inUse={usedTypeIds.includes(item.id)}
                   lastType={config.types.length === 1}
                   onDelete={() =>
                     update((draft) => {
                       draft.types = draft.types.filter(
                         (entry) => entry.id !== item.id,
+                      );
+                      draft.forms = draft.forms.filter(
+                        (form) => form.typeId !== item.id,
                       );
                     })
                   }
@@ -120,7 +133,8 @@ export function TypesPanel() {
               name,
               icon,
               color,
-              form: [],
+              // A new type starts with the workflow of the first one.
+              workflow: structuredClone(draft.types[0].workflow),
             });
           });
           setTypeId(id);
@@ -137,11 +151,13 @@ export function TypesPanel() {
 
 function DeleteTypeButton({
   name,
+  formCount,
   inUse,
   lastType,
   onDelete,
 }: {
   name: string;
+  formCount: number;
   inUse: boolean;
   lastType: boolean;
   onDelete: () => void;
@@ -169,6 +185,7 @@ function DeleteTypeButton({
       {confirming && (
         <Modal title={t("remove")} alert close={() => setConfirming(false)}>
           <p>{t("confirmDeleteType", { name })}</p>
+          {formCount > 0 && <p>{t("deleteTypeForms", { count: formCount })}</p>}
           <div className="flex justify-end gap-2">
             <button
               type="button"

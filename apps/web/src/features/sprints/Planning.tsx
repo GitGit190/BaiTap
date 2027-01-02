@@ -9,15 +9,11 @@ import { tasksApi } from "@/services/tasksApi";
 import { Editor } from "@/features/projects/Editor";
 import { useWrite } from "@/hooks/useWrite";
 import { QueryState } from "@/components/ui/QueryState";
-import {
-  ExclamationTriangleIcon,
-  ArrowUpIcon,
-  ArrowDownIcon,
-  PlusIcon,
-} from "@radix-ui/react-icons";
-import { Progress, Reports } from "./Reports";
+import { PlusIcon, TimerIcon } from "@radix-ui/react-icons";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { Reports } from "./Reports";
+import { ReorderButtons, SprintCard } from "./SprintCard";
 import { StartSprintButton } from "./StartSprintButton";
-import { SystemAvatar } from "@/components/shared/SystemAvatar";
 
 function sprintEditor(
   url: string,
@@ -71,7 +67,7 @@ export function ProjectSprints(scope: ProjectScope) {
   );
   const pathFor = (teamId: string) => `${projectApiPath}/teams/${teamId}`;
   return (
-    <div className="stack">
+    <div className="stack gap-6!">
       <div className="team-toolbar">
         <Choice
           label={p("team")}
@@ -96,7 +92,9 @@ export function ProjectSprints(scope: ProjectScope) {
         <QueryState query={query} view="rows" />
       ) : (
         <>
-          {!visible.length && <p className="empty">{c("empty")}</p>}
+          {!visible.length && (
+            <EmptyState icon={TimerIcon}>{t("none")}</EmptyState>
+          )}
           {project.teams.map((pair) => {
             const sprints = visible.filter(
               (sprint) => sprint.projectTeamId === pair.id,
@@ -153,12 +151,7 @@ export function Planning(scope: ProjectScope) {
       </>
     );
   if (scope.activeSection === "reports")
-    return (
-      <>
-        <div className="team-toolbar">{scope.teamSelector}</div>
-        <Reports scope={scope} sprints={query.currentData} />
-      </>
-    );
+    return <Reports scope={scope} sprints={query.currentData} />;
   return <Sprints scope={scope} sprints={query.currentData} />;
 }
 function Sprints({
@@ -172,7 +165,6 @@ function Sprints({
 }) {
   const { admin, projectTeamApiPath, project } = scope;
   const t = useTranslations("sprints"),
-    a = useTranslations("tasks"),
     c = useTranslations("common");
   const url = projectTeamApiPath + "/sprints";
   const [edit, setEdit] =
@@ -188,15 +180,12 @@ function Sprints({
     skip: !active || !admin,
   });
   const manage = admin && !project.archivedAt;
-  const today = new Intl.DateTimeFormat("sv-SE", {
-    timeZone: "Asia/Ho_Chi_Minh",
-  }).format(new Date());
   const form = (s?: Sprint) => setEdit(sprintEditor(url, t, c, s));
   const progress = summary.currentData?.progress;
   return (
-    <div className="stack">
+    <div className="stack gap-related!">
       {!projectWide && (
-        <div className="team-toolbar">
+        <div className="team-toolbar mb-2">
           {scope.teamSelector}
           {manage && (
             <button className="primary" onClick={() => form()}>
@@ -206,7 +195,7 @@ function Sprints({
           )}
         </div>
       )}
-      {!sprints.length && <p className="empty">{c("empty")}</p>}
+      {!sprints.length && <EmptyState icon={TimerIcon}>{t("none")}</EmptyState>}
       {[
         ...sprints.filter((s) => s.state === "ACTIVE"),
         ...planned,
@@ -222,108 +211,62 @@ function Sprints({
             data: { position },
           });
         return (
-          <article key={s.id} className="panel project-card">
-            <div className="row">
-              <h2>
-                {project.permissions.includes("VIEW_TASK") && scope.pair ? (
-                  <button
-                    type="button"
-                    className="task-link"
-                    onClick={() => selectSprint(s.id)}
-                  >
-                    {s.name}
-                  </button>
-                ) : (
-                  s.name
-                )}
-              </h2>
-              {scope.pair && (
-                <span className="inline-flex items-center gap-2 rounded-full bg-surface-hover px-3 py-1 text-text-secondary">
-                  <SystemAvatar avatarId={scope.pair.avatarId} size={20} />
-                  {scope.pair.name}
-                </span>
-              )}
-              {s.state === "ACTIVE" && s.plannedEnd < today && (
-                <span className="sprint-overdue">
-                  <ExclamationTriangleIcon aria-hidden width={16} height={16} />
-                  {a("overdue")}
-                </span>
-              )}
-              <span className="subtle">
-                {s.plannedStart} → {s.plannedEnd}
-              </span>
-              <span
-                className={
-                  "status ms-auto " +
-                  (s.state === "ACTIVE"
-                    ? "IN_PROGRESS"
-                    : s.state === "COMPLETED"
-                      ? "DONE"
-                      : "TODO")
-                }
-              >
-                {a(s.state)}
-              </span>
-            </div>
-            {s.startedAt && project.permissions.includes("VIEW_REPORT") && (
-              <Progress scope={scope} sprint={s} />
-            )}
-            {manage && s.state === "PLANNED" && (
-              <div className="row">
-                <button
-                  className="icon-button"
-                  aria-label={t("up")}
-                  disabled={!index || isLoading}
-                  onClick={() => reorder(index - 1)}
-                >
-                  <ArrowUpIcon />
-                </button>
-                <button
-                  className="icon-button"
-                  aria-label={t("down")}
-                  disabled={index === planned.length - 1 || isLoading}
-                  onClick={() => reorder(index + 1)}
-                >
-                  <ArrowDownIcon />
-                </button>
-                <StartSprintButton
-                  activeName={active?.name}
-                  pending={isLoading}
-                  onStart={() =>
-                    write({
-                      url: endpoint + "/start",
-                      method: "POST",
-                      version: s.version,
-                    })
-                  }
-                />
-              </div>
-            )}
-            {manage && s.state === "ACTIVE" && (
-              <button
-                className="secondary self-start"
-                disabled={!progress || !!summary.error || summary.isFetching}
-                onClick={() => {
-                  if (progress)
-                    setEdit({
-                      title: t("complete"),
-                      note: t("confirm", {
-                        done: progress.done,
-                        rest: progress.total - progress.done,
-                      }),
-                      fields: [],
-                      request: {
-                        url: endpoint + "/complete",
+          <SprintCard
+            key={s.id}
+            scope={scope}
+            sprint={s}
+            onOpen={
+              project.permissions.includes("VIEW_TASK") && scope.pair
+                ? () => selectSprint(s.id)
+                : undefined
+            }
+            actions={
+              !manage ? undefined : s.state === "PLANNED" ? (
+                <>
+                  <ReorderButtons
+                    index={index}
+                    count={planned.length}
+                    disabled={isLoading}
+                    onMove={reorder}
+                  />
+                  <StartSprintButton
+                    activeName={active?.name}
+                    pending={isLoading}
+                    onStart={() =>
+                      write({
+                        url: endpoint + "/start",
                         method: "POST",
                         version: s.version,
-                      },
-                    });
-                }}
-              >
-                {t("complete")}
-              </button>
-            )}
-          </article>
+                      })
+                    }
+                  />
+                </>
+              ) : s.state === "ACTIVE" ? (
+                <button
+                  className="secondary"
+                  disabled={!progress || !!summary.error || summary.isFetching}
+                  onClick={() => {
+                    if (progress)
+                      setEdit({
+                        title: t("complete"),
+                        note: t("confirm", {
+                          done: progress.done,
+                          rest: progress.total - progress.done,
+                        }),
+                        fields: [],
+                        request: {
+                          url: endpoint + "/complete",
+                          method: "POST",
+                          version: s.version,
+                        },
+                      });
+                  }}
+                >
+                  {t("complete")}
+                </button>
+              ) : undefined
+            }
+          />
         );
       })}
       {edit && <Editor {...edit} close={() => setEdit(undefined)} />}

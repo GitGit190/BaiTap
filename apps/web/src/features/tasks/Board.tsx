@@ -93,6 +93,8 @@ export function Board(scope: ProjectScope) {
     </>
   );
 }
+type Transition = NonNullable<TaskCard["configurationTransitions"]>[number];
+
 export function BoardGrid<T extends TaskCard>({
   rows,
   ticketProps,
@@ -102,12 +104,33 @@ export function BoardGrid<T extends TaskCard>({
   statuses?: ConfigStatus[];
   ticketProps: (
     task: T,
-  ) => Omit<React.ComponentProps<typeof Ticket>, "task">;
+  ) => Omit<React.ComponentProps<typeof Ticket>, "task" | "moving">;
 }) {
   const [drag, setDrag] = useState<TaskCard>();
   const pending = useAppSelector((s) => s.changes);
   const change = useStatusChange();
   const transition = useTaskTransition();
+  // Lanes follow the project configuration when there is one. Tasks still on a
+  // removed status keep a lane of their own so that they never disappear.
+  const lanes = statuses
+    ? [
+        ...new Set([
+          ...statuses.map((s) => s.id),
+          ...rows.flatMap((task) => task.configured?.statusId ?? []),
+        ]),
+      ]
+    : status.options;
+  const laneOfTransition = (edge: Transition) =>
+    statuses ? edge.to : edge.status;
+  const tasksByLane = new Map<string, T[]>();
+  for (const task of rows) {
+    const lane =
+      (statuses && (transition.movingTo(task) ?? task.configured?.statusId)) ??
+      visibleStatus(task, pending);
+    const group = tasksByLane.get(lane);
+    if (group) group.push(task);
+    else tasksByLane.set(lane, [task]);
+  }
   const sensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 5 } }),
     useSensor(TouchSensor, {
@@ -126,27 +149,38 @@ export function BoardGrid<T extends TaskCard>({
         const moved = rows.find((task) => task.id === active.id);
         if (moved && over) {
           if (moved.configured) {
-            const matches = moved.configurationTransitions?.filter((edge) =>
-              statuses ? edge.to === String(over.id) : edge.status === String(over.id)) ?? [];
+            const matches =
+              moved.configurationTransitions?.filter(
+                (edge) => laneOfTransition(edge) === String(over.id),
+              ) ?? [];
             if (matches.length === 1) transition.request(moved, matches[0].to);
-          }
-          else void change(moved, String(over.id));
+          } else void change(moved, String(over.id));
         }
         setDrag(undefined);
       }}
     >
       <div className="board">
-        {(statuses ? [...new Set([...statuses.map((s) => s.id), ...rows.flatMap((task) => task.configured ? [task.configured.statusId] : [])])] : status.options).map((value) => {
-          const configuredStatus = statuses?.find((s) => s.id === value) ?? rows.find((task) => task.configurationStatus?.id === value)?.configurationStatus;
-          const valid = !!drag?.configured && !!drag.configurationTransitions?.some((edge) => (statuses ? edge.to : edge.status) === value);
-          const group = rows.filter(
-            (task) => (statuses ? task.configured?.statusId ?? visibleStatus(task, pending) : visibleStatus(task, pending)) === value,
+        {lanes.map((value) => {
+          const configuredStatus =
+            statuses?.find((s) => s.id === value) ??
+            rows.find((task) => task.configurationStatus?.id === value)
+              ?.configurationStatus;
+          const valid = !!drag?.configurationTransitions?.some(
+            (edge) => laneOfTransition(edge) === value,
           );
+          const group = tasksByLane.get(value) ?? [];
           return (
-            <Lane key={value} value={value} count={group.length} label={configuredStatus?.name}
-              valid={valid} disabled={!!drag?.configured && !valid}>
+            <Lane
+              key={value}
+              value={value}
+              count={group.length}
+              label={configuredStatus?.name}
+              valid={valid}
+              muted={!!drag?.configured && !valid && (statuses ? drag.configured.statusId : drag.status) !== value}
+              disabled={!!drag?.configured && !valid}
+            >
               {group.map((task) => (
-                <Ticket key={task.id} task={task} {...ticketProps(task)} />
+                <Ticket key={task.id} task={task} moving={!!transition.movingTo(task)} {...ticketProps(task)} />
               ))}
             </Lane>
           );
@@ -172,6 +206,7 @@ function Lane({
   children,
   label,
   valid,
+  muted,
   disabled,
 }: {
   value: string;
@@ -179,6 +214,7 @@ function Lane({
   children: React.ReactNode;
   label?: string;
   valid?: boolean;
+  muted?: boolean;
   disabled?: boolean;
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: value, disabled });
@@ -187,8 +223,9 @@ function Lane({
     <section
       ref={setNodeRef}
       data-lane={value}
+      data-valid={valid || undefined}
+      data-muted={muted || undefined}
       className={"lane " + value + (isOver ? " target" : "")}
-      style={valid ? { outline: "2px solid var(--color-status-in-progress-text)", outlineOffset: -2 } : undefined}
     >
       <h2>
         {label ?? t(value)} <span className="status">{count}</span>
@@ -209,6 +246,7 @@ function TicketIdentity({ task }: { task: TaskCard }) {
 }
 function Ticket({
   task,
+  moving,
   sprints,
   active,
   editable,
@@ -217,6 +255,7 @@ function Ticket({
   open,
 }: {
   task: TaskCard;
+  moving: boolean;
   sprints?: Sprint[];
   active?: Sprint;
   editable: boolean;
@@ -225,7 +264,8 @@ function Ticket({
   open: (id: string) => void;
 }) {
   const t = useTranslations("tasks"),
-    saving = useAppSelector((s) => !!s.changes[task.id]);
+    changing = useAppSelector((s) => !!s.changes[task.id]);
+  const saving = changing || moving;
   const sprint = sprints?.find((s) => s.id === task.sprintId);
   const movable = editable && sprint?.state !== "COMPLETED";
   const ahead = distance(sprints ?? [], task.sprintId);

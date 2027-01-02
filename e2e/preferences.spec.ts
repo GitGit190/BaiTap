@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { fillSeededAccount } from "./member";
 test("T01 keeps locale and theme on reload through the same URL", async ({
   page,
   request,
@@ -71,6 +72,7 @@ test("T02 signs in, restores membership and logs out", async ({ page }) => {
   await page
     .getByRole("button", { name: "Thành viên", exact: true })
     .click({ timeout: 30000 });
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page.getByText("Colen Workspace").first()).toBeVisible({
     timeout: 25000,

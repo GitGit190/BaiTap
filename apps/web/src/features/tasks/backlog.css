@@ -1,0 +1,156 @@
+@reference "../../app/globals.css";
+
+.backlog-header {
+  @apply flex flex-wrap items-center gap-3 px-4 py-3;
+  border-bottom: 1px solid var(--color-border-subtle);
+}
+
+.canvas .backlog-header h2 {
+  font-size: var(--text-size-16);
+  line-height: var(--leading-type-24);
+}
+
+.backlog-count {
+  @apply rounded-full bg-surface-hover px-2 py-0.5 text-text-secondary tabular-nums;
+  font: var(--font-weight-semibold) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
+
+.backlog-search {
+  @apply ms-auto w-full md:w-72;
+}
+
+.backlog-search input {
+  @apply min-h-8 py-1;
+}
+
+.backlog-row {
+  @apply grid items-center gap-x-4 gap-y-2 px-4 py-2;
+}
+
+.backlog-row + .backlog-row {
+  border-top: 1px solid var(--color-border-subtle);
+}
+
+.backlog-row:hover {
+  @apply bg-surface-hover;
+}
+
+.backlog-title {
+  @apply flex min-w-0 items-start gap-2;
+}
+
+.backlog-title code {
+  margin: 2px 0 0;
+}
+
+.backlog-type {
+  @apply mt-0.5 inline-flex shrink-0;
+}
+
+.backlog-type svg {
+  @apply size-4;
+}
+
+.backlog-facts {
+  @apply flex min-w-0 flex-wrap items-center gap-x-4 gap-y-1;
+  font-size: var(--text-size-12);
+  line-height: var(--leading-type-16);
+}
+
+.backlog-facts .list-identity {
+  @apply inline-flex min-w-0 items-center gap-1.5;
+}
+
+.backlog-due {
+  @apply inline-flex items-center gap-1 whitespace-nowrap text-text-muted tabular-nums;
+}
+
+.backlog-due[data-overdue] {
+  @apply font-medium text-danger;
+}
+
+.backlog-due:empty {
+  @apply hidden;
+}
+
+.status-pill {
+  @apply inline-flex min-w-0 max-w-full items-center gap-1.5 justify-self-start rounded-full bg-surface-hover px-2 py-0.5 text-text-primary;
+  font: var(--font-weight-medium) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
+
+.backlog-row:hover .status-pill {
+  @apply bg-surface-raised;
+}
+
+.status-pill-dot {
+  @apply size-2 shrink-0 rounded-full;
+  background: var(--ink);
+}
+
+@layer components {
+  .backlog-plan {
+    @apply justify-self-start text-text-secondary;
+  }
+}
+
+@media (width < 768px) {
+  /* Centers a one-line title in its touch target without centering the icon
+     against a wrapped one. */
+  .backlog-title {
+    padding-block: 12px;
+  }
+
+  .backlog-row {
+    @apply gap-y-1 pt-0 pb-3;
+  }
+}
+
+@media (768px <= width < 1024px) {
+  .backlog-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .backlog-title,
+  .backlog-facts {
+    grid-column: 1;
+  }
+
+  .backlog-row > .choice {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+  }
+}
+
+@media (width >= 1024px) {
+  .backlog-row {
+    grid-template-columns: minmax(0, 1fr) auto 10rem;
+  }
+
+  .backlog-row:not(:has(.backlog-plan)) {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .backlog-facts {
+    @apply grid;
+    grid-template-columns: 8rem 6.5rem 7rem 9rem;
+  }
+
+  /* Keeps the assignee column aligned when a task has no due date. */
+  .backlog-due:empty {
+    @apply inline-flex;
+  }
+
+  @layer components {
+    .backlog-plan {
+      @apply w-full;
+    }
+  }
+}
+
+@media (pointer: coarse) {
+  .backlog-search input {
+    @apply min-h-touch;
+  }
+}

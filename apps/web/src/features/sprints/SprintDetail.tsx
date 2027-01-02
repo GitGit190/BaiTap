@@ -12,6 +12,7 @@ import { ListAssignee } from "@/features/tasks/ListAssignee";
 import { useDrawer } from "@/features/tasks/TaskDrawer";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { tasksApi } from "@/services/tasksApi";
+import { SprintState, SprintTeam } from "./SprintMeta";
 import "./sprints.css";
 
 export function SprintDetail(
@@ -64,24 +65,24 @@ export function SprintDetail(
           return (
             <>
               <div className="row">
-                <SprintField
-                  label={s("name")}
-                  value={sprint.name}
-                  type="text"
-                  disabled={!editable}
-                  onSave={(value) =>
-                    write({
-                      url: scope.projectTeamApiPath + "/sprints/" + sprint.id,
-                      method: "PATCH",
-                      version: sprint.version,
-                      data: { name: value },
-                    })
-                  }
-                />
-                <span className="rounded-full bg-surface-hover px-3 py-1">
-                  {scope.pair?.name}
-                </span>
-                <span className="subtle">{t(sprint.state)}</span>
+                {(editable || !scope.embedded) && (
+                  <SprintField
+                    label={s("name")}
+                    value={sprint.name}
+                    type="text"
+                    disabled={!editable}
+                    onSave={(value) =>
+                      write({
+                        url: scope.projectTeamApiPath + "/sprints/" + sprint.id,
+                        method: "PATCH",
+                        version: sprint.version,
+                        data: { name: value },
+                      })
+                    }
+                  />
+                )}
+                {scope.pair && <SprintTeam pair={scope.pair} />}
+                <SprintState state={sprint.state} />
                 <SprintField
                   label={s("startDate")}
                   value={sprint.plannedStart}

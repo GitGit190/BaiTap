@@ -1,19 +1,14 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { init, use as register } from "echarts/core";
-import { LineChart } from "echarts/charts";
-import { GridComponent, TooltipComponent } from "echarts/components";
-import { SVGRenderer } from "echarts/renderers";
 import {
   completionPeriods,
   type CompletionPeriod,
   type UserCompletionReport,
 } from "@colen/shared";
+import { useChart, type ChartColor } from "@/components/charts/useChart";
 import { Choice } from "@/components/ui/Controls";
 import { QueryState } from "@/components/ui/QueryState";
 import { userDetailApi } from "@/services/userDetailApi";
-
-register([LineChart, GridComponent, TooltipComponent, SVGRenderer]);
 
 const civil = (date: string) => new Date(date + "T00:00:00Z");
 
@@ -101,25 +96,18 @@ function CompletionLine({
   report: UserCompletionReport;
   period: CompletionPeriod;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
   const locale = useLocale();
   const label = useTranslations("projects")("userCompletions");
-  useEffect(() => {
-    const element = ref.current;
-    if (!element) return;
-    const chart = init(element, undefined, { renderer: "svg" });
-    const formatter = new Intl.DateTimeFormat(
-      locale,
-      period === "year"
-        ? { month: "short", timeZone: "UTC" }
-        : { day: "numeric", month: "short", timeZone: "UTC" },
-    );
-    function render() {
-      const tokens = getComputedStyle(element!);
-      const color = (key: string) => tokens.getPropertyValue(key).trim();
-      const text = { color: color("--color-text-muted") };
-      chart.setOption({
-        animation: false,
+  const buildOption = useCallback(
+    (color: ChartColor) => {
+      const formatter = new Intl.DateTimeFormat(
+        locale,
+        period === "year"
+          ? { month: "short", timeZone: "UTC" }
+          : { day: "numeric", month: "short", timeZone: "UTC" },
+      );
+      const text = { color: color("text-muted") };
+      return {
         grid: { left: 38, right: 20, top: 20, bottom: 36 },
         tooltip: { trigger: "axis", renderMode: "richText" },
         xAxis: {
@@ -132,35 +120,21 @@ function CompletionLine({
           min: 0,
           minInterval: 1,
           axisLabel: text,
-          splitLine: { lineStyle: { color: color("--color-border-subtle") } },
+          splitLine: { lineStyle: { color: color("border-subtle") } },
         },
         series: [
           {
             type: "line",
             name: label,
             data: report.points.map(({ done }) => done),
-            itemStyle: { color: color("--color-accent-strong") },
+            itemStyle: { color: color("accent-strong") },
           },
         ],
-      });
-    }
-    render();
-    const resize = new ResizeObserver(() => chart.resize());
-    const theme = new MutationObserver(render);
-    const media = matchMedia("(prefers-color-scheme: dark)");
-    resize.observe(element);
-    theme.observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["data-theme"],
-    });
-    media.addEventListener("change", render);
-    return () => {
-      resize.disconnect();
-      theme.disconnect();
-      media.removeEventListener("change", render);
-      chart.dispose();
-    };
-  }, [label, locale, period, report]);
+      };
+    },
+    [label, locale, period, report],
+  );
+  const ref = useChart(buildOption);
   return (
     <div
       ref={ref}

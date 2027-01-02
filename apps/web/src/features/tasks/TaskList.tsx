@@ -9,6 +9,9 @@ import {
   type ColumnDef,
 } from "@tanstack/react-table";
 import {
+  CaretDownIcon,
+  CaretSortIcon,
+  CaretUpIcon,
   Cross2Icon,
   MagnifyingGlassIcon,
   MixerHorizontalIcon,
@@ -28,6 +31,9 @@ import { useDrawer } from "./TaskDrawer";
 import "./task-list-columns.css";
 import { configurationApi } from "@/services/configurationApi";
 import { SystemAvatar } from "@/components/shared/SystemAvatar";
+import { CustomListControls } from "@/features/configuration/CustomListControls";
+import { fieldName } from "@/features/configuration/builtin-fields";
+import { nextSort } from "@/features/configuration/custom-list";
 import { TaskTypeIcon } from "@/features/configuration/TaskTypeIcon";
 import { OverflowText } from "./OverflowText";
 const keys = ["teamId", "assigneeId", "status", "sprintId", "q", "deleted", "statusId", "columns", "customFieldId", "customValue", "customOperator", "sortFieldId", "sortDirection"];
@@ -78,10 +84,25 @@ function TaskTitle({
     </button>
   );
 }
+function SortButton({ label, direction, onClick }: {
+  label: string;
+  direction?: string;
+  onClick: () => void;
+}) {
+  const t = useTranslations("configuration");
+  const Icon = !direction ? CaretSortIcon : direction === "desc" ? CaretDownIcon : CaretUpIcon;
+  return (
+    <button type="button" className="inline-flex items-center gap-1" title={t("sort")}
+      aria-label={t("sort") + " · " + label} onClick={onClick}>
+      {label} <Icon aria-hidden />
+    </button>
+  );
+}
 export function TaskList(scope: ProjectScope) {
   const { projectApiPath, path, project } = scope;
   const t = useTranslations("tasks"),
     c = useTranslations("common"),
+    configurationText = useTranslations("configuration"),
     router = useRouter(),
     params = useSearchParams();
   const [sheet, setSheet] = useState(false);
@@ -205,11 +226,14 @@ export function TaskList(scope: ProjectScope) {
   for (const field of config?.fields ?? []) {
     if (!(query.columns ?? "").split(",").includes(field.id)) continue;
     columns.push({
-      id: "custom_" + field.id, header: field.name,
+      id: "custom_" + field.id, header: fieldName(field, configurationText),
       accessorFn: (task) => {
         const value = task.configured?.values[field.id];
         if (field.type === "userPicker" && typeof value === "string")
           return people.find((person) => person.id === value)?.displayName ?? value;
+        if (field.type === "attachment" && Array.isArray(value))
+          return configurationText("fileCount", { count: value.length });
+        if (field.type === "checkbox") return configurationText(value === true ? "yes" : "no");
         return Array.isArray(value) ? value.join(", ") : value == null ? "—" : String(value);
       },
     });
@@ -237,7 +261,7 @@ export function TaskList(scope: ProjectScope) {
       />
     );
   }
-  const count = keys.slice(0, 6).filter((k) => query[k]).length;
+  const count = [...keys.slice(0, 7), "customFieldId"].filter((k) => query[k]).length;
 
   const filters = (
     <>
@@ -328,7 +352,11 @@ export function TaskList(scope: ProjectScope) {
           {t("filters")} ({count})
         </button>
         <div className="filters">{filters}</div>
-        <div className="ml-auto">{create}</div>
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          {config && <CustomListControls key={query.customFieldId + ":" + query.customValue}
+            config={config} people={people} query={query} update={updateMany} />}
+          {create}
+        </div>
       </div>
       {sheet && (
         <Modal title={t("filters")} close={() => setSheet(false)}>
@@ -357,8 +385,14 @@ export function TaskList(scope: ProjectScope) {
                   {table.getHeaderGroups().map((group) => (
                     <tr key={group.id}>
                       {group.headers.map((h) => (
-                        <th key={h.id} data-column={h.column.id}>
-                          {flexRender(
+                        <th key={h.id} data-column={h.column.id}
+                          aria-sort={"custom_" + query.sortFieldId !== h.column.id ? undefined
+                            : query.sortDirection === "desc" ? "descending" : "ascending"}>
+                          {h.column.id.startsWith("custom_") ? (
+                            <SortButton label={String(h.column.columnDef.header)}
+                              direction={"custom_" + query.sortFieldId === h.column.id ? (query.sortDirection ?? "asc") : undefined}
+                              onClick={() => updateMany(nextSort(query, h.column.id.slice("custom_".length)))} />
+                          ) : flexRender(
                             h.column.columnDef.header,
                             h.getContext(),
                           )}

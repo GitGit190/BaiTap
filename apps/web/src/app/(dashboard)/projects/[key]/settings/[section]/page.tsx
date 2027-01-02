@@ -1,6 +1,8 @@
 "use client";
 import { Workspace } from "@/layouts/Workspace";
-import { Members, Activity, ProjectTeams } from "@/features/projects/Settings";
+import { Activity } from "@/features/projects/Activity";
+import { Members } from "@/features/projects/Members";
+import { ProjectTeams } from "@/features/projects/ProjectTeams";
 import { notFound, useParams } from "next/navigation";
 export default function Page() {
   const { section } = useParams();

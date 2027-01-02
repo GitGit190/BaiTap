@@ -2,7 +2,7 @@
 import { useEffect, useId } from "react";
 import { useTranslations } from "next-intl";
 import { toast } from "sonner";
-import type { TaskConfiguration } from "@colen/shared";
+import { customFieldIds, type TaskConfiguration } from "@colen/shared";
 import {
   configurationApi,
   type ConfigurationTarget,
@@ -18,7 +18,7 @@ export function ConfigurationImpactAlert({
   const { path, config } = useConfigurationEditor();
   return (
     <aside role="alert" className={styles.impactAlert}>
-      <ImpactDetails path={path} target={target} types={config.types} />
+      <ImpactDetails path={path} target={target} projectForms={config.forms} />
     </aside>
   );
 }
@@ -39,13 +39,13 @@ export function ConfigurationImpactToast({
           <ImpactDetails
             path={path}
             target={{ kind, id: targetId }}
-            types={config.types}
+            projectForms={config.forms}
           />
         </aside>
       ),
       { id, duration: Infinity, unstyled: true },
     );
-  }, [id, path, kind, targetId, config.types]);
+  }, [id, path, kind, targetId, config.forms]);
 
   useEffect(
     () => () => {
@@ -59,11 +59,11 @@ export function ConfigurationImpactToast({
 function ImpactDetails({
   path,
   target,
-  types,
+  projectForms,
 }: {
   path: string;
   target: ConfigurationTarget;
-  types: TaskConfiguration["types"];
+  projectForms: TaskConfiguration["forms"];
 }) {
   const t = useTranslations("configuration");
   const impact = configurationApi.useConfigurationTargetImpactQuery({
@@ -71,16 +71,12 @@ function ImpactDetails({
     target,
   });
   const forms = new Map(
-    (impact.currentData?.forms ?? []).map((form) => [form.typeId, form.name]),
+    (impact.currentData?.forms ?? []).map((form) => [form.formId, form.name]),
   );
   if (target.kind === "field") {
-    for (const type of types)
-      if (
-        type.form.some((group) =>
-          group.rows.some((row) => row.includes(target.id)),
-        )
-      )
-        forms.set(type.id, type.name);
+    for (const form of projectForms)
+      if (customFieldIds(form).includes(target.id))
+        forms.set(form.id, form.name);
   }
   return (
     <>

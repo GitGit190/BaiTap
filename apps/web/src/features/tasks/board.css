@@ -128,3 +128,17 @@
 .board:has(.dragging) {
   scroll-snap-type: none;
 }
+
+.lane[data-valid] {
+  outline: 2px solid var(--color-status-in-progress-text);
+  outline-offset: -2px;
+  background: color-mix(in srgb, var(--color-status-in-progress-surface) 35%, transparent);
+}
+
+.lane[data-valid].target {
+  @apply bg-surface-selected;
+}
+
+.lane[data-muted] {
+  opacity: 0.45;
+}

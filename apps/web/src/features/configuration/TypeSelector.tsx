@@ -3,7 +3,7 @@ import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor } from "./ConfigurationProvider";
 
 export function TypeSelector() {
-  const { t, config, type, setTypeId, setPreview } = useConfigurationEditor();
+  const { t, config, type, setTypeId } = useConfigurationEditor();
   return (
     <Choice
       label={t("types")}
@@ -13,10 +13,7 @@ export function TypeSelector() {
         label: x.name,
         textColor: x.color,
       }))}
-      onChange={(id) => {
-        setTypeId(id);
-        setPreview(false);
-      }}
+      onChange={setTypeId}
     />
   );
 }

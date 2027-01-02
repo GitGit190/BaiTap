@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { SessionProfile } from "@colen/shared";
+import { fillSeededAccount } from "./member";
 
 async function signIn(page: Page, account: "Thành viên" | "Quản trị viên") {
   await page.goto("/login");
   await page.getByRole("button", { name: account, exact: true }).click();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/projects$/, { timeout: 60_000 });
 }

@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
@@ -70,12 +70,12 @@ function Frame({
   overlay: boolean;
 }) {
   const pathname = usePathname();
-  const previousPath = useRef(pathname);
+  // User details open as an overlay, so the page behind keeps its own path.
   const isUserDetailRoute = /^\/admin\/users\/[^/]+\/?$/.test(pathname);
-  const path = !overlay && isUserDetailRoute ? previousPath.current : pathname;
-  useEffect(() => {
-    if (!isUserDetailRoute) previousPath.current = pathname;
-  }, [isUserDetailRoute, pathname]);
+  const [backgroundPath, setBackgroundPath] = useState(pathname);
+  if (!isUserDetailRoute && backgroundPath !== pathname)
+    setBackgroundPath(pathname);
+  const path = !overlay && isUserDetailRoute ? backgroundPath : pathname;
   const router = useRouter(),
     t = useTranslations("projects");
   const compact = useSyncExternalStore(

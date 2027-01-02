@@ -1,0 +1,37 @@
+/* Atlaskit reads its design tokens from these variables. Its own theme needs the
+   data-theme attribute, which Colen already uses, so the tokens follow Colen's colors. */
+:root {
+  --ds-surface: var(--color-surface-raised);
+  --ds-surface-raised: var(--color-surface-raised);
+  --ds-surface-overlay: var(--color-surface-raised);
+  --ds-surface-overlay-hovered: var(--color-surface-hover);
+  --ds-surface-sunken: var(--color-surface-page);
+  --ds-text: var(--color-text-primary);
+  --ds-text-subtle: var(--color-text-secondary);
+  --ds-text-subtlest: var(--color-text-muted);
+  --ds-text-disabled: var(--color-text-muted);
+  --ds-text-selected: var(--color-accent-strong);
+  --ds-icon: var(--color-text-primary);
+  --ds-icon-subtle: var(--color-text-secondary);
+  --ds-icon-disabled: var(--color-text-muted);
+  --ds-icon-selected: var(--color-accent-strong);
+  --ds-link: var(--color-info);
+  --ds-link-pressed: var(--color-info);
+  --ds-border: var(--color-border-subtle);
+  --ds-border-input: var(--color-border-control);
+  --ds-border-focused: var(--color-focus-ring);
+  --ds-border-selected: var(--color-focus-ring);
+  --ds-background-input: var(--color-surface-raised);
+  --ds-background-input-hovered: var(--color-surface-raised);
+  --ds-background-input-pressed: var(--color-surface-raised);
+  --ds-background-disabled: var(--color-surface-disabled);
+  --ds-background-neutral: var(--color-surface-hover);
+  --ds-background-neutral-hovered: var(--color-surface-disabled);
+  --ds-background-neutral-subtle: transparent;
+  --ds-background-neutral-subtle-hovered: var(--color-surface-hover);
+  --ds-background-neutral-subtle-pressed: var(--color-surface-disabled);
+  --ds-background-selected: var(--color-surface-selected);
+  --ds-background-selected-hovered: var(--color-surface-selected);
+  --ds-background-selected-pressed: var(--color-surface-selected);
+  --ds-shadow-overlay: var(--shadow-floating);
+}

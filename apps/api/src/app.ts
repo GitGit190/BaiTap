@@ -4,7 +4,11 @@ import { configurationRoutes } from "./modules/configuration/configuration.route
 import { userDetailRoutes } from "./modules/users/user-detail.routes";
 import { membershipRoutes } from "./modules/users/membership.routes";
 import { endpoints } from "./hooks/authorize";
+import { auditRoutes } from "./modules/projects/audit.routes";
+import { projectMemberRoutes } from "./modules/projects/project-members.routes";
 import { projectRoutes } from "./modules/projects/projects.routes";
+import { teamRoutes } from "./modules/teams/teams.routes";
+import { userRoutes } from "./modules/users/users.routes";
 import Fastify from "fastify";
 import cookie from "@fastify/cookie";
 import rateLimit from "@fastify/rate-limit";
@@ -14,6 +18,7 @@ import { registerErrors } from "./errors/errorHandler";
 import { AppError } from "./errors/AppError";
 import { registerRequestLogger } from "./hooks/requestLogger";
 import { JsonStore } from "./database/jsonStore";
+import { attachmentRoutes } from "./modules/attachments/attachments.routes";
 import { authRoutes } from "./modules/auth/auth.routes";
 import { requireUser, sessionHash } from "./hooks/authenticate";
 
@@ -45,11 +50,20 @@ export async function buildApp(
   });
   app.get("/api/v1/health", async () => healthSchema.parse({ status: "ok" }));
   authRoutes(app, store);
-  projectRoutes(endpoints(app, store));
-  userDetailRoutes(endpoints(app, store));
-  membershipRoutes(endpoints(app, store));
-  taskRoutes(endpoints(app, store));
-  configurationRoutes(endpoints(app, store));
-  sprintRoutes(endpoints(app, store));
+  await app.register(attachmentRoutes, { store });
+  const route = endpoints(app, store);
+  for (const register of [
+    userRoutes,
+    teamRoutes,
+    projectRoutes,
+    projectMemberRoutes,
+    auditRoutes,
+    userDetailRoutes,
+    membershipRoutes,
+    taskRoutes,
+    configurationRoutes,
+    sprintRoutes,
+  ])
+    register(route);
   return app;
 }

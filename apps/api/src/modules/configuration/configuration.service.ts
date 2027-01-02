@@ -1,25 +1,62 @@
 import {
+  activeRequiredIds,
+  ASSIGNEE_FIELD_ID,
   compatibleStatus,
+  canUseTransition,
   configurationIssues,
+  enforcedRequiredIds,
   evaluateRule,
   fieldAccepts,
-  formDefaults,
-  transitionFormType,
+  fieldOnForm,
+  emptyValues,
+  customFieldIds,
+  DUE_DATE_FIELD_ID,
+  isEmptyValue,
+  hiddenFieldIds,
+  lockedFieldIds,
+  PRIORITY_FIELD_ID,
+  priority,
+  sameValue,
+  taskFields,
+  taskForm,
+  taskValues,
+  withoutTaskFields,
+  transitionForm,
   legacyConfiguration,
   validateFieldValues,
-  type ConfigTaskType,
   type FieldValue,
+  type TaskForm,
+  type WorkflowTransition,
   type TaskConfiguration,
   type TaskRecord,
 } from "@colen/shared";
 import type { Db } from "../../database/schema";
+import { AppError } from "../../errors/AppError";
 import { ensure, find, type Context } from "../../hooks/authorize";
-import { record } from "../tasks/tasks.service";
+import { projectPairIds } from "../projects/projects.repository";
+import { completedSprintIds } from "../sprints/sprints.repository";
+import { checkAssignment, record } from "../tasks/tasks.service";
+
+export const configurationEntry = (db: Db, projectId: string) =>
+  db.projectConfigurations?.find((item) => item.projectId === projectId);
+
+/** Returns the existing entry or stores an empty one for the project. */
+export function ensureConfigurationEntry(db: Db, projectId: string) {
+  const existing = configurationEntry(db, projectId);
+  if (existing) return existing;
+  const entry: NonNullable<Db["projectConfigurations"]>[number] = {
+    projectId,
+    version: 0,
+    activeRevision: null,
+    draft: null,
+    revisions: [],
+  };
+  (db.projectConfigurations ??= []).push(entry);
+  return entry;
+}
 
 export function configurationFor(db: Db, projectId: string, revision?: number) {
-  const entry = db.projectConfigurations?.find(
-    (item) => item.projectId === projectId,
-  );
+  const entry = configurationEntry(db, projectId);
   const selected = revision ?? entry?.activeRevision;
   return selected
     ? (entry?.revisions.find((item) => item.revision === selected)?.config ??
@@ -39,27 +76,42 @@ export function taskConfiguration(ctx: Context, task: TaskRecord) {
   return { configured, config, type };
 }
 
-export function checkValues(
-  config: TaskConfiguration,
-  type: ConfigTaskType,
-  values: Record<string, FieldValue>,
-  previous: Record<string, FieldValue>,
-  required: string[] = [],
-) {
-  const errors = validateFieldValues(config, type, values, previous, required);
-  ensure(!Object.keys(errors).length, 422, "INVALID_CUSTOM_FIELDS");
-}
-
-function currentValues(
-  config: TaskConfiguration,
-  type: ConfigTaskType,
-  values: Record<string, FieldValue>,
-) {
-  const ids = new Set(type.form.flatMap((group) => group.rows.flat()));
+function currentValues(form: TaskForm, values: Record<string, FieldValue>) {
+  const ids = new Set(customFieldIds(form));
   return Object.fromEntries(
     Object.entries(values).filter(([key]) => ids.has(key)),
   );
 }
+
+/** Links uploaded files to the task and returns their names for the history. */
+function attachFiles(ctx: Context, task: TaskRecord, value: FieldValue) {
+  if (!Array.isArray(value)) return null;
+  const pair = find(
+    ctx.db.projectTeams.find((item) => item.id === task.projectTeamId),
+  );
+  return value.map((id) => {
+    const file = ctx.db.attachments?.find((item) => item.id === id);
+    ensure(
+      file?.projectId === pair.projectId &&
+        (file.taskId === task.id ||
+          (file.taskId === null && file.uploaderId === ctx.user.id)),
+      422,
+      "INVALID_ATTACHMENT",
+    );
+    file.taskId = task.id;
+    return file.name;
+  });
+}
+
+const attachmentNames = (ctx: Context, value: FieldValue) =>
+  Array.isArray(value)
+    ? value.map(
+        (id) => ctx.db.attachments?.find((item) => item.id === id)?.name ?? id,
+      )
+    : null;
+
+const userName = (ctx: Context, value: FieldValue) =>
+  ctx.db.users.find((user) => user.id === value)?.displayName ?? value;
 
 export function addConfigurationEvent(
   ctx: Context,
@@ -81,19 +133,116 @@ export function addConfigurationEvent(
   });
 }
 
-export function setValues(
+/** Stores the built-in fields a task keeps itself. */
+function writeTaskFields(
+  ctx: Context,
+  task: TaskRecord,
+  values: Record<string, FieldValue>,
+) {
+  const assignee = values[ASSIGNEE_FIELD_ID];
+  if (assignee !== undefined && !sameValue(assignee, task.assigneeId)) {
+    const pair = find(ctx.db.projectTeams.find((item) => item.id === task.projectTeamId));
+    ensure(ctx.can(pair.projectId, "ASSIGN_TASK"));
+    task.assigneeId = taskFields.shape.assigneeId.parse(assignee) ?? null;
+    checkAssignment(ctx.db, task.projectTeamId, task.assigneeId);
+  }
+  if (PRIORITY_FIELD_ID in values)
+    task.priority = priority.parse(values[PRIORITY_FIELD_ID] ?? "MEDIUM");
+  if (DUE_DATE_FIELD_ID in values)
+    task.dueDate = taskFields.shape.dueDate.parse(values[DUE_DATE_FIELD_ID]) ?? null;
+}
+
+/** Changes built-in fields outside the form, which still decides what may change. */
+export function changeTaskFields(
+  ctx: Context,
+  task: TaskRecord,
+  changes: Record<string, FieldValue>,
+) {
+  if (task.configured) {
+    const { configured, config } = taskConfiguration(ctx, task);
+    const form = taskForm(config, configured);
+    const before = taskValues(task);
+    const after = { ...before, ...changes };
+    const changed = Object.keys(changes).filter((id) => !sameValue(before[id], after[id]));
+    const locked = lockedFieldIds(config, form, before);
+    const required = activeRequiredIds(form, after);
+    const errors = Object.fromEntries(
+      changed.flatMap((id) => {
+        if (locked.includes(id)) return [[id, "READ_ONLY_FIELD"]];
+        return required.includes(id) && isEmptyValue(after[id]) ? [[id, "REQUIRED_FIELD"]] : [];
+      }),
+    );
+    if (Object.keys(errors).length) throw new AppError(422, "INVALID_CUSTOM_FIELDS", errors);
+    for (const id of changed) {
+      const shown = (value: FieldValue) => id === ASSIGNEE_FIELD_ID ? userName(ctx, value) : value;
+      const name = config.fields.find((field) => field.id === id)?.name ?? id;
+      addConfigurationEvent(ctx, task, "field", name, shown(before[id]), shown(after[id]));
+    }
+  }
+  writeTaskFields(ctx, task, changes);
+}
+
+/** Changes the values of an existing task, except the read-only ones. */
+export function changeValues(
   ctx: Context,
   task: TaskRecord,
   incoming: Record<string, FieldValue>,
   required: string[] = [],
 ) {
-  const { configured, config, type } = taskConfiguration(ctx, task);
-  const formType = transitionFormType(type, required);
-  const previous = currentValues(config, formType, configured.values);
-  const values = { ...formDefaults(config, formType), ...previous, ...incoming };
-  checkValues(config, formType, values, previous, required);
+  const { configured, config } = taskConfiguration(ctx, task);
+  const current = taskValues(task);
+  const changed = lockedFieldIds(
+    config,
+    taskForm(config, configured),
+    current,
+    required,
+  ).filter(
+    (id) => id in incoming && !sameValue(incoming[id], current[id]),
+  );
+  if (changed.length)
+    throw new AppError(
+      422,
+      "INVALID_CUSTOM_FIELDS",
+      Object.fromEntries(changed.map((id) => [id, "READ_ONLY_FIELD"])),
+    );
+  setValues(ctx, task, incoming, required);
+}
+
+export function setValues(
+  ctx: Context,
+  task: TaskRecord,
+  incoming: Record<string, FieldValue>,
+  required: string[] = [],
+  /** What the task had before. Nothing for a new one. */
+  current = taskValues(task),
+) {
+  const { configured, config } = taskConfiguration(ctx, task);
+  const form = transitionForm(config, taskForm(config, configured), required);
+  const previous = currentValues(form, current);
+  const values = { ...emptyValues(form), ...previous, ...incoming };
+  // A hidden field keeps what it had, so showing it again brings the value back.
+  for (const id of hiddenFieldIds(form, values, required))
+    values[id] = previous[id] ?? null;
+  const errors = validateFieldValues(config, form, values, [
+    ...required,
+    ...enforcedRequiredIds(form, previous, values, required),
+  ]);
+  // A task keeps a choice its form no longer offers until somebody changes it.
+  for (const field of config.fields)
+    if (
+      errors[field.id] === "INVALID_VALUE" &&
+      sameValue(values[field.id], previous[field.id]) &&
+      fieldAccepts({ ...field, options: [] }, values[field.id])
+    )
+      delete errors[field.id];
+  ensure(!Object.keys(errors).length, 422, "INVALID_CUSTOM_FIELDS");
   for (const field of config.fields) {
-    if (field.type === "userPicker" && values[field.id] != null)
+    if (
+      field.type === "userPicker" &&
+      values[field.id] != null &&
+      // Somebody who left the team stays until the field is changed.
+      !sameValue(values[field.id], previous[field.id])
+    )
       ensure(
         ctx.db.projectTeamMembers.some(
           (m) =>
@@ -104,21 +253,47 @@ export function setValues(
         422,
         "INVALID_FIELD_USER",
       );
-    if (field.id in values)
-      addConfigurationEvent(
-        ctx,
-        task,
-        "field",
-        field.name,
-        previous[field.id] ?? null,
-        values[field.id],
-      );
+    if (!(field.id in values)) continue;
+    const before = previous[field.id] ?? null;
+    const isFile = field.type === "attachment";
+    addConfigurationEvent(
+      ctx,
+      task,
+      "field",
+      field.name,
+      isFile ? attachmentNames(ctx, before) : field.type === "userPicker" ? userName(ctx, before) : before,
+      isFile
+        ? attachFiles(ctx, task, values[field.id])
+        : field.type === "userPicker"
+          ? userName(ctx, values[field.id])
+          : values[field.id],
+    );
   }
+  writeTaskFields(ctx, task, values);
   task.configured = {
     ...configured,
-    values: { ...configured.values, ...values },
+    values: { ...configured.values, ...withoutTaskFields(values) },
   };
 }
+
+/** Whether the signed-in account may use a transition of the task's workflow. */
+export const mayUseTransition = (
+  ctx: Context,
+  projectId: string,
+  task: TaskRecord,
+  edge: WorkflowTransition,
+) =>
+  ctx.can(projectId, "CHANGE_STATUS") &&
+  canUseTransition(edge, task, {
+    id: ctx.user.id,
+    admin: ctx.user.role === "ADMIN",
+    manager: ctx.db.projectMembers.some(
+      (member) =>
+        member.projectId === projectId &&
+        member.userId === ctx.user.id &&
+        member.preset === "MANAGER",
+    ),
+  });
 
 export function transitionTask(
   ctx: Context,
@@ -126,24 +301,23 @@ export function transitionTask(
   statusId: string,
   values: Record<string, FieldValue>,
 ) {
-  const { configured, config } = taskConfiguration(ctx, task);
+  const { configured, config, type } = taskConfiguration(ctx, task);
+  const pair = find(
+    ctx.db.projectTeams.find((item) => item.id === task.projectTeamId),
+  );
   const edge = find(
-    config.workflow.transitions.find(
+    type.workflow.transitions.find(
       (item) => item.from === configured.statusId && item.to === statusId,
     ),
   );
-  ensure(
-    edge.actor === "member" ||
-      (edge.actor === "assignee" ? task.assigneeId : task.reporterId) ===
-        ctx.user.id,
-  );
-  const merged = { ...configured.values, ...values };
+  ensure(mayUseTransition(ctx, pair.projectId, task, edge));
+  const merged = { ...taskValues(task), ...values };
   ensure(evaluateRule(edge.condition, merged), 422, "TRANSITION_CONDITION");
   const before = find(
     config.statuses.find((item) => item.id === configured.statusId),
   );
   const after = find(config.statuses.find((item) => item.id === statusId));
-  setValues(ctx, task, values, edge.requiredFieldIds);
+  changeValues(ctx, task, values, edge.requiredFieldIds);
   task.configured = { ...task.configured!, statusId };
   task.status = compatibleStatus(after);
   addConfigurationEvent(ctx, task, "status", "status", before.name, after.name);
@@ -156,19 +330,8 @@ export function publishConfiguration(
 ) {
   const project = ctx.project();
   ensure(!configurationIssues(config).length, 422, "INVALID_CONFIGURATION");
-  const entries = (ctx.db.projectConfigurations ??= []);
-  let entry = entries.find((item) => item.projectId === project.id);
-  if (!entry) {
-    entry = {
-      projectId: project.id,
-      version: 0,
-      activeRevision: null,
-      draft: null,
-      revisions: [],
-    };
-    entries.push(entry);
-  }
-  const previous = structuredClone(entry);
+  const entry = ensureConfigurationEntry(ctx.db, project.id);
+  const previousVersion = entry.version;
   if (!entry.activeRevision && !entry.revisions.length)
     entry.revisions.push({
       revision: 1,
@@ -178,11 +341,8 @@ export function publishConfiguration(
     });
   const revision =
     Math.max(...entry.revisions.map((item) => item.revision)) + 1;
-  const pairs = new Set(
-    ctx.db.projectTeams
-      .filter((pair) => pair.projectId === project.id)
-      .map((pair) => pair.id),
-  );
+  const pairs = projectPairIds(ctx.db, project.id);
+  const closedSprints = completedSprintIds(ctx.db);
   entry.revisions.push({
     revision,
     config: structuredClone(config),
@@ -199,10 +359,7 @@ export function publishConfiguration(
       revision: 1,
       values: {},
     };
-    const closed = ctx.db.sprints.some(
-      (s) => s.id === task.sprintId && s.state === "COMPLETED",
-    );
-    if (closed) {
+    if (task.sprintId && closedSprints.has(task.sprintId)) {
       if (!task.configured) task.configured = current;
       continue;
     }
@@ -215,15 +372,39 @@ export function publishConfiguration(
       409,
       "CONFIGURATION_MAPPING_REQUIRED",
     );
-    const values = { ...formDefaults(config, type), ...current.values };
+    const formId = config.forms.find(
+      (item) => item.id === current.formId && item.typeId === typeId,
+    )?.id;
+    const form = taskForm(config, { typeId, formId });
+    const oldConfig = entry.revisions.find(
+      (item) => item.revision === current.revision,
+    )?.config;
+    const sameForm = oldConfig && taskForm(oldConfig, current).id === form.id;
+    const onForm = new Set(customFieldIds(form));
+    const values = {
+      ...withoutTaskFields(emptyValues(form)),
+      ...current.values,
+    };
     for (const field of config.fields)
       if (field.id in values)
         ensure(
-          fieldAccepts(field, values[field.id]),
+          // Options only bind a task that stays on its form.
+          fieldAccepts(
+            sameForm && onForm.has(field.id)
+              ? fieldOnForm(form, field)
+              : { ...field, options: [] },
+            values[field.id],
+          ),
           409,
           "CONFIGURATION_VALUE_CONFLICT",
         );
-    task.configured = { typeId, statusId, revision, values };
+    task.configured = {
+      typeId,
+      ...(formId ? { formId } : {}),
+      statusId,
+      revision,
+      values,
+    };
     task.status = compatibleStatus(status);
     addConfigurationEvent(
       ctx,
@@ -241,7 +422,7 @@ export function publishConfiguration(
   ctx.audit(
     "configuration.published",
     project.id,
-    { version: previous.version },
+    { version: previousVersion },
     { version: entry.version, revision },
   );
   return entry;

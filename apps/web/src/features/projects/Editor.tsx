@@ -1,5 +1,5 @@
 import { useForm, Controller } from "react-hook-form";
-import { useRef, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslations } from "next-intl";
@@ -45,7 +45,7 @@ export function Editor({
   const c = useTranslations("common"),
     t = useTranslations("projects");
   const { write, isLoading } = useWrite();
-  const lastSavedRef = useRef<Record<string, string>>(
+  const [lastSaved, setLastSaved] = useState<Record<string, string>>(() =>
     Object.fromEntries(fields.map((f) => [f.name, f.value ?? ""])),
   );
   const schema = z
@@ -88,16 +88,46 @@ export function Editor({
       return;
     }
     clearErrors(f.name);
-    if (!saveOnBlur || f.locked || normalized === lastSavedRef.current[f.name]) {
+    if (!saveOnBlur || f.locked || normalized === lastSaved[f.name]) {
       return;
     }
     const ok = await write({
       ...request,
       data: { [f.name]: serializeField(f, normalized) },
     });
-    if (ok) {
-      lastSavedRef.current[f.name] = normalized;
+    if (ok) setLastSaved((saved) => ({ ...saved, [f.name]: normalized }));
+  }
+
+  async function submit(values: Record<string, string>) {
+    const normalizedValues: Record<string, string> = {};
+    let hasError = false;
+    for (const f of fields) {
+      const raw = values[f.name] ?? "";
+      const normalized = f.normalize ? f.normalize(raw) : raw;
+      if (normalized !== raw)
+        setValue(f.name, normalized, { shouldDirty: true });
+      normalizedValues[f.name] = normalized;
+      const message = validateField(f, normalized);
+      if (message) {
+        setError(f.name, { type: "manual", message });
+        hasError = true;
+      }
     }
+    if (hasError) return;
+
+    const changed = fields.filter(
+      (f) =>
+        !f.locked &&
+        (!saveOnBlur || normalizedValues[f.name] !== lastSaved[f.name]),
+    );
+    if (saveOnBlur && !changed.length) {
+      close();
+      return;
+    }
+    const data = Object.fromEntries(
+      changed.map((f) => [f.name, serializeField(f, normalizedValues[f.name])]),
+    );
+    await write({ ...request, ...(fields.length ? { data } : {}) }, close);
   }
 
   const hasFieldMessages = fields.some((f) => Boolean(errors[f.name]?.message));
@@ -106,46 +136,7 @@ export function Editor({
     <Modal title={title} close={close}>
       <form
         className="stack edit-form-grid"
-        onSubmit={handleSubmit(async (values) => {
-          let hasError = false;
-          const normalizedValues: Record<string, string> = {};
-          for (const f of fields) {
-            const raw = values[f.name] ?? "";
-            const normalized = f.normalize ? f.normalize(raw) : raw;
-            if (normalized !== raw) {
-              setValue(f.name, normalized, { shouldDirty: true });
-            }
-            normalizedValues[f.name] = normalized;
-            const message = validateField(f, normalized);
-            if (message) {
-              setError(f.name, { type: "manual", message });
-              hasError = true;
-            }
-          }
-          if (hasError) return;
-
-          const data: Record<string, string | boolean | null> = {};
-          for (const f of fields) {
-            if (f.locked) continue;
-            const value = normalizedValues[f.name];
-            if (!saveOnBlur || value !== lastSavedRef.current[f.name]) {
-              data[f.name] = serializeField(f, value);
-            }
-          }
-          if (saveOnBlur && Object.keys(data).length === 0) {
-            close();
-            return;
-          }
-          const ok = await write(
-            { ...request, ...(fields.length ? { data } : {}) },
-            close,
-          );
-          if (ok) {
-            for (const f of fields) {
-              if (!f.locked) lastSavedRef.current[f.name] = normalizedValues[f.name];
-            }
-          }
-        })}
+        onSubmit={handleSubmit(submit)}
       >
         {note && <p>{note}</p>}
         {fields.map((f) => {

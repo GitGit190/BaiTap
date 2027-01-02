@@ -5,17 +5,31 @@ import {
   status,
   taskFields,
   text,
+  type FieldValue,
   type TaskRecord,
+  ASSIGNEE_FIELD_ID,
+  customFieldIds,
+  DUE_DATE_FIELD_ID,
+  PRIORITY_FIELD_ID,
+  withoutAssignee,
   type Permission,
+  type TaskForm,
   compatibleStatus,
   formDefaults,
+  isEmptyValue,
+  SUMMARY_FIELD_ID,
+  taskForm,
+  validateSubmission,
   fieldValuesSchema as valuesSchema,
 } from "@colen/shared";
 import {
   addConfigurationEvent,
+  changeTaskFields,
+  configurationEntry,
   configurationFor,
   setValues,
 } from "../configuration/configuration.service";
+import { completedSprintIds } from "../sprints/sprints.repository";
 import { configuredList } from "../configuration/configuration-list";
 import {
   ensure,
@@ -45,6 +59,26 @@ import {
   checkSprint,
 } from "./tasks.service";
 
+import { taskAttachments } from "../attachments/attachments.repository";
+import { AppError } from "../../errors/AppError";
+
+/** Built-in fields of a request by field ID, optionally only those on a form. */
+function taskFieldChanges(
+  input: Partial<Pick<TaskRecord, "priority" | "dueDate" | "assigneeId">>,
+  form?: TaskForm,
+): Record<string, FieldValue> {
+  const changes = {
+    [PRIORITY_FIELD_ID]: input.priority,
+    [DUE_DATE_FIELD_ID]: input.dueDate,
+    [ASSIGNEE_FIELD_ID]: input.assigneeId,
+  };
+  const ids = form && customFieldIds(form);
+  return Object.fromEntries(
+    Object.entries(changes).flatMap(([id, value]) =>
+      value === undefined || (ids && !ids.includes(id)) ? [] : [[id, value]]),
+  );
+}
+
 export function taskRoutes(route: Endpoint) {
   route("GET", "/me/tasks", (ctx) => {
     const allowedPairs = ctx.allowed.filter((pair) =>
@@ -61,11 +95,7 @@ export function taskRoutes(route: Endpoint) {
     const projectsByPair = new Map(
       allowedPairs.map((pair) => [pair.id, pair.projectId]),
     );
-    const closedSprints = new Set(
-      ctx.db.sprints
-        .filter((sprint) => sprint.state === "COMPLETED")
-        .map((sprint) => sprint.id),
-    );
+    const closedSprints = completedSprintIds(ctx.db);
     return filterTasks(ctx.db.tasks, allowedPairs, {
       assigneeId: ctx.user.id,
     }).map((task) => ({
@@ -103,7 +133,7 @@ export function taskRoutes(route: Endpoint) {
         ),
       );
     }
-    const page = paginate(configuredList(tasks, config, q), q);
+    const page = paginate(configuredList(tasks, config, q, ctx.db.users), q);
     return { ...page, items: page.items.map((t) => card(ctx, t)) };
   });
   route("GET", C + "/board", (ctx) => {
@@ -137,9 +167,10 @@ export function taskRoutes(route: Endpoint) {
     C + "/tasks",
     (ctx) => {
       const pair = ctx.pair("VIEW_TASK", "CREATE_TASK");
-      const { typeId, values, ...input } = taskFields
+      const { typeId, formId, values, ...input } = taskFields
         .extend({
           typeId: z.string().optional(),
+          formId: z.string().optional(),
           values: valuesSchema.optional(),
         })
         .parse(ctx.req.body);
@@ -154,31 +185,50 @@ export function taskRoutes(route: Endpoint) {
       const task = newTask(ctx.project(), pair.id, ctx.user.id, ctx.now, input);
       const config = configurationFor(ctx.db, pair.projectId);
       if (config) {
+        const chosen = formId
+          ? find(config.forms.find((item) => item.id === formId))
+          : undefined;
         const type = find(
           config.types.find(
-            (item) => item.id === (typeId ?? config.types[0].id),
+            (item) =>
+              item.id === (typeId ?? chosen?.typeId ?? config.types[0].id),
           ),
         );
+        ensure(
+          !chosen || chosen.typeId === type.id,
+          422,
+          "FORM_TYPE_MISMATCH",
+        );
+        const stored = chosen ?? taskForm(config, { typeId: type.id });
+        const form = ctx.can(pair.projectId, "ASSIGN_TASK") ? stored : withoutAssignee(stored);
+        // Omitted fields take the default of the form, an explicit null leaves them empty.
+        const answers = { ...formDefaults(form), ...taskFieldChanges(input, form), ...values };
+        const errors = validateSubmission(config, form, {
+          title: input.title,
+          summary: input.description ?? null,
+          values: answers,
+        });
+        if (Object.keys(errors).length)
+          throw new AppError(422, "INVALID_CUSTOM_FIELDS", errors);
         const status = find(
           config.statuses.find(
-            (item) => item.id === config.workflow.initialStatusId,
+            (item) => item.id === type.workflow.initialStatusId,
           ),
         );
         const revision = find(
-          ctx.db.projectConfigurations?.find(
-            (item) => item.projectId === pair.projectId,
-          )?.activeRevision ?? undefined,
+          configurationEntry(ctx.db, pair.projectId)?.activeRevision ?? undefined,
         );
         task.configured = {
           typeId: type.id,
+          ...(config.forms.includes(stored) ? { formId: stored.id } : {}),
           statusId: status.id,
           revision,
-          values: formDefaults(config, type),
+          values: {},
         };
         task.status = compatibleStatus(status);
-        setValues(ctx, task, values ?? {});
+        setValues(ctx, task, answers, [], {});
         addConfigurationEvent(ctx, task, "status", "status", null, status.name);
-      } else ensure(!typeId && !values, 422, "CONFIGURATION_NOT_ACTIVE");
+      } else ensure(!typeId && !formId && !values, 422, "CONFIGURATION_NOT_ACTIVE");
       ctx.db.tasks.push(task);
       record(ctx, task, null, "created");
       return detail(ctx, task);
@@ -209,14 +259,24 @@ export function taskRoutes(route: Endpoint) {
     );
   }
   change("PATCH", "", "EDIT_TASK", "updated", (ctx, t) => {
-    Object.assign(
-      t,
-      taskFields
-        .omit({ assigneeId: true, sprintId: true })
-        .partial()
-        .refine((body) => Object.keys(body).length > 0)
-        .parse(ctx.req.body),
-    );
+    const body = taskFields
+      .omit({ assigneeId: true, sprintId: true })
+      .partial()
+      .refine((fields) => Object.keys(fields).length > 0)
+      .parse(ctx.req.body);
+    // Tasks created before the summary became required may stay without one.
+    if (
+      t.configured &&
+      body.description !== undefined &&
+      isEmptyValue(body.description) &&
+      !isEmptyValue(t.description)
+    )
+      throw new AppError(422, "INVALID_CUSTOM_FIELDS", {
+        [SUMMARY_FIELD_ID]: "REQUIRED_FIELD",
+      });
+    const { priority, dueDate, ...rest } = body;
+    Object.assign(t, rest);
+    changeTaskFields(ctx, t, taskFieldChanges({ priority, dueDate }));
   });
   change("PATCH", "/status", "CHANGE_STATUS", "statusChanged", (ctx, t) => {
     ensure(!t.configured, 409, "USE_WORKFLOW_TRANSITION");
@@ -230,7 +290,7 @@ export function taskRoutes(route: Endpoint) {
       .strictObject({ assigneeId: id.nullable() })
       .parse(ctx.req.body);
     checkAssignment(ctx.db, t.projectTeamId, assigneeId);
-    t.assigneeId = assigneeId;
+    changeTaskFields(ctx, t, taskFieldChanges({ assigneeId }));
   });
   change(
     "PATCH",
@@ -286,6 +346,9 @@ export function taskRoutes(route: Endpoint) {
     )
       t.sprintId = null;
   });
+  route("GET", T + "/attachments", (ctx) =>
+    taskAttachments(ctx.db, target(ctx)),
+  );
   route("GET", T + "/history", (ctx) => {
     const task = target(ctx);
     return ctx.db.taskEvents

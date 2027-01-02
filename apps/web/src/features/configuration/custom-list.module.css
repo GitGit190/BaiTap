@@ -1,0 +1,26 @@
+.popover {
+  z-index: 60;
+  width: 18rem;
+  max-width: calc(100vw - 2rem);
+  padding: 0.875rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-overlay);
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-floating);
+  font-size: 0.875rem;
+}
+/* Select labels sit above their control, outside of its box. */
+.filterForm {
+  display: grid;
+  gap: 1.5rem;
+  padding-top: 1rem;
+}
+.columns {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 18rem;
+  overflow-y: auto;
+}
+.label {
+  font-size: 0.8125rem;
+}

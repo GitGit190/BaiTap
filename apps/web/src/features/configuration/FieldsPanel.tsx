@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
 import { TrashIcon } from "@radix-ui/react-icons";
-import { type CustomField } from "@colen/shared";
+import { builtinFieldIds, newCustomField, type CustomField } from "@colen/shared";
+import { fieldName } from "./builtin-fields";
 import { Modal } from "@/components/ui/Modal";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { FieldTypePicker } from "./FieldTypePicker";
@@ -29,13 +30,13 @@ export function FieldsPanel() {
                   current.defaultValue = null;
                 });
               }} />
-              <InlineName target={{ kind: "field", id: field.id }} value={field.name}
+              <InlineName target={{ kind: "field", id: field.id }} value={fieldName(field, t)}
                 onChange={(name) => update((draft) => {
                   draft.fields.find((entry) => entry.id === field.id)!.name = name;
                 })} />
-              <IconTooltip label={t(usedFieldIds.includes(field.id) ? "fieldInUse" : "remove")}>
+              <IconTooltip label={t(builtinFieldIds.includes(field.id) ? "builtinField" : usedFieldIds.includes(field.id) ? "fieldInUse" : "remove")}>
                 <span tabIndex={usedFieldIds.includes(field.id) ? 0 : undefined}>
-                  <button type="button" aria-label={t("remove") + " · " + field.name}
+                  <button type="button" aria-label={t("remove") + " · " + fieldName(field, t)}
                     disabled={usedFieldIds.includes(field.id)}
                     onClick={() => setRemoving(field)}><TrashIcon aria-hidden /></button>
                 </span>
@@ -47,10 +48,7 @@ export function FieldsPanel() {
       <InlineCreate label={t("addField")} placeholder={t("fieldName")} onCreate={(name) => {
         const id = newId();
         update((draft) => {
-          draft.fields.push({
-            id, name, type: newType, options: [], defaultValue: null,
-            required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
-          });
+          draft.fields.push(newCustomField(id, name, newType));
         });
         setNewType("text");
       }}>

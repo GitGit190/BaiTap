@@ -1,8 +1,9 @@
 {
+  "taskType": "Loại công việc",
   "defaultTaskType": "Công việc",
   "newTask": "Tạo công việc",
   "title": "Tiêu đề",
-  "description": "Mô tả (Markdown)",
+  "description": "Mô tả",
   "invalid": "Nhập tiêu đề từ 1 đến 255 ký tự.",
   "team": "Nhóm",
   "status": "Trạng thái",

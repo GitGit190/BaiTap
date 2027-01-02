@@ -2,9 +2,15 @@
 import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
+  fieldAccepts,
+  fieldOnForm,
   formDefaults,
-  priority,
-  validateFieldValues,
+  ASSIGNEE_FIELD_ID,
+  readOnlyValues,
+  sameValue,
+  taskForm,
+  validateSubmission,
+  withoutAssignee,
   type FieldValue,
   type TaskConfiguration,
 } from "@colen/shared";
@@ -14,6 +20,7 @@ import { tasksApi } from "@/services/tasksApi";
 import { useWrite } from "@/hooks/useWrite";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { ConfiguredFields } from "./ConfiguredFields";
+import { typeOptions } from "./TaskTypeIcon";
 
 export function ConfiguredTaskForm({
   scope,
@@ -31,17 +38,21 @@ export function ConfiguredTaskForm({
     scope.pair?.teamId ?? scope.project.teams[0]?.teamId ?? "",
   );
   const [typeId, setTypeId] = useState(config.types[0].id);
-  const type = config.types.find((item) => item.id === typeId)!;
+  const [formId, setFormId] = useState<string>();
+  const forms = config.forms.filter((item) => item.typeId === typeId);
+  const formOf = (selected: { typeId: string; formId?: string }) => {
+    const found = taskForm(config, selected);
+    return scope.project.permissions.includes("ASSIGN_TASK") ? found : withoutAssignee(found);
+  };
+  const form = formOf({ typeId, formId });
   const [values, setValues] = useState<Record<string, FieldValue>>(() =>
-    formDefaults(config, type),
+    formDefaults(form),
   );
-  const [title, setTitle] = useState(""),
-    [description, setDescription] = useState("");
-  const [dueDate, setDueDate] = useState(""),
-    [priorityValue, setPriority] = useState("MEDIUM");
-  const [assignee, setAssignee] = useState("none"),
-    [sprint, setSprint] = useState("none");
-  const [invalid, setInvalid] = useState(false);
+  // Read-only answers always follow the form, also when an admin changes it meanwhile.
+  const answers = { ...values, ...readOnlyValues(form) };
+  const [system, setSystem] = useState({ title: "", summary: "" });
+  const [sprint, setSprint] = useState("none");
+  const [errors, setErrors] = useState<Record<string, string>>({});
   const path = scope.projectApiPath + "/teams/" + team;
   const members = projectsApi.useAssigneesQuery(path, { skip: !team });
   const canPlan =
@@ -50,30 +61,44 @@ export function ConfiguredTaskForm({
     scope.activeSection !== "backlog";
   const sprints = tasksApi.useSprintsQuery(path, { skip: !team || !canPlan });
   const { write, isLoading } = useWrite();
+  function selectForm(nextTypeId: string, nextFormId?: string) {
+    const next = formOf({ typeId: nextTypeId, formId: nextFormId });
+    setTypeId(nextTypeId);
+    setFormId(nextFormId);
+    // Answers people gave to fields both forms share are kept, untouched defaults are not.
+    const defaults = formDefaults(form);
+    setValues((old) =>
+      Object.fromEntries(
+        Object.entries(formDefaults(next)).map(([id, value]) => {
+          const field = config.fields.find((item) => item.id === id);
+          const kept =
+            field &&
+            !sameValue(old[id], defaults[id]) &&
+            fieldAccepts(fieldOnForm(next, field), old[id]);
+          return [id, kept ? old[id] : value];
+        }),
+      ),
+    );
+    setErrors({});
+  }
   return (
     <form
       className="stack"
       onSubmit={async (event) => {
         event.preventDefault();
-        if (
-          !title.trim() ||
-          Object.keys(validateFieldValues(config, type, values)).length
-        ) {
-          setInvalid(true);
-          return;
-        }
+        const found = validateSubmission(config, form, { ...system, values: answers });
+        setErrors(found);
+        if (Object.keys(found).length) return;
         await write(
           {
             url: path + "/tasks",
             method: "POST",
             data: {
-              title: title.trim(),
-              description: description || null,
-              dueDate: dueDate || null,
-              priority: priority.parse(priorityValue),
+              title: system.title.trim(),
+              description: system.summary.trim() || null,
               typeId,
-              values,
-              ...(assignee !== "none" ? { assigneeId: assignee } : {}),
+              ...(forms.length ? { formId: form.id } : {}),
+              values: answers,
               ...(sprint !== "none" ? { sprintId: sprint } : {}),
             },
           },
@@ -91,76 +116,37 @@ export function ConfiguredTaskForm({
         }))}
         onChange={(v) => {
           setTeam(v);
-          setAssignee("none");
+          // People are chosen from the members of the team.
+          setValues((old) => ASSIGNEE_FIELD_ID in old ? { ...old, [ASSIGNEE_FIELD_ID]: null } : old);
           setSprint("none");
         }}
       />
       <Choice
-        label={c("type")}
+        label={c("types")}
         value={typeId}
-        options={config.types.map((item) => ({
-          value: item.id,
-          label: item.name,
-          textColor: item.color,
-        }))}
-        onChange={(v) => {
-          const next = config.types.find((item) => item.id === v)!;
-          setTypeId(v);
-          setValues(formDefaults(config, next));
-          setInvalid(false);
-        }}
+        options={typeOptions(config.types)}
+        onChange={(id) => selectForm(id)}
       />
-      <label>
-        {t("title")}
-        <input
-          required
-          maxLength={255}
-          value={title}
-          onChange={(e) => setTitle(e.target.value)}
-        />
-      </label>
-      <label>
-        {t("description")}
-        <textarea
-          value={description}
-          onChange={(e) => setDescription(e.target.value)}
-        />
-      </label>
-      <Choice
-        label={t("priority")}
-        value={priorityValue}
-        options={priority.options.map((v) => ({ value: v, label: t(v) }))}
-        onChange={setPriority}
-      />
-      <label>
-        {t("dueDate")}
-        <input
-          type="date"
-          value={dueDate}
-          onChange={(e) => setDueDate(e.target.value)}
-        />
-      </label>
-      <ConfiguredFields
-        config={config}
-        type={type}
-        values={values}
-        people={members.currentData ?? []}
-        onChange={(id, value) => setValues((old) => ({ ...old, [id]: value }))}
-      />
-      {scope.project.permissions.includes("ASSIGN_TASK") && (
+      {forms.length > 1 && (
         <Choice
-          label={t("assignee")}
-          value={assignee}
-          options={[
-            { value: "none", label: t("unassigned") },
-            ...(members.currentData ?? []).map((p) => ({
-              value: p.id,
-              label: p.displayName,
-            })),
-          ]}
-          onChange={setAssignee}
+          label={c("form")}
+          value={form.id}
+          options={forms.map((item) => ({ value: item.id, label: item.name }))}
+          onChange={(id) => selectForm(typeId, id)}
         />
       )}
+      <ConfiguredFields
+        key={form.id}
+        config={config}
+        form={form}
+        values={answers}
+        people={members.currentData ?? []}
+        system={system}
+        errors={errors}
+        uploadPath={path}
+        onSystemChange={(patch) => setSystem((old) => ({ ...old, ...patch }))}
+        onChange={(id, value) => setValues((old) => ({ ...old, [id]: value }))}
+      />
       {canPlan && (
         <Choice
           label={t("sprint")}
@@ -174,7 +160,7 @@ export function ConfiguredTaskForm({
           onChange={setSprint}
         />
       )}
-      {invalid && <p role="alert">{c("invalid")}</p>}
+      {Object.keys(errors).length > 0 && <p role="alert">{c("submissionInvalid")}</p>}
       <div className="toolbar">
         <button type="button" className="secondary" onClick={done}>
           {common("cancel")}

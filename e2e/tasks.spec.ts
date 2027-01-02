@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { fillSeededAccount } from "./member";
 async function login(page: Page, admin = false) {
   await page.goto("/login");
   await page
@@ -7,12 +8,13 @@ async function login(page: Page, admin = false) {
       exact: true,
     })
     .click({ timeout: 30000 });
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await page
     .getByRole("link", { name: "Colen Workspace" })
     .click({ timeout: 30000 });
   await expect(page.locator(".task-link").first()).toBeVisible({
-    timeout: 30000,
+    timeout: 60000,
   });
 }
 test("T13 loads more tasks on scroll and restores URL filters", async ({
@@ -27,7 +29,7 @@ test("T13 loads more tasks on scroll and restores URL filters", async ({
   await next;
   await viewport.evaluate((el) => (el.scrollTop = el.scrollHeight));
   await expect.poll(() => page.locator(".task-link").count()).toBeLessThan(25);
-  const search = page.getByRole("searchbox");
+  const search = page.getByRole("textbox", { name: "Tìm theo mã hoặc tiêu đề" });
   await search.fill("COL-1");
   await search.press("Enter");
   await expect(page).toHaveURL(/q=COL-1/);

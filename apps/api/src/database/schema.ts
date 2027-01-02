@@ -12,8 +12,10 @@ import {
   taskSchema,
   sprintSchema,
   configurationSchema,
+  attachmentSchema,
   fieldValueSchema,
   configurationIssues,
+  type TaskConfiguration,
 } from "@colen/shared";
 const state = z.strictObject({
   status,
@@ -56,6 +58,7 @@ const database = z.strictObject({
     })),
   })).optional(),
   configurationEvents: z.array(configurationEvent).optional(),
+  attachments: z.array(attachmentSchema).optional(),
   users: z.array(userSchema.extend({ passwordHash: text })),
   sessions: z.array(
     z.strictObject({
@@ -176,6 +179,7 @@ export function validate(input: unknown): Db {
   unique(db.sessions.map((s) => s.tokenHash));
   for (const s of db.sessions) check(users.has(s.userId));
   unique(db.sprints.map((s) => s.id));
+  const sprintPairs = new Map(db.sprints.map((s) => [s.id, s.projectTeamId]));
   unique(
     db.sprints.filter((s) => s.state === "ACTIVE").map((s) => s.projectTeamId),
   );
@@ -194,6 +198,8 @@ export function validate(input: unknown): Db {
     );
   }
   const tasks = unique(db.tasks.map((t) => t.id));
+  const projectsById = new Map(db.projects.map((p) => [p.id, p]));
+  const configurations = new Map<string, Map<number, TaskConfiguration>>();
   unique((db.projectConfigurations ?? []).map((c) => c.projectId));
   for (const config of db.projectConfigurations ?? []) {
     check(projects.has(config.projectId));
@@ -201,14 +207,18 @@ export function validate(input: unknown): Db {
     check(config.activeRevision === null || config.revisions.some((r) => r.revision === config.activeRevision));
     for (const revision of config.revisions)
       check(users.has(revision.actorId) && configurationIssues(revision.config).length === 0);
+    configurations.set(
+      config.projectId,
+      new Map(config.revisions.map((r) => [r.revision, r.config])),
+    );
   }
   unique(db.tasks.map((t) => t.code));
   for (const t of db.tasks) {
     const pair = pairs.get(t.projectTeamId);
-    const p = db.projects.find((x) => x.id === pair?.projectId);
+    const p = pair && projectsById.get(pair.projectId);
     if (t.configured) {
-      const config = db.projectConfigurations?.find((c) => c.projectId === p?.id)
-        ?.revisions.find((r) => r.revision === t.configured?.revision)?.config;
+      const config =
+        p && configurations.get(p.id)?.get(t.configured.revision);
       const type = config?.types.find((item) => item.id === t.configured?.typeId);
       check(type && config?.statuses.some((status) => status.id === t.configured!.statusId));
     }
@@ -224,16 +234,19 @@ export function validate(input: unknown): Db {
           (t.deletedAt || t.status === "DONE" || members.has(pair!.projectId + t.assigneeId)),
       );
     if (t.sprintId)
-      check(
-        db.sprints.some(
-          (s) => s.id === t.sprintId && s.projectTeamId === t.projectTeamId,
-        ),
-      );
+      check(sprintPairs.get(t.sprintId) === t.projectTeamId);
   }
   for (const event of db.configurationEvents ?? [])
     check(tasks.has(event.taskId) && users.has(event.actorId));
+  unique((db.attachments ?? []).map((file) => file.id));
+  for (const file of db.attachments ?? [])
+    check(
+      projects.has(file.projectId) &&
+        users.has(file.uploaderId) &&
+        (!file.taskId || tasks.has(file.taskId)),
+    );
   for (const s of db.sprintSnapshots) {
-    check(db.sprints.some((x) => x.id === s.sprintId) && users.has(s.closedBy));
+    check(sprintPairs.has(s.sprintId) && users.has(s.closedBy));
     check(
       s.total === s.tasks.length &&
         s.done === s.tasks.filter((t) => t.status === "DONE").length,
@@ -260,11 +273,7 @@ export function validate(input: unknown): Db {
       if (v)
         check(
           pairs.has(v.projectTeamId) &&
-            (!v.sprintId ||
-              db.sprints.some(
-                (s) =>
-                  s.id === v.sprintId && s.projectTeamId === v.projectTeamId,
-              )),
+            (!v.sprintId || sprintPairs.get(v.sprintId) === v.projectTeamId),
         );
   }
   unique(db.auditLogs.map((l) => l.id));

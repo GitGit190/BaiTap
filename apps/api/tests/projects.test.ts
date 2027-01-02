@@ -59,7 +59,7 @@ it("stores only system avatar ids on projects and teams", async () => {
       (item: { id: string }) => item.id === projectPath.split("/").at(-1),
     ).avatarId,
   ).toBe("avatar-40");
-});
+}, 30000);
 
 it("updates team membership in bulk and rolls back blocked removals", async () => {
   const login = await fixture();

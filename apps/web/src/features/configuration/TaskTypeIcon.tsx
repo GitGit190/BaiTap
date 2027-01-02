@@ -62,6 +62,18 @@ export function TaskTypeIcon({ icon }: { icon?: ConfigTaskType["icon"] }) {
   return <Icon aria-hidden="true" />;
 }
 
+/** Options for choosing a task type with its icon and color. */
+export const typeOptions = (types: ConfigTaskType[]) =>
+  types.map((type) => ({
+    value: type.id,
+    label: type.name,
+    icon: (
+      <span className="inline-flex" style={{ color: type.color }}>
+        <TaskTypeIcon icon={type.icon} />
+      </span>
+    ),
+  }));
+
 export function TaskIconPicker({
   icon,
   color,

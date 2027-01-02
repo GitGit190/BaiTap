@@ -1,5 +1,6 @@
 import { expect, test } from "@playwright/test";
 import type { Page as TaskPage, SessionProfile, TaskCard } from "@colen/shared";
+import { fillSeededAccount } from "./member";
 
 for (const admin of [true, false]) {
   test(`List matches all authorized API pages for ${admin ? "Admin" : "Member"}`, async ({
@@ -12,6 +13,7 @@ for (const admin of [true, false]) {
         exact: true,
       })
       .click();
+    await fillSeededAccount(page);
     await page.getByRole("button", { name: "Đăng nhập" }).click();
     await expect(page).toHaveURL(/\/projects$/);
     const profile: SessionProfile = await (

@@ -7,6 +7,8 @@ import { enrichWorkspace } from "./workspace";
 import fixture from "./seed.json";
 export async function seed(now = Date.now()): Promise<Db> {
   const day = (n: number) => new Date(now + n * 86400000).toISOString();
+  // Hashing is deliberately slow, and every demo account shares one password.
+  const demoPasswordHash = await hash("ColenDemo!24");
   const users: Db["users"] = [];
   for (const [name, displayName] of fixture.users) {
     users.push({
@@ -15,7 +17,7 @@ export async function seed(now = Date.now()): Promise<Db> {
       displayName,
       role: name === "admin" ? "ADMIN" : "MEMBER",
       disabledAt: null,
-      passwordHash: await hash("ColenDemo!24"),
+      passwordHash: demoPasswordHash,
     });
   }
   const [admin, minh, an, linh, viewer] = users;
@@ -175,7 +177,6 @@ export async function seed(now = Date.now()): Promise<Db> {
       });
     }
   }
-  const demoPasswordHash = await hash("ColenDemo!24");
   for (const [index, group] of fixture.groups.entries()) {
     const team = {
       id: uuid(),

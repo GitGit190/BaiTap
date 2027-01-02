@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { avatarIdSchema } from "./avatars";
-import { configuredTaskSchema, type ConfigTaskType } from "./task-configuration";
+import { configuredTaskSchema, priorities, type ConfigTaskType } from "./task-configuration";
 
 export const id = z.uuid();
 export const timestamp = z.iso.datetime();
@@ -11,7 +11,7 @@ export const loginSchema = z.strictObject({
 });
 export const role = z.enum(["ADMIN", "MEMBER"]);
 export const teamType = z.enum(["FUNCTIONAL", "CROSS_FUNCTIONAL"]);
-export const priority = z.enum(["LOWEST", "LOW", "MEDIUM", "HIGH", "HIGHEST"]);
+export const priority = z.enum(priorities);
 export const status = z.enum(["TODO", "IN_PROGRESS", "IN_REVIEW", "DONE"]);
 export const sprintState = z.enum(["PLANNED", "ACTIVE", "COMPLETED"]);
 export const permission = z.enum([
@@ -106,6 +106,21 @@ export const taskSchema = taskFields.required().extend({
   version: z.int().positive(),
   configured: configuredTaskSchema.optional(),
 });
+export const ATTACHMENT_MAX_BYTES = 10 * 1024 * 1024;
+/** Uploaded files stay unattached until a task is saved with them. */
+export const attachmentSchema = z.strictObject({
+  id,
+  projectId: id,
+  taskId: id.nullable(),
+  uploaderId: id,
+  name: text.max(255),
+  size: z.int().nonnegative(),
+  createdAt: timestamp,
+});
+export type Attachment = Pick<
+  z.infer<typeof attachmentSchema>,
+  "id" | "name" | "size"
+>;
 export const sprintSchema = z.strictObject({
   id,
   projectTeamId: id,

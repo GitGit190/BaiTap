@@ -4,7 +4,13 @@ import { useTranslations, useLocale } from "next-intl";
 import Markdown from "react-markdown";
 import { PlusIcon, TrashIcon } from "@radix-ui/react-icons";
 import {
+  customFieldIds,
   priority,
+  builtinFields,
+  DUE_DATE_FIELD_ID,
+  lockedFieldIds,
+  PRIORITY_FIELD_ID,
+  taskValues,
   taskFields,
   type Task,
   type Permission,
@@ -17,10 +23,14 @@ import { useWrite } from "@/hooks/useWrite";
 import { useAppSelector } from "@/store/hooks";
 import { tasksApi } from "@/services/tasksApi";
 import { projectsApi } from "@/services/projectsApi";
+import { RichTextEditor } from "@/components/ui/rich-text/RichTextEditor";
+import { attachmentsApi } from "@/services/attachmentsApi";
+import { AttachmentList } from "../configuration/AttachmentField";
 import { TaskForm } from "./TaskForm";
-import { Priority } from "./Priority";
+import { Priority, PriorityIcon } from "./Priority";
 import { Status } from "./Status";
-import { ConfiguredTaskFields } from "../configuration/TaskTransition";
+import { TaskTypeSelector } from "../configuration/TaskTransition";
+import { TaskFields } from "../configuration/TaskFields";
 import { configurationApi } from "@/services/configurationApi";
 
 export function useDrawer(scope: ProjectScope) {
@@ -60,12 +70,11 @@ export function TaskDetail({
     refetchOnMountOrArgChange: true,
   });
   function closeDrawer() {
-    if (
-      document.activeElement instanceof HTMLElement &&
-      document.activeElement.hasAttribute("data-task-inline-input")
-    ) {
-      document.activeElement.blur();
-    }
+    // Moving focus out of an inline input saves it before the drawer closes.
+    document.activeElement
+      ?.closest("[data-task-inline-input]")
+      ?.closest<HTMLElement>("[role=dialog]")
+      ?.focus();
     close();
   }
   return (
@@ -177,7 +186,7 @@ function InlineField({
   children: ReactNode;
   onSave: (value: string) => Promise<boolean>;
   disabled: boolean;
-  kind?: "text" | "multiline" | "date";
+  kind?: "text" | "richText" | "date";
 }) {
   const [editing, setEditing] = useState(false);
   if (!editing) {
@@ -193,20 +202,28 @@ function InlineField({
       </div>
     );
   }
+  if (kind === "richText")
+    return (
+      <InlineRichText
+        label={label}
+        value={value}
+        onSave={async (next) => {
+          if (await onSave(next)) setEditing(false);
+        }}
+      />
+    );
   const input = {
     "aria-label": label,
     "data-task-inline-input": true,
     autoFocus: true,
     defaultValue: value,
     onBlur: async (
-      event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+      event: React.FocusEvent<HTMLInputElement>,
     ) => {
       if (await onSave(event.currentTarget.value)) setEditing(false);
     },
   };
-  return kind === "multiline" ? (
-    <textarea {...input} rows={4} />
-  ) : (
+  return (
     <input
       {...input}
       type={kind}
@@ -217,6 +234,54 @@ function InlineField({
     />
   );
 }
+
+/** Saves when focus leaves the editor, including its toolbar and menus. */
+function InlineRichText({
+  label,
+  value,
+  onSave,
+}: {
+  label: string;
+  value: string;
+  onSave: (value: string) => Promise<void>;
+}) {
+  const latest = useRef(value);
+  const pressedInside = useRef(false);
+  return (
+    <div
+      data-task-inline-input
+      onPointerDownCapture={() => {
+        // Pressing the toolbar blurs the text without leaving the editor.
+        pressedInside.current = true;
+        setTimeout(() => {
+          pressedInside.current = false;
+        }, 0);
+      }}
+      onBlur={(event) => {
+        // Without a next element the editor is only restarting its text element.
+        if (
+          pressedInside.current ||
+          !event.relatedTarget ||
+          event.currentTarget.contains(event.relatedTarget)
+        )
+          return;
+        void onSave(latest.current);
+      }}
+    >
+      <RichTextEditor
+        label={label}
+        value={value}
+        autoFocus
+        onChange={(next) => {
+          latest.current = next;
+        }}
+      />
+    </div>
+  );
+}
+
+const historyValue = (value: unknown) =>
+  Array.isArray(value) ? value.join(", ") || "—" : String(value ?? "—");
 
 function Content({
   scope,
@@ -233,6 +298,7 @@ function Content({
     c = useTranslations("common"),
     locale = useLocale();
   const [invalidTitle, setInvalidTitle] = useState(false);
+  const [missingSummary, setMissingSummary] = useState(false);
   const { write, isLoading } = useWrite();
   const { id, version, teamId, sprintId } = task;
   const team = scope.projectApiPath + "/teams/" + teamId,
@@ -250,7 +316,31 @@ function Content({
   const comments = tasksApi.useCommentsQuery(id),
     history = tasksApi.useHistoryQuery(id);
   const configuredHistory = configurationApi.useConfigurationHistoryQuery(id, { skip: !task.configured });
+  const attachments = attachmentsApi.useTaskAttachmentsQuery(id, { skip: !task.configured });
   const configurationText = useTranslations("configuration");
+  const configuration = configurationApi.useTaskConfigurationQuery(id, { skip: !task.configured }).currentData;
+  const taskForm = configuration?.form;
+  const lockedFields = configuration
+    ? lockedFieldIds(configuration.config, configuration.form, taskValues(task))
+    : [];
+  // Files of the fields on the form already appear in it.
+  const shownFiles = new Set(
+    (taskForm ? customFieldIds(taskForm) : []).flatMap((fieldId) => {
+      const value = task.configured?.values[fieldId];
+      return Array.isArray(value) ? value : [];
+    }),
+  );
+  const otherFiles = (attachments.currentData ?? []).filter((file) => !shownFiles.has(file.id));
+  // History keeps the name a field had at the time.
+  const historyField = (name: string) => {
+    const field = builtinFields().find((item) => item.name === name);
+    return field ? configurationText(field.id) : name;
+  };
+  const priorityName = configuration?.config.fields.find((item) => item.id === PRIORITY_FIELD_ID)?.name;
+  const changedValue = (change: { attribute: string; before: unknown; after: unknown }, side: "before" | "after") => {
+    const level = change.attribute === priorityName ? priority.safeParse(change[side]).data : undefined;
+    return level ? t(level) : historyValue(change[side]);
+  };
   const pending = useAppSelector((s) => s.changes[id]);
   const busy = !!pending || isLoading || refreshing;
   const editable = can("EDIT_TASK");
@@ -314,9 +404,13 @@ function Content({
             label={t("description")}
             value={task.description ?? ""}
             disabled={busy}
-            kind="multiline"
+            kind="richText"
             onSave={async (value) => {
               const description = value.trim() || null;
+              const missing =
+                !!task.configured && !description && !!task.description?.trim();
+              setMissingSummary(missing);
+              if (missing) return false;
               return (
                 description === task.description ||
                 (await saveFields({ description }))
@@ -325,6 +419,9 @@ function Content({
           >
             {description ?? <span className="subtle">{t("description")}</span>}
           </InlineField>
+          {missingSummary && (
+            <p role="alert">{configurationText("fieldRequired")}</p>
+          )}
         </>
       ) : (
         <>
@@ -371,10 +468,11 @@ function Content({
               label={t("priority")}
               externalLabel
               value={task.priority}
-              disabled={busy}
+              disabled={busy || lockedFields.includes(PRIORITY_FIELD_ID)}
               options={priority.options.map((value) => ({
                 value,
                 label: t(value),
+                icon: <PriorityIcon value={value} />,
               }))}
               onChange={(value) =>
                 saveFields({ priority: priority.parse(value) })
@@ -390,7 +488,7 @@ function Content({
             <InlineField
               label={t("dueDate")}
               value={task.dueDate ?? ""}
-              disabled={busy}
+              disabled={busy || lockedFields.includes(DUE_DATE_FIELD_ID)}
               kind="date"
               onSave={async (value) => {
                 const dueDate = value || null;
@@ -441,8 +539,19 @@ function Content({
         <dd>
           {task.reporter.displayName} · {date(task.createdAt)}
         </dd>
+        {task.configured && (
+          <>
+            <dt>{t("taskType")}</dt>
+            <dd>
+              <TaskTypeSelector
+                task={task}
+                projectPath={scope.projectApiPath}
+                editable={editable && !locked && !busy}
+              />
+            </dd>
+          </>
+        )}
       </dl>
-      {task.configured && <ConfiguredTaskFields task={task} projectPath={scope.projectApiPath} editable={editable && !locked && !busy} />}
       {can("MOVE_TASK") &&
         !locked &&
         targets.length > 0 &&
@@ -466,6 +575,21 @@ function Content({
             }}
           />
         )}
+      {task.configured && (
+        <TaskFields
+          key={task.configured.typeId}
+          task={task}
+          teamPath={team}
+          editable={editable}
+          busy={busy}
+        />
+      )}
+      {otherFiles.length > 0 && (
+        <section>
+          <h3>{configurationText("attachments")}</h3>
+          <AttachmentList files={otherFiles} />
+        </section>
+      )}
       <h3>{t("comments")}</h3>
       {comments.error || !comments.currentData ? (
         <QueryState query={comments} />
@@ -518,7 +642,7 @@ function Content({
       <h3>{task.configured ? configurationText("history") : t("history")}</h3>
       {task.configured && (configuredHistory.error || !configuredHistory.currentData ? <QueryState query={configuredHistory} /> :
         configuredHistory.currentData.map((event, index) => <div className="toolbar" key={index}>
-          {event.actor} · {date(event.at)} · {event.kind === "status" ? t("status") : event.kind === "configuration" ? configurationText(event.change.attribute === "type" ? "types" : "revision") : event.change.attribute} · {String(event.change.before ?? "—")} → {String(event.change.after ?? "—")}
+          {event.actor} · {date(event.at)} · {event.kind === "status" ? t("status") : event.kind === "configuration" ? configurationText(event.change.attribute === "type" ? "types" : "revision") : historyField(event.change.attribute)} · {changedValue(event.change, "before")} → {changedValue(event.change, "after")}
         </div>))}
       {history.error || !history.currentData ? (
         <QueryState query={history} />

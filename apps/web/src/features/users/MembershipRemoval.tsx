@@ -1,14 +1,20 @@
 "use client";
 
 import { useId, useState } from "react";
+import dynamic from "next/dynamic";
 import { useTranslations } from "next-intl";
 import type { MembershipTarget } from "@colen/shared";
 import { Modal } from "@/components/ui/Modal";
 import { Check } from "@/components/ui/Controls";
+import { ContentSkeleton } from "@/components/ui/Skeleton";
 import { membershipPath, userDetailApi } from "@/services/userDetailApi";
 import { useWrite } from "@/hooks/useWrite";
-import { AssignmentFlow } from "./AssignmentFlow";
 import styles from "./membership.module.css";
+
+const AssignmentFlow = dynamic(
+  () => import("./AssignmentFlow").then((module) => module.AssignmentFlow),
+  { ssr: false, loading: () => <ContentSkeleton /> },
+);
 
 export function MembershipRemoval({
   userId,

@@ -1,4 +1,4 @@
-import type { TaskConfiguration, ConfigTaskType } from "@colen/shared";
+import type { TaskConfiguration, TaskForm } from "@colen/shared";
 import { baseApi } from "./baseApi";
 
 export type ConfigurationDraft = {
@@ -10,7 +10,7 @@ export type ConfigurationDraft = {
   usedFieldIds: string[];
 };
 export type ConfigurationTarget = {
-  kind: "type" | "field" | "status";
+  kind: "type" | "form" | "field" | "status";
   id: string;
 };
 export const configurationApi = baseApi.injectEndpoints({
@@ -32,6 +32,8 @@ export const configurationApi = baseApi.injectEndpoints({
         taskCount: number;
         missingTypes: string[];
         missingStatuses: string[];
+        strandedCount: number;
+        strandedTasks: { id: string; code: string; title: string }[];
       },
       string
     >({
@@ -42,7 +44,7 @@ export const configurationApi = baseApi.injectEndpoints({
       {
         taskCount: number;
         tasks: { id: string; code: string; title: string }[];
-        forms: { typeId: string; name: string }[];
+        forms: { formId: string; name: string }[];
       },
       { path: string; target: ConfigurationTarget }
     >({
@@ -55,8 +57,9 @@ export const configurationApi = baseApi.injectEndpoints({
     taskConfiguration: build.query<
       {
         config: TaskConfiguration;
-        type: ConfigTaskType;
+        form: TaskForm;
         projectId: string;
+        canAssign: boolean;
       } | null,
       string
     >({
@@ -84,6 +87,17 @@ export const configurationApi = baseApi.injectEndpoints({
         method: "PUT",
         version,
         data: config,
+      }),
+      invalidatesTags: ["Configuration"],
+    }),
+    discardConfiguration: build.mutation<
+      ConfigurationDraft,
+      { path: string; version: number }
+    >({
+      query: ({ path, version }) => ({
+        url: path + "/configuration/draft",
+        method: "DELETE",
+        version,
       }),
       invalidatesTags: ["Configuration"],
     }),

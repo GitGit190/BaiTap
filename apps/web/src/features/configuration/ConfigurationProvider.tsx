@@ -10,8 +10,6 @@ import { useTranslations } from "next-intl";
 import {
   configurationIssues,
   referencedFieldIds,
-  type FieldValue,
-  type ConfigTaskType,
 } from "@colen/shared";
 import { QueryState } from "@/components/ui/QueryState";
 import {
@@ -21,14 +19,14 @@ import {
 } from "@/services/configurationApi";
 import { useConfigurationAutosave } from "./useConfigurationAutosave";
 import { ConfigurationImpactToast } from "./ConfigurationImpactAlert";
-import { ConfigurationMappings } from "./ConfigurationMappings";
+import { DraftBar } from "./DraftBar";
 import type { ProjectScope } from "@/layouts/Workspace";
 
 export const newId = () => crypto.randomUUID();
 
 function useEditorState(path: string, initial: ConfigurationDraft) {
   const t = useTranslations("configuration");
-  const { config, update, state, flush, missing, applyMappings, savingTypeIds } =
+  const { config, update, state, flush, hasDraft, busy, apply, discard, savingTypeIds, savingFormIds } =
     useConfigurationAutosave(path, initial);
   const [impactTarget, setImpactTarget] = useState<ConfigurationTarget | null>(
     null,
@@ -41,50 +39,16 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     return () => clearTimeout(timer);
   }, [colorImpactTarget]);
   const [typeId, setTypeId] = useState(initial.config.types[0].id);
-  const [preview, setPreview] = useState(false);
-  const [previewValues, setPreviewValues] = useState<
-    Record<string, FieldValue>
-  >({});
   const issues = configurationIssues(config);
   const type =
     config.types.find((item) => item.id === typeId) ?? config.types[0];
-  function updateType(next: ConfigTaskType) {
-    update((draft) => {
-      draft.types = draft.types.map((item) =>
-        item.id === next.id ? next : item,
-      );
-    });
-  }
-  function place(id: string, groupId: string, rowIndex: number) {
-    const next = structuredClone(type);
-    for (const group of next.form)
-      group.rows = group.rows
-        .map((row) => row.filter((f) => f !== id))
-        .filter((row) => row.length);
-    const group = next.form.find((g) => g.id === groupId);
-    if (!group) return;
-    if (
-      rowIndex < 0 ||
-      !group.rows[rowIndex] ||
-      group.rows[rowIndex].length >= 4
-    )
-      group.rows.push([id]);
-    else group.rows[rowIndex].push(id);
-    updateType(next);
-  }
   return {
     t,
     config,
     update,
     type,
-    updateType,
     typeId,
     setTypeId,
-    preview,
-    setPreview,
-    previewValues,
-    setPreviewValues,
-    place,
     issues,
     path,
     impactTarget,
@@ -95,9 +59,12 @@ function useEditorState(path: string, initial: ConfigurationDraft) {
     usedFieldIds: [...new Set([...initial.usedFieldIds, ...referencedFieldIds(config)])],
     state,
     flush,
-    missing,
-    applyMappings,
+    hasDraft,
+    busy,
+    apply,
+    discard,
     savingTypeIds,
+    savingFormIds,
   };
 }
 type EditorState = ReturnType<typeof useEditorState>;
@@ -137,16 +104,9 @@ function ConfigurationWorkspace({
 }) {
   const state = useEditorState(path, initial);
   const {
-    t,
-    issues,
     impactTarget,
     colorImpactTarget,
-    state: saveState,
     flush,
-    missing,
-    applyMappings,
-    config,
-    path: projectPath,
   } = state;
   return (
     <EditorContext.Provider value={state}>
@@ -161,21 +121,8 @@ function ConfigurationWorkspace({
         {colorImpactTarget && (
           <ConfigurationImpactToast target={colorImpactTarget} />
         )}
+        <DraftBar />
         {children}
-        {!!issues.length && (
-          <p role="alert">
-            {t("issues")} · {issues.join(", ")}
-          </p>
-        )}
-        {saveState === "inUse" && missing && (
-          <ConfigurationMappings
-            key={JSON.stringify(missing)}
-            path={projectPath}
-            config={config}
-            missing={missing}
-            apply={(types, statuses) => void applyMappings(types, statuses)}
-          />
-        )}
       </div>
     </EditorContext.Provider>
   );

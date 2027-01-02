@@ -1,7 +1,7 @@
 "use client";
 import { Popover } from "radix-ui";
 import { CheckIcon } from "@radix-ui/react-icons";
-import { fieldTypes, type CustomField } from "@colen/shared";
+import { builtinFieldIds, fieldTypes, type CustomField } from "@colen/shared";
 import { FieldTypeIcon } from "./FieldTypeIcon";
 import { useConfigurationEditor } from "./ConfigurationProvider";
 import { IconTooltip } from "./IconTooltip";
@@ -13,6 +13,10 @@ export function FieldTypePicker({ value, fieldId, onChange }: {
   onChange: (type: CustomField["type"]) => void;
 }) {
   const { t, setImpactTarget } = useConfigurationEditor();
+  if (fieldId && builtinFieldIds.includes(fieldId))
+    return <IconTooltip label={t(value)}>
+      <span className={styles.fieldTypeTrigger + " justify-self-start"}><FieldTypeIcon type={value} /></span>
+    </IconTooltip>;
   return <Popover.Root onOpenChange={(open) => {
     if (fieldId) setImpactTarget(open ? { kind: "field", id: fieldId } : null);
   }}>

@@ -1,9 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
 import type { SessionProfile } from "@colen/shared";
+import { fillSeededAccount } from "./member";
 
 async function openProject(page: Page, account: string) {
   await page.goto("/login");
   await page.getByRole("button", { name: account, exact: true }).click();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   const profile = (await (

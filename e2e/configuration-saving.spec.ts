@@ -33,7 +33,7 @@ test("shows a Radix spinner and project notifications when saving a type", async
   await types.getByRole("textbox", { name: "Tên", exact: true }).press("Enter");
   await expect(types.getByRole("status", { name: "Đang lưu…" })).toBeVisible();
   release();
-  await expect(page.getByText("Đã lưu cấu hình", { exact: true })).toBeVisible();
+  await expect(page.getByText("Đã lưu bản nháp", { exact: true })).toBeVisible();
   await expect(types.getByRole("status", { name: "Đang lưu…" })).toHaveCount(0);
   await types.getByRole("button", { name: "Tên · Work" }).click();
   await types.getByRole("textbox", { name: "Tên", exact: true }).fill("Work item");

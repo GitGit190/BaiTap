@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
 import type { Db } from "../src/database/schema";
 import { legacyConfiguration } from "@colen/shared";
+import { formWith } from "./forms";
 import {
   configurationTargetImpact,
   IMPACT_TASK_LIMIT,
@@ -15,8 +16,8 @@ it("protects fields referenced by forms, workflow and historical task values", (
     id, name: id, type: "text", options: [], defaultValue: null,
     required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
   }));
-  config.types[0].form = [{ id: "group", name: "", rows: [["form"]] }];
-  config.workflow.transitions[0].requiredFieldIds = ["workflow"];
+  config.forms = [formWith("form")];
+  config.types[0].workflow.transitions[0].requiredFieldIds = ["workflow"];
   const db = {
     projectTeams: [{ id: "pair", projectId: "project" }, { id: "other", projectId: "other" }],
     projectConfigurations: [{ projectId: "project", activeRevision: 1,

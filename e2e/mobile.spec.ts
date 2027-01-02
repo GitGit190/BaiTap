@@ -1,4 +1,5 @@
 import { test, expect, devices } from "@playwright/test";
+import { fillSeededAccount } from "./member";
 test.use({ ...devices["iPhone 13"], browserName: "webkit" });
 test("T24 touch status menu and landscape editing on WebKit", async ({
   page,
@@ -7,6 +8,7 @@ test("T24 touch status menu and landscape editing on WebKit", async ({
   await page
     .getByRole("button", { name: "Thành viên", exact: true })
     .tap({ timeout: 30000 });
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).tap();
   await page
     .getByRole("link", { name: "Colen Workspace", exact: true })
@@ -57,6 +59,7 @@ test("T24 puts navigation below the logo and account preferences in the top row"
   await page.setViewportSize({ width: 820, height: 1180 });
   await page.goto("/login");
   await page.getByRole("button", { name: "Thành viên", exact: true }).tap();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).tap();
   await page.waitForURL("**/projects");
 

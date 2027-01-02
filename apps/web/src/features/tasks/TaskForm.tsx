@@ -4,6 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useTranslations } from "next-intl";
 import { priority, taskFields } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
+import { RichTextEditor } from "@/components/ui/rich-text/RichTextEditor";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { projectsApi } from "@/services/projectsApi";
 import { tasksApi } from "@/services/tasksApi";
@@ -108,10 +109,14 @@ function LegacyTaskForm({
         />
       </label>
       {errors.title && <p role="alert">{t("invalid")}</p>}
-      <label>
-        {t("description")}
-        <textarea rows={5} {...register("description")} />
-      </label>
+      <div className="stack gap-1!">
+        <span>{t("description")}</span>
+        <RichTextEditor
+          label={t("description")}
+          value=""
+          onChange={(value) => setValue("description", value)}
+        />
+      </div>
       <label>
         {t("dueDate")}
         <input

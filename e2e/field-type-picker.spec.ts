@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { SessionProfile, TaskConfiguration } from "@colen/shared";
+import { newFormField, newTaskForm, type SessionProfile, type TaskConfiguration } from "@colen/shared";
 
 test("changes field type from its icon and disables deletion for used fields", async ({ page }) => {
   test.setTimeout(180_000);
@@ -25,7 +25,10 @@ test("changes field type from its icon and disables deletion for used fields", a
     id, name: id, type: "text" as const, options: [], defaultValue: null,
     required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
   })));
-  config.types[0].form = [{ id: "details", name: "", rows: [["used"]] }];
+  const form = newTaskForm("report", "Report", config.types[0].id);
+  form.fields.push(newFormField("used"));
+  form.layout.push({ kind: "row", fieldIds: ["used"] });
+  config.forms.push(form);
   const saved = await page.request.put(path + "/configuration/draft", {
     headers: { ...headers, "If-Match": '"0"' }, data: config,
   });

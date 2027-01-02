@@ -1,207 +1,234 @@
-import { copyFile, mkdir, readFile, stat } from "node:fs/promises";
+import { copyFile, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { hash } from "argon2";
+import { avatarIds } from "@colen/shared";
 import { enrichWorkspace } from "./seed/workspace";
 import { expandDirectory } from "./seed/directory";
 import { refreshDemoPeople } from "./seed/refresh-people";
 import { JsonStore, persist } from "./jsonStore";
-import { validate } from "./schema";
+import { validate, type Db } from "./schema";
 import { seed } from "./seed";
-import { avatarIds } from "@colen/shared";
 import { migrateWorkflows } from "./migrate-workflows";
-const read = async (path: string) =>
-  validate(migrateWorkflows(JSON.parse(await readFile(path, "utf8"))).data);
-export async function maintain(dir: string, args: string[]) {
-  const [command, ...flags] = args;
-  if (command === "assign-avatars") {
-    const store = await JsonStore.load(dir);
-    const plan = store.read((db) => {
-      const entities = [...db.projects, ...db.teams];
-      return {
-        changed: entities.reduce(
-          (count, entity, index) =>
-            count +
-            Number(entity.avatarId !== avatarIds[index % avatarIds.length]),
-          0,
-        ),
-        projects: db.projects.length,
-        teams: db.teams.length,
-        uniqueAvatarIds: new Set(entities.map((entity) => entity.avatarId))
-          .size,
-      };
-    });
-    if (!plan.changed)
-      return {
-        ...plan,
-        revision: store.read((db) => db.revision),
-        backup: undefined,
-      };
-    const backup = await store.backup();
-    const result = await store.write((db) => {
-      const actor = db.users.find(
-        (user) => user.role === "ADMIN" && !user.disabledAt,
-      );
-      if (!actor) throw Error("An active administrator is required");
-      let changed = 0;
-      const at = new Date().toISOString();
-      const requestId = "maintenance:assign-avatars";
-      for (const [index, project] of db.projects.entries()) {
-        const avatarId = avatarIds[index % avatarIds.length];
-        if (project.avatarId === avatarId) continue;
-        const before = structuredClone(project);
-        project.avatarId = avatarId;
-        db.auditLogs.push({
-          id: randomUUID(),
-          actorId: actor.id,
-          projectId: project.id,
-          projectTeamId: null,
-          action: "project.updated",
-          entityType: "project",
-          entityId: project.id,
-          before,
-          after: structuredClone(project),
-          at,
-          requestId,
-        });
-        changed++;
-      }
-      for (const [index, team] of db.teams.entries()) {
-        const avatarId =
-          avatarIds[(db.projects.length + index) % avatarIds.length];
-        if (team.avatarId === avatarId) continue;
-        const before = structuredClone(team);
-        team.avatarId = avatarId;
-        db.auditLogs.push({
-          id: randomUUID(),
-          actorId: actor.id,
-          projectId: null,
-          projectTeamId: null,
-          action: "team.updated",
-          entityType: "team",
-          entityId: team.id,
-          before,
-          after: structuredClone(team),
-          at,
-          requestId,
-        });
-        changed++;
-      }
-      const entities = [...db.projects, ...db.teams];
-      return {
-        changed,
-        revision: db.revision,
-        projects: db.projects.length,
-        teams: db.teams.length,
-        uniqueAvatarIds: new Set(entities.map((entity) => entity.avatarId))
-          .size,
-      };
-    });
-    return { ...result, backup };
-  }
-  if (command === "refresh-demo-people") {
-    const store = await JsonStore.load(dir);
-    const counts = store.read(refreshDemoPeople);
-    if (!flags.includes("--apply") || (!counts.names && !counts.titles))
-      return {
-        ...counts,
-        backup: undefined,
-        revision: store.read((db) => db.revision),
-      };
-    const backup = await store.backup();
-    return store.write((db) => ({
-      backup,
-      revision: db.revision,
-      ...refreshDemoPeople(db),
-    }));
-  }
-  if (command === "enrich-demo") {
-    const store = await JsonStore.load(dir);
-    const backup = await store.backup();
-    return store.write((db) => ({
-      backup,
-      revision: db.revision,
-      ...enrichWorkspace(db),
-    }));
-  }
-  if (command === "expand-directory") {
-    const store = await JsonStore.load(dir);
-    const backup = await store.backup();
-    const passwordHash = await hash("ColenDemo!24");
-    return store.write((db) => {
-      expandDirectory(db, passwordHash);
-      return {
-        backup,
-        revision: db.revision,
-        users: db.users.length,
-        teams: db.teams.length,
-      };
-    });
-  }
-  const file = join(dir, "db.json"),
-    folder = join(dir, "backups");
-  if (!["check", "backup", "restore", "reset", "migrate"].includes(command))
-    throw Error(
-      "Expected check, backup, restore, reset, migrate, expand-directory, enrich-demo, refresh-demo-people or assign-avatars",
-    );
-  const restoring = command === "restore";
-  if ((restoring || command === "reset") && !flags.includes("--confirm"))
-    throw Error("Stop the API first and pass --confirm");
-  if (command === "migrate") {
-    const raw: unknown = JSON.parse(await readFile(file, "utf8"));
-    const migration = migrateWorkflows(raw);
-    const current = validate(migration.data);
-    const events = typeof raw === "object" && raw !== null &&
-      "configurationEvents" in raw && Array.isArray(raw.configurationEvents)
-      ? raw.configurationEvents : [];
-    const changed = events.filter((event: unknown) =>
-      typeof event === "object" && event !== null && "key" in event,
-    ).length;
-    if ((!changed && !migration.changed) || !flags.includes("--confirm"))
-      return { migratedEvents: changed, migratedConfigurations: migration.changed, conflictingTransitions: migration.conflicts, revision: current.revision, backup: undefined };
-    await mkdir(folder, { recursive: true });
-    const backup = join(folder, current.revision + "-" + randomUUID() + ".json");
-    await copyFile(file, backup);
-    current.revision++;
-    await persist(dir, current);
-    return { migratedEvents: changed, migratedConfigurations: migration.changed, conflictingTransitions: migration.conflicts, revision: current.revision, backup };
-  }
-  const current = restoring ? undefined : await read(file);
-  if (current && command === "check") {
-    // Schema v1 is the initial release. Reject unknown versions before writing.
-    return {
-      schemaVersion: current.schemaVersion,
-      revision: current.revision,
-      tasks: current.tasks.length,
-      projects: current.projects.length,
-    };
-  }
-  const next = restoring
-    ? await read(flags[0])
-    : command === "reset"
-      ? validate(await seed())
-      : undefined;
+
+type Result = {
+  revision?: number;
+  backup?: string;
+  [detail: string]: unknown;
+};
+type Command = (dir: string, flags: string[]) => Promise<Result>;
+
+const databaseFile = (dir: string) => join(dir, "db.json");
+const readJson = async (path: string): Promise<unknown> =>
+  JSON.parse(await readFile(path, "utf8"));
+const readDatabase = async (path: string) =>
+  validate(migrateWorkflows(await readJson(path)).data);
+
+async function backupFile(dir: string, label: number | "pre-restore") {
+  const folder = join(dir, "backups");
   await mkdir(folder, { recursive: true });
-  let backup: string | undefined;
-  try {
-    await stat(file);
-    backup = join(
-      folder,
-      (current?.revision ?? "pre-restore") + "-" + randomUUID() + ".json",
+  const backup = join(folder, label + "-" + randomUUID() + ".json");
+  await copyFile(databaseFile(dir), backup);
+  return backup;
+}
+
+function requireConfirmation(flags: string[]) {
+  if (!flags.includes("--confirm"))
+    throw Error("Stop the API first and pass --confirm");
+}
+
+async function replaceDatabase(dir: string, next: Db, backup?: string) {
+  next.sessions = [];
+  await persist(dir, next);
+  return { backup, revision: next.revision, tasks: next.tasks.length };
+}
+
+/** Pairs every project and team with the avatar its position should have. */
+function avatarPlan(db: Db) {
+  const entities = [
+    ...db.projects.map((entity) => ({ kind: "project" as const, entity })),
+    ...db.teams.map((entity) => ({ kind: "team" as const, entity })),
+  ];
+  return entities
+    .map((item, index) => ({
+      ...item,
+      avatarId: avatarIds[index % avatarIds.length],
+    }))
+    .filter(({ entity, avatarId }) => entity.avatarId !== avatarId);
+}
+
+function avatarSummary(db: Db, changed: number) {
+  return {
+    changed,
+    revision: db.revision,
+    projects: db.projects.length,
+    teams: db.teams.length,
+    uniqueAvatarIds: new Set(
+      [...db.projects, ...db.teams].map((entity) => entity.avatarId),
+    ).size,
+  };
+}
+
+const assignAvatars: Command = async (dir) => {
+  const store = await JsonStore.load(dir);
+  const current = store.read((db) => avatarSummary(db, avatarPlan(db).length));
+  if (!current.changed) return { ...current, backup: undefined };
+  const backup = await store.backup();
+  const result = await store.write((db) => {
+    const actor = db.users.find(
+      (user) => user.role === "ADMIN" && !user.disabledAt,
     );
-    await copyFile(file, backup);
+    if (!actor) throw Error("An active administrator is required");
+    const at = new Date().toISOString();
+    const plan = avatarPlan(db);
+    for (const { kind, entity, avatarId } of plan) {
+      const before = { ...entity };
+      entity.avatarId = avatarId;
+      db.auditLogs.push({
+        id: randomUUID(),
+        actorId: actor.id,
+        projectId: kind === "project" ? entity.id : null,
+        projectTeamId: null,
+        action: kind + ".updated",
+        entityType: kind,
+        entityId: entity.id,
+        before,
+        after: { ...entity },
+        at,
+        requestId: "maintenance:assign-avatars",
+      });
+    }
+    return avatarSummary(db, plan.length);
+  });
+  return { ...result, backup };
+};
+
+const refreshPeople: Command = async (dir, flags) => {
+  const store = await JsonStore.load(dir);
+  // The refresh mutates its input, so the dry run works on a private copy.
+  const preview = store.read((db) => ({
+    revision: db.revision,
+    ...refreshDemoPeople(structuredClone(db)),
+  }));
+  if (!flags.includes("--apply") || (!preview.names && !preview.titles))
+    return { ...preview, backup: undefined };
+  const backup = await store.backup();
+  return store.write((db) => ({
+    backup,
+    revision: db.revision,
+    ...refreshDemoPeople(db),
+  }));
+};
+
+const enrichDemo: Command = async (dir) => {
+  const store = await JsonStore.load(dir);
+  const backup = await store.backup();
+  return store.write((db) => ({
+    backup,
+    revision: db.revision,
+    ...enrichWorkspace(db),
+  }));
+};
+
+const expandDemoDirectory: Command = async (dir) => {
+  const store = await JsonStore.load(dir);
+  const backup = await store.backup();
+  const passwordHash = await hash("ColenDemo!24");
+  return store.write((db) => {
+    expandDirectory(db, passwordHash);
+    return {
+      backup,
+      revision: db.revision,
+      users: db.users.length,
+      teams: db.teams.length,
+    };
+  });
+};
+
+const check: Command = async (dir) => {
+  const db = await readDatabase(databaseFile(dir));
+  return {
+    schemaVersion: db.schemaVersion,
+    revision: db.revision,
+    tasks: db.tasks.length,
+    projects: db.projects.length,
+  };
+};
+
+function countLegacyEvents(raw: unknown) {
+  if (
+    typeof raw !== "object" ||
+    raw === null ||
+    !("configurationEvents" in raw) ||
+    !Array.isArray(raw.configurationEvents)
+  )
+    return 0;
+  return raw.configurationEvents.filter(
+    (event: unknown) =>
+      typeof event === "object" && event !== null && "key" in event,
+  ).length;
+}
+
+const migrate: Command = async (dir, flags) => {
+  const raw = await readJson(databaseFile(dir));
+  const migration = migrateWorkflows(raw);
+  const db = validate(migration.data);
+  const migratedEvents = countLegacyEvents(raw);
+  const pending = migratedEvents > 0 || migration.changed > 0;
+  let backup: string | undefined;
+  if (pending && flags.includes("--confirm")) {
+    backup = await backupFile(dir, db.revision);
+    db.revision++;
+    await persist(dir, db);
+  }
+  return {
+    schemaVersion: db.schemaVersion,
+    migratedEvents,
+    migratedConfigurations: migration.changed,
+    revision: db.revision,
+    backup,
+  };
+};
+
+const backup: Command = async (dir) => {
+  const db = await readDatabase(databaseFile(dir));
+  return { backup: await backupFile(dir, db.revision) };
+};
+
+const restore: Command = async (dir, flags) => {
+  requireConfirmation(flags);
+  const next = await readDatabase(flags[0]);
+  let saved: string | undefined;
+  try {
+    // The current file may be damaged, so it is copied without being parsed.
+    saved = await backupFile(dir, "pre-restore");
   } catch (error) {
-    if (
-      !restoring ||
-      backup ||
-      (error as NodeJS.ErrnoException).code !== "ENOENT"
-    )
-      throw error;
+    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
   }
-  if (next) {
-    next.sessions = [];
-    await persist(dir, next);
-    return { backup, revision: next.revision, tasks: next.tasks.length };
-  }
-  return { backup };
+  return replaceDatabase(dir, next, saved);
+};
+
+const reset: Command = async (dir, flags) => {
+  requireConfirmation(flags);
+  const current = await readDatabase(databaseFile(dir));
+  const next = validate(await seed());
+  return replaceDatabase(dir, next, await backupFile(dir, current.revision));
+};
+
+const commands = new Map<string, Command>([
+  ["check", check],
+  ["backup", backup],
+  ["restore", restore],
+  ["reset", reset],
+  ["migrate", migrate],
+  ["expand-directory", expandDemoDirectory],
+  ["enrich-demo", enrichDemo],
+  ["refresh-demo-people", refreshPeople],
+  ["assign-avatars", assignAvatars],
+]);
+
+export async function maintain(dir: string, [name, ...flags]: string[]) {
+  const command = commands.get(name);
+  if (!command) throw Error("Expected one of: " + [...commands.keys()].join(", "));
+  return command(dir, flags);
 }

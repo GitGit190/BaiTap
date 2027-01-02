@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import type { SessionProfile, TaskConfiguration } from "@colen/shared";
+import { newFormField, newTaskForm, type SessionProfile, type TaskConfiguration } from "@colen/shared";
 
 test("configures a workflow and uses its form on the board", async ({
   page,
@@ -43,10 +43,16 @@ test("configures a workflow and uses its form on the board", async ({
     visibleWhen: null,
     requiredWhen: null,
   });
-  config.types[0].form = [
-    { id: "details", name: "Details", rows: [["severity"]] },
-  ];
-  config.workflow.transitions.find(
+  const form = newTaskForm("report", "Severity report", config.types[0].id);
+  form.fields.push({ ...newFormField("severity"), required: true });
+  form.layout.push({ kind: "group", id: "details", name: "Details", rows: [["severity"]] });
+  config.forms.push(form);
+  config.types.push({
+    ...structuredClone(config.types[0]),
+    id: "bug",
+    name: "Bug",
+  });
+  config.types[0].workflow.transitions.find(
     (e) => e.from === "TODO" && e.to === "DONE",
   )!.requiredFieldIds = ["severity"];
   const saved = await page.request.put(path + "/configuration/draft", {
@@ -64,7 +70,7 @@ test("configures a workflow and uses its form on the board", async ({
     {
       headers,
       data: {
-        title: "Existing configured task",
+        title: "Existing configured task", description: "Summary",
         typeId: config.types[0].id,
         values: { severity: "High" },
       },
@@ -102,7 +108,7 @@ test("configures a workflow and uses its form on the board", async ({
     page
       .locator("[data-sonner-toast]")
       .filter({ hasText: "Biểu mẫu bị ảnh hưởng" }),
-  ).toContainText(config.types[0].name);
+  ).toContainText("Severity report");
   await fields
     .getByRole("textbox", { name: "Tên", exact: true })
     .press("Escape");
@@ -142,10 +148,8 @@ test("configures a workflow and uses its form on the board", async ({
   await expect(
     types.getByRole("button", { name: "Tên · Temporary type" }),
   ).toHaveCSS("color", "rgb(37, 99, 235)");
-  await fields
-    .getByRole("button", { name: "Thuộc tính trường · Temporary field" })
-    .click();
-  await fields.getByRole("button", { name: "Xóa", exact: true }).click();
+  await fields.getByRole("button", { name: "Xóa · Temporary field" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Xóa", exact: true }).click();
   await types.getByRole("button", { name: "Xóa · Temporary type" }).click();
   await page
     .getByRole("alertdialog")
@@ -165,17 +169,19 @@ test("configures a workflow and uses its form on the board", async ({
   await page.mouse.up();
   await expect
     .poll(async () => {
-      const response = await page.request.get(path + "/configuration");
-      return (await response.json()).config.workflow.positions.TODO;
+      const response = await page.request.get(path + "/configuration/draft");
+      return (await response.json()).config.types[0].workflow.positions.TODO;
     })
-    .not.toEqual(config.workflow.positions.TODO);
+    .not.toEqual(config.types[0].workflow.positions.TODO);
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(page.locator(".react-flow__node").first()).toBeVisible();
   await page.goto(`/projects/FLOWTEST/teams/${teamId}/board`);
   await page
     .getByRole("button", { name: "Tạo công việc", exact: true })
     .click();
-  await page.getByLabel("Tiêu đề", { exact: true }).fill("Configured task");
+  await page.getByRole("textbox", { name: "Tiêu đề *" }).fill("Configured task");
+  await page.getByRole("textbox", { name: "Tóm tắt *" }).click();
+  await page.keyboard.type("Summary");
   await page.getByLabel("Severity *", { exact: true }).fill("High");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await expect(
@@ -195,4 +201,13 @@ test("configures a workflow and uses its form on the board", async ({
   await expect(
     page.getByRole("combobox", { name: "Trạng thái", exact: true }),
   ).toContainText("Done");
+  const typeSelector = page.getByRole("combobox", { name: "Loại công việc", exact: true });
+  await expect(typeSelector).toContainText("Task");
+  await expect(page.getByRole("heading", { name: "Giá trị tùy chỉnh" })).toHaveCount(0);
+  await typeSelector.click();
+  await page.getByRole("option", { name: "Bug", exact: true }).click();
+  await expect(typeSelector).toContainText("Bug");
+  await typeSelector.click();
+  await page.getByRole("option", { name: "Task", exact: true }).click();
+  await expect(typeSelector).toContainText("Task");
 });

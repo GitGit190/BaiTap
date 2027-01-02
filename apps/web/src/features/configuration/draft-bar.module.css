@@ -1,0 +1,101 @@
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-overlay);
+  background: var(--color-surface-raised);
+}
+.bar[data-draft="true"] {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 6;
+  border-color: var(--color-action-primary);
+  box-shadow: var(--shadow-floating);
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  flex: none;
+  border-radius: 999px;
+  background: var(--color-status-done-surface);
+  color: var(--color-status-done-text);
+}
+.bar[data-draft="true"] .icon {
+  background: var(--color-surface-selected);
+  color: var(--color-accent-strong);
+}
+:root[data-theme="dark"] .bar[data-draft="true"] .icon {
+  color: var(--color-action-primary);
+}
+.text {
+  display: grid;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+.text strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.text span {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}
+.issues {
+  flex-basis: 100%;
+  padding-inline-start: 1.25rem;
+  color: var(--color-danger);
+  font-size: 0.8125rem;
+  list-style: disc;
+}
+:root[data-theme="dark"] .issues {
+  color: var(--color-action-primary);
+}
+.changes {
+  display: grid;
+  gap: 0.375rem;
+  max-height: 14rem;
+  overflow: auto;
+  font-size: 0.875rem;
+}
+.changes span {
+  display: inline-block;
+  min-width: 3.5rem;
+  margin-inline-end: 0.5rem;
+  padding: 0 0.5rem;
+  border-radius: 999px;
+  background: var(--color-status-in-progress-surface);
+  color: var(--color-status-in-progress-text);
+  font-size: 0.75rem;
+  text-align: center;
+}
+.changes span[data-action="added"] {
+  background: var(--color-status-done-surface);
+  color: var(--color-status-done-text);
+}
+.changes span[data-action="removed"] {
+  background: var(--color-status-todo-surface);
+  color: var(--color-status-todo-text);
+}
+.warning {
+  padding: 0.625rem 0.75rem;
+  border-inline-start: 3px solid var(--color-warning);
+  border-radius: var(--radius-control);
+  background: var(--color-surface-hover);
+  font-size: 0.875rem;
+}
+.warning ul {
+  max-height: 7rem;
+  overflow: auto;
+  padding-inline-start: 1.25rem;
+  list-style: disc;
+}
+@media (max-width: 760px) {
+  .bar[data-draft="true"] {
+    position: static;
+  }
+}

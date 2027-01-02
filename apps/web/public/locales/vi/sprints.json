@@ -25,6 +25,16 @@
   "empty": "Chưa có sprint bắt đầu",
   "add": "Đưa vào sprint",
   "remove": "Trả về Backlog",
-  "addBacklogToSprint": "Thêm vào sprint"
-
+  "addBacklogToSprint": "Thêm vào sprint",
+  "backlogEmpty": "Backlog đang trống. Công việc chưa gắn sprint sẽ nằm ở đây.",
+  "none": "Chưa có sprint nào",
+  "daysLeft": "Còn {n} ngày",
+  "endsToday": "Kết thúc hôm nay",
+  "daysOverdue": "Quá hạn {n} ngày",
+  "duration": "{n} ngày",
+  "schedule": "Thời gian",
+  "ranFor": "Đã chạy",
+  "remaining": "Còn lại",
+  "returned": "Trả về Backlog",
+  "total": "Tổng công việc"
 }

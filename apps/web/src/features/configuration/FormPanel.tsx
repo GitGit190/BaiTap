@@ -2,44 +2,42 @@
 import { useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { FileTextIcon } from "@radix-ui/react-icons";
-import { type ConfigTaskType } from "@colen/shared";
+import { newTaskForm } from "@colen/shared";
 import { Modal } from "@/components/ui/Modal";
 import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
-import { TaskTypeIcon } from "./TaskTypeIcon";
+import { typeOptions } from "./TaskTypeIcon";
 import { FormCanvas } from "./FormCanvas";
 import { FormLibrary } from "./FormLibrary";
 
+const BLANK = "__blank";
+
 export function FormPanel() {
-  const { config, update, savingTypeIds } = useConfigurationEditor();
+  const { config, update, savingFormIds } = useConfigurationEditor();
   const router = useRouter();
   const pathname = usePathname();
   const params = useSearchParams();
-  const selected = config.types.find((type) => type.id === params.get("form"));
+  const selected = config.forms.find((form) => form.id === params.get("form"));
   const [creating, setCreating] = useState(false);
   const open = (id: string) => router.push(pathname + "?form=" + encodeURIComponent(id));
-  const back = () => router.push(pathname);
 
-  if (selected) return <FormCanvas key={selected.id} type={selected} onBack={back} />;
+  if (selected) return <FormCanvas key={selected.id} form={selected} onBack={() => router.push(pathname)} />;
 
   return (
     <>
-      <FormLibrary types={config.types} savingTypeIds={savingTypeIds} open={open} create={() => setCreating(true)} />
+      <FormLibrary forms={config.forms} types={config.types} savingFormIds={savingFormIds}
+        open={open} create={() => setCreating(true)} />
       {creating && (
         <CreateForm
-          types={config.types}
+          initialTypeId={params.get("type")}
           close={() => setCreating(false)}
-          create={(name, source) => {
+          create={(typeId, name, sourceId) => {
             const id = newId();
-            const original = config.types.find((type) => type.id === source);
+            const source = config.forms.find((form) => form.id === sourceId);
             update((draft) => {
-              draft.types.push({
-                id,
-                name,
-                icon: original?.icon ?? "checkCircled",
-                color: original?.color,
-                form: original ? structuredClone(original.form) : [{ id: newId(), name: "", rows: [] }],
-              });
+              draft.forms.push(source
+                ? { ...structuredClone(source), id, name, typeId }
+                : newTaskForm(id, name, typeId));
             });
             setCreating(false);
             open(id);
@@ -50,39 +48,52 @@ export function FormPanel() {
   );
 }
 
-function CreateForm({
-  types,
-  close,
-  create,
-}: {
-  types: ConfigTaskType[];
+function CreateForm({ initialTypeId, close, create }: {
+  initialTypeId: string | null;
   close: () => void;
-  create: (name: string, source: string) => void;
+  create: (typeId: string, name: string, sourceId: string) => void;
 }) {
-  const { t } = useConfigurationEditor();
+  const { t, config } = useConfigurationEditor();
+  const [typeId, setTypeId] = useState(
+    (config.types.find((type) => type.id === initialTypeId) ?? config.types[0]).id,
+  );
   const [name, setName] = useState("");
-  const [source, setSource] = useState("__blank");
+  const [source, setSource] = useState(BLANK);
   const [error, setError] = useState(false);
   return (
     <Modal title={t("createForm")} close={close}>
       <form className="stack" onSubmit={(event) => {
         event.preventDefault();
-        if (!name.trim() || types.some((type) => type.name.toLowerCase() === name.trim().toLowerCase())) {
+        const next = name.trim();
+        const taken = config.forms.some((form) =>
+          form.typeId === typeId && form.name.toLowerCase() === next.toLowerCase());
+        if (!next || taken) {
           setError(true);
           return;
         }
-        create(name.trim(), source);
+        create(typeId, next, source);
       }}>
         <p>{t("formTypeNotice")}</p>
-        <label>{t("formTypeName")}<input autoFocus maxLength={100} value={name} onChange={(event) => {
+        <div className="stack gap-1!">
+          <span>{t("types")}</span>
+          <Choice label={t("types")} externalLabel value={typeId} options={typeOptions(config.types)}
+            onChange={(value) => {
+              setTypeId(value);
+              setError(false);
+            }} />
+        </div>
+        <label>{t("formName")}<input autoFocus maxLength={100} value={name} onChange={(event) => {
           setName(event.target.value);
           setError(false);
         }} /></label>
         {error && <p role="alert">{t("formNameInvalid")}</p>}
-        <Choice label={t("startingLayout")} value={source} options={[
-          { value: "__blank", label: t("blankForm"), icon: <FileTextIcon /> },
-          ...types.map((type) => ({ value: type.id, label: type.name, icon: <TaskTypeIcon icon={type.icon} /> })),
-        ]} onChange={setSource} />
+        <div className="stack gap-1!">
+          <span>{t("startingLayout")}</span>
+          <Choice label={t("startingLayout")} externalLabel value={source} options={[
+            { value: BLANK, label: t("blankForm"), icon: <FileTextIcon /> },
+            ...config.forms.map((form) => ({ value: form.id, label: form.name, icon: <FileTextIcon /> })),
+          ]} onChange={setSource} />
+        </div>
         <button className="primary" type="submit">{t("create")}</button>
       </form>
     </Modal>

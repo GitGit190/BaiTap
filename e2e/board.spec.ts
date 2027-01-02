@@ -1,4 +1,5 @@
 import { test, expect, type Page, type Route } from "@playwright/test";
+import { fillSeededAccount } from "./member";
 async function board(page: Page, admin = false) {
   await page.goto("/login");
   await page
@@ -7,6 +8,7 @@ async function board(page: Page, admin = false) {
       exact: true,
     })
     .click({ timeout: 30000 });
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await page
     .getByRole("link", { name: "Colen Workspace", exact: true })
@@ -14,7 +16,9 @@ async function board(page: Page, admin = false) {
   await page.getByRole("link", { name: "Bảng công việc" }).click();
   await page.waitForURL("**/board");
   const team = page.getByRole("combobox", { name: "Nhóm", exact: true });
-  if ((await team.textContent()) !== "Web") {
+  // A person with one team sees its name instead of a list.
+  await expect(page.locator(".board-toolbar").or(team).first()).toBeVisible({ timeout: 60000 });
+  if ((await team.count()) && (await team.textContent()) !== "Web") {
     await team.click();
     await page.getByRole("option", { name: "Web", exact: true }).click();
   }
@@ -23,7 +27,8 @@ async function board(page: Page, admin = false) {
 test("T18 T20 keeps successful parallel drops and dims future sprints", async ({
   page,
 }) => {
-  await page.setViewportSize({ width: 1600, height: 950 });
+  // Tall enough to keep every card and lane heading on screen while dragging.
+  await page.setViewportSize({ width: 1600, height: 4000 });
   await board(page);
   await expect(page.locator('[data-code="COL-17"]')).toContainText(
     "Còn 2 sprint",
@@ -46,7 +51,7 @@ test("T18 T20 keeps successful parallel drops and dims future sprints", async ({
     await expect(
       lane("IN_PROGRESS").locator('[data-code="COL-' + n + '"]'),
     ).toHaveCount(1);
-    await expect(card(n).locator(".handle")).toBeDisabled();
+    await expect(card(n)).toHaveAttribute("aria-busy", "true");
   }
   await expect.poll(() => held.length).toBe(3);
   await held[2].continue();
@@ -57,7 +62,7 @@ test("T18 T20 keeps successful parallel drops and dims future sprints", async ({
   await expect(card(11)).toHaveAttribute("aria-busy", "false");
   await page.getByRole("link", { name: "Danh sách" }).click();
   for (const n of [11, 12, 13]) {
-    const search = page.getByRole("searchbox");
+    const search = page.getByRole("textbox", { name: "Tìm theo mã hoặc tiêu đề" });
     await search.fill("COL-" + n);
     await search.press("Enter");
     await expect(
@@ -73,7 +78,7 @@ test("T24 keeps local scrolling and working task drawers at responsive widths", 
   await board(page);
   const heading = page.locator("h1");
   await expect(page.locator(".ticket .priority svg")).toHaveCount(25);
-  await expect(page.locator(".lane h2").first()).toHaveCSS("font-size", "14px");
+  await expect(page.locator(".lane h2").first()).toHaveCSS("font-size", "13px");
   await expect(page.locator(".ticket code").first()).toHaveCSS(
     "font-family",
     /Geist Mono/,
@@ -187,14 +192,25 @@ test("T16 T23 Admin closes a sprint and reads a frozen chart", async ({
   page,
 }) => {
   await board(page, true);
+  const backlogResponse = page.waitForResponse(
+    (response) => response.url().endsWith("/backlog") && response.ok(),
+  );
   await page.getByRole("link", { name: "Backlog" }).click();
-  await expect(page.locator(".task-link")).toHaveCount(25);
+  const backlog: { code: string }[] = await (await backlogResponse).json();
+  const rows = page.locator(".backlog-row");
+  await expect(rows).toHaveCount(backlog.length);
+  await page.getByRole("searchbox").fill(backlog[0].code);
+  await expect(rows).toHaveCount(1);
+  await expect(rows).toContainText(backlog[0].code);
   await page.getByRole("link", { name: "Sprint", exact: true }).click();
-  await page.getByRole("button", { name: "Kết thúc sprint" }).click();
+  const webSprints = page
+    .locator(".sprint-card")
+    .filter({ has: page.getByText("Web", { exact: true }) });
+  await webSprints.getByRole("button", { name: "Kết thúc sprint" }).click();
   await expect(page.getByRole("dialog")).toContainText("sẽ trở về Backlog");
   await page.getByRole("button", { name: "Xác nhận" }).click();
   await expect(
-    page.getByRole("button", { name: "Bắt đầu" }).first(),
+    webSprints.getByRole("button", { name: "Bắt đầu" }).first(),
   ).toBeEnabled();
   await page.getByRole("link", { name: "Báo cáo" }).click();
   await expect(
@@ -207,8 +223,7 @@ test("T16 T23 Admin closes a sprint and reads a frozen chart", async ({
   const progress = await page.getByRole("progressbar").getAttribute("value");
   await page.getByRole("combobox", { name: "Ngôn ngữ" }).click();
   await page.getByRole("option", { name: "EN" }).click();
-  await page.getByRole("combobox", { name: "Appearance" }).click();
-  await page.getByRole("option", { name: "Dark" }).click();
+  await page.getByRole("switch", { name: "Dark mode" }).click();
   const chart = page.getByRole("img", { name: "Done at end of day" });
   await expect(chart.locator("svg")).toBeVisible();
   await expect(page.getByRole("progressbar")).toHaveAttribute(

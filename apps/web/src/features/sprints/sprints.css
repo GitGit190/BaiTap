@@ -5,6 +5,10 @@
   white-space: nowrap;
 }
 
+.sprint-task-table .list-identity {
+  @apply flex min-w-0 items-center gap-1.5;
+}
+
 .sprint-overdue {
   @apply inline-flex shrink-0 items-center gap-inline rounded-full bg-warning text-on-primary;
   padding: 2px 8px;
@@ -32,4 +36,163 @@
 
 .sprint-progress progress::-moz-progress-bar {
   @apply rounded-full bg-action-primary;
+}
+
+.sprint-team,
+.sprint-dates {
+  @apply inline-flex min-w-0 items-center gap-1.5;
+  font: var(--font-weight-regular) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
+
+.sprint-team {
+  @apply text-text-secondary;
+}
+
+.sprint-dates {
+  @apply text-text-muted tabular-nums;
+}
+
+.sprint-team > svg,
+.sprint-dates > svg {
+  @apply shrink-0;
+}
+
+.project-card.sprint-card {
+  @apply grid items-center gap-x-6 gap-y-3 px-4 py-3;
+  grid-template-columns: minmax(0, 1fr) auto;
+  transition: border-color var(--duration-feedback);
+}
+
+.project-card.sprint-card:hover {
+  border-color: var(--color-border-control);
+}
+
+.project-card.sprint-card[data-state="ACTIVE"] {
+  @apply gap-y-4 p-inset-panel;
+}
+
+.sprint-card-main {
+  @apply grid min-w-0 gap-1.5;
+}
+
+.sprint-card-title,
+.sprint-card-meta,
+.report-heading {
+  @apply flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1;
+}
+
+.canvas .sprint-card h2 {
+  @apply min-w-0;
+  font: var(--font-weight-semibold) var(--text-size-14)/var(--leading-type-20)
+    var(--font-sans);
+}
+
+.canvas .sprint-card[data-state="ACTIVE"] h2 {
+  font-size: var(--text-size-18);
+  line-height: var(--leading-type-24);
+}
+
+.sprint-card h2 button {
+  @apply text-left wrap-anywhere;
+}
+
+.sprint-card h2 button:hover {
+  @apply text-accent-strong underline;
+}
+
+.sprint-card-actions {
+  @apply flex items-center justify-end gap-related;
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.sprint-card-progress {
+  @apply min-w-0;
+  grid-column: 1 / -1;
+}
+
+.report-overview {
+  @apply grid gap-5 p-inset-panel;
+}
+
+.report-stats {
+  @apply grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4;
+}
+
+.report-stats > div {
+  @apply grid content-start gap-1;
+}
+
+.report-stats dt {
+  @apply text-text-muted;
+  font: var(--font-weight-regular) var(--text-size-12)/var(--leading-type-16)
+    var(--font-sans);
+}
+
+.report-stats dd {
+  font: var(--font-weight-semibold) var(--text-size-24)/var(--leading-type-32)
+    var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.report-daily {
+  @apply grid gap-4 p-inset-panel;
+}
+
+.canvas .report-daily h2 {
+  font-size: var(--text-size-16);
+  line-height: var(--leading-type-24);
+}
+
+.report-chart {
+  @apply grid min-w-0 content-start gap-3;
+}
+
+.report-data > summary {
+  @apply w-fit font-medium text-text-secondary;
+}
+
+.report-table {
+  @apply mt-3 max-h-96 overflow-auto;
+}
+
+.report-table th {
+  @apply sticky top-0 bg-surface-raised font-medium text-text-muted;
+}
+
+@media (width >= 768px) {
+  .project-card.sprint-card[data-state="COMPLETED"] {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+
+  .sprint-card[data-state="COMPLETED"] .sprint-card-progress {
+    grid-column: 2;
+  }
+}
+
+@media (width < 768px) {
+  .sprint-card .sprint-card-actions {
+    @apply justify-start;
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  .report-stats dd {
+    font-size: var(--text-size-20);
+    line-height: var(--leading-type-28);
+  }
+}
+
+@media (width >= 1536px) {
+  .report-daily {
+    grid-template-columns: minmax(0, 1fr) 20rem;
+    @apply gap-8;
+  }
+}
+
+@media (pointer: coarse) {
+  .sprint-card h2 button {
+    @apply min-h-touch;
+  }
 }

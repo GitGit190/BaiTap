@@ -1,23 +1,28 @@
+import { isDeepStrictEqual } from "node:util";
 import { z } from "zod";
 import {
   configurationSchema,
   configurationIssues,
   legacyConfiguration,
+  compatibleStatus,
+  taskForm,
+  workflowStatusIds,
   fieldValuesSchema as valuesSchema,
 } from "@colen/shared";
-import { ensure, find, P, T, type Endpoint } from "../../hooks/authorize";
-import { record, checkSprint } from "../tasks/tasks.service";
+import { ensure, find, P, T, type Context, type Endpoint } from "../../hooks/authorize";
+import { checkSprint, record, target } from "../tasks/tasks.service";
 import {
+  configurationEntry,
   configurationFor,
+  ensureConfigurationEntry,
   publishConfiguration,
-  setValues,
+  changeValues,
   addConfigurationEvent,
   taskConfiguration,
   transitionTask,
 } from "./configuration.service";
-import { target } from "../tasks/tasks.service";
 import {
-  configurationTargetImpact, removedUsedFieldIds, usedFieldIds, usedTaskTypeIds,
+  configurationTargetImpact, draftImpact, removedUsedFieldIds, usedFieldIds, usedTaskTypeIds,
 } from "./configuration-impact";
 
 const key = z
@@ -36,7 +41,7 @@ export function configurationRoutes(route: Endpoint) {
     const project = ctx.project();
     const target = z
       .strictObject({
-        kind: z.enum(["type", "field", "status"]),
+        kind: z.enum(["type", "form", "field", "status"]),
         id: key,
       })
       .parse(ctx.req.query);
@@ -44,124 +49,70 @@ export function configurationRoutes(route: Endpoint) {
   });
   route("GET", P + "/configuration", (ctx) => {
     const project = ctx.project(ctx.params.projectId, "VIEW_TASK");
-    const entry = ctx.db.projectConfigurations?.find(
-      (item) => item.projectId === project.id,
-    );
+    const entry = configurationEntry(ctx.db, project.id);
     return {
       revision: entry?.activeRevision ?? null,
       config: configurationFor(ctx.db, project.id),
     };
   });
-  route("GET", P + "/configuration/draft", (ctx) => {
-    ctx.admin();
-    const project = ctx.project();
-    const entry = ctx.db.projectConfigurations?.find(
-      (item) => item.projectId === project.id,
-    );
+  const draftView = (ctx: Context, projectId: string) => {
+    const entry = configurationEntry(ctx.db, projectId);
+    const config =
+      entry?.draft ?? configurationFor(ctx.db, projectId) ?? legacyConfiguration();
     return {
       version: entry?.version ?? 0,
       revision: entry?.activeRevision ?? null,
-      config:
-        entry?.draft ??
-        configurationFor(ctx.db, project.id) ??
-        legacyConfiguration(),
+      config,
       hasDraft: !!entry?.draft,
-      usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
-      usedFieldIds: usedFieldIds(ctx.db, project.id),
+      usedTypeIds: usedTaskTypeIds(ctx.db, projectId),
+      usedFieldIds: usedFieldIds(ctx.db, projectId),
+      issues: configurationIssues(config),
     };
+  };
+  route("GET", P + "/configuration/draft", (ctx) => {
+    ctx.admin();
+    return draftView(ctx, ctx.project().id);
   });
   route("PUT", P + "/configuration/draft", (ctx) => {
     ctx.admin();
     const project = ctx.project();
-    const entries = (ctx.db.projectConfigurations ??= []);
-    let entry = entries.find((item) => item.projectId === project.id);
-    ctx.version(entry ?? { version: 0 });
+    const entry = ensureConfigurationEntry(ctx.db, project.id);
+    ctx.version(entry);
     const config = configurationSchema.parse(ctx.req.body);
     ensure(!removedUsedFieldIds(ctx.db, project.id, config).length, 409, "FIELD_IN_USE");
-    if (!entry) {
-      entry = {
-        projectId: project.id,
-        version: 0,
-        activeRevision: null,
-        draft: null,
-        revisions: [],
-      };
-      entries.push(entry);
-    }
-    entry.draft = config;
+    // Undoing every edit by hand leaves nothing to apply.
+    const unchanged = isDeepStrictEqual(config, configurationFor(ctx.db, project.id));
+    entry.draft = unchanged ? null : config;
     entry.version++;
     ctx.audit("configuration.draftSaved", project.id, null, {
       version: entry.version,
     });
-    return {
+    return draftView(ctx, project.id);
+  });
+  route("DELETE", P + "/configuration/draft", (ctx) => {
+    ctx.admin();
+    const project = ctx.project();
+    const entry = find(configurationEntry(ctx.db, project.id));
+    ctx.version(entry);
+    find(entry.draft ?? undefined);
+    entry.draft = null;
+    entry.version++;
+    ctx.audit("configuration.draftDiscarded", project.id, null, {
       version: entry.version,
-      revision: entry.activeRevision,
-      config,
-      hasDraft: true,
-      usedTypeIds: usedTaskTypeIds(ctx.db, project.id),
-      usedFieldIds: usedFieldIds(ctx.db, project.id),
-      issues: configurationIssues(config),
-    };
+    });
+    return draftView(ctx, project.id);
   });
   route("GET", P + "/configuration/impact", (ctx) => {
     ctx.admin();
     const project = ctx.project();
-    const entry = find(
-      ctx.db.projectConfigurations?.find(
-        (item) => item.projectId === project.id,
-      ),
-    );
-    const draft = find(entry.draft ?? undefined);
-    const pairs = new Set(
-      ctx.db.projectTeams
-        .filter((pair) => pair.projectId === project.id)
-        .map((pair) => pair.id),
-    );
-    const closedSprints = new Set(
-      ctx.db.sprints
-        .filter((sprint) => sprint.state === "COMPLETED")
-        .map((sprint) => sprint.id),
-    );
-    const tasks = ctx.db.tasks.filter(
-      (task) =>
-        pairs.has(task.projectTeamId) &&
-        (!task.sprintId || !closedSprints.has(task.sprintId)),
-    );
-    return {
-      issues: configurationIssues(draft),
-      taskCount: tasks.length,
-      missingTypes: [
-        ...new Set(
-          tasks
-            .filter(
-              (task) =>
-                !draft.types.some(
-                  (type) => type.id === (task.configured?.typeId ?? "task"),
-                ),
-            )
-            .map((task) => task.configured?.typeId ?? "task"),
-        ),
-      ],
-      missingStatuses: [
-        ...new Set(
-          tasks
-            .filter((task) => {
-              return !draft.statuses.some(
-                (status) => status.id === (task.configured?.statusId ?? task.status),
-              );
-            })
-            .map((task) => task.configured?.statusId ?? task.status),
-        ),
-      ],
-    };
+    const entry = find(configurationEntry(ctx.db, project.id));
+    return draftImpact(ctx.db, project.id, find(entry.draft ?? undefined));
   });
   route("POST", P + "/configuration/publish", (ctx) => {
     ctx.admin();
     ctx.project();
     const entry = find(
-      ctx.db.projectConfigurations?.find(
-        (item) => item.projectId === ctx.params.projectId,
-      ),
+      configurationEntry(ctx.db, ctx.params.projectId),
     );
     ctx.version(entry);
     const config = find(entry.draft ?? undefined);
@@ -177,7 +128,7 @@ export function configurationRoutes(route: Endpoint) {
     ctx.version(task);
     ensure(task.configured, 409, "TASK_NOT_CONFIGURED");
     const before = structuredClone(task);
-    setValues(ctx, task, valuesSchema.parse(ctx.req.body));
+    changeValues(ctx, task, valuesSchema.parse(ctx.req.body));
     record(ctx, task, before, "customFieldsUpdated");
     return task;
   });
@@ -194,15 +145,28 @@ export function configurationRoutes(route: Endpoint) {
     find(active.types.find((item) => item.id === body.typeId));
     const type = find(config.types.find((item) => item.id === body.typeId));
     const before = structuredClone(task);
-    task.configured = { ...configured, typeId: type.id };
-    setValues(ctx, task, body.values);
+    const keepsStatus = workflowStatusIds(type.workflow).includes(configured.statusId);
+    const statusId = keepsStatus ? configured.statusId : type.workflow.initialStatusId;
+    // The previous form belongs to the previous type.
+    task.configured = { ...configured, typeId: type.id, formId: undefined, statusId };
+    changeValues(ctx, task, body.values);
+    if (!keepsStatus) {
+      // The workflow of the new type has no way out of the current status.
+      ensure(ctx.can(pair.projectId, "CHANGE_STATUS"));
+      const statusOf = (id: string) => config.statuses.find((item) => item.id === id);
+      const next = find(statusOf(statusId));
+      task.status = compatibleStatus(next);
+      addConfigurationEvent(
+        ctx, task, "status", "status", statusOf(configured.statusId)?.name ?? null, next.name,
+      );
+    }
     addConfigurationEvent(
       ctx,
       task,
       "configuration",
       "type",
-      configured.typeId,
-      type.id,
+      config.types.find((item) => item.id === configured.typeId)?.name ?? configured.typeId,
+      type.name,
     );
     record(ctx, task, before, "taskTypeChanged");
     return task;
@@ -210,11 +174,16 @@ export function configurationRoutes(route: Endpoint) {
   route("GET", T + "/configuration", (ctx) => {
     const task = target(ctx);
     if (!task.configured) return null;
-    const { config, type } = taskConfiguration(ctx, task);
+    const { configured, config } = taskConfiguration(ctx, task);
     const projectId = find(
       ctx.db.projectTeams.find((pair) => pair.id === task.projectTeamId),
     ).projectId;
-    return { config, type, projectId };
+    return {
+      config,
+      form: taskForm(config, configured),
+      projectId,
+      canAssign: ctx.can(projectId, "ASSIGN_TASK"),
+    };
   });
   route("PATCH", T + "/transition", (ctx) => {
     const task = target(ctx, "CHANGE_STATUS");

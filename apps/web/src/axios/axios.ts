@@ -9,17 +9,21 @@ export type RequestOptions = {
   data?: unknown;
   params?: object;
   version?: number;
+  headers?: Record<string, string>;
 };
 export const axiosBaseQuery: BaseQueryFn<
   RequestOptions,
   unknown,
   ApiError["error"] & { status: number }
-> = async ({ version, ...options }, { signal }) => {
+> = async ({ version, headers, ...options }, { signal }) => {
   try {
     const result = await http.request({
       ...options,
       signal,
-      headers: version === undefined ? {} : { "If-Match": '"' + version + '"' },
+      headers: {
+        ...headers,
+        ...(version === undefined ? {} : { "If-Match": '"' + version + '"' }),
+      },
     });
     return { data: result.data ?? null };
   } catch (error) {

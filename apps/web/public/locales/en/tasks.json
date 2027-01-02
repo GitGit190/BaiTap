@@ -1,8 +1,9 @@
 {
+  "taskType": "Task type",
   "defaultTaskType": "Task",
   "newTask": "Create task",
   "title": "Title",
-  "description": "Description (Markdown)",
+  "description": "Description",
   "invalid": "Enter a title of 1 to 255 characters.",
   "team": "Team",
   "status": "Status",

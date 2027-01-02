@@ -1,11 +1,13 @@
 import { test, expect } from "@playwright/test";
 import type { SessionProfile, TaskCard } from "@colen/shared";
+import { fillSeededAccount } from "./member";
 
 test("project cards summarize the signed-in member's tasks by project", async ({
   page,
 }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Thành viên", exact: true }).click();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   const [profileResponse, tasksResponse] = await Promise.all([
@@ -71,6 +73,7 @@ test("the team badge stack opens one list on hover, focus and tap", async ({
   await page
     .getByRole("button", { name: "Quản trị viên", exact: true })
     .click();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/projects$/);
   const profile: SessionProfile = await (

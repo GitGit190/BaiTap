@@ -14,6 +14,11 @@ const icons = {
   LOW: ChevronDownIcon,
   LOWEST: DoubleArrowDownIcon,
 };
+export function PriorityIcon({ value }: { value: TaskCard["priority"] }) {
+  const Icon = icons[value];
+  return <Icon width={16} height={16} className={value} aria-hidden />;
+}
+
 export function Priority({ value }: { value: TaskCard["priority"] }) {
   const t = useTranslations("tasks");
   const Icon = icons[value];

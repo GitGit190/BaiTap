@@ -23,7 +23,7 @@ test("T03 T24 clears private views after permission revocation and account switc
   await page.getByRole("link", { name: "Colen Workspace" }).click();
   await page.locator(".task-link").first().click();
   await page.getByRole("button", { name: "Sửa", exact: true }).click();
-  await page.getByLabel("Tiêu đề", { exact: true }).fill("Private draft");
+  await page.getByRole("textbox", { name: "Tiêu đề *" }).fill("Private draft");
   const headers = { origin: baseURL! };
   const login = await request.post("/api/v1/auth/login", {
     headers,

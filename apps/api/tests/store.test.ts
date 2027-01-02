@@ -89,3 +89,23 @@ it("assigns the default system avatar when loading older project and team record
     await rm(dir, { recursive: true, force: true });
   }
 }, 30000);
+
+it("serves reads from an immutable snapshot that writes never touch", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "colen-snapshot-store-"));
+  try {
+    const store = await JsonStore.load(dir);
+    const before = store.read((db) => db);
+    expect(store.read((db) => db)).toBe(before);
+    expect(() => store.read((db) => (db.projects[0].name = "Leak"))).toThrow(
+      TypeError,
+    );
+    const name = before.projects[0].name;
+    await store.write((db) => (db.projects[0].name = "Renamed"));
+    expect(before.projects[0].name).toBe(name);
+    const after = store.read((db) => db);
+    expect(after.projects[0].name).toBe("Renamed");
+    expect(() => after.tasks.pop()).toThrow(TypeError);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+}, 30000);

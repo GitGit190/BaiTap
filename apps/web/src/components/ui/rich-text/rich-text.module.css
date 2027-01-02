@@ -1,0 +1,30 @@
+.editor {
+  position: relative;
+  min-width: 0;
+  min-height: 7.5rem;
+  font-weight: 400;
+}
+.editor :global(.ProseMirror) ul {
+  list-style: disc;
+}
+.editor :global(.ProseMirror) ol {
+  list-style: decimal;
+}
+/* Atlaskit expects the host page to hide its screen reader announcements. */
+.editor :global(.assistive) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 7.5rem;
+  border: 1px solid var(--color-border-control);
+  border-radius: var(--radius-control);
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+}

@@ -1,6 +1,10 @@
 import {
   fieldAccepts,
+  fieldOnAnyForm,
   fieldValueSchema,
+  priorities,
+  PRIORITY_FIELD_ID,
+  taskValues,
   type TaskRecord,
   type TaskConfiguration,
   type FieldValue,
@@ -13,6 +17,7 @@ export function configuredList(
   tasks: TaskRecord[],
   config: TaskConfiguration | null,
   query: Partial<z.infer<typeof listQuery>>,
+  users: { id: string; displayName: string }[] = [],
 ) {
   if (!query.customFieldId && !query.sortFieldId && !query.statusId)
     return tasks;
@@ -36,34 +41,46 @@ export function configuredList(
     }
     const parsed = fieldValueSchema.safeParse(raw);
     ensure(
-      parsed.success && fieldAccepts(field, parsed.data),
+      parsed.success && fieldAccepts(fieldOnAnyForm(config, field), parsed.data),
       422,
       "INVALID_CUSTOM_FILTER",
     );
     const value = parsed.data;
     result = result.filter((task) => {
-      const actual = task.configured?.values[field.id] ?? null;
+      const stored = taskValues(task)[field.id] ?? null;
+      const actual = field.type === "checkbox" ? stored === true : stored;
       switch (query.customOperator ?? "eq") {
         case "eq":
           return JSON.stringify(actual) === JSON.stringify(value);
         case "contains":
           return Array.isArray(actual)
-            ? actual.includes(String(value))
+            ? (Array.isArray(value) ? value : [String(value)]).every((item) => actual.includes(item))
             : typeof actual === "string" &&
                 actual.toLowerCase().includes(String(value).toLowerCase());
         case "gt":
-          return compare(actual, value) > 0;
+          return actual !== null && compare(actual, value) > 0;
         case "lt":
-          return compare(actual, value) < 0;
+          return actual !== null && compare(actual, value) < 0;
       }
     });
   }
   if (query.sortFieldId) {
-    find(config.fields.find((item) => item.id === query.sortFieldId));
+    const field = find(config.fields.find((item) => item.id === query.sortFieldId));
+    // People are listed by name, so they are sorted by name too.
+    const names = new Map(
+      field.type === "userPicker" ? users.map((user) => [user.id, user.displayName]) : [],
+    );
+    const sortValue = (task: TaskRecord) => {
+      const value = taskValues(task)[id] ?? null;
+      if (field.id === PRIORITY_FIELD_ID)
+        return priorities.indexOf(task.priority);
+      // An unticked checkbox reads the same as one nobody touched.
+      if (field.type === "checkbox") return value === true ? 1 : 0;
+      return typeof value === "string" ? (names.get(value) ?? value) : value;
+    };
     const id = query.sortFieldId;
     result = [...result].sort((a, b) => {
-      const x = a.configured?.values[id] ?? null,
-        y = b.configured?.values[id] ?? null;
+      const x = sortValue(a), y = sortValue(b);
       if (x === null || y === null)
         return x === y ? a.id.localeCompare(b.id) : x === null ? 1 : -1;
       return (

@@ -8,6 +8,7 @@ import {
   RadiobuttonIcon,
   TextAlignLeftIcon,
   TextIcon,
+  UploadIcon,
 } from "@radix-ui/react-icons";
 import { type CustomField } from "@colen/shared";
 import NumberIcon from "@/assets/icons/field-number.svg";
@@ -22,6 +23,7 @@ const icons = {
   select: CaretDownIcon,
   multiSelect: ListBulletIcon,
   userPicker: PersonIcon,
+  attachment: UploadIcon,
 };
 
 export function FieldTypeIcon({ type }: { type: CustomField["type"] }) {

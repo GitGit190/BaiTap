@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { GearIcon, TrashIcon } from "@radix-ui/react-icons";
+import { withoutStatus } from "@colen/shared";
 import { Choice } from "@/components/ui/Controls";
 import { useConfigurationEditor, newId } from "./ConfigurationProvider";
 import { InlineCreate } from "./InlineCreate";
@@ -84,21 +85,25 @@ export function StatusesPanel() {
                   className="secondary"
                   disabled={
                     config.statuses.length === 1 ||
-                    config.workflow.initialStatusId === status.id ||
-                    config.workflow.transitions.some((edge) => edge.from === status.id || edge.to === status.id)
+                    config.types.some((type) => type.workflow.initialStatusId === status.id)
                   }
                   onClick={() => {
                     update((draft) => {
                       draft.statuses = draft.statuses.filter(
                         (item) => item.id !== status.id,
                       );
-                      delete draft.workflow.positions[status.id];
+                      for (const type of draft.types)
+                        type.workflow = withoutStatus(type.workflow, status.id);
                     });
                     setEditing("");
                   }}
                 >
                   <TrashIcon aria-hidden="true" /> {t("remove")}
                 </button>
+                <small className="subtle">
+                  {t(config.types.some((type) => type.workflow.initialStatusId === status.id)
+                    ? "initialLocked" : "deleteStatusHint")}
+                </small>
               </div>
             )}
           </li>

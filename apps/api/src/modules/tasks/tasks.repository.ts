@@ -10,7 +10,7 @@ import {
 import { z } from "zod";
 import type { Db } from "../../database/schema";
 import { find, pageFields, person, type Context } from "../../hooks/authorize";
-import { configurationFor } from "../configuration/configuration.service";
+import { configurationFor, mayUseTransition } from "../configuration/configuration.service";
 
 export const sprintFilter = z.union([id, z.literal("backlog")]).optional();
 export const listQuery = z.strictObject({
@@ -71,10 +71,9 @@ export function card(ctx: Context, t: TaskRecord): TaskCard {
   const config = t.configured && configurationFor(ctx.db, pair.projectId, t.configured.revision);
   const configurationStatus = config?.statuses.find((item) => item.id === t.configured?.statusId);
   const type = config?.types.find((item) => item.id === t.configured?.typeId);
-  const configurationTransitions = config?.workflow.transitions.filter((edge) =>
+  const configurationTransitions = type?.workflow.transitions.filter((edge) =>
     edge.from === t.configured?.statusId &&
-    ctx.can(pair.projectId, "CHANGE_STATUS") &&
-    (edge.actor === "member" || (edge.actor === "assignee" ? t.assigneeId : t.reporterId) === ctx.user.id) &&
+    mayUseTransition(ctx, pair.projectId, t, edge) &&
     (evaluateRule(edge.condition, t.configured!.values) || edge.requiredFieldIds.length > 0),
   ).flatMap(({ id, to, requiredFieldIds }) => {
     const target = config?.statuses.find((s) => s.id === to);

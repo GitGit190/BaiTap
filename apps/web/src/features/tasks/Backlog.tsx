@@ -1,106 +1,193 @@
-import { useTranslations } from "next-intl";
+import { useState } from "react";
+import { useFormatter, useTranslations } from "next-intl";
+import {
+  CalendarIcon,
+  LayersIcon,
+  MagnifyingGlassIcon,
+} from "@radix-ui/react-icons";
+import type { Sprint, TaskCard } from "@colen/shared";
 import type { ProjectScope } from "@/layouts/Workspace";
 import { tasksApi } from "@/services/tasksApi";
 import { QueryState } from "@/components/ui/QueryState";
+import { EmptyState } from "@/components/ui/EmptyState";
+import { SearchBox } from "@/components/ui/SearchBox";
 import { Choice } from "@/components/ui/Controls";
+import { businessDate } from "@/lib/businessDate";
+import { normalizeSearchText } from "@/lib/searchText";
 import { useWrite } from "@/hooks/useWrite";
+import { TaskTypeIcon } from "../configuration/TaskTypeIcon";
+import { ListAssignee } from "./ListAssignee";
+import { Priority } from "./Priority";
+import { StatusPill } from "./Status";
 import { useDrawer } from "./TaskDrawer";
-import { Status } from "./Status";
+import "./backlog.css";
+
 export function Backlog(scope: ProjectScope) {
   const { project, projectTeamApiPath } = scope;
   const t = useTranslations("tasks"),
-    s = useTranslations("sprints"),
-    c = useTranslations("common");
-  const show = project.permissions.includes("VIEW_SPRINT");
+    s = useTranslations("sprints");
+  const canPlan =
+    project.permissions.includes("VIEW_SPRINT") &&
+    project.permissions.includes("MANAGE_SPRINT_TASKS") &&
+    !project.archivedAt;
+  const [search, setSearch] = useState("");
   const { create, drawer, open } = useDrawer(scope);
-  const { write, isLoading } = useWrite();
   const backlog = tasksApi.useBacklogQuery(projectTeamApiPath);
-  const board = tasksApi.useBoardQuery(projectTeamApiPath, { skip: !show });
-  if (backlog.error || !backlog.currentData)
+  const sprints = tasksApi.useSprintsQuery(projectTeamApiPath, {
+    skip: !canPlan,
+  });
+  const failed = [backlog, ...(canPlan ? [sprints] : [])].find(
+    (query) => query.error || !query.currentData,
+  );
+  if (failed || !backlog.currentData)
     return (
       <>
         <div className="team-toolbar">{scope.teamSelector}</div>
-        <QueryState query={backlog} />
+        <QueryState query={failed ?? backlog} />
       </>
     );
-  if (show && (board.error || !board.currentData))
-    return (
-      <>
-        <div className="team-toolbar">{scope.teamSelector}</div>
-        <QueryState query={board} />
-      </>
-    );
-  const plans = (board.currentData?.sprints ?? [])
-    .filter((x) => x.state !== "COMPLETED")
+
+  const tasks = backlog.currentData;
+  const term = normalizeSearchText(search.trim());
+  const visible = tasks.filter((task) =>
+    normalizeSearchText(task.code + " " + task.title).includes(term),
+  );
+  // The running sprint comes first, then planned ones in their set order.
+  const plans = (sprints.currentData ?? [])
+    .filter((sprint) => sprint.state !== "COMPLETED")
     .sort(
       (a, b) =>
         Number(b.state === "ACTIVE") - Number(a.state === "ACTIVE") ||
         a.position - b.position,
     );
-  const manage =
-    show &&
-    project.permissions.includes("MANAGE_SPRINT_TASKS") &&
-    !project.archivedAt;
 
-  const backlogList = plans.find(
-  (plan) => plan?.name == null
-  )
   return (
     <div className="stack">
       <div className="team-toolbar">
         {scope.teamSelector}
         {create}
       </div>
-      {[backlogList?? null].map((plan) => {
-        const rows = plan
-          ? board.currentData!.tasks.filter((r) => r.sprintId === plan.id)
-          : backlog.currentData!;
-        return (
-          <section key={plan?.id ?? "backlog"} className="panel rows">
-            <div className="row">
-              <h2>{plan?.name ?? t("backlog")}</h2>
-              {plan && <span className="subtle">{t(plan.state)}</span>}
-              <span className="subtle">{t("count", { n: rows.length })}</span>
-              <h3 className="ms-auto">{s("addBacklogToSprint")}</h3>
+      <section className="panel">
+        <div className="backlog-header">
+          <h2>{t("backlog")}</h2>
+          <span className="backlog-count">
+            {t("count", { n: tasks.length })}
+          </span>
+          {tasks.length > 0 && (
+            <div className="backlog-search">
+              <SearchBox
+                label={t("find")}
+                value={search}
+                onChange={setSearch}
+              />
             </div>
-            {!rows.length && <p className="empty">{c("empty")}</p>}
-            {rows.map((task) => (
-              <div className="row" key={task.id}>
-                <button
-                  className="task-link flex-1 min-w-40"
-                  onClick={() => open(task.id)}
-                >
-                  <code>{task.code}</code>
-                  {task.title}
-                </button>
-                <Status task={task} />
-                {manage && plans.length > 0 && (
-                  <Choice
-                    value=""
-                    disabled={isLoading}
-                    label=""
-                    options={[
-                      ...(plan ? [{ value: "none", label: s("remove") }] : []),
-                      ...plans
-                        .filter((p) => p.id !== plan?.id)
-                        .map((p) => ({ value: p.id, label: p.name })),
-                    ]}
-                    onChange={(v) =>
-                      write({
-                        method: "PATCH",
-                        url: "/tasks/" + task.id + "/sprint",
-                        version: task.version,
-                        data: { sprintId: v === "none" ? null : v },
-                      })
-                    }
-                  />
-                )}
-              </div>
+          )}
+        </div>
+        {visible.length ? (
+          <ul className="backlog-list">
+            {visible.map((task) => (
+              <BacklogRow
+                key={task.id}
+                task={task}
+                plans={plans}
+                linkAssignee={scope.admin}
+                onOpen={() => open(task.id)}
+              />
             ))}
-          </section>
-        );
-      })}
+          </ul>
+        ) : tasks.length ? (
+          <EmptyState icon={MagnifyingGlassIcon}>{t("noMatch")}</EmptyState>
+        ) : (
+          <EmptyState icon={LayersIcon}>{s("backlogEmpty")}</EmptyState>
+        )}
+      </section>
       {drawer}
     </div>
+  );
+}
+
+function BacklogRow({
+  task,
+  plans,
+  linkAssignee,
+  onOpen,
+}: {
+  task: TaskCard;
+  plans: Sprint[];
+  linkAssignee: boolean;
+  onOpen: () => void;
+}) {
+  const t = useTranslations("tasks"),
+    s = useTranslations("sprints");
+  const format = useFormatter();
+  const { write, isLoading } = useWrite();
+  const overdue =
+    !!task.dueDate && task.status !== "DONE" && task.dueDate < businessDate();
+  return (
+    <li className="backlog-row">
+      <button className="task-link backlog-title" onClick={onOpen}>
+        <span
+          className="backlog-type"
+          style={{ color: task.configurationType?.color }}
+        >
+          <TaskTypeIcon icon={task.configurationType?.icon} />
+        </span>
+        <code>{task.code}</code>
+        <span>{task.title}</span>
+      </button>
+      <div className="backlog-facts">
+        <StatusPill task={task} />
+        <Priority value={task.priority} />
+        <span
+          className="backlog-due"
+          data-overdue={overdue || undefined}
+          title={overdue ? t("overdue") : t("dueDate")}
+        >
+          {task.dueDate && (
+            <>
+              <CalendarIcon aria-hidden />
+              <span className="sr-only">
+                {t(overdue ? "overdue" : "dueDate")}
+              </span>
+              <time dateTime={task.dueDate}>
+                {format.dateTime(new Date(task.dueDate), {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </>
+          )}
+        </span>
+        <ListAssignee
+          avatarSize={20}
+          name={task.assignee?.displayName}
+          profileId={linkAssignee ? task.assigneeId : undefined}
+        />
+      </div>
+      {plans.length > 0 && (
+        <Choice
+          value=""
+          externalLabel
+          className="backlog-plan"
+          disabled={isLoading}
+          label={s("addBacklogToSprint") + " · " + task.code}
+          placeholder={s("addBacklogToSprint")}
+          options={plans.map((plan) => ({
+            value: plan.id,
+            label: plan.name + " · " + t(plan.state),
+          }))}
+          onChange={(sprintId) =>
+            write({
+              method: "PATCH",
+              url: "/tasks/" + task.id + "/sprint",
+              version: task.version,
+              data: { sprintId },
+            })
+          }
+        />
+      )}
+    </li>
   );
 }

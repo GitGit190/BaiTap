@@ -1,6 +1,7 @@
 import { expect, it } from "vitest";
-import { legacyConfiguration } from "@colen/shared";
+import { legacyConfiguration, withoutStatus } from "@colen/shared";
 import { fixture } from "./fixture";
+import { formWith } from "./forms";
 import type { Sprint } from "@colen/shared";
 
 it("rejects deleting a field in use until its references are removed", async () => {
@@ -10,22 +11,21 @@ it("rejects deleting a field in use until its references are removed", async () 
     id: "summary", name: "Summary", type: "text", options: [], defaultValue: null,
     required: false, readOnly: false, visibleWhen: null, requiredWhen: null,
   });
-  config.types[0].form = [{ id: "details", name: "", rows: [["summary"]] }];
+  config.forms = [formWith("summary")];
   const draft = await call("PUT", project + "/configuration/draft", config, 0);
   const published = await call("POST", project + "/configuration/publish", {}, draft.json().version);
   expect(published.statusCode).toBe(200);
   const removed = structuredClone(config);
-  removed.fields = [];
-  removed.types[0].form = [];
+  removed.fields = legacyConfiguration().fields;
   const rejected = await call("PUT", project + "/configuration/draft", removed, published.json().version);
   expect(rejected.statusCode).toBe(409);
-  const detached = structuredClone(config);
-  detached.types[0].form = [];
-  const saved = await call("PUT", project + "/configuration/draft", detached, published.json().version);
-  const applied = await call("POST", project + "/configuration/publish", {}, saved.json().version);
-  expect(applied.statusCode).toBe(200);
-  const deleted = await call("PUT", project + "/configuration/draft", removed, applied.json().version);
+  removed.forms = [];
+  const deleted = await call("PUT", project + "/configuration/draft", removed, published.json().version);
   expect(deleted.statusCode).toBe(200);
+  // Built-in fields stay, also while nothing uses them.
+  removed.fields = removed.fields.slice(1);
+  const builtin = await call("PUT", project + "/configuration/draft", removed, deleted.json().version);
+  expect(builtin.statusCode).toBe(409);
 }, 60000);
 
 it("only accepts types from the applied project configuration", async () => {
@@ -34,9 +34,9 @@ it("only accepts types from the applied project configuration", async () => {
   const config = legacyConfiguration();
   const draft = await call("PUT", project + "/configuration/draft", config, 0);
   await call("POST", project + "/configuration/publish", {}, draft.json().version);
-  const created = await call("POST", pair + "/tasks", { title: "Example" });
+  const created = await call("POST", pair + "/tasks", { title: "Example", description: "Summary" });
   const next = structuredClone(config);
-  next.types = [{ id: "taskss", name: "Taskss", form: [] }];
+  next.types = [{ ...config.types[0], id: "taskss", name: "Taskss" }];
   const saved = await call("PUT", project + "/configuration/draft", next, 2);
   const task = created.json();
   expect((await call("PATCH", "/tasks/" + task.id + "/task-type", {
@@ -53,24 +53,43 @@ it("only accepts types from the applied project configuration", async () => {
   }, current.version)).statusCode).toBe(404);
 }, 60000);
 
-it("keeps the current status when changing task type and uses the project workflow", async () => {
+it("keeps the current status when changing task type and follows the workflow of the new type", async () => {
   const login = await fixture();
   const { call, project, pair } = await login("admin");
   const config = legacyConfiguration();
-  config.types.push({ id: "bug", name: "Bug", form: [] });
+  config.types.push({
+    ...structuredClone(config.types[0]), id: "bug", name: "Bug",
+  });
+  config.types.push({
+    id: "request", name: "Request",
+    workflow: withoutStatus(structuredClone(config.types[0].workflow), "DONE"),
+  });
+  const bugEdges = config.types[1].workflow.transitions;
+  config.types[1].workflow.transitions = bugEdges.filter((edge) => edge.to !== "IN_REVIEW");
   const draft = await call("PUT", project + "/configuration/draft", config, 0);
   const published = await call("POST", project + "/configuration/publish", {}, draft.json().version);
   expect(published.statusCode).toBe(200);
-  const created = await call("POST", pair + "/tasks", { title: "Example", typeId: "task" });
+  const created = await call("POST", pair + "/tasks", { title: "Example", description: "Summary", typeId: "task" });
   const task = created.json();
   const moved = await call("PATCH", "/tasks/" + task.id + "/transition", { statusId: "IN_PROGRESS" }, task.version);
   expect(moved.statusCode).toBe(200);
   const changed = await call("PATCH", "/tasks/" + task.id + "/task-type", { typeId: "bug" }, moved.json().version);
   expect(changed.statusCode).toBe(200);
   expect(changed.json().configured).toMatchObject({ typeId: "bug", statusId: "IN_PROGRESS" });
+  // Only the workflow of the new type decides where the task can go.
+  expect((await call("PATCH", "/tasks/" + task.id + "/transition", { statusId: "IN_REVIEW" }, changed.json().version)).statusCode).toBe(404);
   const completed = await call("PATCH", "/tasks/" + task.id + "/transition", { statusId: "DONE" }, changed.json().version);
   expect(completed.statusCode).toBe(200);
   expect(completed.json().configured.statusId).toBe("DONE");
+  // A type without the current status starts the task over instead of leaving it stuck.
+  const restarted = await call("PATCH", "/tasks/" + task.id + "/task-type", { typeId: "request" }, completed.json().version);
+  expect(restarted.statusCode).toBe(200);
+  expect(restarted.json().configured).toMatchObject({ typeId: "request", statusId: "TODO" });
+  expect(restarted.json().status).toBe("TODO");
+  const history = (await call("GET", "/tasks/" + task.id + "/configuration-history")).json();
+  expect(history).toEqual(expect.arrayContaining([
+    expect.objectContaining({ kind: "status", change: { attribute: "status", before: "Done", after: "To Do" } }),
+  ]));
 }, 60000);
 
 it("previews affected tasks and forms without changing the configuration", async () => {
@@ -93,9 +112,7 @@ it("previews affected tasks and forms without changing the configuration", async
     id: "request",
     name: "Request",
   });
-  config.types[1].form = [
-    { id: "details", name: "Details", rows: [["severity"]] },
-  ];
+  config.forms = [{ ...formWith("severity"), typeId: "request" }];
   const draft = await call("PUT", project + "/configuration/draft", config, 0);
   const published = await call(
     "POST",
@@ -105,7 +122,7 @@ it("previews affected tasks and forms without changing the configuration", async
   );
   expect(published.statusCode).toBe(200);
   const task = await call("POST", pair + "/tasks", {
-    title: "Affected task",
+    title: "Affected task", description: "Summary",
     typeId: "request",
   });
   expect(task.statusCode).toBe(201);
@@ -118,7 +135,7 @@ it("previews affected tasks and forms without changing the configuration", async
   expect(response.json()).toMatchObject({
     taskCount: 1,
     tasks: [{ id: task.json().id, title: "Affected task" }],
-    forms: [{ typeId: config.types[1].id, name: config.types[1].name }],
+    forms: [{ formId: config.forms[0].id, name: config.forms[0].name }],
   });
   const unrelated = await call(
     "GET",
@@ -145,10 +162,8 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
     visibleWhen: null,
     requiredWhen: null,
   });
-  config.types[0].form = [
-    { id: "details", name: "Details", rows: [["severity"]] },
-  ];
-  const edge = config.workflow.transitions.find(
+  config.forms = [formWith("severity")];
+  const edge = config.types[0].workflow.transitions.find(
     (e) => e.from === "TODO" && e.to === "DONE",
   )!;
   edge.requiredFieldIds = ["severity"];
@@ -168,14 +183,14 @@ it("R12-R23 publishes a draft, validates transitions and retains field history",
   const oldTask = await call("GET", "/tasks/" + original.json().id);
   expect(oldTask.json().configured.typeId).toBe("task");
   expect(oldTask.json().configurationType).toMatchObject({ id: "task", name: "Task" });
-  const missing = await call("POST", pair + "/tasks", { title: "Missing" });
+  const missing = await call("POST", pair + "/tasks", { title: "Missing", description: "Summary" });
   expect(missing.statusCode).toBe(201);
   expect(
     (await call("PATCH", "/tasks/" + missing.json().id + "/transition",
       { statusId: "DONE" }, missing.json().version)).statusCode,
   ).toBe(422);
   const created = await call("POST", pair + "/tasks", {
-    title: "Configured",
+    title: "Configured", description: "Summary",
     typeId: "task",
     values: { severity: "high" },
   });
@@ -231,7 +246,7 @@ it("R23 preserves closed sprint revisions and requires mappings for active tasks
     .json<Sprint[]>()
     .find((item) => item.state === "ACTIVE")!;
   const created = await call("POST", pair + "/tasks", {
-    title: "Historical",
+    title: "Historical", description: "Summary",
     sprintId: sprint.id,
   });
   const task = created.json();
@@ -289,7 +304,7 @@ it("R23 preserves closed sprint revisions and requires mappings for active tasks
   expect(historical.configured).toEqual(before.configured);
   expect(historical.configured.revision).toBe(2);
   const active = (
-    await call("POST", pair + "/tasks", { title: "Current", typeId: "issue" })
+    await call("POST", pair + "/tasks", { title: "Current", description: "Summary", typeId: "issue" })
   ).json();
   const changed = await call(
     "PATCH",
@@ -299,4 +314,54 @@ it("R23 preserves closed sprint revisions and requires mappings for active tasks
   );
   expect(changed.statusCode).toBe(200);
   expect(changed.json().configured.typeId).toBe("request");
+}, 60000);
+
+it("keeps edits in a draft until they are applied and can discard them", async () => {
+  const { call, project, pair } = await (await fixture())("admin");
+  const config = legacyConfiguration();
+  const first = await call("PUT", project + "/configuration/draft", config, 0);
+  const published = await call("POST", project + "/configuration/publish", {}, first.json().version);
+  const task = (await call("POST", pair + "/tasks", { title: "Example", description: "Summary" })).json();
+  const edited = structuredClone(config);
+  edited.statuses[0].name = "Queued";
+  edited.types[0].workflow = withoutStatus(edited.types[0].workflow, "TODO");
+  edited.types[0].workflow.initialStatusId = "IN_PROGRESS";
+  const draft = await call("PUT", project + "/configuration/draft", edited, published.json().version);
+  expect(draft.json()).toMatchObject({ hasDraft: true, issues: [] });
+  expect((await call("GET", project + "/configuration")).json().config.statuses[0].name).toBe("To Do");
+  expect((await call("GET", "/tasks/" + task.id)).json().configurationStatus.name).toBe("To Do");
+  const impact = (await call("GET", project + "/configuration/impact")).json();
+  expect(impact).toMatchObject({ missingTypes: [], missingStatuses: [] });
+  expect(impact.strandedCount).toBeGreaterThan(0);
+  expect((await call("DELETE", project + "/configuration/draft", undefined, 0)).statusCode).toBe(412);
+  const discarded = await call("DELETE", project + "/configuration/draft", undefined, draft.json().version);
+  expect(discarded.statusCode).toBe(200);
+  expect(discarded.json()).toMatchObject({ hasDraft: false, config: { statuses: config.statuses } });
+  const again = await call("PUT", project + "/configuration/draft", config, discarded.json().version);
+  expect(again.json().hasDraft).toBe(false);
+}, 60000);
+
+it("limits a transition to managers, admins or chosen people", async () => {
+  const login = await fixture();
+  const admin = await login("admin"), member = await login("minh");
+  const { call, project, pair } = admin;
+  const config = legacyConfiguration();
+  const edge = (from: string, to: string) =>
+    config.types[0].workflow.transitions.find((item) => item.from === from && item.to === to)!;
+  edge("TODO", "DONE").actor = "admin";
+  edge("TODO", "IN_REVIEW").actor = "manager";
+  Object.assign(edge("TODO", "IN_PROGRESS"), { actor: "people", actorIds: [admin.profile.user.id] });
+  const draft = await call("PUT", project + "/configuration/draft", config, 0);
+  expect((await call("POST", project + "/configuration/publish", {}, draft.json().version)).statusCode).toBe(200);
+  const task = (await call("POST", pair + "/tasks", { title: "Example", description: "Summary" })).json();
+  const targets = (value: { configurationTransitions: { to: string }[] }) =>
+    value.configurationTransitions.map((item) => item.to).sort();
+  expect(targets(task)).toEqual(["DONE", "IN_PROGRESS", "IN_REVIEW"]);
+  const seen = (await member.call("GET", "/tasks/" + task.id)).json();
+  expect(targets(seen)).toEqual(["IN_REVIEW"]);
+  const move = (statusId: string) =>
+    member.call("PATCH", "/tasks/" + task.id + "/transition", { statusId }, task.version);
+  expect((await move("DONE")).statusCode).toBe(403);
+  expect((await move("IN_PROGRESS")).statusCode).toBe(403);
+  expect((await move("IN_REVIEW")).statusCode).toBe(200);
 }, 60000);

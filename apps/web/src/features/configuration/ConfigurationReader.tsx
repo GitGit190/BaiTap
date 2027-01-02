@@ -2,13 +2,14 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { formDefaults, type TaskConfiguration } from "@colen/shared";
+import { type TaskConfiguration } from "@colen/shared";
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { QueryState } from "@/components/ui/QueryState";
 import { configurationApi } from "@/services/configurationApi";
 import { ConfigurationOverview } from "./ConfigurationOverview";
+import { fieldName } from "./builtin-fields";
 import { FormPanel } from "./FormPanel";
-import { WorkflowPanel } from "./WorkflowPanel";
+import { WorkflowPanel, WorkflowReader } from "./WorkflowPanel";
 import { TaskTypeIcon } from "./TaskTypeIcon";
 import { FieldTypeIcon } from "./FieldTypeIcon";
 import { FormLibrary } from "./FormLibrary";
@@ -52,8 +53,6 @@ function ReadOnlySection({
   section: Section;
 }) {
   const t = useTranslations("configuration");
-  const statusName = (id: string) =>
-    config.statuses.find((status) => status.id === id)?.name ?? id;
 
   if (section === "projectElement") {
     return (
@@ -77,7 +76,7 @@ function ReadOnlySection({
             {config.fields.map((field) => (
               <li className={styles.row} key={field.id}>
                 <FieldTypeIcon type={field.type} />
-                {field.name} · {t(field.type)}
+                {fieldName(field, t)} · {t(field.type)}
               </li>
             ))}
           </ul>
@@ -101,20 +100,7 @@ function ReadOnlySection({
     );
   }
 
-  if (section === "workflow") return (
-    <section className="panel stack">
-      <h2>{t("workflow")}</h2>
-      <ul className={styles.list}>
-        {config.statuses.map((status) => <li key={status.id}>{status.name}</li>)}
-      </ul>
-      <h3>{t("transition")}</h3>
-      <ul className={styles.list}>
-        {config.workflow.transitions.map((edge) => (
-          <li key={edge.id}>{statusName(edge.from)} → {statusName(edge.to)}</li>
-        ))}
-      </ul>
-    </section>
-  );
+  if (section === "workflow") return <WorkflowReader config={config} />;
   return <ReadOnlyForms config={config} />;
 }
 
@@ -123,15 +109,15 @@ function ReadOnlyForms({ config }: { config: TaskConfiguration }) {
   const pathname = usePathname();
   const router = useRouter();
   const params = useSearchParams();
-  const type = config.types.find((item) => item.id === params.get("form"));
-  if (!type) return <FormLibrary types={config.types}
+  const form = config.forms.find((item) => item.id === params.get("form"));
+  if (!form) return <FormLibrary forms={config.forms} types={config.types}
     open={(id) => router.push(pathname + "?form=" + encodeURIComponent(id))} />;
   return <section className="stack">
     <button className="secondary" onClick={() => router.push(pathname)}>
       <ArrowLeftIcon aria-hidden /> {t("forms")}
     </button>
-    <h2>{type.name}</h2>
-    <ConfiguredFields config={config} type={type} values={formDefaults(config, type)}
-      people={[]} disabled onChange={() => {}} />
+    <h2>{form.name}</h2>
+    <ConfiguredFields config={config} form={form} values={{}}
+      people={[]} disabled showAll onChange={() => {}} system={{ title: "", summary: "" }} />
   </section>;
 }

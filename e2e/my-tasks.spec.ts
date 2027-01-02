@@ -1,11 +1,13 @@
 import { expect, test } from "@playwright/test";
 import type { SessionProfile, TaskCard } from "@colen/shared";
+import { fillSeededAccount } from "./member";
 
 test("My Tasks filters all assigned tasks by project and team", async ({
   page,
 }) => {
   await page.goto("/login");
   await page.getByRole("button", { name: "Thành viên", exact: true }).click();
+  await fillSeededAccount(page);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page).toHaveURL(/\/projects$/);
 

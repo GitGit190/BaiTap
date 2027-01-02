@@ -37,9 +37,21 @@ export async function fixture(save?: Parameters<typeof buildApp>[1]) {
           ...(version !== undefined ? { "if-match": '"' + version + '"' } : {}),
         },
       });
+    const upload = (url: string, name: string, payload: Buffer) =>
+      app.inject({
+        method: "POST",
+        url: "/api/v1" + url,
+        payload,
+        headers: {
+          origin,
+          cookie,
+          "content-type": "application/octet-stream",
+          "x-file-name": encodeURIComponent(name),
+        },
+      });
     const profile = (await call("GET", "/auth/me")).json<SessionProfile>();
     const project = "/projects/" + profile.projects[0].id;
     const pair = project + "/teams/" + profile.projects[0].teams[0].teamId;
-    return { call, profile, project, pair, dir };
+    return { call, upload, profile, project, pair, dir };
   };
 }

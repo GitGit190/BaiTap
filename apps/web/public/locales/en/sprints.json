@@ -25,5 +25,16 @@
   "empty": "No sprints have started",
   "add": "Add to sprint",
   "remove": "Return to backlog",
-  "addBacklogToSprint": "Add to sprint"
+  "addBacklogToSprint": "Add to sprint",
+  "backlogEmpty": "The backlog is empty. Tasks without a sprint appear here.",
+  "none": "No sprints yet",
+  "daysLeft": "{n, plural, one {# day left} other {# days left}}",
+  "endsToday": "Ends today",
+  "daysOverdue": "{n, plural, one {# day overdue} other {# days overdue}}",
+  "duration": "{n, plural, one {# day} other {# days}}",
+  "schedule": "Schedule",
+  "ranFor": "Ran for",
+  "remaining": "Remaining",
+  "returned": "Returned to backlog",
+  "total": "Total tasks"
 }

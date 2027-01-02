@@ -26,6 +26,24 @@ export function useStatusChange() {
       );
   };
 }
+/** Read-only status with a color dot, so the label keeps full text contrast. */
+export function StatusPill({ task }: { task: TaskCard }) {
+  const t = useTranslations("tasks");
+  const pending = useAppSelector((s) => s.changes);
+  const value = visibleStatus(task, pending);
+  return (
+    <span className={`status-pill ${value}`}>
+      <span
+        aria-hidden
+        className="status-pill-dot"
+        style={{ backgroundColor: task.configurationStatus?.color }}
+      />
+      <span className="truncate">
+        {task.configurationStatus?.name ?? t(value)}
+      </span>
+    </span>
+  );
+}
 export function Status({
   task,
   editable = false,

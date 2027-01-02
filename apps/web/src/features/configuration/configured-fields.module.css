@@ -1,0 +1,114 @@
+.form {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.group {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid var(--color-border-subtle);
+  border-radius: var(--radius-surface);
+}
+.group > legend {
+  padding-inline: 0.4rem;
+  font-weight: 600;
+}
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.condition {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 2px solid var(--color-border-control);
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+.title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.subtitle {
+  color: var(--color-text-muted);
+  font-size: 0.8125rem;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.note {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+.required,
+.error {
+  color: var(--color-danger);
+}
+.error {
+  font-size: 0.8125rem;
+}
+.options {
+  display: grid;
+  gap: 0.5rem;
+}
+.radio {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 0.5rem;
+}
+.radio button {
+  width: 1rem;
+  height: 1rem;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--color-border-control);
+  border-radius: 50%;
+}
+.radio button[data-state="checked"] {
+  background: var(--color-action-primary);
+}
+.radio button > span {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 50%;
+  background: var(--color-on-primary);
+}
+.attachments {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px dashed var(--color-border-control);
+  border-radius: var(--radius-control);
+}
+.attachments > button {
+  justify-self: start;
+}
+.attachments[data-over="true"] {
+  border-color: var(--color-focus-ring);
+  background: var(--color-surface-selected);
+}
+.files {
+  display: grid;
+  gap: 0.25rem;
+}
+.files li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.files a,
+.files span:first-child {
+  overflow-wrap: anywhere;
+}
+.files a {
+  text-decoration: underline;
+}
