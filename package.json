@@ -26,5 +26,11 @@
     "prettier": "^3",
     "vitest": "^4",
     "@playwright/test": "^1"
+  },
+  "overrides": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@atlassian/afm-i18n-platform-native-embeds-native-embeds-common": "file:vendor/atlassian-native-embeds-i18n",
+    "@atlassian/relay-traceid": "file:vendor/atlassian-relay-traceid"
   }
 }

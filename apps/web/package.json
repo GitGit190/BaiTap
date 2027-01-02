@@ -18,6 +18,15 @@
     "tailwindcss": "4.3.3"
   },
   "dependencies": {
+    "@atlaskit/adf-schema": "^57.10.2",
+    "@atlaskit/editor-common": "^146.0.0",
+    "@atlaskit/editor-core": "^254.0.0",
+    "@atlaskit/editor-markdown-transformer": "^6.4.4",
+    "@atlaskit/editor-plugin-list": "^44.0.0",
+    "@atlaskit/editor-plugin-toolbar-lists-indentation": "^43.0.0",
+    "@atlaskit/editor-prosemirror": "^9.1.1",
+    "@atlaskit/link-provider": "^6.14.0",
+    "@atlaskit/media-core": "^39.0.0",
     "@colen/shared": "*",
     "@dnd-kit/core": "^6",
     "@fontsource/geist-mono": "^5",
@@ -37,6 +46,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-hook-form": "^7",
+    "react-intl": "^7.1.14",
     "react-markdown": "^10",
     "react-redux": "^9",
     "sonner": "^2",

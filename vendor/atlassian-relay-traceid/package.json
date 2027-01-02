@@ -1,0 +1,10 @@
+{
+  "name": "@atlassian/relay-traceid",
+  "version": "4.0.0",
+  "private": true,
+  "description": "No-op tracing. Atlaskit depends on this package but Atlassian does not publish it to npm.",
+  "type": "module",
+  "exports": {
+    "./start-capturing-trace-ids-by-predicate": "./index.js"
+  }
+}
