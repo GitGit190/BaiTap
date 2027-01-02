@@ -14,7 +14,7 @@ Thư mục `docs/` là tài liệu hướng dẫn để agent triển khai theo 
 - Ưu tiên 25 unit test trong [kế hoạch kiểm thử](docs/testing.md) và các luồng thường gặp. Khi hoàn tất mỗi module, kiểm tra diff, chạy kiểm thử liên quan và commit riêng module theo Conventional Commits tiếng Anh.
 - Fastify sở hữu logic nghiệp vụ. Kiểm tra [quyền](docs/permissions.md) ở API cho từng tài nguyên. Project quyết định bộ quyền, cặp project–team quyết định phạm vi dữ liệu. Không dựa vào nút bị ẩn để bảo vệ dữ liệu.
 - Chỉ lớp lưu trữ được đọc/ghi `db.json`. Mọi thay đổi liên quan, lịch sử và audit phải thành công cùng nhau. Xem [database](docs/database.md) trước khi thay đổi model, [API](docs/api.md) trước khi đổi contract.
-- Bảo toàn dữ liệu demo của người dùng. Dùng thư mục tạm riêng cho test. Không commit dữ liệu chạy thật, cookie, mật khẩu hay backup.
+- Bảo toàn dữ liệu demo của người dùng. Dùng thư mục tạm riêng cho test. Không commit cookie, mật khẩu hay backup.
 - Q29 còn mở. Chưa triển khai reopen task Done của sprint đã đóng cho đến khi có quyết định. Reopen trong sprint đang chạy vẫn thuộc phạm vi bắt buộc.
 - Cập nhật mã kiểm thử tương ứng khi đổi hành vi, tham khảo [kế hoạch kiểm thử](docs/testing.md). Chỉ sửa tài liệu hoặc đánh dấu hoàn thành phase khi người dùng yêu cầu cập nhật docs và đã có bằng chứng kiểm thử. Nêu lệnh đã chạy và phần chưa kiểm tra.
 
