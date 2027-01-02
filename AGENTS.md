@@ -4,6 +4,8 @@
 
 Trước mỗi lượt triển khai mới, đọc lại [quy ước](docs/conventions.md), [kiến trúc](docs/architecture.md) và [yêu cầu](docs/requirements.md). Dùng yêu cầu làm nguồn chuẩn cho hành vi nghiệp vụ và đọc thêm tài liệu theo phạm vi thay đổi. Hook Codex nhắc bước này khi được bật.
 
+Thư mục `docs/` là tài liệu hướng dẫn để agent triển khai theo yêu cầu của người dùng. Chỉ thêm hoặc sửa tài liệu trong `docs/` khi người dùng yêu cầu rõ trong prompt, chẳng hạn “Thêm vào doc” hoặc cách diễn đạt tương đương. Không tự ghi lại cách triển khai, tiến độ hay quyết định vào docs khi chưa được yêu cầu. Vẫn đọc tài liệu liên quan và cập nhật code, test theo phạm vi công việc.
+
 - Viết code bằng tiếng Anh, bao gồm tên file, thư mục, biến, hàm, kiểu, component, API, key i18n, comment, log và test. Dùng tiếng Anh trong OpenAPI. Tài liệu Markdown và trao đổi dùng tiếng Việt.
 - Giao diện mặc định là tiếng Việt (`vi`), hỗ trợ tiếng Anh (`en`). Lưu lựa chọn trong cookie `colen_locale`, giữ URL độc lập với ngôn ngữ. Lấy chuỗi hiển thị qua i18n, giữ nguyên nội dung do người dùng nhập. Tuân thủ [quy ước](docs/conventions.md) và [thiết kế UI](docs/ui-design.md).
 - Đặt routing, layout và ghép trang trong `apps/web/src/app`. Giữ Axios, RTK Query, Redux store và i18n bên ngoài thư mục này. Bổ sung cả bản dịch vi và en cho mỗi chuỗi hiển thị.
@@ -14,7 +16,7 @@ Trước mỗi lượt triển khai mới, đọc lại [quy ước](docs/conven
 - Chỉ lớp lưu trữ được đọc/ghi `db.json`. Mọi thay đổi liên quan, lịch sử và audit phải thành công cùng nhau. Xem [database](docs/database.md) trước khi thay đổi model, [API](docs/api.md) trước khi đổi contract.
 - Bảo toàn dữ liệu demo của người dùng. Dùng thư mục tạm riêng cho test. Không commit dữ liệu chạy thật, cookie, mật khẩu hay backup.
 - Q29 còn mở. Chưa triển khai reopen task Done của sprint đã đóng cho đến khi có quyết định. Reopen trong sprint đang chạy vẫn thuộc phạm vi bắt buộc.
-- Cập nhật tài liệu và [test tương ứng](docs/testing.md) khi đổi hành vi. Chỉ đánh dấu hoàn thành phase đã có bằng chứng kiểm thử. Nêu lệnh đã chạy và phần chưa kiểm tra.
+- Cập nhật mã kiểm thử tương ứng khi đổi hành vi, tham khảo [kế hoạch kiểm thử](docs/testing.md). Chỉ sửa tài liệu hoặc đánh dấu hoàn thành phase khi người dùng yêu cầu cập nhật docs và đã có bằng chứng kiểm thử. Nêu lệnh đã chạy và phần chưa kiểm tra.
 
 Giữ nguyên các khối do Next.js quản lý bên dưới.
 

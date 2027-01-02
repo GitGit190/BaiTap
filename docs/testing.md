@@ -209,6 +209,10 @@ lưu vị trí sơ đồ và sử dụng biểu mẫu trên Board.
 
 Kiểm tra thẻ Board hiển thị tên loại công việc sau khi tạo từ biểu mẫu. Test API cấu hình đối chiếu loại trả về trên chi tiết công việc.
 
+Ca cấu hình trên Board cũng kiểm tra selector Loại công việc trong chi tiết,
+việc bỏ nút Edit cho giá trị tùy chỉnh và lưu khi đổi qua lại giữa hai loại
+tương thích.
+
 ### Thông báo và xóa loại công việc
 
 `apps/api/tests/configuration-impact.test.ts` kiểm tra danh sách loại đã dùng theo dự án, kể cả công việc đã xóa mềm và thuộc sprint đóng. `e2e/configuration.spec.ts` kiểm tra thông báo đổi màu, nút xóa bị khóa và hộp thoại xác nhận xóa loại chưa dùng.
@@ -224,3 +228,4 @@ Kiểm tra API đổi loại khi task đang thực hiện, giữ nguyên trạng
 ## Bố cục biểu mẫu
 
 `apps/web/src/features/configuration/form-layout.test.ts` kiểm tra di chuyển trường trong hàng, giữa nhóm, tạo hàng, xóa trường và giới hạn bốn cột.
+
